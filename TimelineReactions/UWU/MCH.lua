@@ -1231,7 +1231,7 @@ local tbl =
 			objectType = "folder",
 		},
 	},
-	[54] = 
+	[55] = 
 	{
 		
 		{
@@ -1239,14 +1239,11 @@ local tbl =
 			{
 				displayPath = "",
 				name = "UWUReactions\\Draws LPDU",
-				uuid = "3948f182-98d0-15fe-1dbf-17584f032fb2",
+				uuid = "1a888459-206b-be35-aa4d-a987658fbbc9",
 			},
 			inheritanceRoot = "UWUReactions\\Draws LPDU",
 			objectType = "folder",
 		},
-	},
-	[55] = 
-	{
 		
 		{
 			data = 
@@ -1496,6 +1493,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "8951640e-f9fe-cfa2-a8eb-24dcf336557e",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\uwu\\main",
 				uuid = "2f1dc3cd-3f50-23e9-6cdd-177358d5cb7d",
 			},
@@ -1689,6 +1697,20 @@ local tbl =
 				uuid = "a0a5d887-5dbb-5cf3-1de8-8b2da7660737",
 			},
 			inheritanceRoot = "store\\anyone\\uwu\\main",
+			objectType = "folder",
+		},
+	},
+	[86] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "6b41dd91-7d0d-c845-d0fa-3a63286d1141",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
 			objectType = "folder",
 		},
 	},
@@ -2105,6 +2127,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "a72cd505-a3a3-4b41-e843-328fb32c6c35",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\uwu\\main",
 				uuid = "8774c2ec-edce-07f0-5470-d6b674205ddc",
 			},
@@ -2119,6 +2152,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "baac124e-7ce5-ceea-ad3e-72602b90c3fe",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\uwu\\main",
 				uuid = "d097b0db-4273-b8bf-52a5-9d9dbbf70f8b",
 			},
@@ -2128,6 +2172,17 @@ local tbl =
 	},
 	[116] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "b91599a7-f5da-8df3-0d79-e4cd19b97017",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2175,10 +2230,35 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "c6e50852-a746-b6d6-a3bf-090445e69b82",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\uwu\\main",
 				uuid = "57e09aef-01da-79ab-6f78-cd0911fd731f",
 			},
 			inheritanceRoot = "store\\anyone\\uwu\\main",
+			objectType = "folder",
+		},
+	},
+	[120] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "c1c5e192-9db3-bb16-bfd0-4f4891c240c2",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
 			objectType = "folder",
 		},
 	},
@@ -2288,6 +2368,34 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[133] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "bad5592e-0cca-a452-b4ac-deb8bd861b5e",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+	},
+	[134] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "1c001903-4451-655f-98df-96f1b4285533",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+	},
 	[136] = 
 	{
 		
@@ -2302,8 +2410,33 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[138] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "4333a53f-4488-aca3-7918-efdd0a6e50ef",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+	},
 	[140] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "19b8dcd0-44d1-2aec-4af4-260acf5ed700",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2329,6 +2462,17 @@ local tbl =
 	},
 	[141] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "79fbe77f-0fd3-d13b-7fe9-66e1f472fb2f",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2368,6 +2512,17 @@ local tbl =
 	},
 	[146] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "a64c48f2-dbe6-9d26-0bea-e0689d082ea2",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2416,6 +2571,20 @@ local tbl =
 				uuid = "80d5d7a4-d1c3-5d98-7fd5-3dca973a7254",
 			},
 			inheritanceRoot = "UWUReactions\\LPDU mits",
+			objectType = "folder",
+		},
+	},
+	[149] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "84fa91c7-519d-0403-0aa9-c3194f9bdbb7",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
 			objectType = "folder",
 		},
 	},
@@ -2825,6 +2994,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "ee5a5fa3-0f43-e6a7-963b-a92dac0d5bd3",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\uwu\\main",
 				uuid = "d3baac4a-8917-36a6-9eb7-08041d90017a",
 			},
@@ -2949,6 +3129,34 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[199] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "dac4c24a-1be8-64fe-b2a1-e80ca6da977a",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+	},
+	[201] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "4bb02852-c2ce-14f6-de43-cdf8cab1bb82",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
+	},
 	[202] = 
 	{
 		
@@ -2990,6 +3198,17 @@ local tbl =
 	},
 	[206] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "UWUReactions\\Draws LPDU",
+				uuid = "8336e95f-1550-680b-1d36-c6319fec0b8f",
+			},
+			inheritanceRoot = "UWUReactions\\Draws LPDU",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
