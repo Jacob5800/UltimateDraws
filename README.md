@@ -28,6 +28,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- Caster AutoSim no longer gets stuck recasting on an Ifrit nail it is softening: when AutoSim cancels the cast or the nail stops losing HP, it moves on to the next nail. (28-11-2026)
+
 - Caster AutoSim now stops softening Ifrit nails at 45% HP, giving the party more room before awakening. (25-11-2026)
 
 - Black Mage's Manaward after the first nail explosion now also casts directly if the ACR is slow to use it, so it lands right after the explosion instead of several seconds late. (21-11-2026)
