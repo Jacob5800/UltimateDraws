@@ -28137,6 +28137,517 @@ local tbl =
 			uuid = "fbd3985e-1a99-7db8-8507-f421a408981f",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre",
+			name = "Argath",
+			uuid = "a6230c5d-25cf-09e3-8048-ace42481e1b7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Argath",
+			name = "Draws",
+			uuid = "957664fa-558e-8ae3-bc66-ad22e7dff285",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal a=e.aoeID\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nif a==9778 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelseif a==9772 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(15),e.heading,0,false,true)\nelseif a==9766 then\n -- Coldblood donut: safe inside 6y (BossMod Reborn).\n d:addTimedDonut(ms,e.x,e.y,e.z,6,e.aoeLength,0,false,true)\nelse\n -- 9767 is distance falloff (30y), 9775 is 7.6y; both from BossMod Reborn.\n local r=a==9767 and 30 or (a==9775 and 7.6 or e.aoeLength)\n d:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"dd807501-298d-6077-a8cc-4922b78195af",
+								true,
+							},
+						},
+						name = "Draw Argath hazard",
+						uuid = "5fe58917-c98d-6ae8-bf3a-21ac91bc2960",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nif not e or e.friendly then return false end\nlocal ids={[10003]=true,[9770]=true,[9772]=true,[9778]=true,[9766]=true,[9767]=true,[9775]=true}\nreturn ids[e.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Argath hazard",
+						uuid = "dd807501-298d-6077-a8cc-4922b78195af",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Draws",
+			eventType = 18,
+			name = "[Rabanastre] Argath AOE draws",
+			uuid = "e082e6a9-9475-0c7a-b74c-4e4561bf6f87",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal ent=TensorCore.mGetEntity(eventArgs.entityID)\nif not ent or not ent.pos then return end\n-- 11y square (BossMod Reborn); logged tiles cleared 15.4s after lighting.\nTensorCore.getStaticDrawer(0x703333FF,2):addTimedRect(15400,ent.pos.x,ent.pos.y,ent.pos.z-5.5,11,11,0,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"f7a5734f-2d7c-66d1-8d29-778b9ea45033",
+								true,
+							},
+						},
+						name = "Red square until the tile clears",
+						uuid = "72c7b2fd-620d-a8b8-bb5a-6084254c5003",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==2009069 and e.a2==4 and e.a3==8) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Judgment Blade tile lights",
+						uuid = "f7a5734f-2d7c-66d1-8d29-778b9ea45033",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Draws",
+			eventType = 19,
+			name = "[Rabanastre] Argath Judgment Blade squares",
+			uuid = "2c82799b-fee2-3a6f-8486-cbb4dd07e701",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Argath",
+			name = "Commandments",
+			uuid = "c1e55bb9-eb99-b5be-a556-8e0492ed5a6e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.rabArg=data.rabArg or {}\ndata.rabArg.truth=eventArgs.spellID==9754",
+						conditions = 
+						{
+							
+							{
+								"0ee06e58-ed65-e09c-94a3-ec83be15463a",
+								true,
+							},
+						},
+						name = "Remember truth or lie",
+						uuid = "c274f3e2-3b03-4be1-a749-cdd8ace55257",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6925 and (e.spellID==9753 or e.spellID==9754)) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Mask of Truth or Lies",
+						uuid = "0ee06e58-ed65-e09c-94a3-ec83be15463a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			eventType = 2,
+			name = "[Rabanastre] Argath mask capture",
+			uuid = "113ad733-46f5-08c1-bfb3-d8cdff09ef0e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.rabArg\n-- Icon 123 = move/stay, 124 = look. The Word lands about 5.1s after the icon.\nlocal kind=eventArgs.markerID==123 and \"flee\" or \"turn\"\ns.cmd={kind=kind,truth=s.truth,resolve=Now()+5100}\nlocal text\nif kind==\"flee\" then text=s.truth and \"Keep moving\" or \"Stand still\"\nelse text=s.truth and \"Look away from Argath\" or \"Look at Argath\" end\nif AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(text,true,4,false) end",
+						conditions = 
+						{
+							
+							{
+								"dc89617d-1137-5432-8550-a602646b1f88",
+								true,
+							},
+						},
+						name = "Store command and callout",
+						uuid = "5ac77a06-3fad-cbf9-93db-a957b23d0f7e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityID==p.id and (e.markerID==123 or e.markerID==124) and data.rabArg~=nil and data.rabArg.truth~=nil) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "My commandment icon",
+						uuid = "dc89617d-1137-5432-8550-a602646b1f88",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			eventType = 4,
+			name = "[Rabanastre] Argath commandment on me",
+			uuid = "d232b56d-97d3-f91a-a34f-1d658a221f19",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nif not A then return end\nlocal p=TensorCore.mGetPlayer()\nlocal c=data.rabArg and data.rabArg.cmd\nlocal heading\nif c and c.kind==\"turn\" and p and p.localmapid==734 and p.alive and p.pos and ACR.IsActive() then\n local left=c.resolve-Now()\n if left<=1800 and left>-300 then\n  local from={x=105.97,y=p.pos.y,z=-394}\n  for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=6925}) or {}) do if b.pos then from=b.pos break end end\n  if (p.pos.x-from.x)^2+(p.pos.z-from.z)^2>0.25 then\n   heading=(TensorCore.getHeadingToTarget(p.pos,from)+(c.truth and math.pi or 0))%(2*math.pi)\n  end\n end\nend\nif heading then\n A.setLockFaceHeading(heading)\n A.setHardLockFace(true)\n A.toggleLockFace(true)\n RabArgathOwnsLock=true\nelseif RabArgathOwnsLock then\n A.toggleLockFace(false)\n A.setHardLockFace(false)\n RabArgathOwnsLock=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"a76bd2f4-10f0-cceb-9fe1-f06c41f4d057",
+								true,
+							},
+						},
+						name = "Face for the commandment",
+						uuid = "fda40b6e-c2dc-d5f0-84a8-ee9115ec1258",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if RabArgathOwnsLock then return true end\nlocal s=data.rabArg\nlocal c=s and s.cmd\nif not c or c.kind~=\"turn\" then return false end\nlocal left=c.resolve-Now()\nreturn (left<=1800 and left>-300) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Look command due or lock owned",
+						uuid = "a76bd2f4-10f0-cceb-9fe1-f06c41f4d057",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			name = "[Rabanastre] Argath commandment lockface",
+			uuid = "af1df1ce-9407-cd73-ae02-988f94bbbafb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"9f0b9ab9-05b3-80aa-bb92-98db12619894",
+								true,
+							},
+						},
+						name = "Stop - stand still",
+						stopAllActions = true,
+						stopMoving = true,
+						uuid = "31fac0c4-cec6-8085-83af-549f211d88f9",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nlocal c=data.rabArg and data.rabArg.cmd\nif p and p:IsMoving() then p:Stop() end\nRabArgathHold=(c and c.resolve or Now())+400\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9f0b9ab9-05b3-80aa-bb92-98db12619894",
+								true,
+							},
+						},
+						name = "Mark hold",
+						uuid = "17b73595-e40c-423d-bbc2-6e1614b61d9c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if RabArgathHold then return false end\nlocal s=data.rabArg\nlocal c=s and s.cmd\nif not c or c.kind~=\"flee\" or c.truth then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.alive then return false end\nlocal left=c.resolve-Now()\nreturn (left<=1600 and left>-300) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Stand-still command due",
+						uuid = "9f0b9ab9-05b3-80aa-bb92-98db12619894",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			name = "[Rabanastre] Argath stand still",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "32732ef8-2a9d-ba95-b365-90300155e6d9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"469f04d2-2bdd-8aaf-bbb5-b2729557e783",
+								true,
+							},
+						},
+						name = "Resume actions",
+						resumeAllActions = true,
+						uuid = "4415e69d-88fb-3d63-9e22-3cf4e66d3f16",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "RabArgathHold=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"469f04d2-2bdd-8aaf-bbb5-b2729557e783",
+								true,
+							},
+						},
+						name = "Clear hold",
+						uuid = "e884b845-b6f9-f9ce-b072-edfba422f907",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not RabArgathHold then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.alive then return true end\nreturn (Now()>=RabArgathHold or not (data.rabArg and data.rabArg.cmd)) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Owned hold finished",
+						uuid = "469f04d2-2bdd-8aaf-bbb5-b2729557e783",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			name = "[Rabanastre] Argath resume after stand still",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "866fd331-44aa-5307-9072-17c079ff1f77",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal c=data.rabArg and data.rabArg.cmd\nif not c then return end\nc.jumped=true\nlocal p=TensorCore.mGetPlayer()\nif p and ACR.IsActive() and not p:IsMoving() then p:Jump() end",
+						conditions = 
+						{
+							
+							{
+								"df8741ae-4212-4cc2-8cfc-b1e92ee97fdd",
+								true,
+							},
+						},
+						name = "Jump if standing",
+						uuid = "72fdfe25-93f7-24f7-99a3-d8b4a3059e37",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.rabArg\nlocal c=s and s.cmd\nif not c or c.kind~=\"flee\" or not c.truth or c.jumped then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.alive then return false end\nlocal left=c.resolve-Now()\nreturn (left<=500 and left>0) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Move command due",
+						uuid = "df8741ae-4212-4cc2-8cfc-b1e92ee97fdd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/Commandments",
+			name = "[Rabanastre] Argath keep moving jump",
+			uuid = "751d9b3c-633f-b9f5-abde-95dfbeb3e060",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Argath",
+			name = "AutoSim",
+			uuid = "26283cf6-381b-6e57-8311-ac485fb6ec69",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~=\"number\" or now<0 or now>40 then return end\ndata.rabSim=data.rabSim or {}\nif data.rabSim.argath then return end\ndata.rabSim.argath=true\n-- One logged kill (30-11-2026): first Crippling Blow 5.2, death 284.9.\n-- The 133.9-148.6 absence is not listed as downtime: the shards are attackable then.\nlocal o=now-5.2\napi.setAutoSimKillTime(285+o)\nfor _,t in ipairs({\"FullDowntime\",\"Stun\"}) do api.clearAutoSimPhases(t) end\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)\napi.addAutoSimPhase(\"FullDowntime\",67.9+o,78.4+o,1)\napi.addAutoSimPhase(\"FullDowntime\",239.7+o,254.3+o,1)",
+						conditions = 
+						{
+							
+							{
+								"50b53ded-3683-153c-9101-e831bcbfccd2",
+								true,
+							},
+						},
+						name = "Argath forecast",
+						uuid = "5f50760a-0706-2c86-b848-ec5e230053b6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.incombat then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6925 and e.spellID==9773) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Argath Crippling Blow",
+						uuid = "50b53ded-3683-153c-9101-e831bcbfccd2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Argath/AutoSim",
+			eventType = 3,
+			name = "[Rabanastre AutoSim] Argath",
+			uuid = "9e6362f7-0e00-0f39-a42f-2cdf6b44211d",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
