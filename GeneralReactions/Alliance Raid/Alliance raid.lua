@@ -20308,7 +20308,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14419 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelseif a==14438 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,1.5707963,e.heading,0,false,true)\nelseif a==14428 then\n d:addTimedDonut(ms,e.x,e.y,e.z,15,30,0,false,true)\nelse\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend\n",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14437 then\n local target=e.targetAttach\n if not target or target<=0 or target>=0xE0000000 then return end\n local circles=data.orbonneCleansingFlameCircles or {}\n data.orbonneCleansingFlameCircles=circles\n local previous=circles[e.entityID]\n if previous and previous.shape then Argus.deleteTimedShape(previous.shape) end\n circles[e.entityID]={target=target,radius=e.aoeLength,expires=Now()+ms+550,\n     shape=d:addTimedCircleOnEnt(ms+550,target,e.aoeLength,0,false,true)}\nelseif a==14419 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelseif a==14438 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,1.5707963,e.heading,0,false,true)\nelseif a==14428 then\n d:addTimedDonut(ms,e.x,e.y,e.z,15,30,0,false,true)\nelse\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend\n",
 						conditions = 
 						{
 							
@@ -20342,6 +20342,236 @@ local tbl =
 			eventType = 18,
 			name = "[Orbonne Monastery] Agrias hazard draws",
 			uuid = "2e043670-a183-210a-b085-bc181f9f62d2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal circles=data.orbonneCleansingFlameCircles\nlocal ring=circles and circles[eventArgs.entityID]\nif not ring then return end\ncircles[eventArgs.entityID]=nil\nif not next(circles) then data.orbonneCleansingFlameCircles=nil end\nif ring.shape then Argus.deleteTimedShape(ring.shape) end\nif Now()>ring.expires then return end\nlocal target=TensorCore.mGetEntity(ring.target)\nlocal p=target and target.pos\nif p then TensorCore.getStaticDrawer(0x703333FF,2):addTimedCircle(300,p.x,p.y,p.z,ring.radius,0,false,true) end",
+						conditions = 
+						{
+							
+							{
+								"16f56471-77aa-e6d9-8bd4-d77bee56bda3",
+								true,
+							},
+						},
+						uuid = "0cc462b6-14f4-60cc-a279-27f7d876cffb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14437 and eventArgs.entityContentID==7931)",
+						dequeueIfLuaFalse = true,
+						uuid = "16f56471-77aa-e6d9-8bd4-d77bee56bda3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Agrias Cleansing Flame landing",
+			uuid = "56fd76af-645d-bdc0-a0b7-366a21271b86",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal s=data.orbonneRuination or {targets={}}\ndata.orbonneRuination=s\nif e.newTetherID==2 and e.newTargetContentID==7931 then\n s.targets[e.sourceEntityID]=e.newTargetID\n s.pendingUntil=Now()+1000\nelse\n s.targets[e.sourceEntityID]=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"21723ac4-fd31-875b-8445-855cb88a2065",
+								true,
+							},
+						},
+						uuid = "235a24ea-532d-aab2-923d-93d2ee193c3d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and ((eventArgs.newTetherID==2 and eventArgs.newTargetContentID==7931) or (eventArgs.oldTetherID==2 and eventArgs.oldTargetContentID==7931)))",
+						dequeueIfLuaFalse = true,
+						uuid = "21723ac4-fd31-875b-8445-855cb88a2065",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias/Draws",
+			eventType = 15,
+			name = "[Orbonne Monastery] Agrias Divine Ruination tethers",
+			uuid = "d546a24b-2343-64e1-a252-b033a69b2ff6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneRuination\nif not s or not s.pendingUntil or Now()>s.pendingUntil then s={targets={}};data.orbonneRuination=s end\ns.boss=eventArgs.entityID\ns.expires=Now()+eventArgs.channelTimeMax*1000+400",
+						conditions = 
+						{
+							
+							{
+								"225a2d10-cd74-861c-ac55-dbf2af8a4b02",
+								true,
+							},
+						},
+						uuid = "c5160bb1-3596-12ed-a39d-c5a63f6d5e3d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and (eventArgs.spellID==14424 and eventArgs.entityContentID==7931))",
+						dequeueIfLuaFalse = true,
+						uuid = "225a2d10-cd74-861c-ac55-dbf2af8a4b02",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias/Draws",
+			eventType = 3,
+			name = "[Orbonne Monastery] Agrias Divine Ruination cast window",
+			uuid = "c31a6922-d801-46e7-9900-0ae041060712",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneRuination\nif not s or not s.expires then return end\nif Now()>=s.expires then data.orbonneRuination=nil;return end\nlocal boss=TensorCore.mGetEntity(s.boss)\nlocal p=boss and boss.pos\nif not p then return end\nlocal d=TensorCore.getStaticDrawer(0x603333FF,2)\nfor id,source in pairs(s.targets) do\n if source==s.boss then\n  local target=TensorCore.mGetEntity(id)\n  local q=target and target.pos\n  if q and target.alive and (q.x-p.x)^2+(q.z-p.z)^2>0.01 then\n   d:addRect(p.x,p.y,p.z,60,6,TensorCore.getHeadingToTarget(p,q),false)\n  end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"7f414bfa-69cd-b643-bae6-16ba0227cf44",
+								true,
+							},
+						},
+						uuid = "1a8878d2-0998-74e3-b4d1-6988c1a40087",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and (data.orbonneRuination and data.orbonneRuination.expires))",
+						dequeueIfLuaFalse = true,
+						uuid = "7f414bfa-69cd-b643-bae6-16ba0227cf44",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Agrias Divine Ruination bait lines",
+			uuid = "54a08c2a-5e6e-76b0-89de-23b74a996563",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.orbonneRuination=nil",
+						conditions = 
+						{
+							
+							{
+								"b8d2180c-eceb-a7ff-932e-a14dec1d0e00",
+								true,
+							},
+						},
+						uuid = "34e21dba-f182-d37c-9a60-9f9713d0cfa8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and (eventArgs.spellID==14425 and eventArgs.entityContentID==7931))",
+						dequeueIfLuaFalse = true,
+						uuid = "b8d2180c-eceb-a7ff-932e-a14dec1d0e00",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Agrias Divine Ruination resolution",
+			uuid = "335ec3e9-9408-ff94-93aa-7b55d8b36b8e",
 			version = 2,
 		},
 	},
@@ -20455,6 +20685,371 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.orbonneAgriasShield={deadline=Now()+eventArgs.channelTimeMax*1000+300,caster=eventArgs.entityID}",
+						conditions = 
+						{
+							
+							{
+								"2d9c19b5-829e-137f-861b-ac55597d3d8c",
+								true,
+							},
+						},
+						uuid = "c2bd0722-c289-a588-b5c6-07e3bd6b15c2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14423 and eventArgs.entityContentID==7931)",
+						dequeueIfLuaFalse = true,
+						uuid = "2d9c19b5-829e-137f-861b-ac55597d3d8c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			eventType = 3,
+			name = "[Orbonne Monastery] Agrias Judgment Blade shield timing",
+			uuid = "4f86f28c-d468-994a-a1f1-582eb0730496",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneAgriasShield\nif s and s.caster==eventArgs.entityID then data.orbonneAgriasShield=nil end",
+						conditions = 
+						{
+							
+							{
+								"0d2c0937-d65f-76ac-bda9-457ed30fd5ef",
+								true,
+							},
+						},
+						uuid = "f3294944-8267-432d-b5e8-69720ead9bb9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14423 and eventArgs.entityContentID==7931)",
+						dequeueIfLuaFalse = true,
+						uuid = "0d2c0937-d65f-76ac-bda9-457ed30fd5ef",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			eventType = 2,
+			name = "[Orbonne Monastery] Agrias Judgment Blade shield resolution",
+			uuid = "ff67d538-31af-7d01-abf5-0adb9c2ba4f9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneAgriasShield\nlocal p=TensorCore.mGetPlayer()\nif not s or s.requested or not p or p.localmapid~=826 or not p.alive then return end\nlocal shield=ActionList:Get(1,14415)\nif shield and shield:IsReady(p.id) and shield:Cast(p.id) then s.requested=true end",
+						conditions = 
+						{
+							
+							{
+								"ea1e85ce-0a72-95f5-9a84-6e38dbf6d294",
+								true,
+							},
+						},
+						uuid = "507f40c1-c4a6-ccbc-a209-19aa8d3fff12",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.orbonneAgriasShield\nif not s or s.requested then return false end\nlocal remaining=s.deadline-Now()\nif remaining>1450 or remaining<350 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.alive and not TensorCore.hasBuff(p,1735))",
+						dequeueIfLuaFalse = true,
+						uuid = "ea1e85ce-0a72-95f5-9a84-6e38dbf6d294",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			name = "[Orbonne Monastery] Agrias Request Heavenly Shield",
+			uuid = "6a3220cf-eb56-f136-b315-3f48335be13c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"92c5362a-f4c3-aba2-87ae-bd22737656b6",
+								true,
+							},
+						},
+						stopAllActions = true,
+						stopCasting = true,
+						uuid = "883340e2-8277-8938-affe-29735e2134ad",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.orbonneAgriasShield\nif not s or not s.requested or OrbonneAgriasShieldHold then return false end\nlocal remaining=s.deadline-Now()\nif remaining<=0 or remaining>1450 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=826 or not p.alive or not TensorCore.hasBuff(p,1735) then return false end\nOrbonneAgriasShieldHold=s\nreturn true",
+						dequeueIfLuaFalse = true,
+						uuid = "92c5362a-f4c3-aba2-87ae-bd22737656b6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			name = "[Orbonne Monastery] Agrias Hold rotation after Heavenly Shield",
+			uuid = "54709c72-eea7-2bbb-a9e4-1d6f2837128d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"95ffe27d-30a3-5834-8a35-01383bbfd9bd",
+								true,
+							},
+						},
+						resumeAllActions = true,
+						uuid = "e00b2a2f-56e0-dd55-9369-d4eb0cca3a7d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local held=OrbonneAgriasShieldHold\nif not held then return false end\nlocal p=TensorCore.mGetPlayer()\nif p and p.localmapid==826 and p.alive and data.orbonneAgriasShield==held and Now()<held.deadline+250 then return false end\nOrbonneAgriasShieldHold=nil\nreturn true",
+						dequeueIfLuaFalse = true,
+						uuid = "95ffe27d-30a3-5834-8a35-01383bbfd9bd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			name = "[Orbonne Monastery] Agrias Resume rotation after Judgment Blade",
+			uuid = "710b7ee2-30c2-b3fd-a98b-ec1defe8122f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal folder=GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path=folder .. \"OrbonneHalidomSword.lua\"\nlocal values=FileExists(path) and FileLoad(path)\nif type(values)~=\"table\" then values={} end\nif type(values.enabled)~=\"boolean\" then\n values.enabled=false\n if not FolderExists(folder) then FolderCreate(folder) end\n FileSave(path,values)\nend\nOrbonneHalidomSwordSettings={path=path,values=values}",
+						conditions = 
+						{
+							
+							{
+								"f7ece270-03ff-bba8-ba11-64099f4f70da",
+								true,
+							},
+						},
+						uuid = "f7d17078-f570-52b2-90bf-3e1b716a1a9d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if OrbonneHalidomSwordSettings then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826)",
+						dequeueIfLuaFalse = true,
+						uuid = "f7ece270-03ff-bba8-ba11-64099f4f70da",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			name = "[Orbonne Monastery] Agrias Halidom sword settings load",
+			uuid = "a715d5fc-cf3c-0dbd-9606-63a43c9a8aa8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=OrbonneHalidomSwordSettings\nif not s then return end\nif GUI:Begin(\"Orbonne Monastery Settings\") then\n local value,changed=GUI:Checkbox(\"Use Heavenly Sword on Halidoms and Emblazoned Shields\",s.values.enabled)\n if changed then s.values.enabled=value;FileSave(s.path,s.values) end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"Pick up the sword and face a nearby Halidom or Emblazoned Shield. The reaction uses the duty action when ready.\") end\n local preview,previewChanged=GUI:Checkbox(\"Preview Thunder God Divine Ruination\",s.values.ruinationPreview==true)\n if previewChanged then s.values.ruinationPreview=preview;FileSave(s.path,s.values) end\n if GUI:IsItemHovered() then GUI:SetTooltip(\"After the first impact, show the next platform in the rotation. Off by default.\") end\nend\nGUI:End()",
+						conditions = 
+						{
+							
+							{
+								"cffa9d40-ffe8-1a39-8fd9-3c90457140fd",
+								true,
+							},
+						},
+						uuid = "1f17afb9-dbc4-607d-b497-5806c6e8f00f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and OrbonneHalidomSwordSettings)",
+						dequeueIfLuaFalse = true,
+						uuid = "cffa9d40-ffe8-1a39-8fd9-3c90457140fd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			eventType = 13,
+			name = "[Orbonne Monastery] Agrias Halidom sword settings",
+			uuid = "1bb2d57a-70eb-3572-9dfe-cf7a3972e480",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal s=OrbonneHalidomSwordSettings\nif not s or not s.values.enabled or not p or p.localmapid~=826 or not p.alive or not p.pos or not p.pos.h or not TensorCore.hasBuff(p,1734) then return end\nlocal sword=ActionList:Get(1,14414)\nif not sword or not sword:IsReady(p.id) then return end\nfor _,contentID in ipairs({8133,7937}) do\n for _,h in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=contentID}) or {}) do\n  local q=h.pos\n  if h.alive and h.attackable and q and math.abs(q.y-p.pos.y)<2 then\n   local dx,dz=q.x-p.pos.x,q.z-p.pos.z\n   if dx*dx+dz*dz<=36 and math.cos(TensorCore.getHeadingToTarget(p.pos,q)-p.pos.h)>=0.9063 then\n    sword:Cast(p.id)\n    return\n   end\n  end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"8f98d28b-8e73-ad1e-8b1f-d663f846636b",
+								true,
+							},
+						},
+						uuid = "7d1e6d78-b2c9-e325-90f6-13d8f9d1bec3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=OrbonneHalidomSwordSettings\nif not s or not s.values.enabled then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.alive and p.incombat and TensorCore.hasBuff(p,1734))",
+						dequeueIfLuaFalse = true,
+						uuid = "8f98d28b-8e73-ad1e-8b1f-d663f846636b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Agrias",
+			name = "[Orbonne Monastery] Agrias Use Heavenly Sword on Halidoms and Emblazoned Shields",
+			throttleTime = 250,
+			uuid = "561fb28c-cc85-86b2-9751-8e8deb048cd9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "The Orbonne Monastery",
 			name = "The Thunder God",
 			uuid = "d9fdaefa-3908-bdf1-bc3e-524b5e412b66",
@@ -20530,7 +21125,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal C=TensorCore.mGetEntity(e.entityID)\nif not C or not C.pos then return end\nlocal base=math.floor((e.channelTimeMax or 0)*1000)\nif base<=0 then return end\nlocal x,y,z=C.pos.x,C.pos.y,C.pos.z\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal s=e.spellID\nif s==14153 or s==14154 then\n local f=(s==14153) and 1 or -1\n local P={{12.5*f,21.7,1000},{-25*f,0,1700},{12.5*f,-21.7,2200}}\n for _,q in ipairs(P) do\n  d:addTimedCircle(base+q[3],x+q[1],y,z+q[2],15,0,false,true)\n end\nelseif s==14159 then\n d:addTimedCircle(base+300,x,y,z,26,0,false,true)\nelseif s==14160 then\n d:addTimedDonut(base+300,x,y,z,20,35,0,false,true)\nend\n",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal C=TensorCore.mGetEntity(e.entityID)\nif not C or not C.pos then return end\nlocal base=math.floor((e.channelTimeMax or 0)*1000)\nif base<=0 then return end\nlocal x,y,z=C.pos.x,C.pos.y,C.pos.z\nlocal s=e.spellID\nlocal holySword=s==14153 or s==14154\nlocal d=TensorCore.getStaticDrawer(holySword and 0xB81818B8 or 0x703333FF,2)\nif holySword then\n local f=(s==14153) and 1 or -1\n local P={{12.5*f,21.7,1000},{-25*f,0,1700},{12.5*f,-21.7,2200}}\n local now=Now()\n local hazards={}\n data.orbonneHolySword={hazards=hazards,y=y}\n for _,q in ipairs(P) do\n  hazards[#hazards+1]={x=x+q[1],z=z+q[2],expires=now+base+q[3]+250}\n  d:addTimedCircle(base+q[3],x+q[1],y,z+q[2],15,0,false,true)\n end\nelseif s==14159 then\n d:addTimedCircle(base+300,x,y,z,26,0,false,true)\nelseif s==14160 then\n d:addTimedDonut(base+300,x,y,z,20,35,0,false,true)\nend\n",
 						conditions = 
 						{
 							
@@ -20564,6 +21159,328 @@ local tbl =
 			eventType = 3,
 			name = "[Orbonne Monastery] Thunder God Holy Sword predicted hazards",
 			uuid = "171470ce-9bdd-d805-b14b-4261e8d549a1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal expires=e.startTime+e.duration*1000+350\nif expires<=Now() then return end\nlocal bolts=data.orbonneBoltMasks or {}\ndata.orbonneBoltMasks=bolts\nbolts[e.entityID]={x=e.x,y=e.y,z=e.z,id=e.aoeID,expires=expires}",
+						conditions = 
+						{
+							
+							{
+								"fd9292f9-e1e4-b5f7-88ad-60deb4ee1789",
+								true,
+							},
+						},
+						uuid = "65aef984-231b-2943-8bb5-1b9a591a59d0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+586)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500 and (eventArgs.contentID==7900 and (eventArgs.aoeID==14182 or eventArgs.aoeID==14183)))",
+						dequeueIfLuaFalse = true,
+						uuid = "fd9292f9-e1e4-b5f7-88ad-60deb4ee1789",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 18,
+			name = "[Orbonne Monastery] Thunder God Hallowed Bolt hazard capture",
+			uuid = "08955e72-f949-35b6-85e1-eb3997526f56",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal bolts=data.orbonneBoltMasks\nif not bolts then return end\nlocal now=Now()\nlocal first\nfor id,b in pairs(bolts) do\n if now>=b.expires then bolts[id]=nil\n elseif not first or b.expires<first then first=b.expires end\nend\nif not first then data.orbonneBoltMasks=nil;return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel or channel==0 then return end\nlocal f=Argus2.RenderFlags\nlocal common=f.FLAG_WARP_TERRAIN+f.FLAG_RENDER_UI\nlocal green=common+f.FLAG_OCCLUSION_BASE\nlocal cut=common+f.FLAG_OCCLUDE\nlocal base=TensorCore.getStaticDrawer(0x5000FF00,1,channel,green)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,cut)\nbase:addCircle(-600,-586,-600,30,false,green)\nfor _,b in pairs(bolts) do\n if b.expires<first+500 then\n  if b.id==14182 then mask:addCircle(b.x,b.y,b.z,15,false,cut)\n  else mask:addDonut(b.x,b.y,b.z,15,30,false,cut) end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"fdd20870-352b-cdc7-9739-b26768b586ca",
+								true,
+							},
+						},
+						uuid = "627007b7-f983-391e-9702-d3c6af015ead",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+586)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500 and (data.orbonneBoltMasks))",
+						dequeueIfLuaFalse = true,
+						uuid = "fdd20870-352b-cdc7-9739-b26768b586ca",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Thunder God Hallowed Bolt subtractive safe areas",
+			uuid = "6aaa2fee-dbe2-aeee-bc94-6b97dd484137",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal bolts=data.orbonneBoltMasks\nif not bolts then return end\nbolts[eventArgs.entityID]=nil\nif not next(bolts) then data.orbonneBoltMasks=nil end",
+						conditions = 
+						{
+							
+							{
+								"3dc8e66d-9462-e527-aa54-406dc49e3f00",
+								true,
+							},
+						},
+						uuid = "5f54fda3-799d-27a0-ba55-03e117324cd2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+586)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500 and (data.orbonneBoltMasks and eventArgs.entityContentID==7900 and (eventArgs.spellID==14182 or eventArgs.spellID==14183)))",
+						dequeueIfLuaFalse = true,
+						uuid = "3dc8e66d-9462-e527-aa54-406dc49e3f00",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Thunder God Hallowed Bolt hazard resolution",
+			uuid = "106c914e-9fa8-2dea-9414-6185d622558d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneHolySword\nif not s then return end\nlocal now=Now()\nfor i=#s.hazards,1,-1 do\n if now>=s.hazards[i].expires then table.remove(s.hazards,i) end\nend\nif #s.hazards==0 then data.orbonneHolySword=nil;return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel or channel==0 then return end\nlocal f=Argus2.RenderFlags\nlocal common=f.FLAG_WARP_TERRAIN+f.FLAG_RENDER_UI\nlocal green=common+f.FLAG_OCCLUSION_BASE\nlocal cut=common+f.FLAG_OCCLUDE\nlocal base=TensorCore.getStaticDrawer(0x5000FF00,1,channel,green)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,cut)\nfor i=0,5 do\n local a=i*math.pi/3\n base:addCircle(-600+25*math.cos(a),s.y,-600+25*math.sin(a),10,false,green)\nend\nfor _,h in ipairs(s.hazards) do mask:addCircle(h.x,s.y,h.z,15,false,cut) end",
+						conditions = 
+						{
+							
+							{
+								"0aa73497-5f5f-2967-95bb-8a18218a8564",
+								true,
+							},
+						},
+						uuid = "d99bd1d7-e673-945b-ac73-7ca89a3e59d0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data.orbonneHolySword then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.alive and p.pos and math.abs(p.pos.y+602)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500)",
+						dequeueIfLuaFalse = true,
+						uuid = "0aa73497-5f5f-2967-95bb-8a18218a8564",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Thunder God Holy Sword subtractive safe areas",
+			uuid = "ec736fd5-a299-8e72-83b4-f210e619c41a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal now=Now()\nif e.spellID~=14158 then\n data.orbonneCidRuination={dir=e.spellID==14157 and 1 or -1,count=0,untilTime=now+4200}\n return\nend\nlocal s=data.orbonneCidRuination\nif not s or now>s.untilTime then data.orbonneCidRuination=nil;return end\nlocal actor=TensorCore.mGetEntity(e.entityID)\nlocal p=actor and actor.pos\nif not p or (s.x and (p.x-s.x)^2+(p.z-s.z)^2>9) then data.orbonneCidRuination=nil;return end\ns.count=s.count+1\nif s.count>=3 then data.orbonneCidRuination=nil;return end\nlocal dx,dz=p.x+600,p.z+600\nif dx*dx+dz*dz<500 or dx*dx+dz*dz>750 then data.orbonneCidRuination=nil;return end\nlocal step=s.dir*math.pi/3\ns.x=-600+dx*math.cos(step)-dz*math.sin(step)\ns.z=-600+dx*math.sin(step)+dz*math.cos(step)\ns.y=p.y\ns.untilTime=now+3450",
+						conditions = 
+						{
+							
+							{
+								"f5cbf9bb-6d29-a5a3-9a1d-c7b14e4abe6e",
+								true,
+							},
+						},
+						uuid = "cfdde27e-ca7f-9622-8647-011a8c1af8f6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local settings=OrbonneHalidomSwordSettings\nif not settings or settings.values.ruinationPreview~=true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+602)<3 and (eventArgs.entityContentID==7899 and (eventArgs.spellID==14156 or eventArgs.spellID==14157 or eventArgs.spellID==14158)))",
+						dequeueIfLuaFalse = true,
+						uuid = "f5cbf9bb-6d29-a5a3-9a1d-c7b14e4abe6e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Thunder God Divine Ruination rotation capture",
+			uuid = "3212a52a-6287-59e6-b0db-fca9e721e865",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneCidRuination\nif not s then return end\nif Now()>=s.untilTime then data.orbonneCidRuination=nil;return end\nTensorCore.getStaticDrawer(0x7840BFFF,2):addCircle(s.x,s.y,s.z,16,false)",
+						conditions = 
+						{
+							
+							{
+								"0ed2f2e8-5649-891a-9c6d-3abbc470fe22",
+								true,
+							},
+						},
+						uuid = "851c5473-9ba0-936b-a487-54916ee46cf9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local settings=OrbonneHalidomSwordSettings\nif not settings or settings.values.ruinationPreview~=true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+602)<3 and (data.orbonneCidRuination and data.orbonneCidRuination.x))",
+						dequeueIfLuaFalse = true,
+						uuid = "0ed2f2e8-5649-891a-9c6d-3abbc470fe22",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Thunder God Divine Ruination optional next circle",
+			uuid = "667eabbe-0652-2ba3-89da-7637930a9da6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal source=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=source and source.pos\nif not p or math.abs(p.y+602)>=3 or (p.x+600)^2+(p.z+600)^2>2500 then return end\nTensorCore.getStaticDrawer(0xB81818B8,2):addTimedCircle(4000,p.x,p.y,p.z,5,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"252d54b6-001c-caae-a939-f8a727d7dfad",
+								true,
+							},
+						},
+						uuid = "8f6ad4e4-208d-3ac4-b79c-8339d76ff0c9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+602)<3 and eventArgs.entityContentID==7899 and eventArgs.spellID==14174)",
+						dequeueIfLuaFalse = true,
+						uuid = "252d54b6-001c-caae-a939-f8a727d7dfad",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/The Thunder God/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Thunder God Shadowblade locked circles",
+			uuid = "9d812d98-9f45-ecc8-ab06-850446e59e97",
 			version = 2,
 		},
 	},
@@ -21490,6 +22407,111 @@ local tbl =
 			throttleTime = 500,
 			timeout = 0.5,
 			uuid = "2bd43c5a-d29f-f92b-b061-d3aca684f35c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7937\nlocal label = \"[Orbonne] Emblazoned Shield\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 826 and (j == 23 or j == 25 or j == 34)\nlocal state = AllianceOrbonneEmblazonedShieldDoT\n\n-- Restore the previous entry on leaving Orbonne Monastery or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    AllianceOrbonneEmblazonedShieldDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            AllianceOrbonneEmblazonedShieldDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2cad6b60-b17f-987d-b61f-f1a5710435a3",
+								true,
+							},
+						},
+						name = "Block short-lived add DoTs",
+						uuid = "b791ff98-1caf-d763-9640-c9e89bc01b11",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceOrbonneEmblazonedShieldDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 826 and (j == 23 or j == 25 or j == 34)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Duty and job / owned cleanup",
+						uuid = "2cad6b60-b17f-987d-b61f-f1a5710435a3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery",
+			name = "Emblazoned Shield DoT blacklist (BRD/BLM/SAM)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "b454fa90-3daa-57fa-9c9e-a4bfd1f73e2a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Orbonne Monastery",
+			name = "Thunder God",
+			uuid = "4234a3b6-5f65-4788-ae0e-ef689876c481",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif AnyoneCore then AnyoneCore.Shotcall(\"Soak tower\",true,3,false) end",
+						conditions = 
+						{
+							
+							{
+								"ecee3aba-d1d3-32de-a848-7ea253792ef7",
+								true,
+							},
+						},
+						uuid = "71fe40a6-561a-812a-b477-d33c1b458c28",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.entityContentID==7899 and eventArgs.spellID==14177)",
+						dequeueIfLuaFalse = true,
+						uuid = "ecee3aba-d1d3-32de-a848-7ea253792ef7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Thunder God",
+			eventType = 3,
+			name = "[Orbonne Monastery] Thunder God Duskblade soak tower",
+			uuid = "a5fde2e8-14d6-7210-9270-f468509b64e0",
 			version = 2,
 		},
 	},
