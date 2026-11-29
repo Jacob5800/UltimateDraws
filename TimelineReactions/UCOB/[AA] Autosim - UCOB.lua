@@ -1191,6 +1191,283 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+									true,
+								},
+								
+								{
+									"0fb6340d-70de-7f22-a612-e4ff411d41d0",
+									true,
+								},
+								
+								{
+									"dab813a5-7523-cd3d-b798-3b688001ef0d",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "9b685c1b-ea0c-ecca-aced-8afc28614d25",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+									true,
+								},
+								
+								{
+									"d18ea932-b786-c70d-81f8-773caedc6c8c",
+									true,
+								},
+								
+								{
+									"ccd4fb93-ac53-377c-a6cf-be8f5cb8ae26",
+									true,
+								},
+								
+								{
+									"5bbf973e-c65c-479a-b470-76656358b432",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Twintania",
+							targetType = "Current Target",
+							uuid = "4bee7603-d0dc-9a54-937f-c12cb4451806",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+									true,
+								},
+								
+								{
+									"86ed95c1-93c8-b7b1-ac0b-98adf16771cb",
+									true,
+								},
+								
+								{
+									"ccd4fb93-ac53-377c-a6cf-be8f5cb8ae26",
+									true,
+								},
+								
+								{
+									"5bbf973e-c65c-479a-b470-76656358b432",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Twintania",
+							targetType = "Current Target",
+							uuid = "691513ba-b3ca-c553-89c5-0243ca3c0e18",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+									true,
+								},
+								
+								{
+									"aef272e8-8455-877e-b150-fe57cd722fd3",
+									true,
+								},
+								
+								{
+									"ccd4fb93-ac53-377c-a6cf-be8f5cb8ae26",
+									true,
+								},
+								
+								{
+									"5bbf973e-c65c-479a-b470-76656358b432",
+									true,
+								},
+							},
+							name = "Face Twintania",
+							uuid = "18a53576-aa50-418e-be43-437095093ee3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+									true,
+								},
+								
+								{
+									"aef272e8-8455-877e-b150-fe57cd722fd3",
+									true,
+								},
+								
+								{
+									"ccd4fb93-ac53-377c-a6cf-be8f5cb8ae26",
+									true,
+								},
+								
+								{
+									"5bbf973e-c65c-479a-b470-76656358b432",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Twintania",
+							uuid = "27076925-c47b-232d-89be-ca28addca4bf",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							localmapid = 733,
+							name = "UCOB",
+							uuid = "9325615b-2271-08f2-8bc8-da1b2f4f5aa9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "0fb6340d-70de-7f22-a612-e4ff411d41d0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.ucobPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=2000 and left>1000)",
+							name = "Countdown 2s",
+							uuid = "dab813a5-7523-cd3d-b798-3b688001ef0d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.ucobPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=500 and left>-100)",
+							name = "Countdown 0.5s",
+							uuid = "ccd4fb93-ac53-377c-a6cf-be8f5cb8ae26",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==1482 and t.targetable and t.attackable)",
+							name = "Twintania targeted",
+							uuid = "5bbf973e-c65c-479a-b470-76656358b432",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "d18ea932-b786-c70d-81f8-773caedc6c8c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "86ed95c1-93c8-b7b1-ac0b-98adf16771cb",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "aef272e8-8455-877e-b150-fe57cd722fd3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				mechanicTime = 7,
+				name = "[UCOB] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "815b60d9-ad2d-eb7e-8204-7f4524c284f1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Settings",
 				uuid = "34c47e1d-e4ea-2af3-becc-06b3cbfeb6be",
