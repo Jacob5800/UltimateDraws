@@ -108,6 +108,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
+- dungeon lol: the Meso Terminal Hellmaker DoT blacklist now also covers Samurai and Reaper. (29-11-2026)
+
 - Added DoT blacklists for short-lived adds in ten older dungeons in levelling dungeons and highleveldungeons, for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
 
 - The Mimiclot, Prodigious Punutiy and Ruins Crawler DoT blacklists now cover Bard, Black Mage, Samurai and Reaper. (29-11-2026)
@@ -126,7 +128,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - In levelling dungeons, the saved dungeon settings now load once instead of re-running every second and filling the console. (27-11-2026)
 
-- highleveldungeons reactions no longer sit in the queue outside their own dungeon. (27-11-2026)
 
 ### DSR
 
