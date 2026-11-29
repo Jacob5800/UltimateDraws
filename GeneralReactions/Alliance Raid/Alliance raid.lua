@@ -21874,6 +21874,7 @@ local tbl =
 				},
 			},
 			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			enabled = false,
 			eventType = 2,
 			name = "[Orbonne Monastery] Ultima Ray of Light lanes after March",
 			uuid = "ce902f92-c904-7f95-bdcd-6bd132ce939a",
@@ -22114,6 +22115,832 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- each tornado pulses Prevailing Current about once a second; keep it drawn while it keeps pulsing\nlocal t = data.orbonneTornado or {}\ndata.orbonneTornado = t\nt[eventArgs.entityID] = Now() + 1800\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"cbd63cf1-32ba-169f-b00a-8f16f0e9aa19",
+								true,
+							},
+							
+							{
+								"4958446a-6bdc-cbbc-b3cc-5abd088adafe",
+								true,
+							},
+						},
+						name = "Track tornado",
+						uuid = "1021a537-ce36-8754-b6fa-97a1be215897",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "cbd63cf1-32ba-169f-b00a-8f16f0e9aa19",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 14540,
+						name = "Prevailing Current",
+						uuid = "4958446a-6bdc-cbbc-b3cc-5abd088adafe",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Ultima Aspersory tornado capture",
+			timeout = 1,
+			uuid = "12e00dc5-1de2-783f-8584-8ef1d257e879",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal t = data.orbonneTornado\nif not t then return end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 826 then data.orbonneTornado = nil return end\nlocal now, any = Now(), false\nlocal drawer = TensorCore.getMoogleDrawer()\nfor id, untilAt in pairs(t) do\n  local e = now < untilAt and TensorCore.mGetEntity(id)\n  if e and e.pos then\n    any = true\n    -- logged hits reach 6y from the tornado\n    drawer:addCircle(e.pos.x, e.pos.y, e.pos.z, 6)\n  else\n    t[id] = nil\n  end\nend\nif not any then data.orbonneTornado = nil end",
+						conditions = 
+						{
+							
+							{
+								"9c96f32a-1f5b-5899-b48a-b5d7d860802a",
+								true,
+							},
+						},
+						name = "Circle following each tornado",
+						uuid = "6ccbe300-95c0-c74c-b6d0-40a64e519cf2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.orbonneTornado ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Tornado active",
+						uuid = "9c96f32a-1f5b-5899-b48a-b5d7d860802a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Ultima Aspersory tornado circles",
+			timeout = 1,
+			uuid = "2c7bb963-8dea-a4a6-a7f9-fc8ef8c02b69",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- 9 clocks on a 3x3 grid of 20y squares: 14544 fast (goes off first), 14545 slow\nlocal now = Now()\nlocal c = data.orbonneClocks\nif not c or now > c.ends then c = { list = {}, ends = 0 } data.orbonneClocks = c end\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then self.used = true return end\nlocal hit = now + eventArgs.channelTimeMax * 1000\nc.list[#c.list + 1] = { x = e.pos.x, y = e.pos.y, z = e.pos.z, hit = hit }\nc.ends = math.max(c.ends, hit + 300)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"eea98eec-e9a2-f5bd-ae1a-b45bd3615819",
+								true,
+							},
+							
+							{
+								"542871c0-b126-a422-bc43-43b4e637e334",
+								true,
+							},
+						},
+						name = "Store clock square",
+						uuid = "6ec06dfc-5e2e-e532-8e38-7fc95e77f6c1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "eea98eec-e9a2-f5bd-ae1a-b45bd3615819",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Time Eruption fast or slow",
+						spellIDList = 
+						{
+							14544,
+							14545,
+						},
+						uuid = "542871c0-b126-a422-bc43-43b4e637e334",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 3,
+			name = "[Orbonne Monastery] Ultima Time Eruption clock capture",
+			timeout = 1,
+			uuid = "f5c18bc3-a984-2b6f-9889-ff158c095a9b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal c = data.orbonneClocks\nif not c then return end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 826 then data.orbonneClocks = nil return end\nlocal now = Now()\n-- next wave = clocks with the earliest hit still to come (fast first, then slow)\nlocal nextHit\nfor _, q in ipairs(c.list) do\n  if q.hit + 300 > now and (not nextHit or q.hit < nextHit - 500) then nextHit = q.hit end\nend\nif not nextHit then return end\nlocal red = {}\nfor _, q in ipairs(c.list) do\n  if math.abs(q.hit - nextHit) < 500 then red[#red + 1] = q end\nend\nlocal y = red[1].y\n-- red squares, solid from the start\nlocal danger = TensorCore.getStaticDrawer(0x8C0000FF, 2)\nfor _, q in ipairs(red) do danger:addRect(q.x, y, q.z - 10, 20, 20, 0) end\n-- subtractive green: the 3x3 clock grid minus the red squares\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == 1 then channel = Argus2.getNextUnusedChannel(true) end\nif not channel or channel <= 1 then return end\nlocal flags = Argus2.RenderFlags\nlocal baseFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUSION_BASE\nlocal maskFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUDE\nlocal minX, maxX, minZ, maxZ\nfor _, q in ipairs(c.list) do\n  minX = math.min(minX or q.x, q.x) maxX = math.max(maxX or q.x, q.x)\n  minZ = math.min(minZ or q.z, q.z) maxZ = math.max(maxZ or q.z, q.z)\nend\nlocal safe = TensorCore.getStaticDrawer(0x5000FF00, 1, channel, baseFlags)\nlocal mask = TensorCore.getStaticDrawer(0xFFFFFFFF, 0, channel, maskFlags)\nsafe:addRect((minX + maxX) / 2, y, minZ - 10, maxZ - minZ + 20, maxX - minX + 20, 0, false, baseFlags)\nfor _, q in ipairs(red) do mask:addRect(q.x, y, q.z - 10, 20, 20, 0, false, maskFlags) end",
+						conditions = 
+						{
+							
+							{
+								"395f8cb8-2f2e-ef97-afdf-c0ec459e5455",
+								true,
+							},
+						},
+						name = "Draw next wave red, rest green",
+						uuid = "f86cd8d7-7fbb-47cd-bf79-c12383371ba2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c = data.orbonneClocks\nreturn not not (c and Now() < c.ends)",
+						dequeueIfLuaFalse = true,
+						name = "Clocks active",
+						uuid = "395f8cb8-2f2e-ef97-afdf-c0ec459e5455",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Ultima Time Eruption red clocks and green safe squares",
+			timeout = 1,
+			uuid = "f2881681-1958-dfd0-97af-5d09b1487e3c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal B=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not B then return end\nfor id,label in pairs({[14544]=\"Time Eruption fast\",[14545]=\"Time Eruption slow\"}) do B[id]={label=label,source=\"Ultimate Reactions Pack (Alliance Raid)\"} end",
+						conditions = 
+						{
+							
+							{
+								"ebf43d1f-75b8-913b-8450-ae8887026606",
+								true,
+							},
+						},
+						name = "Apply Orbonne blacklist",
+						uuid = "56f90996-a0bd-f742-99ce-21d0aa67bfa7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=826 then return false end\nlocal B=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not B then return false end\nfor id,label in pairs({[14544]=\"Time Eruption fast\",[14545]=\"Time Eruption slow\"}) do\n local e=B[id]\n if not e or e.label~=label or e.source~=\"Ultimate Reactions Pack (Alliance Raid)\" then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "ebf43d1f-75b8-913b-8450-ae8887026606",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			name = "[Orbonne Monastery] Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "fd4193f2-aecb-8461-9c82-25391875f63e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Earth Hammer drops this rock (2009697); Hammerfall (14553) hits around it ~15.3s later.\n-- Radius 30 from BossMod Reborn; logged hits beyond 30y only took small damage.\nTensorCore.getStaticDrawer(0x8C0000FF, 2):addTimedCircle(15600, eventArgs.x, eventArgs.y, eventArgs.z, 30)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b6ae7ea5-6921-6e1d-8104-82ce66d4878b",
+								true,
+							},
+							
+							{
+								"fac0c651-37b2-cb49-978e-c189789c7411",
+								true,
+							},
+						},
+						name = "Red circle until Hammerfall",
+						uuid = "895dacfd-c2c5-0a44-b1f9-e6afdef72c94",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "b6ae7ea5-6921-6e1d-8104-82ce66d4878b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.keyID == 2009697",
+						dequeueIfLuaFalse = true,
+						name = "Hammerfall rock",
+						uuid = "fac0c651-37b2-cb49-978e-c189789c7411",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 29,
+			name = "[Orbonne Monastery] Ultima Hammerfall rock",
+			timeout = 1,
+			uuid = "2a4c77a0-298e-dbf8-ab13-689630822570",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Each tower's ground marker (2009698) appears ~9.5s before Towerfall (14551), already facing where it falls.\n-- Shape from BossMod Reborn: rect 40 long, 10 wide from the marker.\nTensorCore.getStaticDrawer(0x8C0000FF, 2):addTimedRect(9800, eventArgs.x, eventArgs.y, eventArgs.z, 40, 10, eventArgs.heading)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ff52216b-490c-e111-b094-2b72a2f3ba1b",
+								true,
+							},
+							
+							{
+								"800935b4-7f74-bcde-896c-d9f3d2cdb850",
+								true,
+							},
+						},
+						name = "Red lane until the tower falls",
+						uuid = "cad38004-f68c-48ee-8458-dbb0d6d73042",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "ff52216b-490c-e111-b094-2b72a2f3ba1b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.keyID == 2009698",
+						dequeueIfLuaFalse = true,
+						name = "Towerfall marker",
+						uuid = "800935b4-7f74-bcde-896c-d9f3d2cdb850",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 29,
+			name = "[Orbonne Monastery] Ultima Towerfall lanes",
+			timeout = 1,
+			uuid = "922d2024-dd49-9392-929b-e5ea67d45315",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\n-- March shifts the edge Dominions 10y east (14494/14502) or west (14495/14503) before Ray of Light,\n-- and any waiting Grand Cross shards 15y (BossMod Reborn A35UltimaP2).\nlocal east = eventArgs.spellID == 14494 or eventArgs.spellID == 14502\nlocal now = Now()\nlocal m = data.orbonneMarch\nif m and now < m.ends and #m.lanes > 0 then\n  for _, l in ipairs(m.lanes) do l.x = l.x + (east and 10 or -10) end\nelse\n  -- fallback when the Dominion spawn was missed: read them now\n  local list = TensorCore.getEntityGroupList('ContentID', { contentid = 7664 })\n  local lanes = {}\n  for _, e in pairs(list or {}) do\n    local p = e and e.pos\n    if p and e.visible ~= false and math.abs(p.z + 600) >= 25 and math.abs(p.x - 600) <= 40 then\n      lanes[#lanes + 1] = { x = p.x + (east and 10 or -10), y = p.y, z = p.z, h = p.h or 0 }\n    end\n  end\n  if #lanes > 0 then data.orbonneMarch = { lanes = lanes, ends = now + 9500 } end\nend\nlocal g = data.orbonneGrandCross\nif g then\n  for _, s in pairs(g) do\n    if type(s) == 'table' and not s.locked and s.x then s.x = s.x + (east and 15 or -15) end\n  end\nend",
+						conditions = 
+						{
+							
+							{
+								"f1cc9454-15c5-3607-ad10-b045b65e9062",
+								true,
+							},
+							
+							{
+								"1ffd8427-bb93-6dc0-aa2a-265b883aad14",
+								true,
+							},
+						},
+						name = "Shift lanes and Grand Cross shards",
+						uuid = "70907384-c928-4c75-9eb9-72d36ec5ac47",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "f1cc9454-15c5-3607-ad10-b045b65e9062",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Eastward or Westward March",
+						spellIDList = 
+						{
+							14494,
+							14495,
+							14502,
+							14503,
+						},
+						uuid = "1ffd8427-bb93-6dc0-aa2a-265b883aad14",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 3,
+			name = "[Orbonne Monastery] Ultima March Ray of Light capture",
+			timeout = 1,
+			uuid = "ff342cdc-e6ad-7126-b6dc-783ab1fea1c3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal m = data.orbonneMarch\nif not m then return end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 826 then data.orbonneMarch = nil return end\nlocal y = m.lanes[1].y\nlocal danger = TensorCore.getStaticDrawer(0x8C0000FF, 2)\nfor _, l in ipairs(m.lanes) do danger:addRect(l.x, y, l.z, 60, 10, l.h) end\n-- subtractive green: the 60x60 arena (centre 600,-600) minus the lanes\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == 1 then channel = Argus2.getNextUnusedChannel(true) end\nif not channel or channel <= 1 then return end\nlocal flags = Argus2.RenderFlags\nlocal baseFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUSION_BASE\nlocal maskFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUDE\nlocal safe = TensorCore.getStaticDrawer(0x5000FF00, 1, channel, baseFlags)\nlocal mask = TensorCore.getStaticDrawer(0xFFFFFFFF, 0, channel, maskFlags)\nsafe:addRect(600, y, -630, 60, 60, 0, false, baseFlags)\nfor _, l in ipairs(m.lanes) do mask:addRect(l.x, y, l.z, 60, 10, l.h, false, maskFlags) end",
+						conditions = 
+						{
+							
+							{
+								"b0263bc6-d9ab-459d-97c0-7ff43dc4fecb",
+								true,
+							},
+						},
+						name = "Draw lanes red, rest green",
+						uuid = "6ee7dec5-f633-372d-9e00-8932da07c089",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m = data.orbonneMarch\nreturn not not (m and Now() < m.ends)",
+						dequeueIfLuaFalse = true,
+						name = "March lanes pending",
+						uuid = "b0263bc6-d9ab-459d-97c0-7ff43dc4fecb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Ultima March red lanes and green safe area",
+			timeout = 1,
+			uuid = "70805028-5345-1534-b835-323e532d0ea1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.orbonneMarch = nil\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e1569e77-c6ac-01e3-8d7f-579a09c22bd1",
+								true,
+							},
+						},
+						name = "Clear lanes",
+						uuid = "96c7b203-b7b4-a849-bcac-67a94418d8d9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (data.orbonneMarch and (eventArgs.spellID == 14518 or eventArgs.spellID == 14519))",
+						dequeueIfLuaFalse = true,
+						name = "Ray of Light hit",
+						uuid = "e1569e77-c6ac-01e3-8d7f-579a09c22bd1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Ultima March Ray of Light resolved",
+			timeout = 1,
+			uuid = "a10416d5-14c9-53a7-889e-8015335a6f99",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\n-- BossMod Reborn RayOfLight: edge Dominions fire ~11s after they appear; a March shifts them first.\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nlocal p = e and e.pos\nif not p then return end\nlocal now = Now()\nlocal m = data.orbonneMarch\nif not m or now > m.ends then m = { lanes = {}, ends = 0 } data.orbonneMarch = m end\nm.lanes[#m.lanes + 1] = { id = eventArgs.entityID, x = p.x, y = p.y, z = p.z, h = p.h or 0 }\nm.ends = math.max(m.ends, now + 11500)",
+						conditions = 
+						{
+							
+							{
+								"83a0ab42-8c73-cdb3-a5f4-17523d400382",
+								true,
+							},
+							
+							{
+								"e3c96f4f-7da3-de65-869f-5bc15fac7428",
+								true,
+							},
+						},
+						name = "Add lane (fires ~11s later)",
+						uuid = "9e968798-760d-71bf-be2b-11584f17f4b9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "83a0ab42-8c73-cdb3-a5f4-17523d400382",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID ~= 7664 then return false end\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nlocal p = e and e.pos\n-- skip hidden helper Dominions that already sit at the shifted spots\nreturn not not (p and e.visible ~= false and math.abs(p.z + 600) >= 25 and math.abs(p.x - 600) <= 40)",
+						dequeueIfLuaFalse = true,
+						name = "Edge Dominion",
+						uuid = "e3c96f4f-7da3-de65-869f-5bc15fac7428",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 5,
+			name = "[Orbonne Monastery] Ultima Ray of Light Dominion spawn",
+			timeout = 1,
+			uuid = "f50d1ce8-5967-235f-b0c1-a0dd27bd36c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Embrace (14521) places a binding trap; it explodes for 7y (14522) when stepped on or ~16.3s after placement (BossMod Reborn EmbraceTraps)\nlocal t = data.orbonneEmbrace or {}\ndata.orbonneEmbrace = t\nt[#t + 1] = { x = eventArgs.x, y = eventArgs.y, z = eventArgs.z, ends = Now() + eventArgs.duration * 1000 + 16800 }\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e4b03446-23bb-8d1d-8ef0-56d6195d3462",
+								true,
+							},
+							
+							{
+								"28f60c7d-20e7-335d-9ecd-5c135a16d724",
+								true,
+							},
+						},
+						name = "Store trap",
+						uuid = "cfbf83bf-db24-8141-9469-104fd9d3e4b5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Orbonne only",
+						uuid = "e4b03446-23bb-8d1d-8ef0-56d6195d3462",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 14521",
+						dequeueIfLuaFalse = true,
+						name = "Embrace placement",
+						uuid = "28f60c7d-20e7-335d-9ecd-5c135a16d724",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 18,
+			name = "[Orbonne Monastery] Ultima Embrace trap capture",
+			timeout = 1,
+			uuid = "b5087292-f28f-2c55-86ba-568c66871bca",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal t = data.orbonneEmbrace\nif not t then return end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 826 then data.orbonneEmbrace = nil return end\nlocal now = Now()\nlocal drawer = TensorCore.getStaticDrawer(0x8C0000FF, 2)\nfor i = #t, 1, -1 do\n  local q = t[i]\n  if now >= q.ends then table.remove(t, i) else drawer:addCircle(q.x, q.y, q.z, 7) end\nend\nif #t == 0 then data.orbonneEmbrace = nil end",
+						conditions = 
+						{
+							
+							{
+								"5cf9606f-9eda-d1b5-8aef-33afdfe3e383",
+								true,
+							},
+						},
+						name = "Red 7y circle per trap",
+						uuid = "b5ce2e00-7546-bdce-ada7-ce1c0bc462b6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.orbonneEmbrace ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Traps armed",
+						uuid = "5cf9606f-9eda-d1b5-8aef-33afdfe3e383",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Ultima Embrace trap circles",
+			timeout = 1,
+			uuid = "010032bb-e046-fcc2-966e-40e9ef8245d5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal t = data.orbonneEmbrace\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nif not t or not e or not e.pos then return end\nfor i = #t, 1, -1 do\n  if (t[i].x - e.pos.x)^2 + (t[i].z - e.pos.z)^2 < 4 then table.remove(t, i) end\nend\nif #t == 0 then data.orbonneEmbrace = nil end",
+						conditions = 
+						{
+							
+							{
+								"6f1930d9-7c95-cc39-88af-045f09ead397",
+								true,
+							},
+						},
+						name = "Remove that trap",
+						uuid = "b48b4fd8-eafa-f3ae-acae-a6734d9d5535",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (data.orbonneEmbrace and eventArgs.spellID == 14522)",
+						dequeueIfLuaFalse = true,
+						name = "Trap went off",
+						uuid = "6f1930d9-7c95-cc39-88af-045f09ead397",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Ultima Embrace trap exploded",
+			timeout = 1,
+			uuid = "db45e935-7fe9-c476-a400-50b88bc883dd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "The Orbonne Monastery/Ultima, the High Seraph",
 			name = "AutoSim",
 			uuid = "4b610262-b164-3b03-84a2-2d9dc4e2a8c5",
@@ -22230,7 +23057,7 @@ local tbl =
 						alertDuration = 8000,
 						alertPriority = 3,
 						alertTTS = true,
-						alertText = "Acceleration Bomb: stop moving and acting when it expires (9 s)",
+						alertText = "Bomb: auto stop",
 						conditions = 
 						{
 							
@@ -22742,6 +23569,55 @@ local tbl =
 			eventType = 3,
 			name = "[Orbonne Monastery] Thunder God Duskblade soak tower",
 			uuid = "a5fde2e8-14d6-7210-9270-f468509b64e0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7908\nlocal label = \"[Orbonne] Ruination\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 826 and (j == 23 or j == 34)\nlocal state = AllianceOrbonneRuinationDoT\n\n-- Restore the previous entry on leaving Orbonne Monastery or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    AllianceOrbonneRuinationDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            AllianceOrbonneRuinationDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"c6a7a3ac-489e-f2c9-a990-1c4ae8903dcd",
+								true,
+							},
+						},
+						name = "Block short-lived add DoTs",
+						uuid = "f20cf6a3-d814-1523-b7a1-556b1d6db8dc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceOrbonneRuinationDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 826 and (j == 23 or j == 34)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Duty and job / owned cleanup",
+						uuid = "c6a7a3ac-489e-f2c9-a990-1c4ae8903dcd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery",
+			name = "Ruination DoT blacklist (BRD/SAM)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "a5639691-d781-3e2a-a261-f9db6848a8e3",
 			version = 2,
 		},
 	},
