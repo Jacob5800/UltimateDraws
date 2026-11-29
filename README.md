@@ -240,6 +240,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- Added the Royal City of Rabanastre. Mateus: red AOE, spread and Snowpierce charge draws, an approximate Ball of Ice spiral preview, green soak and air-bubble circles, callouts, countdown boss targeting and AutoSim. Hashmal: early red lanes where the Control Towers will fall, Hammerfall circles, attack draws, AutoSim, and Quake IV added to the Moogle Telegraphs blacklist. (30-11-2026)
+
 - Reaper added to the short-lived target DoT blacklists in Orbonne Monastery and the Copied Factory, and new blacklists for Jeuno's Vanguard's Slime and the Copied Factory's Marx L for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
 
 - Orbonne Monastery, Ultima: red Time Eruption clocks with green safe squares, early Towerfall lanes, a Hammerfall circle, circles that follow the water tornadoes and the binding traps, Eastward/Westward March lanes with a green safe area (Grand Cross now shifts with the March too), Ruination added to the BRD and SAM DoT blacklist, and a shorter Acceleration Bomb callout. (29-11-2026)
@@ -257,8 +259,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Fafnir in Jeuno: fixed the Spike Flail cone pointing the wrong way, added green safe areas for Spike Flail and for the Hurricane Wing and Great Whirlwind sequence, and the unsafe ring during Offensive Posture now shows early. (27-11-2026)
 
 - Prishe's green knockback landing line in Jeuno is now slightly thicker. (27-11-2026)
-
-- Fixed the 9S-operated Walking Fortress airstrikes that fire sideways showing the whole platform green instead of their red lanes. (27-11-2026)
 ### Trials
 
 - The Icy Hands, Meteor and Comet Circle, Vapor Bubble, Scarlet Lady and Granite Gaol DoT blacklists now cover Bard, Black Mage, Samurai and Reaper, and The Navel (Hard) adds Bomb Boulders. (29-11-2026)
