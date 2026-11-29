@@ -244,6 +244,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- Added Mustadio Unseen lockface for Last Testament. Ballistic Impact circles now follow their targets until the missiles land. (29-11-2026)
+
 - Jeuno: new Burning Moat and Burning Keep draws, solid red from cast start for all Burning attacks, Implosion and Giga Slash, a green safe area during Giga Slash with a yellow next-safespot marker, automatic Ark Shield targeting, and an optional Black Mage dash out of Guillotine (off by default). (27-11-2026)
 
 - Big Jeuno update: new Ark Angels and Shadow Lord draws (including Rampage, Havoc Spiral, knockback landing lines, Giga Slash order, Implosion and Umbra Smash waves) that replace some Moogle telegraphs, a run-away callout when a clone chases you, green safe areas for Offensive Posture, an earlier Brittle Impact ring, a Samurai DoT blacklist for Darters, and an optional Black Mage dash out of Spike Flail (off by default, new Jeuno settings window). (27-11-2026)
@@ -261,10 +263,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added Goliath Tank chase rings that hide when you are chased, plus Flight Unit bait beams and a one-circle preview for each Ballistic Impact trail. (27-11-2026)
 
 - Added green Ring Laser safe areas and a live Unwilling Cargo knockback landing line for Hobbes. Optional Surecast is off by default and checks your platform. (27-11-2026)
-
-- Hobbes now shows a countdown after the opening Variable Combat Test hit and previews the final wave until the confirmed telegraphs arrive. (27-11-2026)
-
-- Added Hobbes draws in The Copied Factory: Variable Combat Test cones, circles and rings, the Impact circle, the Towerfall lanes, and an early warning of the Fire-resistance Test flame area. (27-11-2026)
 
 ### Trials
 
