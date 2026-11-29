@@ -366,6 +366,283 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+									true,
+								},
+								
+								{
+									"34117a88-4312-c0d8-bdcb-3d3cc8dc445e",
+									true,
+								},
+								
+								{
+									"41a44d8c-203b-ab48-8119-98c153b9a3ce",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "1bfa1674-b940-6e43-8d8a-8de46ba5f5ad",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+									true,
+								},
+								
+								{
+									"49513135-be99-1673-8e7f-d8b7c7667a2a",
+									true,
+								},
+								
+								{
+									"5b309257-ed4f-92fa-8a9d-16076ef3e80b",
+									true,
+								},
+								
+								{
+									"c55d30c6-2573-acc0-bc5f-664c941c18db",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Living Liquid",
+							targetType = "Current Target",
+							uuid = "8259851b-ddbe-7b07-bd61-169d59b0a5c3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+									true,
+								},
+								
+								{
+									"3c48b5b5-6179-e91f-93ec-096dec6ad87d",
+									true,
+								},
+								
+								{
+									"5b309257-ed4f-92fa-8a9d-16076ef3e80b",
+									true,
+								},
+								
+								{
+									"c55d30c6-2573-acc0-bc5f-664c941c18db",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Living Liquid",
+							targetType = "Current Target",
+							uuid = "eb1cafe9-89a8-ec8c-87ad-c5f5df9c06a3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+									true,
+								},
+								
+								{
+									"713e82dd-d8d6-d701-9e10-89b353528c8a",
+									true,
+								},
+								
+								{
+									"5b309257-ed4f-92fa-8a9d-16076ef3e80b",
+									true,
+								},
+								
+								{
+									"c55d30c6-2573-acc0-bc5f-664c941c18db",
+									true,
+								},
+							},
+							name = "Face Living Liquid",
+							uuid = "04802c06-edf6-bff7-9bc6-85b017c6caec",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+									true,
+								},
+								
+								{
+									"713e82dd-d8d6-d701-9e10-89b353528c8a",
+									true,
+								},
+								
+								{
+									"5b309257-ed4f-92fa-8a9d-16076ef3e80b",
+									true,
+								},
+								
+								{
+									"c55d30c6-2573-acc0-bc5f-664c941c18db",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Living Liquid",
+							uuid = "b50c70fd-c7f6-f6be-a596-b0aabc83472b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							localmapid = 887,
+							name = "TEA",
+							uuid = "46bc3e89-d96a-fa43-92e8-75c9c1fb29ad",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "34117a88-4312-c0d8-bdcb-3d3cc8dc445e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.teaPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=2000 and left>1000)",
+							name = "Countdown 2s",
+							uuid = "41a44d8c-203b-ab48-8119-98c153b9a3ce",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.teaPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=500 and left>-100)",
+							name = "Countdown 0.5s",
+							uuid = "5b309257-ed4f-92fa-8a9d-16076ef3e80b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==9211 and t.targetable and t.attackable)",
+							name = "Living Liquid targeted",
+							uuid = "c55d30c6-2573-acc0-bc5f-664c941c18db",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "49513135-be99-1673-8e7f-d8b7c7667a2a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "3c48b5b5-6179-e91f-93ec-096dec6ad87d",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "713e82dd-d8d6-d701-9e10-89b353528c8a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				mechanicTime = 11.4,
+				name = "[TEA] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "e662fd1d-fb4f-a508-a672-e094b7cff37a",
+				version = 2,
+			},
+		},
 	},
 	[3] = 
 	{
