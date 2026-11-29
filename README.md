@@ -136,6 +136,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- P6: the Wroth Flames spread/pair and fire/ice debuffs are now also read directly from the party, so their calls no longer depend on the game announcing them. (29-11-2026)
+
 - Fixed the P5 Death of the Heavens green warrior circle and "WARRIOR - FACE" label pointing the wrong way: they now appear on the knight to face after it lands, matching the conga spots. (27-11-2026)
 
 - Added an optional P6 setting that stops actions and movement for the Pyretic from the fire debuff and resumes afterwards: "Pyretic: stop actions and movement" (off by default). (27-11-2026)
