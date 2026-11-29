@@ -18,6 +18,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Pyros: Leucosia's Eyes of Anguish now turns you away automatically with Lock Face and releases it after the cast. (29-11-2026)
+
 - Pyros: fixed Penthesilea's Center of Convection callout, which now says "In"; added In/Out callouts for Ying-Yang, Lumber Jack and Dux, and a draw for Ying-Yang's circle Ravening Shadow. (29-11-2026)
 
 - Hydatos Stegodon: added Tusk Charge lines, Trunk Tawse and Siphon cones and an early Tusk Butt warning, with a stronger fill for rough ground. (28-11-2026)

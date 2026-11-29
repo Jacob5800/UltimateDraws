@@ -2863,6 +2863,172 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local now = Now()\nlocal castEnd = now + eventArgs.channelTimeMax * 1000\n-- lock face for the last 1.5s of the cast; the expiry releases it if the cast event is missed\nlocal old = EurekaPyrosGaze\nEurekaPyrosGaze = { caster = eventArgs.entityID, start = castEnd - 1500, expiry = castEnd + 800, locked = old and old.locked }\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ef22638e-d6bf-fac9-aca0-c261080ebbe5",
+								true,
+							},
+							
+							{
+								"f7b01a49-e061-ab1c-a826-f82de21d54f1",
+								true,
+							},
+						},
+						name = "Store gaze window",
+						uuid = "cc55d281-affe-b4fd-9e64-88b15fc35c9c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "ef22638e-d6bf-fac9-aca0-c261080ebbe5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13257,
+						name = "Eyes of Anguish",
+						uuid = "f7b01a49-e061-ab1c-a826-f82de21d54f1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Leucosia - Eyes of Anguish gaze capture",
+			timeout = 2,
+			uuid = "a51724d8-0df6-112b-8d97-fcc63f7ae985",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal g = EurekaPyrosGaze\nif not g then return end\nlocal p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR\nlocal caster = TensorCore.mGetEntity(g.caster)\nif not p or p.localmapid ~= 795 or not p.alive or Now() >= g.expiry or not caster or not caster.alive then\n  if g.locked then\n    api.toggleLockFace(false)\n    api.setHardLockFace(false)\n  end\n  EurekaPyrosGaze = nil\n  return\nend\nif Now() < g.start or not caster.pos or not p.pos then return end\n-- heading from the caster to the player = facing away from the gaze\napi.setLockFaceHeading(TensorCore.getHeadingToTarget2(caster.pos.x, caster.pos.y, caster.pos.z, p.pos.x, p.pos.y, p.pos.z))\nif not g.locked then\n  api.setHardLockFace(true)\n  api.toggleLockFace(true)\n  g.locked = true\nend",
+						conditions = 
+						{
+							
+							{
+								"9c82bbad-6675-6669-a2ab-613c6fa486c7",
+								true,
+							},
+						},
+						name = "Face away / release",
+						uuid = "24a1a159-3aa8-efcf-aaad-1a914ea60125",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local g = EurekaPyrosGaze\nreturn not not (g and (g.locked or Now() >= g.start))",
+						dequeueIfLuaFalse = true,
+						name = "Gaze due or locked",
+						uuid = "9c82bbad-6675-6669-a2ab-613c6fa486c7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			name = "[Pyros] Leucosia - Eyes of Anguish Lock Face",
+			throttleTime = 100,
+			timeout = 3,
+			uuid = "86d42a10-df32-2bc9-9bbe-33c1c6c1d3f7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local g = EurekaPyrosGaze\nif g and g.locked then\n  local api = TensorCore.API.TensorACR\n  api.toggleLockFace(false)\n  api.setHardLockFace(false)\nend\nEurekaPyrosGaze = nil\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"d5f83219-e11c-de22-9e58-13828ddaf8bd",
+								true,
+							},
+						},
+						name = "Release Lock Face",
+						uuid = "46834a6c-b659-6b5c-92b6-564b62333985",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local g = EurekaPyrosGaze\nreturn not not (g and eventArgs.spellID == 13257 and eventArgs.entityID == g.caster)",
+						dequeueIfLuaFalse = true,
+						name = "Gaze resolved",
+						uuid = "d5f83219-e11c-de22-9e58-13828ddaf8bd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 2,
+			name = "[Pyros] Leucosia - Eyes of Anguish release",
+			timeout = 2,
+			uuid = "7811445e-b3d1-cf4b-b098-6b0e5343e983",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Eureka Hydatos",
 			uuid = "07a366ce-6dce-7b43-9a24-bf2fd4aaf496",
