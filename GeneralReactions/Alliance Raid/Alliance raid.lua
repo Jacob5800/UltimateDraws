@@ -19855,7 +19855,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14147 then\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nelseif a==14142 or a==14143 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,3.6651914,e.heading,0,false,true)\nelse\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nend\n",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14147 then\n local target=e.targetAttach\n if not target or target<=0 or target>=0xE0000000 then return end\n local circles=data.orbonneImpactCircles or {}\n data.orbonneImpactCircles=circles\n local previous=circles[e.entityID]\n if previous and previous.shape then Argus.deleteTimedShape(previous.shape) end\n circles[e.entityID]={target=target,radius=e.aoeLength,expires=Now()+ms+550,\n     shape=d:addTimedCircleOnEnt(ms+550,target,e.aoeLength,0,false,true)}\nelseif a==14142 or a==14143 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,3.6651914,e.heading,0,false,true)\nelse\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nend\n",
 						conditions = 
 						{
 							
@@ -19992,6 +19992,52 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal circles=data.orbonneImpactCircles\nlocal ring=circles and circles[eventArgs.entityID]\nif not ring then return end\ncircles[eventArgs.entityID]=nil\nif not next(circles) then data.orbonneImpactCircles=nil end\nif ring.shape then Argus.deleteTimedShape(ring.shape) end\nif Now()>ring.expires then return end\nlocal target=TensorCore.mGetEntity(ring.target)\nlocal p=target and target.pos\nif p then TensorCore.getStaticDrawer(0x703333FF,2):addTimedCircle(300,p.x,p.y,p.z,ring.radius,0,false,true) end",
+						conditions = 
+						{
+							
+							{
+								"4ec747e3-f5b6-5f44-b190-a3010162fee0",
+								true,
+							},
+						},
+						uuid = "f81d4d02-192f-2a46-9b8c-0486035d8301",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14147 and eventArgs.entityContentID==7919)",
+						dequeueIfLuaFalse = true,
+						uuid = "4ec747e3-f5b6-5f44-b190-a3010162fee0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Mustadio/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Mustadio Ballistic Impact landing",
+			uuid = "c2b8c2f6-d22c-4b84-9785-e6992b93c1a7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "The Orbonne Monastery/Mustadio",
 			name = "AutoSim",
 			uuid = "d86ba8db-e541-c9c8-baa4-a4f08b7e3b10",
@@ -20091,6 +20137,143 @@ local tbl =
 			name = "Mustadio select boss at encounter start",
 			throttleTime = 500,
 			uuid = "aeb7b195-1418-7bf1-80b0-8aec0cd56082",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal boss=TensorCore.mGetEntity(eventArgs.entityID)\nif not boss or not boss.pos then return end\nlocal ms=eventArgs.channelTimeMax*1000\nif ms<=0 then return end\ndata.orbonneUnseen={id=eventArgs.entityID,pos=boss.pos,deadline=Now()+ms+350}",
+						conditions = 
+						{
+							
+							{
+								"1eac5323-e46b-465b-a466-ebce5d86c559",
+								true,
+							},
+						},
+						uuid = "38e47155-53cc-0554-8c76-9a0c08db91da",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14135 and eventArgs.entityContentID==7919)",
+						dequeueIfLuaFalse = true,
+						uuid = "1eac5323-e46b-465b-a466-ebce5d86c559",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Mustadio",
+			eventType = 3,
+			name = "[Orbonne Monastery] Mustadio Last Testament capture",
+			uuid = "3eea13f0-4497-65ba-b4f7-76327dad9cc7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneUnseen\nif s and s.id==eventArgs.entityID then data.orbonneUnseen=nil end",
+						conditions = 
+						{
+							
+							{
+								"00a0d962-661e-6afc-a425-f1a19e09272a",
+								true,
+							},
+						},
+						uuid = "764cb7d7-5e20-704e-b231-1c6bfb6323d2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14135 and eventArgs.entityContentID==7919)",
+						dequeueIfLuaFalse = true,
+						uuid = "00a0d962-661e-6afc-a425-f1a19e09272a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Mustadio",
+			eventType = 2,
+			name = "[Orbonne Monastery] Mustadio Last Testament resolve",
+			uuid = "0bff5964-d0c9-e9f8-8df8-5d6ad646cb6b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nif not A then return end\nlocal s=data.orbonneUnseen\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal heading\nif s and now>=s.deadline then data.orbonneUnseen=nil;s=nil end\nif s and p and p.localmapid==826 and p.alive and p.pos and ACR.IsActive() then\n local offset\n if TensorCore.hasBuff(p,1707) or TensorCore.hasBuff(p,3728) then offset=math.pi/2\n elseif TensorCore.hasBuff(p,1708) or TensorCore.hasBuff(p,3729) then offset=-math.pi/2\n elseif TensorCore.hasBuff(p,1709) or TensorCore.hasBuff(p,3727) then offset=math.pi\n elseif TensorCore.hasBuff(p,2644) or TensorCore.hasBuff(p,3726) then offset=0 end\n local boss=TensorCore.mGetEntity(s.id)\n local from=boss and boss.pos or s.pos\n if offset and from and (p.pos.x-from.x)^2+(p.pos.z-from.z)^2>0.25 then\n  heading=(TensorCore.getHeadingToTarget(p.pos,from)+offset)%(2*math.pi)\n end\nend\nif heading then\n A.setLockFaceHeading(heading)\n A.setHardLockFace(true)\n A.toggleLockFace(true)\n OrbonneUnseenOwnsLock=true\nelseif OrbonneUnseenOwnsLock then\n A.toggleLockFace(false)\n A.setHardLockFace(false)\n OrbonneUnseenOwnsLock=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"89c74a66-115a-8aed-b87b-5c985b961b58",
+								true,
+							},
+						},
+						uuid = "f4561c0a-e0a4-fbb0-9b4d-19238ba1add6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.orbonneUnseen\nreturn not not (OrbonneUnseenOwnsLock or (s and s.deadline-Now()<=2350))",
+						dequeueIfLuaFalse = true,
+						uuid = "89c74a66-115a-8aed-b87b-5c985b961b58",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Mustadio",
+			name = "[Orbonne Monastery] Mustadio Unseen lockface",
+			uuid = "4b430c57-4fda-bf61-b112-167dc50e3301",
 			version = 2,
 		},
 	},
