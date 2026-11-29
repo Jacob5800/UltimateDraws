@@ -188,6 +188,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### FRU
 
+- AutoSim: Bard now turns Smart AOE off for the intermission and back on when P3 starts. (29-11-2026)
+
 - AutoSim: the "FRU AutoSim" kill time window now hides 15 seconds into the pull, like the other FRU settings windows. (27-11-2026)
 
 - AutoSim: new "Edit estimated killtimes" option in a "FRU AutoSim" window before the pull, to set your own P1, Light crystal, P4 HP lock and P5 timings. The intermission raid buff is now 1.2 for Viper, Samurai and Black Mage, the P4 opener buff counts 1.1, Black Mage's other raid buffs count 1.1, and the damage value after Crystallize Time now stops counting when P4 uptime ends. (27-11-2026)
@@ -205,8 +207,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Updated the subtractive draw for all three P5 exaflare sets. The green arena now appears only while incoming exaflare lines are being cut out. (26-11-2026)
 
 - Added an optional "Exaflare draw" setting in the P5 section of the FRU settings (Standard or Subtractive). Subtractive shows only the safe area, with the incoming exaflare lines cut out of the green arena, and hides the green triangles. Standard stays the default. (23-11-2026)
-
-- P5 Polarizing Strikes: the bait rounds are now counted more reliably, so the stack-behind-bait, dodge-line and final move-out calls follow the real round. The next-bait call is also shorter so it no longer overlaps the dodge call. (23-11-2026)
 
 ### M1S
 
