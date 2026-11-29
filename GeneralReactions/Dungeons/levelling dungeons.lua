@@ -11232,6 +11232,55 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [1038] = {[631] = 'Spriggan Copper Copper'},\n    [1330] = {[14416] = 'Wespe', [1653] = 'Bone Nix', [14419] = 'Geshunpest', [2154] = 'Corrupted Crystal'},\n    [1331] = {[1542] = 'Lily of the Vale', [1536] = 'Morbol Fruit'},\n    [1245] = {[1195] = 'Noxius', [1187] = 'Damantus', [14407] = 'Cu Sith', [14416] = 'Wespe'},\n    [1267] = {[1576] = 'The Accused', [1798] = 'Mythril Verge'},\n    [1303] = {[1600] = 'Spriggan Crier'},\n    [974] = {[10507] = 'Ktiseos Lailaps'},\n    [1167] = {[12725] = 'Punutiy', [12726] = 'Petit Punutiy'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = LevellingShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    LevellingShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    LevellingShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6fe410a1-9569-f029-ba84-f823f0031101",
+								true,
+							},
+						},
+						name = "Apply or restore short add blacklist",
+						uuid = "2d100944-9b1e-b0c9-afe7-b68e2fffd07a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = LevellingShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 1038 or m == 1330 or m == 1331 or m == 1245 or m == 1267 or m == 1303 or m == 974 or m == 1167) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Listed duty or owned cleanup",
+						uuid = "6fe410a1-9569-f029-ba84-f823f0031101",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shared dungeon controls",
+			name = "Short boss adds DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "f7ebb039-45d0-87d7-9d36-22dc8e5b2b9f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "The Orbonne Monastery",
 			uuid = "df98e1ba-46c9-7cb9-8c7d-91bd3cee5d7e",

@@ -3465,6 +3465,55 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [189] = {[3259] = 'Ruins Wamoura', [3263] = 'Ruins Wamouracampa'},\n    [510] = {[4558] = '8th Order Alchemist', [4566] = 'Pharos Wall', [4565] = 'Time Grenade', [4580] = 'Lava Bomb', [4568] = 'Corruption'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = HighLevelShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    HighLevelShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    HighLevelShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"7b56a3f9-c15a-2f93-8cbb-a98a267f074b",
+								true,
+							},
+						},
+						name = "Apply or restore short add blacklist",
+						uuid = "7db904cf-35d8-9bc7-a6f3-854117dd9df0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = HighLevelShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 189 or m == 510) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Listed duty or owned cleanup",
+						uuid = "7b56a3f9-c15a-2f93-8cbb-a98a267f074b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shared dungeon controls",
+			name = "Short boss adds DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "0106f4e1-ac6f-bf12-9f9d-1d8f9e0ce4c5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Castrum Meridianum",
 			uuid = "989367f7-5d6c-4e66-bf3e-5246287ad431",
