@@ -290,6 +290,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Normal raids
 
+- Eden's Verse: Refulgence: added Axe Kick, Scythe Kick, Driving Frost and Biting Frost (including reflected) draws, now disables Prepull Helper, and updated the AutoSim estimate for the last phase. (29-11-2026)
+
 - Added Alexander - The Fist of the Son: bird and monkey pool labels, a guide to the purple pool before Gobswing, and a Smartbomb DoT blacklist for BRD, BLM and SAM. (27-11-2026)
 
 - Added Alexander - The Cuff of the Father: Blitzstrahl circle draws, combat helper setup and an AutoSim kill-time estimate. (27-11-2026)

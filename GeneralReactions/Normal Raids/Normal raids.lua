@@ -1045,7 +1045,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[19977]=\"circle\",[19978]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						actionLua = "local e = eventArgs\n-- cone angles in degrees; the AoE event heading is already the cone direction (Driving Frost points behind Shiva)\nlocal cones = {[19932]=90, [19931]=270, [19966]=270}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if cones[e.aoeID] then\n        drawer:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(cones[e.aoeID]), e.heading, 0, false, true)\n    elseif e.aoeID == 19939 then\n        drawer:addTimedDonut(ms, e.x, e.y, e.z, 4, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -1067,7 +1067,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 905 and (eventArgs.aoeID == 19977 or eventArgs.aoeID == 19978)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn not not (p and p.localmapid == 905 and (id == 19977 or id == 19978 or id == 19938 or id == 19939 or id == 19932 or id == 19931 or id == 19966))",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "3d97e404-b26a-e4e2-829c-ce51dc81a684",
@@ -1103,7 +1103,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local helper = AnyoneCore and AnyoneCore.Settings and AnyoneCore.Settings.DutyHelper\nif helper then helper.enabled = false end\nself.used = true",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
 						conditions = 
 						{
 							
@@ -1112,7 +1112,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "E8N disable Duty Helper",
+						name = "E8N disable Duty and Prepull Helper",
 						uuid = "f509d93d-b418-1f5d-8a9d-943b9ff76c95",
 						version = 2.1,
 					},
@@ -1135,7 +1135,7 @@ local tbl =
 			},
 			displayPath = "Eden's Verse: Refulgence/Shiva/AutoSim",
 			eventType = 11,
-			name = "E8N disable Duty Helper",
+			name = "E8N disable Duty and Prepull Helper",
 			uuid = "1822dca3-aa32-723a-8549-94c742f0d9e0",
 			version = 2,
 		},
@@ -1199,7 +1199,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(416)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{182.2,210.8},{219.4,224.8},{234.5,238.9},{246.8,252.9},{266.3,288.1},{326.5,399.2}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(437)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{182.2,210.8},{219.4,224.8},{234.5,238.9},{246.8,252.9},{266.3,288.1},{346.5,419.1}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
