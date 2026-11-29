@@ -958,25 +958,6 @@ local tbl =
 			conditions = 
 			{
 			},
-			enabled = false,
-			eventType = 3,
-			execute = "if Player.localmapid ~= 936 then self.used = true return end\n-- Bozjan Phantom miasma lanes (BossMod DRS5 Miasma; Normal IDs + timings from 29-11-2026 log):\n-- 22436 Manipulate Miasma starts a sequence. 22437 Creeping (rect lane, 50 long north, width 12) fires once at cast end (+12s).\n-- 22441 Swirling (donut 5-19) first hit +8s at helper z+5, then 22442 rests move +6 north every ~1.6s (8 hits).\nlocal spell = eventArgs.spellID\nDRDraws = DRDraws or {}\nlocal now = Now()\nif spell == 22436 then\n  DRDraws.miasmaSeq = (DRDraws.miasmaSeq or 0) + 1\n  DRDraws.miasma = { start = now, seq = DRDraws.miasmaSeq, lanes = {}, donuts = {}, expires = now + 22000 }\n  self.used = true return\nend\nlocal m = DRDraws.miasma\nif not m or now > m.expires then self.used = true return end\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nif not e then self.used = true return end\nlocal castMs = math.floor((eventArgs.channelTimeMax or 1) * 1000)\nif spell == 22437 then\n  table.insert(m.lanes, { x = e.pos.x, z = e.pos.z, y = e.pos.y, hitAt = now + castMs + 300 })\nelseif spell == 22441 then\n  table.insert(m.donuts, { x = e.pos.x, z0 = e.pos.z + 5, y = e.pos.y, firstAt = now + castMs + 300 })\nend\nself.used = true",
-			executeType = 2,
-			name = "[Old, off] Phantom - Miasma capture",
-			uuid = "50de19d0-39be-d359-a04a-26990bfd8f4d",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-			},
-			conditions = 
-			{
-			},
 			eventType = 12,
 			execute = "if Player.localmapid ~= 936 then return end\nlocal pp = Player.pos\n-- Bozjan Phantom arena only (centre 202, -370)\nif math.abs(pp.x - 202) > 40 or math.abs(pp.z + 370) > 40 then return end\nDRDraws = DRDraws or {}\nlocal m = DRDraws.miasma\nlocal now = Now()\nif m and now > m.expires then m = nil DRDraws.miasma = nil end\n-- Read the miasma helpers' casts directly (10x a second): several start in the same instant and an\n-- event reaction can drop some. 22437 Creeping = lane (50 x 12). 22441 Swirling = donut 5-19, first\n-- hit at helper z+5, then +6 north every ~1.6s (8 hits). The channel id stays set after the cast bar\n-- is full, so only casts with time left count. The boss's Summon (22443) ends the sequence.\nlocal last = DRDraws.miasmaScan or 0\nif now >= last or now < last - 1000 then\n  DRDraws.miasmaScan = now + 100\n  for id, e in pairs(TensorCore.entityList('contentid=9755') or {}) do\n    local c = e.castinginfo\n    local spell = c and c.channelingid\n    local elapsed = c and c.channeltime or 0\n    local remain = c and ((c.casttime or 0) - elapsed) or 0\n    if spell == 22443 and remain > 0.05 then\n      DRDraws.miasma = nil\n      return\n    end\n    if (spell == 22437 or spell == 22441) and remain > 0.05 and not (m and m.seen[id]) then\n      if not m then\n        local start = now - math.floor(elapsed * 1000)\n        m = { start = start, expires = start + 22000, lanes = {}, donuts = {}, seen = {} }\n        DRDraws.miasma = m\n      end\n      m.seen[id] = true\n      local hit = now + math.floor(remain * 1000) + 300\n      if spell == 22437 then\n        table.insert(m.lanes, { x = e.pos.x, y = e.pos.y, z = e.pos.z, hitAt = hit })\n      else\n        table.insert(m.donuts, { x = e.pos.x, y = e.pos.y, z0 = e.pos.z + 5, firstAt = hit })\n      end\n    end\n  end\nend\nif not m then return end\nlocal ch = Argus2.getNextUnusedChannel(true)\nif not ch then return end\nlocal F = Argus2.RenderFlags\nlocal BASE = F.FLAG_OCCLUSION_BASE + F.FLAG_WARP_TERRAIN\nlocal OCC = F.FLAG_OCCLUDE + F.FLAG_WARP_TERRAIN\nlocal GREEN, SEG = 0x5500FF00, 64\n-- arena: x 178..226, z -394..-346 (miasma helper columns/rows); visible safe base\nlocal y = -97\n-- addRectFilled(x,y,z,length,width,heading,fill,outline,thick,ignoreBase,gDist,gMin,gInt,oldDraw,flags,channel)\nArgus.addRectFilled(202, y, -394, 48, 48, 0, GREEN, nil, nil, nil, nil, nil, nil, false, BASE, ch)\nlocal any = false\nfor _, l in ipairs(m.lanes) do\n  if now <= l.hitAt then\n    any = true\n    Argus.addRectFilled(l.x, l.y, l.z, 50, 12, 0, GREEN, nil, nil, nil, nil, nil, nil, false, OCC, ch)\n  end\nend\nlocal STEP, HITS = 1620, 8\nlocal function nextHit(d)\n  if now <= d.firstAt then return 0 end\n  return math.floor((now - d.firstAt) / STEP) + 1\nend\nfor _, d in ipairs(m.donuts) do\n  local k = nextHit(d)\n  if k < HITS then\n    any = true\n    Argus.addDonutFilled(d.x, d.y, d.z0 + 6 * k, 5, 19, SEG, GREEN, nil, nil, nil, nil, nil, false, OCC, ch)\n  end\nend\n-- Second Manipulate pattern (two donuts): guide to one donut hole and ride it. Locked once per sequence.\nif #m.donuts == 2 then\n  if not m.pick then\n    local a, b = m.donuts[1], m.donuts[2]\n    m.pick = math.abs(pp.x - a.x) <= math.abs(pp.x - b.x) and 1 or 2\n  end\n  local d = m.donuts[m.pick]\n  local k = nextHit(d)\n  if k < HITS then\n    local hz = d.z0 + 6 * k\n    Argus.addCircleFilled(d.x, d.y, hz, 5, 48, 0x00000000, 0xFFFFFFFF, 3)\n    Argus.addCircleFilled(d.x, d.y, hz, 0.8, 32, 0xCC00FF00)\n    Argus.addLineFilled(pp.x, pp.y, pp.z, d.x, pp.y, hz, 0x9900FF00, 2, 0)\n  end\nend\nif not any and (now - m.start) > 12000 then DRDraws.miasma = nil end",
 			executeType = 2,
@@ -1471,25 +1452,6 @@ local tbl =
 			executeType = 2,
 			name = "[Draw] Avowed - Allegiant Arsenal (follow)",
 			uuid = "b7bad532-f9d3-5496-8d5c-f961e07a2f14",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-			},
-			conditions = 
-			{
-			},
-			enabled = false,
-			eventType = 25,
-			execute = "-- Queen's guards show their step count as an aura: 968 = 1, 969 = 2, 970 = 3 steps of 10y along their facing.\nlocal GUARD = { [9838] = true, [9840] = true, [9843] = true, [9849] = true }\nlocal steps = ({ [968] = 1, [969] = 2, [970] = 3 })[eventArgs.newActiveAura1]\n-- only the initial value (from 964); later changes are the countdown while walking\nif Player.localmapid == 936 and steps and eventArgs.oldActiveAura1 == 964 and GUARD[eventArgs.entityContentID] then\n  local e = TensorCore.mGetEntity(eventArgs.entityID)\n  -- Queen arena only (centre -272, -415)\n  if e and math.abs(e.pos.x + 272) < 30 and math.abs(e.pos.z + 415) < 30 then\n    local p = e.pos\n    DRDraws = DRDraws or {}\n    DRDraws.chess = DRDraws.chess or {}\n    DRDraws.chess[eventArgs.entityID] = {\n      x = p.x + math.sin(p.h) * steps * 10, y = p.y, z = p.z + math.cos(p.h) * steps * 10,\n      h = p.h, expires = Now() + 30000,\n    }\n  end\nend\nself.used = true",
-			executeType = 2,
-			name = "[Old, off] Queen - Chess steps capture",
-			uuid = "a75c7d4d-9e49-ba4c-9d1f-535aca157cad",
 			version = 2,
 		},
 	},
