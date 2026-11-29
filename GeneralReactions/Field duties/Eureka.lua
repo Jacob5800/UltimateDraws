@@ -2114,7 +2114,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- The AoE record's heading is the real direction: Sadistic Attack points 75 degrees off the boss's facing.\nlocal id = eventArgs.aoeID\nlocal time = (eventArgs.duration + 0.3) * 1000\nlocal drawer = TensorCore.getMoogleDrawer()\nlocal x, y, z = eventArgs.x, eventArgs.y, eventArgs.z\nif id == 13322 then\n  -- Sadistic Attack: wide cone; logged targets lie within 99 degrees of its centre.\n  drawer:addTimedCone(time, x, y, z, 33, math.rad(210), eventArgs.heading, 0, false)\nelseif id == 13325 then\n  -- Ravening Shadow: donut; nobody closer than 9y was hit.\n  drawer:addTimedDonut(time, x, y, z, 8, 30, 0, false)\nelse\n  -- Dark: ground circles.\n  drawer:addTimedCircle(time, x, y, z, 5, 0, false)\nend\nself.used = true\n",
+						actionLua = "-- The AoE record's heading is the real direction: Sadistic Attack points 75 degrees off the boss's facing.\nlocal id = eventArgs.aoeID\nlocal time = (eventArgs.duration + 0.3) * 1000\nlocal drawer = TensorCore.getMoogleDrawer()\nlocal x, y, z = eventArgs.x, eventArgs.y, eventArgs.z\nif id == 13322 then\n  -- Sadistic Attack: wide cone; logged targets lie within 99 degrees of its centre.\n  drawer:addTimedCone(time, x, y, z, 33, math.rad(210), eventArgs.heading, 0, false)\nelseif id == 13325 then\n  -- Ravening Shadow: donut; nobody closer than 9y was hit.\n  drawer:addTimedDonut(time, x, y, z, 8, 30, 0, false)\nelseif id == 13324 then\n  -- Ravening Shadow: 15y circle (AoE record length).\n  drawer:addTimedCircle(time, x, y, z, 15, 0, false)\nelse\n  -- Dark: ground circles.\n  drawer:addTimedCircle(time, x, y, z, 5, 0, false)\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -2154,7 +2154,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id = eventArgs.aoeID\nreturn id == 13322 or id == 13325 or id == 13350 or id == 13351",
+						conditionLua = "local id = eventArgs.aoeID\nreturn id == 13322 or id == 13324 or id == 13325 or id == 13350 or id == 13351",
 						dequeueIfLuaFalse = true,
 						name = "Ying-Yang AoE",
 						uuid = "f41ba8da-11a7-5307-b376-543b04c04827",
@@ -2180,7 +2180,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  for id, label in pairs({ [13322] = 'Sadistic Attack', [13325] = 'Ravening Shadow' }) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  for id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow' }) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -2220,7 +2220,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nfor id, label in pairs({ [13322] = 'Sadistic Attack', [13325] = 'Ravening Shadow' }) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nfor id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow' }) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
 						name = "Entry missing",
 						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
 						version = 3,
@@ -2248,7 +2248,7 @@ local tbl =
 						alertDuration = 3000,
 						alertPriority = 3,
 						alertTTS = true,
-						alertText = "Move away from boss",
+						alertText = "In",
 						conditions = 
 						{
 							
@@ -2366,6 +2366,496 @@ local tbl =
 			eventType = 18,
 			name = "[Pyros] Penthesilea - Rain of Ire circle",
 			uuid = "cbdbdeb9-1204-1d77-944c-4818aac4878b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 4000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "In",
+						conditions = 
+						{
+							
+							{
+								"88e539a0-50d9-361f-bf58-c0d7bd646e4d",
+								true,
+							},
+							
+							{
+								"517a238e-d14d-9cf6-9d1f-4a2b592eaddd",
+								true,
+							},
+						},
+						uuid = "a3c7eaaa-2ea3-b9d7-9dbc-be1c47646f6b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "88e539a0-50d9-361f-bf58-c0d7bd646e4d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13325,
+						name = "Ravening Shadow donut",
+						uuid = "517a238e-d14d-9cf6-9d1f-4a2b592eaddd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Ying-Yang - Ravening Shadow donut callout",
+			timeout = 2,
+			uuid = "0f13b4e4-b395-472e-bde8-f8d4585f0972",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 4000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "Out",
+						conditions = 
+						{
+							
+							{
+								"1ec855bc-50fa-d328-ae78-c5c6d4746053",
+								true,
+							},
+							
+							{
+								"d7f76105-bdba-bdcc-ba7c-ff8ea626279a",
+								true,
+							},
+						},
+						uuid = "c7648a97-e1b6-452d-a1fa-5532ea37d6f9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "1ec855bc-50fa-d328-ae78-c5c6d4746053",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13324,
+						name = "Ravening Shadow circle",
+						uuid = "d7f76105-bdba-bdcc-ba7c-ff8ea626279a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Ying-Yang - Ravening Shadow circle callout",
+			timeout = 2,
+			uuid = "c64a9b93-88de-1f03-acf5-dbd7fb55774e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "Out",
+						conditions = 
+						{
+							
+							{
+								"9a752d7c-51d0-e33a-94fc-3be9621b3638",
+								true,
+							},
+							
+							{
+								"b15f4390-e349-c850-afe0-b1e8e2e7f9a3",
+								true,
+							},
+						},
+						uuid = "60edb535-22ba-9593-a7a5-e0be08168d65",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "9a752d7c-51d0-e33a-94fc-3be9621b3638",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13503,
+						name = "Orogeny 10y circle",
+						uuid = "b15f4390-e349-c850-afe0-b1e8e2e7f9a3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Lumber Jack - Orogeny circle callout",
+			timeout = 2,
+			uuid = "991b484d-74b4-1a14-9c41-0a99a8c1008f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "In",
+						conditions = 
+						{
+							
+							{
+								"0224effa-66dd-2f9f-a795-b7b2c8102792",
+								true,
+							},
+							
+							{
+								"7ea11b47-0c4e-fad3-992b-a1c2676ed759",
+								true,
+							},
+						},
+						uuid = "b874e816-c7f4-ada4-a98d-9fd3de12399b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "0224effa-66dd-2f9f-a795-b7b2c8102792",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13502,
+						name = "Orogeny 10-20 donut",
+						uuid = "7ea11b47-0c4e-fad3-992b-a1c2676ed759",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Lumber Jack - Orogeny inner donut callout",
+			timeout = 2,
+			uuid = "1b2a133c-a33e-4306-bf9f-8c345d5e2532",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "Stay in",
+						conditions = 
+						{
+							
+							{
+								"600a2815-2861-ae3d-9e2a-700df071dd62",
+								true,
+							},
+							
+							{
+								"7253c149-912e-24d3-a2a2-fcc45ed6af3c",
+								true,
+							},
+						},
+						uuid = "3632a66e-743e-486a-9d3c-43387b515432",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "600a2815-2861-ae3d-9e2a-700df071dd62",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13501,
+						name = "Orogeny 20-30 donut",
+						uuid = "7253c149-912e-24d3-a2a2-fcc45ed6af3c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Lumber Jack - Orogeny outer donut callout",
+			timeout = 2,
+			uuid = "77f49fed-413f-a11b-83d4-4a9dfe8cc6a6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "In",
+						conditions = 
+						{
+							
+							{
+								"fba733b8-3165-17b7-b79d-3ac09f63d62a",
+								true,
+							},
+							
+							{
+								"a1053f1d-fcc9-d8c3-a0d1-a780a56e8ab3",
+								true,
+							},
+						},
+						uuid = "ab16d613-0f5b-e9f3-a523-4b14f4f1b967",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "fba733b8-3165-17b7-b79d-3ac09f63d62a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13431,
+						name = "Spark donut",
+						uuid = "a1053f1d-fcc9-d8c3-a0d1-a780a56e8ab3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Dux - Spark donut callout",
+			timeout = 2,
+			uuid = "7e1b43fd-0efb-9a62-816d-22c0f852c313",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3000,
+						alertPriority = 3,
+						alertTTS = true,
+						alertText = "Out, then in",
+						conditions = 
+						{
+							
+							{
+								"3532ccad-6f5d-c5bb-b259-4b2f3c24f846",
+								true,
+							},
+							
+							{
+								"1ad633ce-9178-e030-9253-80fcc315501f",
+								true,
+							},
+						},
+						uuid = "f5680d23-8f0e-3abc-95fb-499071083d17",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "3532ccad-6f5d-c5bb-b259-4b2f3c24f846",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 13430,
+						name = "Howl",
+						uuid = "1ad633ce-9178-e030-9253-80fcc315501f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Dux - Howl callout",
+			timeout = 2,
+			uuid = "e824c7d2-84d5-decc-8b25-4b3bc120ed1d",
 			version = 2,
 		},
 	},
