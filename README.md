@@ -36,6 +36,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Garuda at 0.5s. (29-11-2026)
+
 - AutoSim: at the Garuda opening, melee and tanks now switch to a Satin Plume only once it is in melee range. (29-11-2026)
 
 - Fixed UWU AutoSim failing to set up on melee jobs whose ACR has no DoT blacklist, which also stopped Satin Plume targeting. (29-11-2026)

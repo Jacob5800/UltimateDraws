@@ -2348,6 +2348,283 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"ce86cfa3-4789-37b2-b398-3172cbad118c",
+									true,
+								},
+								
+								{
+									"ade7a31b-c0c7-0bf5-bf17-c777b8a78bf7",
+									true,
+								},
+								
+								{
+									"9c3b0fc7-aac6-42c1-bfca-ca230a5b2cfe",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "d0fc49d5-66e0-bd1e-b9c8-6e20b5132039",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"ce86cfa3-4789-37b2-b398-3172cbad118c",
+									true,
+								},
+								
+								{
+									"c7c512ac-1378-e574-984f-74cb6f30bf12",
+									true,
+								},
+								
+								{
+									"3109ed9e-3ed8-a65b-bbbd-30b4b393ed81",
+									true,
+								},
+								
+								{
+									"a9a92f96-e228-4aa2-9854-4d67d3283adf",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Garuda",
+							targetType = "Current Target",
+							uuid = "b5961cf8-31cd-8b32-95bd-9f1c9d7a6f14",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"ce86cfa3-4789-37b2-b398-3172cbad118c",
+									true,
+								},
+								
+								{
+									"f994b8fe-5644-1537-be95-f76453d8856f",
+									true,
+								},
+								
+								{
+									"3109ed9e-3ed8-a65b-bbbd-30b4b393ed81",
+									true,
+								},
+								
+								{
+									"a9a92f96-e228-4aa2-9854-4d67d3283adf",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Garuda",
+							targetType = "Current Target",
+							uuid = "779e4eec-84ab-7555-a6b6-fdf03ef8d9b5",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"ce86cfa3-4789-37b2-b398-3172cbad118c",
+									true,
+								},
+								
+								{
+									"e551872c-1097-c854-a490-4cbe57ff1da5",
+									true,
+								},
+								
+								{
+									"3109ed9e-3ed8-a65b-bbbd-30b4b393ed81",
+									true,
+								},
+								
+								{
+									"a9a92f96-e228-4aa2-9854-4d67d3283adf",
+									true,
+								},
+							},
+							name = "Face Garuda",
+							uuid = "2d183af3-07f1-19a7-a782-2b939cc78054",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"ce86cfa3-4789-37b2-b398-3172cbad118c",
+									true,
+								},
+								
+								{
+									"e551872c-1097-c854-a490-4cbe57ff1da5",
+									true,
+								},
+								
+								{
+									"3109ed9e-3ed8-a65b-bbbd-30b4b393ed81",
+									true,
+								},
+								
+								{
+									"a9a92f96-e228-4aa2-9854-4d67d3283adf",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Garuda",
+							uuid = "bf130709-2eab-4b93-b11b-d9e429eb80ea",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							localmapid = 777,
+							name = "UWU",
+							uuid = "ce86cfa3-4789-37b2-b398-3172cbad118c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "ade7a31b-c0c7-0bf5-bf17-c777b8a78bf7",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.uwuPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=2000 and left>1000)",
+							name = "Countdown 2s",
+							uuid = "9c3b0fc7-aac6-42c1-bfca-ca230a5b2cfe",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.uwuPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=500 and left>-100)",
+							name = "Countdown 0.5s",
+							uuid = "3109ed9e-3ed8-a65b-bbbd-30b4b393ed81",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==1644 and t.targetable and t.attackable)",
+							name = "Garuda targeted",
+							uuid = "a9a92f96-e228-4aa2-9854-4d67d3283adf",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "c7c512ac-1378-e574-984f-74cb6f30bf12",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "f994b8fe-5644-1537-be95-f76453d8856f",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "e551872c-1097-c854-a490-4cbe57ff1da5",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				mechanicTime = 9,
+				name = "[UWU] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "cc416a70-dcfa-7997-a03c-8c12de80bc8d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Settings",
 				uuid = "bd1bf611-c87c-8bd4-b1ff-3978e266ed89",
