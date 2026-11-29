@@ -36,6 +36,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- Fixed UWU AutoSim failing to set up on melee jobs whose ACR has no DoT blacklist, which also stopped Satin Plume targeting. (29-11-2026)
+
 - Caster AutoSim no longer gets stuck recasting on an Ifrit nail it is softening: when AutoSim cancels the cast or the nail stops losing HP, it moves on to the next nail. (28-11-2026)
 
 - Caster AutoSim now stops softening Ifrit nails at 45% HP, giving the party more room before awakening. (25-11-2026)
