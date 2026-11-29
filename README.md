@@ -244,6 +244,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- In Orbonne Monastery, Ultima now shows where Holy IV spreads land and previews Grand Cross in red with green safe areas. (29-11-2026)
+
 - In Orbonne Monastery, Agrias now has Judgment Blade shield timing, tracking Cleansing Flame circles, Divine Ruination bait beams, and an optional Heavenly Sword assist for Halidoms and Emblazoned Shields. Emblazoned Shields are on the BRD, BLM and SAM DoT blacklists. The Thunder God now calls Duskblade tower soaks, shows green safe areas for Holy Sword and add-phase Hallowed Bolt, marks locked Shadowblade drops, and has an optional Divine Ruination preview. Holy Sword hazard circles are darker. (29-11-2026)
 
 - Added Mustadio Unseen lockface for Last Testament. Ballistic Impact circles now follow their targets until the missiles land. (29-11-2026)

@@ -21795,7 +21795,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14510 then\n local h=e.heading or 0\n local L=e.aoeLength\n for k=0,1 do\n  local hh=h+k*1.5707963\n  d:addTimedRect(ms,e.x-L*math.sin(hh),e.y,e.z-L*math.cos(hh),L*2,e.aoeWidth,hh,0,false,true)\n end\nelseif a==14487 or a==14504 or a==14505 or a==14555 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend\n",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif not e then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==14491 then\n local target=e.targetAttach\n if not target or target<=0 or target>=0xE0000000 then return end\n local circles=data.orbonneHolyIVCircles or {}\n data.orbonneHolyIVCircles=circles\n local previous=circles[e.entityID]\n if previous and previous.shape then Argus.deleteTimedShape(previous.shape) end\n circles[e.entityID]={target=target,radius=e.aoeLength,expires=Now()+ms+550,\n     shape=d:addTimedCircleOnEnt(ms+550,target,e.aoeLength,0,false,true)}\nelseif a==14510 then\n local h=e.heading or 0\n local L=e.aoeLength\n for k=0,1 do\n  local hh=h+k*1.5707963\n  d:addTimedRect(ms,e.x-L*math.sin(hh),e.y,e.z-L*math.cos(hh),L*2,e.aoeWidth,hh,0,false,true)\n end\nelseif a==14487 or a==14504 or a==14505 or a==14555 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend\n",
 						conditions = 
 						{
 							
@@ -21877,6 +21877,236 @@ local tbl =
 			eventType = 2,
 			name = "[Orbonne Monastery] Ultima Ray of Light lanes after March",
 			uuid = "ce902f92-c904-7f95-bdcd-6bd132ce939a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal circles=data.orbonneHolyIVCircles\nlocal ring=circles and circles[eventArgs.entityID]\nif not ring then return end\ncircles[eventArgs.entityID]=nil\nif not next(circles) then data.orbonneHolyIVCircles=nil end\nif ring.shape then Argus.deleteTimedShape(ring.shape) end\nif Now()>ring.expires then return end\nlocal target=TensorCore.mGetEntity(ring.target)\nlocal p=target and target.pos\nif p then TensorCore.getStaticDrawer(0x703333FF,2):addTimedCircle(300,p.x,p.y,p.z,ring.radius,0,false,true) end",
+						conditions = 
+						{
+							
+							{
+								"6fc6f564-541e-e81f-884a-14510e590ea7",
+								true,
+							},
+						},
+						uuid = "84876072-a8b2-7285-a3dd-4ec0fac92e71",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and eventArgs.spellID==14491 and eventArgs.entityContentID==7657)",
+						dequeueIfLuaFalse = true,
+						uuid = "6fc6f564-541e-e81f-884a-14510e590ea7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Ultima Holy IV spread landing",
+			uuid = "4c229dff-6171-1f5d-919c-d6bf1c00b6d0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal shard=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=shard and shard.pos\nif not p or math.abs(p.y+600)>2 or math.abs(p.x-600)>30 or math.abs(p.z+600)>30 then return end\nlocal s=data.orbonneGrandCross or {}\ndata.orbonneGrandCross=s\ns[eventArgs.entityID]={x=p.x,z=p.z,h=p.h or 0,expires=Now()+21000}",
+						conditions = 
+						{
+							
+							{
+								"d087b2b6-2b0c-83f1-bec3-bc5e581ba620",
+								true,
+							},
+						},
+						uuid = "8d48f175-caf5-743c-a759-0d0c13f8d248",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+600)<3 and (p.pos.x-600)^2+(p.pos.z+600)^2<2200 and (eventArgs.entityContentID==7910))",
+						dequeueIfLuaFalse = true,
+						uuid = "d087b2b6-2b0c-83f1-bec3-bc5e581ba620",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 5,
+			name = "[Orbonne Monastery] Ultima Grand Cross shard spawn",
+			uuid = "5d13faaa-325f-d6e9-b8c7-1aeff80fd9f9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal expiry=e.startTime+e.duration*1000+400\nif expiry<=Now() then return end\nlocal s=data.orbonneGrandCross or {}\ndata.orbonneGrandCross=s\ns[e.entityID]={x=e.x,z=e.z,h=e.heading or 0,expires=expiry,locked=true,length=e.aoeLength,width=e.aoeWidth}",
+						conditions = 
+						{
+							
+							{
+								"14edd0ae-0019-572c-ba13-de0c91b7f5d6",
+								true,
+							},
+						},
+						uuid = "5a0fa646-e8c9-0735-b9c5-05b8214d7945",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+600)<3 and (p.pos.x-600)^2+(p.pos.z+600)^2<2200 and (eventArgs.aoeID==14510 and eventArgs.contentID==7910))",
+						dequeueIfLuaFalse = true,
+						uuid = "14edd0ae-0019-572c-ba13-de0c91b7f5d6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 18,
+			name = "[Orbonne Monastery] Ultima Grand Cross locked geometry",
+			uuid = "67c91bb9-a4ea-1a31-99f5-6e53c70379dc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneGrandCross\nif not s then return end\nlocal now=Now()\nlocal locked=0\nlocal function cross(d,x,z,h,length,width,flags)\n for i=0,1 do\n  local a=h+i*math.pi/2\n  d:addRect(x-length*math.sin(a),-600,z-length*math.cos(a),length*2,width,a,false,flags)\n end\nend\nlocal red\nfor id,q in pairs(s) do\n if now>=q.expires then s[id]=nil\n elseif q.locked then locked=locked+1\n else\n  local e=TensorCore.mGetEntity(id)\n  local p=e and e.pos\n  if p then\n   red=red or TensorCore.getStaticDrawer(0x703333FF,2)\n   cross(red,p.x,p.z,p.h or q.h,60,15,0)\n  end\n end\nend\nif not next(s) then data.orbonneGrandCross=nil;return end\nif locked<3 then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel or channel==0 then return end\nlocal f=Argus2.RenderFlags\nlocal common=f.FLAG_WARP_TERRAIN+f.FLAG_RENDER_UI\nlocal base=common+f.FLAG_OCCLUSION_BASE\nlocal cut=common+f.FLAG_OCCLUDE\nTensorCore.getStaticDrawer(0x5000FF00,1,channel,base):addRect(600,-600,-629.5,59,59,0,false,base)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,cut)\nfor _,q in pairs(s) do if q.locked then cross(mask,q.x,q.z,q.h,q.length,q.width,cut) end end",
+						conditions = 
+						{
+							
+							{
+								"f0bc2dd9-ac56-8156-8b77-7c97462a2b02",
+								true,
+							},
+						},
+						uuid = "06badab5-cb0b-e87b-abc6-be2d1207966a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+600)<3 and (p.pos.x-600)^2+(p.pos.z+600)^2<2200 and (data.orbonneGrandCross))",
+						dequeueIfLuaFalse = true,
+						uuid = "f0bc2dd9-ac56-8156-8b77-7c97462a2b02",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 12,
+			name = "[Orbonne Monastery] Ultima Grand Cross red preview and subtractive safe areas",
+			uuid = "34ef9746-1ac5-fbcb-a7da-0bd7a46097c3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.orbonneGrandCross\nif s then s[eventArgs.entityID]=nil;if not next(s) then data.orbonneGrandCross=nil end end",
+						conditions = 
+						{
+							
+							{
+								"44f7e3fc-3137-4fe4-92b1-2d525face38b",
+								true,
+							},
+						},
+						uuid = "56e5fae9-1eef-1257-aecd-bbbc619f82b0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+600)<3 and (p.pos.x-600)^2+(p.pos.z+600)^2<2200 and (data.orbonneGrandCross and eventArgs.spellID==14510 and eventArgs.entityContentID==7910))",
+						dequeueIfLuaFalse = true,
+						uuid = "44f7e3fc-3137-4fe4-92b1-2d525face38b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Orbonne Monastery/Ultima, the High Seraph/Draws",
+			eventType = 2,
+			name = "[Orbonne Monastery] Ultima Grand Cross resolution",
+			uuid = "f6eb4449-2e88-9217-81ae-aea19ad6a5d2",
 			version = 2,
 		},
 	},
