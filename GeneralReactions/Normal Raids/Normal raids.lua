@@ -7921,6 +7921,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal targets = {[3776] = \"[Normal raids] Steam Regulator A\", [3777] = \"[Normal raids] Steam Regulator B\"}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 523 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = NormalA8NRegulatorDoT\n\n-- Restore the previous entries on leaving the raid or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, owned in pairs(state.owned) do\n        local entry = owned.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if owned.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == targets[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = owned.enabled\n                entry.allowIfTarget = owned.allowIfTarget\n                entry.allowSmartDoT = owned.allowSmartDoT\n            end\n        end\n    end\n    NormalA8NRegulatorDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    state = {job = j, owned = {}}\n    NormalA8NRegulatorDoT = state\n    for contentID, label in pairs(targets) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.owned[contentID] = {\n                    entry = entry, created = not exists, enabled = entry.enabled,\n                    allowIfTarget = entry.allowIfTarget, allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"13781e6e-4870-f4c7-8b3e-956eddb6d673",
+								true,
+							},
+						},
+						name = "Manage Steam Regulator blacklist",
+						uuid = "7d8bd79d-d723-79e4-a004-912116169a64",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = NormalA8NRegulatorDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 523 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then return not eligible or j ~= state.job end\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "A8N job or owned cleanup",
+						uuid = "13781e6e-4870-f4c7-8b3e-956eddb6d673",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/AutoSim",
+			name = "A8N Steam Regulator - DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "e7f74761-3677-df74-9c8a-d7a141954abe",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Alexander - The Burden of the Son/Brute Justice",
 			name = "Draws",
 			uuid = "ffe85dd7-43ea-405c-a7ab-221332a4c99b",
