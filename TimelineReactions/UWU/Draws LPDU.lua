@@ -3269,6 +3269,7 @@ local tbl =
 						data = 
 						{
 							actionID = 155,
+							allowInterrupt = true,
 							conditions = 
 							{
 								
@@ -3308,8 +3309,8 @@ local tbl =
 				name = "[Dash] Wicked Wheel - BLM Aetherial Manipulation",
 				timeRange = true,
 				timelineIndex = 21,
-				timerEndOffset = -0.34999999403954,
-				timerStartOffset = -0.44999998807907,
+				timerEndOffset = -0.35,
+				timerStartOffset = -1.3,
 				uuid = "fdb4de3f-c90f-6c63-a320-dc2588c729d4",
 				version = 2,
 			},
