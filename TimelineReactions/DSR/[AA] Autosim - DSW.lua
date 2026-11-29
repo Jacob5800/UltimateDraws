@@ -164,6 +164,355 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.dsrCountdownCancelledAt=Now()\nself.used=true",
+							name = "Record cancel",
+							uuid = "9cef7d5a-bf73-490d-8a8d-1a3854e8e54a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				eventType = 17,
+				name = "[DSR] Prepull countdown cancelled",
+				timeRange = true,
+				timelineIndex = 1,
+				timerEndOffset = 10,
+				timerStartOffset = -120,
+				uuid = "737eecd8-a499-cae9-af0e-3e2a2b0d9df6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Misc",
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"733eecd5-2ec2-ad3a-a190-6351baa98655",
+									true,
+								},
+								
+								{
+									"4f67a445-78d0-d0ff-9004-928639cdae04",
+									true,
+								},
+							},
+							name = "Target King Thordan",
+							setTarget = true,
+							targetContentID = 3632,
+							targetType = "ContentID",
+							uuid = "8db4e6b6-a2cd-0c2f-8e10-19d2bf927ec8",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"733eecd5-2ec2-ad3a-a190-6351baa98655",
+									true,
+								},
+								
+								{
+									"9c1835a1-6e3a-66be-9cc7-d538039636d4",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "2af17dc1-60f1-22b6-a77a-20bfb3957f20",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"50316ea9-8b1d-a868-8ad0-bca063ef1d78",
+									true,
+								},
+								
+								{
+									"f3ef3183-f743-999c-a1fa-44686c4a58d4",
+									true,
+								},
+								
+								{
+									"e87d44d4-b0b2-a51a-a179-9d5a92db3800",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to boss",
+							targetType = "Current Target",
+							uuid = "ac125d4a-992d-d073-96a1-e382805c20d6",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"21ba6336-c38e-a03f-bca8-257cae697cff",
+									true,
+								},
+								
+								{
+									"f3ef3183-f743-999c-a1fa-44686c4a58d4",
+									true,
+								},
+								
+								{
+									"e87d44d4-b0b2-a51a-a179-9d5a92db3800",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to boss",
+							targetType = "Current Target",
+							uuid = "799bc38f-1527-0633-9549-f47ba41ef85f",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"53d45c76-4bc7-b55d-8946-7244aab24d8a",
+									true,
+								},
+								
+								{
+									"f3ef3183-f743-999c-a1fa-44686c4a58d4",
+									true,
+								},
+								
+								{
+									"e87d44d4-b0b2-a51a-a179-9d5a92db3800",
+									true,
+								},
+							},
+							name = "Face boss",
+							uuid = "38296436-af8e-a095-9910-80d1d6771b65",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+									true,
+								},
+								
+								{
+									"53d45c76-4bc7-b55d-8946-7244aab24d8a",
+									true,
+								},
+								
+								{
+									"f3ef3183-f743-999c-a1fa-44686c4a58d4",
+									true,
+								},
+								
+								{
+									"e87d44d4-b0b2-a51a-a179-9d5a92db3800",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward boss",
+							uuid = "0b42cf4b-3903-0b76-95ce-0982e8679fdd",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							localmapid = 968,
+							name = "DSR",
+							uuid = "8a44a3e5-1afa-3c1c-8cb4-86ae96a36714",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "733eecd5-2ec2-ad3a-a190-6351baa98655",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nlocal c=data.dsrCountdownCancelledAt\nreturn not (c and c>=eventArgs.timeQueued) and left<=3000 and left>0",
+							name = "Countdown 3s",
+							uuid = "4f67a445-78d0-d0ff-9004-928639cdae04",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nlocal c=data.dsrCountdownCancelledAt\nreturn not (c and c>=eventArgs.timeQueued) and left<=2000 and left>1000",
+							name = "Countdown 2s",
+							uuid = "9c1835a1-6e3a-66be-9cc7-d538039636d4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nlocal c=data.dsrCountdownCancelledAt\nreturn not (c and c>=eventArgs.timeQueued) and left<=500 and left>-100",
+							name = "Countdown 0.5s",
+							uuid = "f3ef3183-f743-999c-a1fa-44686c4a58d4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nlocal id=t and t.contentid\nreturn not not ((id==3632 or id==3634 or id==3639 or id==3642) and t.targetable and t.attackable)",
+							name = "DSR boss targeted",
+							uuid = "e87d44d4-b0b2-a51a-a179-9d5a92db3800",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "50316ea9-8b1d-a868-8ad0-bca063ef1d78",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "21ba6336-c38e-a03f-bca8-257cae697cff",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "53d45c76-4bc7-b55d-8946-7244aab24d8a",
+							version = 3,
+						},
+					},
+				},
+				eventType = 16,
+				name = "[DSR] Prepull target, True North and gap closer",
+				timeRange = true,
+				timelineIndex = 1,
+				timerEndOffset = 10,
+				timerStartOffset = -120,
+				uuid = "96c37c57-4d5c-d95d-8e03-d76a0d6f7fc9",
+				version = 2,
+			},
+		},
 	},
 	
 	{
@@ -571,20 +920,6 @@ local tbl =
 			objectType = "folder",
 		},
 	},
-	[23] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "6399e8dd-38ea-95b9-2a5b-1f5bb2ccf74d",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
 	[24] = 
 	{
 		
@@ -670,20 +1005,6 @@ local tbl =
 				uuid = "a812989b-d0e1-07ed-8aa6-740b9ccd829f",
 				version = 2,
 			},
-		},
-	},
-	[27] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "ce42b031-f134-5685-2ba4-a88f617678e1",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
 		},
 	},
 	[29] = 
@@ -1328,34 +1649,6 @@ local tbl =
 			},
 		},
 	},
-	[60] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "cbca8386-0d03-682a-6404-9338760129b6",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
-	[62] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "6bd335e0-f809-2d54-89d8-255e6b610510",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
 	[64] = 
 	{
 		
@@ -1592,6 +1885,57 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\dsw\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local acr=TensorCore.API.TensorACR\nif acr.addBlacklistEntry then\n    local e=acr.addBlacklistEntry(11320,\"DSR Spear of the Fury\")\n    if not e.enabled or e.allowIfTarget or e.allowSmartDoT then\n        e.enabled=true;e.allowIfTarget=false;e.allowSmartDoT=false\n        acr.saveDotBlacklist()\n    end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"8ea6f17a-aa4e-cb45-98d5-842864351f39",
+									true,
+								},
+							},
+							name = "Blacklist Spear",
+							uuid = "ad8dd61d-7876-3e44-a652-d95b1b870153",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID==11320 and Player.job==39",
+							name = "Reaper and Spear",
+							uuid = "8ea6f17a-aa4e-cb45-98d5-842864351f39",
+							version = 3,
+						},
+					},
+				},
+				eventType = 26,
+				mechanicTime = 431.8,
+				name = "[AA] Reaper DoT blacklist Spear of the Fury",
+				timeRange = true,
+				timelineIndex = 80,
+				timerEndOffset = 40,
+				timerStartOffset = -60,
+				uuid = "f49852d9-ec56-cb0d-ae04-8c0e3e8f1480",
+				version = 2,
+			},
 		},
 	},
 	[82] = 
@@ -2645,20 +2989,6 @@ local tbl =
 				uuid = "b85dc00a-36df-37ec-b5fa-05cfc89f0966",
 				version = 2,
 			},
-		},
-	},
-	[116] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "0e78a4a8-3ab7-4564-5aec-29beeb046758",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
 		},
 	},
 	[117] = 
@@ -3888,20 +4218,6 @@ local tbl =
 			},
 		},
 	},
-	[139] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "dc20ce71-2706-7db5-7df6-5607a3d576e1",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
 	[140] = 
 	{
 		
@@ -3911,20 +4227,6 @@ local tbl =
 				displayPath = "",
 				name = "store\\anyone\\dsw\\universal",
 				uuid = "0b75f639-5e31-6f75-a6cf-ecebb48ffe69",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
-	[144] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "c3bfb705-32d4-59a9-43d3-545f722fa835",
 			},
 			inheritanceRoot = "store\\anyone\\dsw\\universal",
 			objectType = "folder",
@@ -4629,20 +4931,6 @@ local tbl =
 			objectType = "folder",
 		},
 	},
-	[171] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "95d55995-3120-9911-eb31-dde30caf3c45",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
 	[172] = 
 	{
 		
@@ -4869,20 +5157,6 @@ local tbl =
 			{
 				enabled = false,
 			},
-		},
-	},
-	[180] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "55dc7ce5-d6f0-1249-ad3b-287f1f94d995",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
 		},
 	},
 	[181] = 
@@ -5938,20 +6212,6 @@ local tbl =
 			},
 		},
 	},
-	[204] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "44a28d76-6eaa-93c2-4986-d154928acce6",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
 	[205] = 
 	{
 		
@@ -5998,20 +6258,6 @@ local tbl =
 				uuid = "2cdbff6c-1c2f-e935-81ac-b263e518d3a5",
 				version = 2,
 			},
-		},
-	},
-	[206] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "6ff575d0-1cfb-69ec-5e81-0c2ac541a840",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
 		},
 	},
 	[207] = 
@@ -6335,20 +6581,6 @@ local tbl =
 				displayPath = "",
 				name = "store\\anyone\\dsw\\universal",
 				uuid = "6365facf-09c3-4cc3-96d8-58a525915c3f",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
-	[226] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "0965fa1a-77ea-5b96-a115-7e206421edca",
 			},
 			inheritanceRoot = "store\\anyone\\dsw\\universal",
 			objectType = "folder",
@@ -7369,17 +7601,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "70c4456f-5e91-934b-f478-91491584c55f",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Mitigation",
 				uuid = "0265ed76-4c47-0ddb-b868-95567054b366",
 			},
@@ -7518,20 +7739,6 @@ local tbl =
 			{
 				enabled = false,
 			},
-		},
-	},
-	[255] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "9073baa4-4ebd-9cd8-3e41-d7c27c49ca94",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
 		},
 	},
 	[257] = 
@@ -7760,34 +7967,6 @@ local tbl =
 				displayPath = "",
 				name = "store\\anyone\\dsw\\universal",
 				uuid = "3ae0b73f-99ea-d513-d648-1c0db3a802af",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
-	[268] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "2c6fa4fc-aa9e-1e78-502f-6fb6836edb6c",
-			},
-			inheritanceRoot = "store\\anyone\\dsw\\universal",
-			objectType = "folder",
-		},
-	},
-	[269] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\dsw\\universal",
-				uuid = "e1eb6de5-e002-f911-5346-3157aba3ca95",
 			},
 			inheritanceRoot = "store\\anyone\\dsw\\universal",
 			objectType = "folder",

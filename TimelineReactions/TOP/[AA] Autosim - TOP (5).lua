@@ -215,6 +215,284 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"2f629f4e-796c-6456-a6a8-3d9f504f3210",
+									true,
+								},
+								
+								{
+									"a7407cc7-f1c0-d2b3-b360-c1d1cdadf39a",
+									true,
+								},
+								
+								{
+									"a1d45b8d-a687-01c4-8569-6e262c4d637e",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "ccbf23bd-de96-e8ac-b9b9-f6c4dfaa6c71",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"2f629f4e-796c-6456-a6a8-3d9f504f3210",
+									true,
+								},
+								
+								{
+									"05c16572-34db-8546-be96-9799860059c6",
+									true,
+								},
+								
+								{
+									"df8f1da1-8244-85dd-9c6c-01fc66e4ded9",
+									true,
+								},
+								
+								{
+									"18840ee6-a493-bba6-8c54-23ce8d49f520",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Omega",
+							targetType = "Current Target",
+							uuid = "770e062e-6576-ef65-8ebc-dbec7c725474",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"2f629f4e-796c-6456-a6a8-3d9f504f3210",
+									true,
+								},
+								
+								{
+									"f74dd18f-46f3-1501-8973-703db685e9c3",
+									true,
+								},
+								
+								{
+									"df8f1da1-8244-85dd-9c6c-01fc66e4ded9",
+									true,
+								},
+								
+								{
+									"18840ee6-a493-bba6-8c54-23ce8d49f520",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Omega",
+							targetType = "Current Target",
+							uuid = "f7e16132-8712-16a4-b7d6-9828ee11cff4",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"2f629f4e-796c-6456-a6a8-3d9f504f3210",
+									true,
+								},
+								
+								{
+									"90e329a7-1f78-2033-8c22-0c7799ace1d3",
+									true,
+								},
+								
+								{
+									"df8f1da1-8244-85dd-9c6c-01fc66e4ded9",
+									true,
+								},
+								
+								{
+									"18840ee6-a493-bba6-8c54-23ce8d49f520",
+									true,
+								},
+							},
+							name = "Face Omega",
+							uuid = "f07aeaf7-7c93-f792-9b48-ae5d6581c27e",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"2f629f4e-796c-6456-a6a8-3d9f504f3210",
+									true,
+								},
+								
+								{
+									"90e329a7-1f78-2033-8c22-0c7799ace1d3",
+									true,
+								},
+								
+								{
+									"df8f1da1-8244-85dd-9c6c-01fc66e4ded9",
+									true,
+								},
+								
+								{
+									"18840ee6-a493-bba6-8c54-23ce8d49f520",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Omega",
+							uuid = "3913a125-c309-32ff-90ae-3bb887d3599a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							localmapid = 1122,
+							name = "TOP",
+							uuid = "2f629f4e-796c-6456-a6a8-3d9f504f3210",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "a7407cc7-f1c0-d2b3-b360-c1d1cdadf39a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nlocal c=data.topCountdownCancelledAt\nreturn not (c and c>=eventArgs.timeQueued) and left<=2000 and left>1000",
+							name = "Countdown 2s",
+							uuid = "a1d45b8d-a687-01c4-8569-6e262c4d637e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nlocal c=data.topCountdownCancelledAt\nreturn not (c and c>=eventArgs.timeQueued) and left<=500 and left>-100",
+							name = "Countdown 0.5s",
+							uuid = "df8f1da1-8244-85dd-9c6c-01fc66e4ded9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==15708 and t.targetable and t.attackable)",
+							name = "Omega targeted",
+							uuid = "18840ee6-a493-bba6-8c54-23ce8d49f520",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "05c16572-34db-8546-be96-9799860059c6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "f74dd18f-46f3-1501-8973-703db685e9c3",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "90e329a7-1f78-2033-8c22-0c7799ace1d3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				mechanicTime = 3.4,
+				name = "[TOP] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 1,
+				timerEndOffset = 10,
+				timerStartOffset = -120,
+				uuid = "0b4df2ea-850f-58ac-b1b5-d9c363cbcbc8",
+				version = 2,
+			},
+		},
 	}, 
 	[3] = 
 	{
