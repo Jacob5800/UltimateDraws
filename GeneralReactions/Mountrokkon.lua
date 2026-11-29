@@ -3695,7 +3695,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal boss=TensorCore.mGetEntity(e.entityID)\nif not boss or not boss.pos then self.used=true;return end\nlocal id=e.spellID\nif id>=34414 then id=id-18 end\n-- 34396 backward, 34397 leftward, 34398 rightward: second cleave turns 180, +90, -90 degrees.\nlocal second=id==34396 and math.pi or id==34397 and math.pi/2 or -math.pi/2\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal h=boss.pos.h\nlocal ct=e.channelTimeMax*1000\n-- Blade of the Tengu is a 50 m cone (BossMod uses 45 degrees each side, flagged unverified there).\ndrawer:addTimedCone(math.floor(ct+100),boss.pos.x,boss.pos.y,boss.pos.z,50,math.pi/2,h,0,false,true)\ndrawer:addTimedCone(math.floor(ct+1900),boss.pos.x,boss.pos.y,boss.pos.z,50,math.pi/2,h+second,0,false,true)\nself.used=true",
+						actionLua = "local e=eventArgs\nlocal boss=TensorCore.mGetEntity(e.entityID)\nif not boss or not boss.pos then self.used=true;return end\nlocal id=e.spellID\nif id>=34414 then id=id-18 end\n-- 34396 backward, 34397 leftward, 34398 rightward: second cleave turns 180, +90, -90 degrees.\nlocal second=id==34396 and math.pi or id==34397 and math.pi/2 or -math.pi/2\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal ct=e.channelTimeMax*1000\n-- Blade of the Tengu is a 50 m, 90 degree cone (BossMod). The Kotengu can turn during the cast\n-- (log: heading 1.83 at cast start, 0.63 at the hit), so both cones follow its facing.\ndrawer:addTimedConeOnEnt(math.floor(ct+100),boss.id,50,math.pi/2,nil,0,false,true,0,false)\ndrawer:addTimedConeOnEnt(math.floor(ct+1900),boss.id,50,math.pi/2,nil,0,false,true,second,false)\nself.used=true",
 						conditions = 
 						{
 							
