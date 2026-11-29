@@ -237,6 +237,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- Reaper added to the short-lived target DoT blacklists in Orbonne Monastery and the Copied Factory, and new blacklists for Jeuno's Vanguard's Slime and the Copied Factory's Marx L for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
+
 - Orbonne Monastery, Ultima: red Time Eruption clocks with green safe squares, early Towerfall lanes, a Hammerfall circle, circles that follow the water tornadoes and the binding traps, Eastward/Westward March lanes with a green safe area (Grand Cross now shifts with the March too), Ruination added to the BRD and SAM DoT blacklist, and a shorter Acceleration Bomb callout. (29-11-2026)
 
 - In Orbonne Monastery, Ultima now shows where Holy IV spreads land and previews Grand Cross in red with green safe areas. (29-11-2026)
@@ -254,9 +256,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Prishe's green knockback landing line in Jeuno is now slightly thicker. (27-11-2026)
 
 - Fixed the 9S-operated Walking Fortress airstrikes that fire sideways showing the whole platform green instead of their red lanes. (27-11-2026)
-
-- Added 9S-operated Walking Fortress draws in The Copied Factory: early Marx Impact circles, airstrike lanes and Anti-personnel Missile squares in red with a green safe area, and the safe spot behind the Goliath Tank during Hack Goliath Tank. (27-11-2026)
-
 ### Trials
 
 - Added The Navel (Hard): Landslide, Weight of the Land and Bomb Boulder draws, Geocrush, Titan's Heart and Granite Gaol callouts, boss targeting, combat helper setup, an AutoSim forecast and a Granite Gaol DoT blacklist for Bard, Black Mage and Samurai. (29-11-2026)
@@ -281,6 +280,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Normal raids
 
+- Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)
+
 - Eden's Verse: Refulgence: added Axe Kick, Scythe Kick, Driving Frost and Biting Frost (including reflected) draws, now disables Prepull Helper, and updated the AutoSim estimate for the last phase. (29-11-2026)
 
 - Added Alexander - The Fist of the Son: bird and monkey pool labels, a guide to the purple pool before Gobswing, and a Smartbomb DoT blacklist for BRD, BLM and SAM. (27-11-2026)
@@ -298,7 +299,3 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added Arm’s Length for Lindwurm’s Shockwave and Surecast for Furor’s Downburst. (23-11-2026)
 
 - Added Eden’s Promise: Umbra AutoSim, hazard draws, callouts, and Arm’s Length or Surecast for Waste Away. (23-11-2026)
-
-- Added Eden's Verse: Furor draws, AutoSim, and Downburst Arm's Length. Conflag Strike's cone appears in the final five seconds. Also draws Irresistible Pull, predicted Tumultuous Nexus explosions, Hot Foot orb circles and Touchdown. (22-11-2026)
-
-- Published the Normal raids general profile (Alexander, Deltascape, Sigmascape, Alphascape, Eden's Gate and Verse, Abyssos and AAC raid draws, AutoSim and boss-targeting reactions). (22-11-2026)

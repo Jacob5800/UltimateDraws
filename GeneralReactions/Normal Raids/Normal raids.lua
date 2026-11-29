@@ -435,7 +435,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3646\nlocal label = \"[Normal raids] Smartbomb\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 520 and (j == 23 or j == 25 or j == 34)\nlocal state = NormalA5NSmartbombDoT\n\n-- Restore the previous entry on leaving the raid or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    NormalA5NSmartbombDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalA5NSmartbombDoT = { job = j }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            NormalA5NSmartbombDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3646\nlocal label = \"[Normal raids] Smartbomb\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 520 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = NormalA5NSmartbombDoT\n\n-- Restore the previous entry on leaving the raid or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    NormalA5NSmartbombDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalA5NSmartbombDoT = { job = j }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            NormalA5NSmartbombDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -457,7 +457,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = NormalA5NSmartbombDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 520 and (j == 23 or j == 25 or j == 34)\nif state then return not eligible or j ~= state.job end\nreturn not not eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = NormalA5NSmartbombDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 520 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then return not eligible or j ~= state.job end\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
 						name = "A5N job or owned cleanup",
 						uuid = "79d7ca4f-2065-b6de-8273-9b7cab643c64",
@@ -466,7 +466,7 @@ local tbl =
 				},
 			},
 			displayPath = "Alexander - The Fist of the Son/Ratfinx Twinkledinks/AutoSim",
-			name = "A5N Smartbomb - DoT blacklist (BRD/BLM/SAM)",
+			name = "A5N Smartbomb - DoT blacklist (BRD/BLM/SAM/RPR)",
 			throttleTime = 500,
 			uuid = "22200dd4-52e5-4c88-bfdb-ecbc08fda7ab",
 			version = 2,
@@ -3541,7 +3541,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal eligible = p.localmapid == 1320 and p.job == 23\nlocal s = NormalRaidsM9NDotState\nif s and not eligible then\n    -- left the duty or changed job: put the previous entry settings back\n    if s.entry then\n        s.entry.enabled = s.existed and s.enabled or false\n        s.entry.allowIfTarget = s.allowIfTarget\n        s.entry.allowSmartDoT = s.allowSmartDoT\n    end\n    NormalRaidsM9NDotState = nil\n    d(\"[M9N DoTs] Restored prior Flail blacklist settings\")\nelseif eligible and not s then\n    -- recorded before the attempt so an unsupported ACR is not retried every update\n    NormalRaidsM9NDotState = {}\n    local api = TensorCore.API.TensorACR\n    local supported, found = pcall(api.getBlacklistEntry, 14302)\n    if supported then\n        local ok, e = pcall(api.addBlacklistEntry, 14302, \"Fatal Flail\")\n        if ok and e then\n            NormalRaidsM9NDotState = {entry=e, existed=found==true, enabled=e.enabled, allowIfTarget=e.allowIfTarget, allowSmartDoT=e.allowSmartDoT}\n            e.enabled = true\n            e.allowIfTarget = false\n            e.allowSmartDoT = false\n            d(\"[M9N DoTs] Fatal Flail blacklisted for BRD including current target and Smart DoT\")\n        end\n    end\nend\nself.used = true",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal s = NormalRaidsM9NDotState\nlocal eligible = p.localmapid == 1320 and (p.job == 23 or p.job == 39) and (not s or s.job == p.job)\nif s and not eligible then\n    -- left the duty or changed job: put the previous entry settings back\n    if s.entry then\n        s.entry.enabled = s.existed and s.enabled or false\n        s.entry.allowIfTarget = s.allowIfTarget\n        s.entry.allowSmartDoT = s.allowSmartDoT\n    end\n    NormalRaidsM9NDotState = nil\n    d(\"[M9N DoTs] Restored prior Flail blacklist settings\")\nelseif eligible and not s then\n    -- recorded before the attempt so an unsupported ACR is not retried every update\n    NormalRaidsM9NDotState = {job=p.job}\n    local api = TensorCore.API.TensorACR\n    local supported, found = pcall(api.getBlacklistEntry, 14302)\n    if supported then\n        local ok, e = pcall(api.addBlacklistEntry, 14302, \"Fatal Flail\")\n        if ok and e then\n            NormalRaidsM9NDotState = {job=p.job, entry=e, existed=found==true, enabled=e.enabled, allowIfTarget=e.allowIfTarget, allowSmartDoT=e.allowSmartDoT}\n            e.enabled = true\n            e.allowIfTarget = false\n            e.allowSmartDoT = false\n            d(\"[M9N DoTs] Fatal Flail blacklisted for BRD/RPR including current target and Smart DoT\")\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -3562,7 +3562,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal eligible = p.localmapid == 1320 and p.job == 23\nif NormalRaidsM9NDotState then return not eligible end\nreturn eligible",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = NormalRaidsM9NDotState\nlocal eligible = p.localmapid == 1320 and (p.job == 23 or p.job == 39) and (not s or s.job == p.job)\nif NormalRaidsM9NDotState then return not eligible end\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						uuid = "b28227d2-cc26-44a4-8013-31d8fe443061",
 						version = 3,
@@ -3570,8 +3570,8 @@ local tbl =
 				},
 			},
 			displayPath = "AAC Heavyweight M1/Vamp Fatale/AutoSim",
-			execute = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1320 or p.job~=23 or NormalRaidsM9NDotState then return end\nlocal api=TensorCore.API.TensorACR\nlocal existed=api.getBlacklistEntry(14302)==true\nlocal e=api.addBlacklistEntry(14302,\"Fatal Flail\")\nNormalRaidsM9NDotState={entry=e,existed=existed,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\ne.enabled=true; e.allowIfTarget=false; e.allowSmartDoT=false\nd(\"[M9N DoTs] Fatal Flail blacklisted for BRD including current target and Smart DoT\")\nself.used=true",
-			name = "M9N BRD - blacklist Fatal Flail DoTs",
+			execute = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1320 or (p.job~=23 and p.job~=39) or NormalRaidsM9NDotState then return end\nlocal api=TensorCore.API.TensorACR\nlocal existed=api.getBlacklistEntry(14302)==true\nlocal e=api.addBlacklistEntry(14302,\"Fatal Flail\")\nNormalRaidsM9NDotState={job=p.job,entry=e,existed=existed,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\ne.enabled=true; e.allowIfTarget=false; e.allowSmartDoT=false\nd(\"[M9N DoTs] Fatal Flail blacklisted for BRD/RPR including current target and Smart DoT\")\nself.used=true",
+			name = "M9N BRD/RPR - blacklist Fatal Flail DoTs",
 			throttleTime = 1000,
 			uuid = "a9b9e0b0-2095-45d9-887c-4b8730d113a8",
 			version = 2,
@@ -3597,7 +3597,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "M9N BRD - restore Flail blacklist on leaving",
+						name = "M9N BRD/RPR - restore Flail blacklist on leaving",
 						uuid = "d45af4f0-04b6-4210-a8bc-463fda86e25d",
 						version = 2.1,
 					},
@@ -3621,7 +3621,7 @@ local tbl =
 			displayPath = "AAC Heavyweight M1/Vamp Fatale/AutoSim",
 			eventType = 11,
 			execute = "local s=NormalRaidsM9NDotState\nif not s then return end\nlocal p=TensorCore.mGetPlayer()\nif p and p.localmapid==1320 then return end\nif s.entry then\n    s.entry.enabled=s.existed and s.enabled or false\n    s.entry.allowIfTarget=s.allowIfTarget; s.entry.allowSmartDoT=s.allowSmartDoT\n    d(\"[M9N DoTs] Restored prior Flail blacklist settings\")\nend\nNormalRaidsM9NDotState=nil\nself.used=true",
-			name = "M9N BRD - restore Flail blacklist on leaving",
+			name = "M9N BRD/RPR - restore Flail blacklist on leaving",
 			uuid = "79f5ee25-51f8-b679-9530-01e051a8f5bd",
 			version = 2,
 		},
