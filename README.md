@@ -260,6 +260,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Fixed the 9S-operated Walking Fortress airstrikes that fire sideways showing the whole platform green instead of their red lanes. (27-11-2026)
 ### Trials
 
+- The Icy Hands, Meteor and Comet Circle, Vapor Bubble, Scarlet Lady and Granite Gaol DoT blacklists now cover Bard, Black Mage, Samurai and Reaper, and The Navel (Hard) adds Bomb Boulders. (29-11-2026)
+
 - Added The Navel (Hard): Landslide, Weight of the Land and Bomb Boulder draws, Geocrush, Titan's Heart and Granite Gaol callouts, boss targeting, combat helper setup, an AutoSim forecast and a Granite Gaol DoT blacklist for Bard, Black Mage and Samurai. (29-11-2026)
 
 - Added Thornmarch (Hard): moogle circle and cone attack draws, the Mog Stone stack circle and callout, combat helper setup and an AutoSim kill-time estimate. (27-11-2026)
@@ -277,9 +279,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added The Striking Tree (Hard) with Thunderstorm, Thunderspark and Thunderbolt hazard draws, boss targeting, an AutoSim kill-time estimate and a Bard DoT blacklist for the Grey Arbiter adds. (25-11-2026)
 
 - Added Surecast for Light of Ascalon and Suiton: San. (23-11-2026)
-
-- Added The Bowl of Embers AutoSim, Eruption draws, and Infernal Nail and Hellfire callouts. (23-11-2026)
-
 ### Normal raids
 
 - Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)

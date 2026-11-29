@@ -3177,7 +3177,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 14094\nlocal label = \"[Trials] Icy Hands\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25)\nlocal state = TrialsNecronIcyHandsDoT\n\n-- Restore the previous entry on leaving Necron or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNecronIcyHandsDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNecronIcyHandsDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 14094\nlocal label = \"[Trials] Icy Hands\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsNecronIcyHandsDoT\n\n-- Restore the previous entry on leaving Necron or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNecronIcyHandsDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNecronIcyHandsDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -3199,7 +3199,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNecronIcyHandsDoT\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNecronIcyHandsDoT\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Necron BRD or BLM / cleanup",
 						uuid = "5b71e2b4-6923-5c16-8a77-309f4007c613",
@@ -3208,7 +3208,7 @@ local tbl =
 				},
 			},
 			displayPath = "The Ageless Necropolis/Necron/AutoSim",
-			name = "Icy Hands DoT blacklist (BRD / BLM)",
+			name = "Icy Hands DoT blacklist (BRD / BLM / SAM / RPR)",
 			throttleTime = 1000,
 			uuid = "437d63f6-d67a-e35d-ab2a-b3341cf519d8",
 			version = 2,
@@ -4902,7 +4902,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4386\nlocal label = \"[Trials] Meteor Circle\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25)\nlocal state = TrialsThordanMeteorDoT\n\n-- Restore the previous entry on leaving The Singularity Reactor or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsThordanMeteorDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsThordanMeteorDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4386\nlocal label = \"[Trials] Meteor Circle\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsThordanMeteorDoT\n\n-- Restore the previous entry on leaving The Singularity Reactor or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsThordanMeteorDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsThordanMeteorDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -4911,7 +4911,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Meteor Circle DoT blacklist (BRD / BLM)",
+						name = "Meteor Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 						uuid = "e885ff49-c425-2009-8084-d47ede6b3997",
 						version = 2.1,
 					},
@@ -4924,7 +4924,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsThordanMeteorDoT\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsThordanMeteorDoT\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Duty and job / restore on exit",
 						uuid = "dedf2802-3f8f-e9d0-b06d-9d5224116bd5",
@@ -4933,7 +4933,7 @@ local tbl =
 				},
 			},
 			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
-			name = "Meteor Circle DoT blacklist (BRD / BLM)",
+			name = "Meteor Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 			throttleTime = 500,
 			uuid = "ef53df14-ddf5-f4ab-b100-60ba11a1d63d",
 			version = 2,
@@ -4950,7 +4950,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4387\nlocal label = \"[Trials] Comet Circle\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25)\nlocal state = TrialsThordanCometDoT\n\n-- Restore the previous entry on leaving The Singularity Reactor or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsThordanCometDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsThordanCometDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4387\nlocal label = \"[Trials] Comet Circle\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsThordanCometDoT\n\n-- Restore the previous entry on leaving The Singularity Reactor or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsThordanCometDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsThordanCometDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -4959,7 +4959,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Comet Circle DoT blacklist (BRD / BLM)",
+						name = "Comet Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 						uuid = "6c6c9a0d-d1cb-58f5-a1cc-1816d2dba9c8",
 						version = 2.1,
 					},
@@ -4972,7 +4972,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsThordanCometDoT\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsThordanCometDoT\nlocal eligible = player.localmapid == 437 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Duty and job / restore on exit",
 						uuid = "e28dcb7a-de06-aeb5-8268-7233ed81b20f",
@@ -4981,7 +4981,7 @@ local tbl =
 				},
 			},
 			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
-			name = "Comet Circle DoT blacklist (BRD / BLM)",
+			name = "Comet Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 			throttleTime = 500,
 			uuid = "85fd58fd-02ea-e05c-9ff0-d5d9137ad9e5",
 			version = 2,
@@ -6659,7 +6659,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3650\nlocal label = \"[Trials] Vapor Bubble\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25)\nlocal state = TrialsBismarckVaporBubbleDoT\n\n-- Restore the previous entry on leaving The Limitless Blue or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsBismarckVaporBubbleDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsBismarckVaporBubbleDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3650\nlocal label = \"[Trials] Vapor Bubble\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsBismarckVaporBubbleDoT\n\n-- Restore the previous entry on leaving The Limitless Blue or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsBismarckVaporBubbleDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsBismarckVaporBubbleDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -6681,7 +6681,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsBismarckVaporBubbleDoT\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsBismarckVaporBubbleDoT\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Vapor Bubble blacklist setup or cleanup",
 						uuid = "1ccb97c6-ad74-d4a7-99ae-75293265da4c",
@@ -9123,7 +9123,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7725\nlocal label = \"[Hells' Kier] Scarlet Lady\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34)\nlocal state = TrialsKierScarletLadyDoT\n\n-- Restore the previous entry on leaving Hells' Kier or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsKierScarletLadyDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsKierScarletLadyDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7725\nlocal label = \"[Hells' Kier] Scarlet Lady\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsKierScarletLadyDoT\n\n-- Restore the previous entry on leaving Hells' Kier or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsKierScarletLadyDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsKierScarletLadyDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -9145,7 +9145,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsKierScarletLadyDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsKierScarletLadyDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs applying or restoring",
 						uuid = "6a9edda6-9e0f-a4e0-bc45-37e690921a08",
@@ -9154,7 +9154,7 @@ local tbl =
 				},
 			},
 			displayPath = "Hells' Kier/AutoSim",
-			name = "Scarlet Lady DoT blacklist (BRD/BLM/SAM)",
+			name = "Scarlet Lady DoT blacklist (BRD/BLM/SAM/RPR)",
 			throttleTime = 500,
 			uuid = "047290ee-e47f-603d-b9f6-fa1828760304",
 			version = 2,
@@ -10280,7 +10280,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1804\nlocal label = \"[The Navel (Hard)] Granite Gaol\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34)\nlocal state = TrialsNavelGaolDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelGaolDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded first so an unsupported ACR is not retried every update\n    state = { job = j }\n    TrialsNavelGaolDoT = state\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            state.entry = entry\n            state.created = not exists\n            state.enabled = entry.enabled\n            state.allowIfTarget = entry.allowIfTarget\n            state.allowSmartDoT = entry.allowSmartDoT\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1804\nlocal label = \"[The Navel (Hard)] Granite Gaol\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelGaolDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelGaolDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded first so an unsupported ACR is not retried every update\n    state = { job = j }\n    TrialsNavelGaolDoT = state\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            state.entry = entry\n            state.created = not exists\n            state.enabled = entry.enabled\n            state.allowIfTarget = entry.allowIfTarget\n            state.allowSmartDoT = entry.allowSmartDoT\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -10302,7 +10302,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelGaolDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelGaolDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs applying or restoring",
 						uuid = "634bb839-7c12-77f9-92d5-603f61d20445",
@@ -10311,9 +10311,58 @@ local tbl =
 				},
 			},
 			displayPath = "The Navel (Hard)/AutoSim",
-			name = "Granite Gaol DoT blacklist (BRD/BLM/SAM)",
+			name = "Granite Gaol DoT blacklist (BRD/BLM/SAM/RPR)",
 			throttleTime = 500,
 			uuid = "875a9e6f-7a48-6187-8e0e-24033817a816",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1803\nlocal label = \"[Navel] Bomb Boulder\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelBoulderDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelBoulderDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    TrialsNavelBoulderDoT = {job = j}\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNavelBoulderDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"fe05a406-c978-d152-880f-a7a96dc397b6",
+								true,
+							},
+						},
+						name = "Apply or restore Bomb Boulder blacklist",
+						uuid = "cf81ffb6-1216-3865-a909-8938dd33f28e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelBoulderDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Navel job or owned cleanup",
+						uuid = "fe05a406-c978-d152-880f-a7a96dc397b6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)",
+			name = "Bomb Boulder DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "afdc90ef-abb2-7ee6-81bd-dacabd74a5d1",
 			version = 2,
 		},
 	}, 
