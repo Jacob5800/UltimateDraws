@@ -38,6 +38,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: Black Mage's Aetherial Manipulation for Wicked Wheel now fires earlier and interrupts a cast to do it. (29-11-2026)
+
 - LPDU draws: clearing the 1-3 signs off players after a wipe is now retried for about 12 seconds instead of tried once. (29-11-2026)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Garuda at 0.5s. (29-11-2026)
@@ -55,8 +57,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Vulcan Burst Surecast fallback now starts about 2 seconds earlier, so it can slot into a weave gap instead of landing just before the knockback. (21-11-2026)
 
 - Fixed the Ifrit eruption-bait movement windows in the AutoSim forecast: the first was planned about 7 seconds too early and the second opened too late. Both now open about 2 seconds before the eruptions start, so you can reach your bait position, and cover the whole set. (21-11-2026)
-
-- Casters and healers now cast Surecast directly shortly before Vulcan Burst if the ACR hasn't used it yet, so the knockback immunity no longer depends on the ACR finding a gap. (21-11-2026)
 
 ### UCOB
 
