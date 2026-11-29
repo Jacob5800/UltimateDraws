@@ -27771,6 +27771,372 @@ local tbl =
 			uuid = "5abe3f6e-b8e0-d179-be9b-075c98dba7ba",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre",
+			name = "Rofocale",
+			uuid = "3ee7b0e9-9594-78af-af28-641a62b6eb90",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Rofocale",
+			name = "Draws",
+			uuid = "5ff57d45-1039-be7b-9b47-51e8ba917a2f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal a=e.aoeID\nif a==9844 and data.rabRof then data.rabRof.chariot=nil end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nif a==9844 or a==9865 or a==10022 or a==10036 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelseif a==9845 or a==10060 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(180),e.heading,0,false,true)\nelseif a==9842 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(90),e.heading,0,false,true)\nelse\n -- Pomp and Circumstance (9869) is distance falloff; 20y from BossMod Reborn.\n d:addTimedCircle(ms,e.x,e.y,e.z,a==9869 and 20 or e.aoeLength,0,false,true)\n if a==9862 then\n  -- Embrace leaves a trap behind until it explodes.\n  data.rabRof=data.rabRof or {}\n  local s=data.rabRof\n  s.traps=s.traps or {}\n  s.traps[#s.traps+1]={x=e.x,y=e.y,z=e.z,from=Now()+ms,expires=Now()+ms+22000}\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"21b34438-ba63-89c6-a743-faafd2f31049",
+								true,
+							},
+						},
+						name = "Draw Rofocale hazard",
+						uuid = "5b23fb08-814b-084c-a376-171cf49e7762",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nif not e or e.friendly then return false end\nlocal ids={[9844]=true,[9845]=true,[10060]=true,[9860]=true,[9862]=true,[9865]=true,[10022]=true,[10036]=true,[9842]=true,[9843]=true,[9869]=true}\nreturn ids[e.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Rofocale hazard",
+						uuid = "21b34438-ba63-89c6-a743-faafd2f31049",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 18,
+			name = "[Rabanastre] Rofocale AOE draws",
+			uuid = "525a017d-c631-c0c5-a3a6-afd51da51eab",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.rabRof=data.rabRof or {}\ndata.rabRof.chariot={target=eventArgs.entityID,expires=Now()+8000}\nlocal p=TensorCore.mGetPlayer()\nif eventArgs.entityID==p.id and AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(\"Charge on you: aim it away from others\",true,4,false) end",
+						conditions = 
+						{
+							
+							{
+								"570ff6f6-b5cf-e4c8-b0e5-045c5f2d7f28",
+								true,
+							},
+						},
+						name = "Record Chariot target",
+						uuid = "fe329f7d-2eba-4c9f-b9a7-8962957f4eb1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nreturn (eventArgs and eventArgs.markerID==23) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Chariot marker",
+						uuid = "570ff6f6-b5cf-e4c8-b0e5-045c5f2d7f28",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 4,
+			name = "[Rabanastre] Rofocale Chariot target",
+			uuid = "7d3463b8-6b94-ac44-aede-cf0304772138",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif e.spellID==9846 then\n -- The figure-eight run's last hit lands about 7.1s after this channel starts.\n data.rabRof=data.rabRof or {}\n data.rabRof.trample={boss=e.entityID,expires=Now()+7500}\n if AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(\"Trample: stay away from the boss's path\",true,3,false) end\nelse\n local boss=TensorCore.mGetEntity(e.entityID)\n local p=TensorCore.mGetPlayer()\n if boss and boss.pos then\n  -- 100 x 30 line from BossMod Reborn.\n  TensorCore.getStaticDrawer(0x703333FF,2):addTimedRect(math.floor(e.channelTimeMax*1000)+200,boss.pos.x,p.pos.y,boss.pos.z,100,30,boss.pos.h,0,false,true)\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"beb32145-ed33-845e-bf86-d2603e71946a",
+								true,
+							},
+						},
+						name = "Trample state or Subjugation line",
+						uuid = "63829082-bc72-3c80-8903-cb78850aae6c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6941 and (e.spellID==9846 or e.spellID==9866)) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Trample or Subjugation",
+						uuid = "beb32145-ed33-845e-bf86-d2603e71946a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 3,
+			name = "[Rabanastre] Rofocale Trample and Heavenly Subjugation",
+			uuid = "c5d9968d-64b8-1746-b0bd-4be512d7bad6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.rabRof\nif not s or not s.traps then return end\nlocal ent=TensorCore.mGetEntity(eventArgs.entityID)\nif not ent or not ent.pos then return end\nfor i=#s.traps,1,-1 do\n local v=s.traps[i]\n if Now()>=v.from and (v.x-ent.pos.x)^2+(v.z-ent.pos.z)^2<=4 then table.remove(s.traps,i) break end\nend",
+						conditions = 
+						{
+							
+							{
+								"7a89d569-41c7-8ce1-994b-af859745d4d2",
+								true,
+							},
+						},
+						name = "Remove exploded trap",
+						uuid = "1e87a7d2-b8d2-2b90-ab87-65af35ab9209",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e,s=eventArgs,data.rabRof\nreturn (e and e.spellID==9863 and s and s.traps) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Trap explosion",
+						uuid = "7a89d569-41c7-8ce1-994b-af859745d4d2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 2,
+			name = "[Rabanastre] Rofocale Embrace trap exploded",
+			uuid = "233e994a-75dd-db20-987f-92c20123c936",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.rabRof=data.rabRof or {}\nlocal s=data.rabRof\ns.geas=s.geas or {}\nif e.a2==4 then\n local ent=TensorCore.mGetEntity(e.entityID)\n if ent and ent.pos then s.geas[e.entityID]={x=ent.pos.x,y=ent.pos.y,z=ent.pos.z,expires=Now()+20000} end\nelse\n s.geas[e.entityID]=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"53639c8a-8205-004a-afc6-7fc4a7959a74",
+								true,
+							},
+						},
+						name = "Track soak circle",
+						uuid = "faaeb1c4-07a9-9773-8e87-155a5b5d774e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID and e.entityContentID>=2009203 and e.entityContentID<=2009214 and ((e.a2==4 and e.a3==4) or (e.a2==1 and e.a3==2))) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Dark circle appears or clears",
+						uuid = "53639c8a-8205-004a-afc6-7fc4a7959a74",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 19,
+			name = "[Rabanastre] Rofocale Dark Geas soak circles",
+			uuid = "9d3aba1c-965c-60b9-8236-369b09847ee4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.rabRof\nif not s then return end\nlocal now=Now()\nlocal red=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal green=TensorCore.getStaticDrawer(0x5000FF00,2)\nlocal live=false\nlocal c=s.chariot\nif c then\n if now>c.expires then s.chariot=nil\n else\n  live=true\n  local boss\n  for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=6941}) or {}) do boss=b break end\n  local tgt=TensorCore.mGetEntity(c.target)\n  if boss and boss.pos and tgt and tgt.pos then\n   red:addRect(boss.pos.x,tgt.pos.y,boss.pos.z,60,10,math.atan2(tgt.pos.x-boss.pos.x,tgt.pos.z-boss.pos.z),false)\n  end\n end\nend\nlocal t=s.trample\nif t then\n if now>t.expires then s.trample=nil\n else\n  live=true\n  local boss=TensorCore.mGetEntity(t.boss)\n  if boss and boss.pos then red:addCircle(boss.pos.x,boss.pos.y,boss.pos.z,7,false) end\n end\nend\nfor i=#(s.traps or {}),1,-1 do\n local v=s.traps[i]\n if now>v.expires then table.remove(s.traps,i)\n else\n  live=true\n  if now>=v.from then red:addCircle(v.x,v.y,v.z,7,false) end\n end\nend\nfor id,v in pairs(s.geas or {}) do\n if now>v.expires then s.geas[id]=nil\n else live=true green:addCircle(v.x,v.y,v.z,2,false) end\nend\nif not live then data.rabRof=nil end",
+						conditions = 
+						{
+							
+							{
+								"83e6a18d-481d-2917-979f-a452cf27f078",
+								true,
+							},
+						},
+						name = "Draw Chariot, Trample, traps and soaks",
+						uuid = "24751545-0385-5746-99a9-c5b548cfc5d4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if data.rabRof==nil then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn (p and p.localmapid==734 and p.pos) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Active Rofocale state",
+						uuid = "83e6a18d-481d-2917-979f-a452cf27f078",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/Draws",
+			eventType = 12,
+			name = "[Rabanastre] Rofocale live draws",
+			uuid = "ca8fb691-c664-3df4-8b5f-4887ac4524f6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Rofocale",
+			name = "AutoSim",
+			uuid = "3ee0e7c5-d8b9-6c39-8da1-3410b5dbb7b7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~=\"number\" or now<0 or now>40 then return end\ndata.rabSim=data.rabSim or {}\nif data.rabSim.rofocale then return end\ndata.rabSim.rofocale=true\n-- One logged kill (30-11-2026): first Crush Helm 12.2, death 446.6 with many party deaths,\n-- so the kill time is planned 30s shorter. Downtime windows are as logged (add phase: adds die 138.7).\nlocal o=now-12.2\napi.setAutoSimKillTime(416+o)\nfor _,t in ipairs({\"FullDowntime\",\"Stun\"}) do api.clearAutoSimPhases(t) end\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)\nfor _,w in ipairs({{84.8,96.8},{138.7,167.7},{290.8,312.9},{385.2,409.5}}) do\n api.addAutoSimPhase(\"FullDowntime\",w[1]+o,w[2]+o,1)\nend",
+						conditions = 
+						{
+							
+							{
+								"5c0648e2-3f45-1267-9e51-b1d8d0c933c3",
+								true,
+							},
+						},
+						name = "Rofocale forecast",
+						uuid = "0b3181fd-694c-18e8-9d72-9fd656c13fd7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.incombat then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6941 and e.spellID==9856) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Rofocale Crush Helm",
+						uuid = "5c0648e2-3f45-1267-9e51-b1d8d0c933c3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Rofocale/AutoSim",
+			eventType = 3,
+			name = "[Rabanastre AutoSim] Rofocale",
+			uuid = "fbd3985e-1a99-7db8-8507-f421a408981f",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
