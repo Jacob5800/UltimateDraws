@@ -73,6 +73,10 @@ Live `GeneralReactions\Trials.lua` publishes to `GeneralReactions\Trials\Trials.
 
 Live `GeneralReactions\Eureka.lua` publishes to `GeneralReactions\Field duties\Eureka.lua` in this checkout (created 28-11-2026 at the user's request). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `EUREKA-TODO.md` in the Agent workspace.
 
+## Delubrum Reginae general profile
+
+Live `GeneralReactions\Delubrum Reginae.lua` publishes to `GeneralReactions\Field duties\Delubrum Reginae.lua` in this checkout (created 29-11-2026 at the user's request). Normal mode only; changelog entries must say so. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `DELUBRUM-REGINAE-TODO.md` in the Agent workspace.
+
 ## Normal raids general profile
 
 Live GeneralReactions\Normal raids.lua publishes to GeneralReactions\Normal Raids\Normal raids.lua in this checkout (created 22-11-2026 with user approval). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: NORMAL-RAIDS-TODO.md in the Agent workspace.
