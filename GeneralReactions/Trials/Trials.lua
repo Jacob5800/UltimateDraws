@@ -9941,6 +9941,381 @@ local tbl =
 			uuid = "0a3c7253-3f6b-8ecb-8ae1-3722849faa0a",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "The Navel (Hard)",
+			uuid = "f8262000-c507-13ad-8676-21452f0e7644",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Navel (Hard)",
+			name = "Draws",
+			uuid = "50868795-b50d-951c-acde-a384545d93da",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if e.aoeID == 1364 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6e003151-3320-cff7-8ffd-8061dc861eac",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Navel (Hard) hazard draws",
+						uuid = "ba0c9122-b12f-807b-99bb-25a9edbaeca0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn not not (p and p.localmapid == 293 and (id == 1364 or id == 1363 or id == 1052))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6e003151-3320-cff7-8ffd-8061dc861eac",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/Draws",
+			eventType = 18,
+			name = "The Navel (Hard) hazard draws",
+			timeout = 1,
+			uuid = "f7092d45-ff85-9d3b-9d53-ef9399548f2c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "AnyoneCore.Shotcall(\"Geocrush\",true,3,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Navel (Hard) mechanic cues",
+						uuid = "6875b0d9-fa90-109d-b4da-0e289b2afe63",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and eventArgs.spellID == 1365)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/Draws",
+			eventType = 3,
+			name = "The Navel (Hard) mechanic cues",
+			timeout = 1,
+			uuid = "ff8f9b4a-059b-be82-9026-fd219c20c14e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local text = eventArgs.entityContentID == 1802 and \"Attack the heart\" or \"Break the gaol\"\nAnyoneCore.Shotcall(text,true,4,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Attack callout",
+						uuid = "51ee6adb-c1e5-de0b-b8bf-9220e448dc4f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.entityContentID\nreturn not not (p and p.localmapid == 293 and p.incombat and (id == 1802 or id == 1804) and eventArgs.isTargetable)",
+						dequeueIfLuaFalse = true,
+						name = "Heart or gaol appeared",
+						uuid = "52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/Draws",
+			eventType = 26,
+			name = "Titan's Heart and Granite Gaol - attack callout",
+			timeout = 1,
+			uuid = "2a2deee3-6b03-d2cb-b129-90a74628ed33",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Navel (Hard)",
+			name = "AutoSim",
+			uuid = "a2358a79-9e8d-5c44-89ec-36025dbbd7fc",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"8e07d87e-e959-264f-b028-6be28a889f14",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Configure The Navel (Hard)",
+						uuid = "cd80564e-ba08-03ee-8e56-63740d05c073",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "8e07d87e-e959-264f-b028-6be28a889f14",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/AutoSim",
+			eventType = 11,
+			name = "Configure The Navel (Hard)",
+			uuid = "9486b4d7-5316-e6c3-8166-1df3d27af946",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 293 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1801}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget293 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=293 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"4af7db20-60bf-75f9-b5eb-52abf27d7efc",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Target The Navel (Hard) boss",
+						uuid = "79620c62-57c1-57d4-922f-19abdc286620",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and not p.incombat and not data.localBossTarget293)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "4af7db20-60bf-75f9-b5eb-52abf27d7efc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/AutoSim",
+			name = "Target The Navel (Hard) boss",
+			throttleTime = 500,
+			uuid = "35911f2f-d892-f899-bc35-4caab726b11b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nif not ok or type(t) ~= \"number\" or t < 0 or t > 8 then self.used = true; return end\nlocal A = TensorCore.API.TensorACR\ndata.localForecast293 = true\nA.clearAutoSimUncertainty()\nA.clearAutoSimPhases(\"FullDowntime\")\nA.setAutoSimKillTime(157)\nA.addAutoSimUncertainty(0, 15)\nA.addAutoSimPhase(\"FullDowntime\",12.7,19.2,1)\nA.addAutoSimPhase(\"FullDowntime\",29.7,36.3,1)\nA.addAutoSimPhase(\"FullDowntime\",73.8,80.4,1)\nA.addAutoSimPhase(\"FullDowntime\",98.5,105.0,1)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Forecast The Navel (Hard)",
+						uuid = "653397db-d838-bbe2-ab31-08cfd23a5a62",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 293 or p.incombat ~= true or data.localForecast293 then return false end\n-- a late join can never load this forecast\nlocal ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nreturn not not (ok and type(t) == \"number\" and t >= 0 and t <= 8)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/AutoSim",
+			name = "Forecast The Navel (Hard)",
+			throttleTime = 250,
+			uuid = "edbb6655-596d-3e1a-879e-238d712d7c5d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1804\nlocal label = \"[The Navel (Hard)] Granite Gaol\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34)\nlocal state = TrialsNavelGaolDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelGaolDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded first so an unsupported ACR is not retried every update\n    state = { job = j }\n    TrialsNavelGaolDoT = state\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            state.entry = entry\n            state.created = not exists\n            state.enabled = entry.enabled\n            state.allowIfTarget = entry.allowIfTarget\n            state.allowSmartDoT = entry.allowSmartDoT\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"634bb839-7c12-77f9-92d5-603f61d20445",
+								true,
+							},
+						},
+						name = "Apply or restore Granite Gaol blacklist",
+						uuid = "dafef801-ec53-7fb1-8f61-d065ef20d4fb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelGaolDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs applying or restoring",
+						uuid = "634bb839-7c12-77f9-92d5-603f61d20445",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Navel (Hard)/AutoSim",
+			name = "Granite Gaol DoT blacklist (BRD/BLM/SAM)",
+			throttleTime = 500,
+			uuid = "875a9e6f-7a48-6187-8e0e-24033817a816",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
