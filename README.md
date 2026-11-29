@@ -128,6 +128,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- AutoSim prepull: melee DPS target King Thordan at 3s when they are there, use True North at 2s, and Viper, Samurai (needs Kenki) and Reaper dash at 0.5s. (29-11-2026)
+
+- AutoSim: Reaper no longer applies Shadow of Death to the Spear of the Fury. (29-11-2026)
+
 - P6: the Wroth Flames spread/pair and fire/ice debuffs are now also read directly from the party, so their calls no longer depend on the game announcing them. (29-11-2026)
 
 - Fixed the P5 Death of the Heavens green warrior circle and "WARRIOR - FACE" label pointing the wrong way: they now appear on the knight to face after it lands, matching the conga spots. (27-11-2026)
@@ -152,6 +156,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Omega at 0.5s. (29-11-2026)
+
 - P5 Delta now calls "Wait: don't go far" (blue tether) or "Wait: don't break" (green tether) while anyone still has a Ruin or vulnerability debuff, so you hold the tether until it's safe. The inner blue tether also waits until the monitors appear. (23-11-2026)
 
 - Hello World now calls "Wait for the vuln" for the blue tether holder at the last tower set, with a green circle and label on their spot, before the tether break. (23-11-2026)
@@ -169,11 +175,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Pantokrator Testing spread guides you inward toward the opposite cone, back away from the group, then back to your group. (19-11-2026)
 
 - Program Loop tower countdowns track tower hits and refine upcoming timings after each wave. (19-11-2026)
-
-- Pantokrator guides each group to the leading cone edge, then shows the sweep direction. Program Loop shows up to two personal assignment countdowns, with the later one dimmed. (19-11-2026)
-
-- Fixed the repeated “Preposition parties” callout before Pantokrator. (19-11-2026)
-
 ### FRU
 
 - AutoSim: Bard now turns Smart AOE off for the intermission and back on when P3 starts. (29-11-2026)
