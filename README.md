@@ -18,6 +18,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Delubrum Reginae
 
+- Added an Aetherial Ward DoT blacklist for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
+
 - Published the Delubrum Reginae general profile under Field duties, for Delubrum Reginae normal mode only (not Savage): boss draws including subtractive safe areas for Seeker's Mercy Fourfold, Dahu's shockwaves, the Phantom's miasma and Pawn Off; Trinity Avowed weapon draws, in/out callouts and an arrow safe square; the Queen's guard crosses, movement squares, Judgment Blade and a knockback callout that names the bomb to aim for; plus AutoSim setup and Lost action helpers. It also hides the game and Moogle telegraphs that these draws replace. (29-11-2026)
 
 ### Eureka

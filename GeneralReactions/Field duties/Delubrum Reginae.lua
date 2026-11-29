@@ -1738,6 +1738,54 @@ local tbl =
 			uuid = "900cd30c-f673-e956-a291-864ed6ab5c8f",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 9839\nlocal label = \"[Delubrum] Aetherial Ward\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 936 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = DelubrumWardDoT\n\n-- Restore the previous entry on leaving Delubrum Reginae or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    DelubrumWardDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    DelubrumWardDoT = {job = j}\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            DelubrumWardDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"4c546742-737b-d293-a97e-f98d4ec0587e",
+								true,
+							},
+						},
+						name = "Manage Aetherial Ward blacklist",
+						uuid = "b2a25547-90cd-91bc-a105-53085fad334a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = DelubrumWardDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 936 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Delubrum job or owned cleanup",
+						uuid = "4c546742-737b-d293-a97e-f98d4ec0587e",
+						version = 3,
+					},
+				},
+			},
+			name = "Aetherial Ward DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "4f38da37-a9c9-20e5-9dcd-37c63076b525",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
