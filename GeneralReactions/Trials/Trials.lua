@@ -10365,6 +10365,238 @@ local tbl =
 			uuid = "afdc90ef-abb2-7ee6-81bd-dacabd74a5d1",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Castrum Fluminis",
+			uuid = "4a3d4da6-e535-7ce0-b17f-2e2332c63b30",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Fluminis",
+			name = "Tsukuyomi",
+			uuid = "56e2402b-2a93-4858-ba35-a988071a6f4e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Fluminis/Tsukuyomi",
+			name = "Draws",
+			uuid = "861e4918-8b86-13af-8b9a-556d46c7e909",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal id = e.aoeID\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local hazard = TensorCore.getStaticDrawer(0x803333FF, 2)\n    local stack = TensorCore.getStaticDrawer(0x8033FF33, 2)\n    -- total cone angles in degrees: Steel 90, Dark/Bright Blade 210, Unmoving Troika 75\n    local cones = {[11239]=90,[11257]=210,[11258]=210,[11436]=75,[11437]=75}\n    local target = e.targetAttach\n    local countdown = false\n    if id == 11245 then\n        hazard:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif id == 11379 then\n        -- Lunar Halo: inner radius is not in the AoE data; players up to 4.4 from a Moonlight were unhit\n        hazard:addTimedDonut(ms, e.x, e.y, e.z, 4.5, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif cones[id] then\n        hazard:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(cones[id]), e.heading, 0, false, true)\n        countdown = true\n    elseif target and target ~= 0 then\n        if id == 11235 then\n            -- Torment unto Death: tankbuster cone that follows its target\n            hazard:addTimedConeOnEnt(ms, e.entityID, e.aoeLength, math.rad(90), target, 0, false, true)\n        elseif id == 11238 then\n            -- Lead of the Underworld: line stack towards the marked player\n            stack:addTimedRectOnEnt(ms, e.entityID, e.aoeLength, e.aoeWidth, target, 0, true, false, true)\n        elseif id == 11259 then\n            -- Lunacy: the stack keeps hitting after the cast (2 repeats first time, 3 afterwards)\n            local repeats = data.tsukuyomiLunacySeen and 4700 or 3600\n            data.tsukuyomiLunacySeen = true\n            stack:addTimedCircleOnEnt(ms + repeats, target, e.aoeLength, 0, false, true)\n        end\n    end\n    if countdown then\n        AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
+								true,
+							},
+						},
+						name = "Tsukuyomi hazard draws",
+						uuid = "9fe53eaa-b515-e8b5-9f8c-503de371331e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif p == nil or p.localmapid ~= 778 then return false end\nlocal ids = {[11235]=true,[11238]=true,[11239]=true,[11245]=true,[11257]=true,[11258]=true,[11259]=true,[11379]=true,[11436]=true,[11437]=true}\nreturn ids[eventArgs.aoeID] == true",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Fluminis/Tsukuyomi/Draws",
+			eventType = 18,
+			name = "Tsukuyomi hazard draws",
+			uuid = "3c48c561-7d48-d695-b2ac-d4e29f6f2ce1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Fluminis/Tsukuyomi",
+			name = "AutoSim",
+			uuid = "1564dc5b-2122-7d46-a1bd-cee566993b05",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"71738c4d-f71f-1240-bb67-eb849857644f",
+								true,
+							},
+						},
+						name = "Tsukuyomi helper setup",
+						uuid = "a3944001-70c0-aa54-bd8c-1038a2818d3d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "71738c4d-f71f-1240-bb67-eb849857644f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
+			eventType = 11,
+			name = "Tsukuyomi helper setup",
+			uuid = "b9ca38e0-afe1-f276-90d4-a6d056ff0171",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"778_7225\"] or {}\nstates[\"778_7225\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Tsukuyomi\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7225}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"9ae1a779-d520-e846-9f7d-71ca06af4e06",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "5e832239-74e7-cb52-8504-91e16efac3b6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"778_7225\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "9ae1a779-d520-e846-9f7d-71ca06af4e06",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
+			name = "Tsukuyomi select boss at encounter start",
+			throttleTime = 500,
+			uuid = "c1b2362f-409d-d04b-ba77-6783af2dec21",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(380)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{97.8,118.4},{165,185},{198.8,222}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+								true,
+							},
+						},
+						name = "Tsukuyomi AutoSim baseline",
+						uuid = "964d9299-d2c5-107b-8b81-a7554aa1ad89",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778 and (eventArgs.spellID == 11235 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
+			eventType = 3,
+			name = "Tsukuyomi AutoSim baseline",
+			uuid = "85b14c61-469a-ee95-967d-cb0465dbec83",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
