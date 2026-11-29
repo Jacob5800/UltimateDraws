@@ -282,7 +282,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added Surecast for Light of Ascalon and Suiton: San. (23-11-2026)
 ### Normal raids
 
-- Added Alexander - The Burden of the Son: automatic Arm's Length for Brute Justice's Transform knockback (physical jobs), hazard draws, boss targeting, helper setup and an AutoSim estimate. (30-11-2026)
+- Added Alexander - The Burden of the Son: automatic Arm's Length for Brute Justice's Transform knockback (physical jobs), hazard draws, boss targeting, helper setup, an AutoSim estimate and a Steam Regulator DoT blacklist for BRD, BLM, SAM and RPR. (30-11-2026)
 
 - Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)
 
