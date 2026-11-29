@@ -26930,6 +26930,798 @@ local tbl =
 			uuid = "8e3e8af4-b50d-1d47-b97b-e0e9ad173e1c",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "The Royal City of Rabanastre",
+			uuid = "6d8103aa-09a5-401d-b7c6-717ab3870fad",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre",
+			name = "Mateus",
+			uuid = "22d48772-769d-2001-9939-b1c8107c987d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Mateus",
+			name = "Draws",
+			uuid = "77a6783f-9d15-2a90-831f-fbfdd12c55a7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal d=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal a=e.aoeID\nif a==9798 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(20),e.heading,0,false,true)\nelse\n -- Blizzard IV is distance falloff; BossMod Reborn treats 15y as the dangerous part.\n d:addTimedCircle(ms,e.x,e.y,e.z,a==9790 and 15 or e.aoeLength,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"8e835e7c-87da-8092-b43f-23d54e655365",
+								true,
+							},
+						},
+						name = "Draw Mateus hazard",
+						uuid = "6584c2ad-bb86-049d-a654-35b9473b40ee",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nif not e or e.friendly then return false end\nlocal ids={[9785]=true,[9790]=true,[9786]=true,[9796]=true,[9798]=true}\nreturn ids[e.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Mateus hazard",
+						uuid = "8e835e7c-87da-8092-b43f-23d54e655365",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 18,
+			name = "[Rabanastre] Mateus AOE draws",
+			uuid = "6b32dc35-be25-dc66-94ab-bb716217ba9b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.channelTimeMax*1000)+300\nTensorCore.getStaticDrawer(0x703333FF,2):addTimedCircleOnEnt(ms,e.targetID,5,0,false,true)\nlocal p=TensorCore.mGetPlayer()\nif e.targetID==p.id and AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(\"Ice on you: spread\",true,3,false) end",
+						conditions = 
+						{
+							
+							{
+								"11010d5b-2486-28f4-a5bb-7a36d9a89783",
+								true,
+							},
+						},
+						name = "Spread circle and callout",
+						uuid = "587ec587-ca34-9518-92bd-6cd3ea445a5d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.spellID==10045 and e.targetID and e.targetID>0) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Dark Blizzard III",
+						uuid = "11010d5b-2486-28f4-a5bb-7a36d9a89783",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 3,
+			name = "[Rabanastre] Mateus Dark Blizzard III spread",
+			uuid = "c5acd090-a27b-a50e-9a16-c56a4d9be52c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.rabMat=data.rabMat or {}\nlocal s=data.rabMat\ns.snow=s.snow or {}\ns.snow[e.entityID]={target=e.targetID,expires=Now()+math.floor(e.channelTimeMax*1000)+300}\nlocal p=TensorCore.mGetPlayer()\nif e.targetID==p.id and AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(\"Charge on you: aim it away from bubbles\",true,4,false) end",
+						conditions = 
+						{
+							
+							{
+								"a4a98e20-87bc-f6d1-bd28-2aff9b3099e3",
+								true,
+							},
+						},
+						name = "Record charge and callout",
+						uuid = "9c804431-9d58-0caa-a38f-2fd1eb68a089",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.spellID==9792 and e.targetID and e.targetID>0) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Snowpierce",
+						uuid = "a4a98e20-87bc-f6d1-bd28-2aff9b3099e3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 3,
+			name = "[Rabanastre] Mateus Snowpierce capture",
+			uuid = "4062985c-e891-8bf0-a5b5-dd251c5ec41f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal ent=TensorCore.mGetEntity(eventArgs.entityID)\nif not ent or not ent.pos then return end\ndata.rabMat=data.rabMat or {}\nlocal s=data.rabMat\nlocal key=ent.contentid==6932 and \"bubbles\" or \"froth\"\ns[key]=s[key] or {}\ns[key][eventArgs.entityID]={x=ent.pos.x,y=ent.pos.y,z=ent.pos.z,expires=Now()+(key==\"bubbles\" and 20000 or 15000)}",
+						conditions = 
+						{
+							
+							{
+								"f4ba4f74-b4a8-4b91-b662-9a38af37f029",
+								true,
+							},
+						},
+						name = "Record position",
+						uuid = "7da6fa4e-9163-b2fa-84b4-e42d9a7df53b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not eventArgs then return false end\nlocal ent=TensorCore.mGetEntity(eventArgs.entityID)\nreturn (ent and (ent.contentid==6932 or ent.contentid==6937)) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Aqua Bubble or Froth",
+						uuid = "f4ba4f74-b4a8-4b91-b662-9a38af37f029",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 5,
+			name = "[Rabanastre] Mateus bubble and froth tracking",
+			uuid = "2caa3882-47d6-d521-bb78-3e95778ed628",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s,id=data.rabMat,eventArgs.entityID\nif not s then return end\nif s.bubbles then s.bubbles[id]=nil end\nif s.froth then s.froth[id]=nil end",
+						conditions = 
+						{
+							
+							{
+								"61e7c58e-6984-a4f4-b5b1-73f4eecd0bfd",
+								true,
+							},
+						},
+						name = "Forget position",
+						uuid = "a2a8087c-e09d-82ee-8412-1bf6b16c300b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e,s=eventArgs,data.rabMat\nif not e or not s then return false end\nreturn ((s.bubbles and s.bubbles[e.entityID]) or (s.froth and s.froth[e.entityID])) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Tracked entity removed",
+						uuid = "61e7c58e-6984-a4f4-b5b1-73f4eecd0bfd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 6,
+			name = "[Rabanastre] Mateus bubble and froth removal",
+			uuid = "c71712a1-7444-1c87-971f-b94e99692a48",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.rabMat=data.rabMat or {}\nlocal s=data.rabMat\ns.towers=s.towers or {}\nif e.a2==4 then\n local ent=TensorCore.mGetEntity(e.entityID)\n if ent and ent.pos and (ent.pos.x+320)^2+(ent.pos.z-240)^2<=1600 then\n  s.towers[e.entityID]={x=ent.pos.x,y=ent.pos.y,z=ent.pos.z,expires=Now()+60000}\n end\nelse\n s.towers[e.entityID]=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"e1f67a57-4dad-f7fe-87cf-39352ec0c202",
+								true,
+							},
+						},
+						name = "Track soak tower",
+						uuid = "40bd205b-717d-69ef-9cd0-3203e732be68",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==2007457 and ((e.a2==4 and e.a3==8) or (e.a2==1 and e.a3==2) or (e.a2==1024 and e.a3==2048))) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Tower appears or clears",
+						uuid = "e1f67a57-4dad-f7fe-87cf-39352ec0c202",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 19,
+			name = "[Rabanastre] Mateus Blizzard III soak towers",
+			uuid = "8a572112-cc7c-31be-91cd-f9deaa6e6109",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.rabMat\nif not s then return end\nlocal p=TensorCore.mGetPlayer()\nlocal now,y=Now(),p.pos.y\nlocal red=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal green=TensorCore.getStaticDrawer(0x5000FF00,2)\nlocal live=false\nif s.snow then\n for id,v in pairs(s.snow) do\n  if now>v.expires then s.snow[id]=nil\n  else\n   live=true\n   local src,tgt=TensorCore.mGetEntity(id),TensorCore.mGetEntity(v.target)\n   if src and src.pos and tgt and tgt.pos then\n    local dx,dz=tgt.pos.x-src.pos.x,tgt.pos.z-src.pos.z\n    red:addRect(src.pos.x,src.pos.y,src.pos.z,math.sqrt(dx*dx+dz*dz),3,math.atan2(dx,dz),false)\n   end\n  end\n end\nend\nfor _,spec in ipairs({{\"bubbles\",1.2},{\"towers\",2.8}}) do\n for id,v in pairs(s[spec[1]] or {}) do\n  if now>v.expires then s[spec[1]][id]=nil\n  else live=true green:addCircle(v.x,v.y,v.z,spec[2],false) end\n end\nend\nif s.froth and next(s.froth) then\n local b=TensorCore.getBuff(p,1429)\n for id,v in pairs(s.froth) do\n  if now>v.expires then s.froth[id]=nil\n  else\n   live=true\n   if b then green:addCircle(v.x,v.y,v.z,1.4,false) end\n  end\n end\n if b and (b.stacks or 0)>=5 then\n  if not s.breathCalled and AnyoneCore and AnyoneCore.Shotcall then AnyoneCore.Shotcall(\"Get in an air bubble\",true,4,false) end\n  s.breathCalled=true\n else s.breathCalled=nil end\nend\nlocal sp=s.spiral\nif sp then\n if now>sp.expires then s.spiral=nil\n else\n  live=true\n  local faint=TensorCore.getStaticDrawer(0x3033CCFF,1)\n  for i=sp.index+1,math.min(#sp.coords/2,sp.index+14) do\n   (i<=sp.index+4 and red or faint):addCircle(sp.coords[i*2-1],y,sp.coords[i*2],2,false)\n  end\n end\nend\nif not live then data.rabMat=nil end",
+						conditions = 
+						{
+							
+							{
+								"e5baf0cd-2382-f31e-89da-88f6dc41d283",
+								true,
+							},
+						},
+						name = "Draw charges, soaks and spiral",
+						uuid = "9671d629-ae74-ea77-95f3-31084258c021",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if data.rabMat==nil then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn (p and p.localmapid==734 and p.pos) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Active Mateus state",
+						uuid = "e5baf0cd-2382-f31e-89da-88f6dc41d283",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 12,
+			name = "[Rabanastre] Mateus live draws",
+			uuid = "37e85b37-e9ba-81e6-98ae-3b31b0093349",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.rabMat=data.rabMat or {}\nlocal s=data.rabMat\nif e.spellID==9781 then s.spiral=nil return end\nlocal x,z=e.castPosX,e.castPosZ\nlocal ent=TensorCore.mGetEntity(e.entityID)\nif ent and ent.pos then x,z=ent.pos.x,ent.pos.z end\nif not x or not z then return end\n-- Spiral path from BossMod Reborn (A11Mateus IceSpiral); logged hits are within about 1.4y of it.\nlocal c=s.spiral and s.spiral.coords or {-319.708,241.343,-319.485,242.37,-319.568,243.553,-320.035,244.154,-321.17,244.346,-322.059,244.113,-324.148,241.59,-324.243,240.692,-324.133,239.43,-323.672,238.441,-322.862,237.422,-322.16,236.834,-318.512,235.841,-317.504,236.002,-316.337,236.424,-315.658,236.833,-314.72,237.53,-314.01,238.2,-312.356,241.46,-312.233,242.485,-312.296,243.885,-312.441,244.843,-312.868,246.175,-313.255,246.955,-315.427,249.437,-316.315,250.059,-317.315,250.661,-318.223,250.97,-319.339,251.365,-322.844,251.297,-324.113,251.033,-324.937,250.749,-326.057,250.214,-326.877,249.708,-329.353,247.333,-328.721,248.145,-330.463,245.387,-330.985,244.081,-331.2,243.083,-331.402,241.767,-331.285,238.662,-331.417,239.494,-330.76,236.772,-330.306,235.564,-329.809,234.577,-329.15,233.653,-326.505,231.105,-327.349,231.766,-324.613,229.922,-323.302,229.331,-321.98,228.984,-320.765,228.72,-317.621,228.673,-318.616,228.621,-315.18,229.185,-313.95,229.6,-313.056,229.905,-311.862,230.57,-309.164,232.778,-309.899,231.978,-307.754,234.407,-306.978,235.518,-306.573,236.191,-306.01,237.285,-305.109,240.789,-305.01,241.863,-304.959,243.257,-305.005,244.328,-305.13,245.737,-305.477,247.145,-306.68,250.249,-307.44,251.371,-308.244,252.476,-308.912,253.318,-309.816,254.282,-310.58,255.009,-313.685,257.047,-314.606,257.507,-315.684,257.973,-316.454,258.205,-317.641,258.452,-318.703,258.574,-322.105,258.816,-323.451,258.621,-324.648,258.416,-325.463,258.26,-327.004,257.81,-327.951,257.428,-331.379,255.57,-332.205,254.956,-333.042,254.166,-333.734,253.489,-334.668,252.554,-335.449,251.432,-336.995,248.78,-337.454,247.836,-337.883,246.526,-338.31,245.275,-338.532,243.918,-338.723,242.862,-338.769,239.279,-338.703,238.324,-338.552,237.032,-338.267,235.722,-337.89,234.43,-337.476,233.504,-335.879,230.552,-335.266,229.682,-334.485,228.668,-333.901,227.958,-333.054,227.11,-332.075,226.145,-329.27,224.075,-328.143,223.427,-326.898,222.864,-325.57,222.44,-324.779,222.199,-323.492,221.831,-319.81,221.274,-318.366,221.28,-317.007,221.323,-315.829,221.451,-314.736,221.627,-313.548,221.932,-310.199,223.137,-308.654,223.893,-307.957,224.272,-306.781,224.992,-305.72,225.855,-304.877,226.606,-302.371,229.25,-301.601,230.334,-300.82,231.456,-300.257,232.447,-299.772,233.354,-299.286,234.463,-298.233,237.643,-298.623,236.332,-297.778,239.817,-297.632,241.241,-297.626,245.07,-297.572,243.697,-297.994,247.525,-297.796,246.47,-298.587,249.707,-299.063,251.1,-299.573,252.36,-300.135,253.463,-302.107,256.589,-302.861,257.562,-303.571,258.44,-304.752,259.605,-305.529,260.292,-306.461,261.118,-308.959,262.798,-309.749,263.216,-310.918,263.803,-312.172,264.368,-313.462,264.837,-316.514,265.724,-318.21,265.957,-319.18,266.052,-320.408,266.134,-321.782,266.177,-323.072,266.091,-324.005,265.981,-327.881,265.242,-328.838,264.999,-330.333,264.438,-331.262,264.031,-332.395,263.481,-333.394,262.868,-336.332,260.94,-337.261,260.207,-338.298,259.305,-338.968,258.681,-339.769,257.849,-340.662,256.834,-342.61,253.812,-343.09,252.902,-343.731,251.784,-344.118,250.83,-344.53,249.674,-344.861,248.716,-345.791,245.207,-346.011,243.858,-346.122,242.417,-346.148,241.349,-346.135,239.908,-346.093,238.542,-345.563,235.086,-345.169,233.806,-344.849,232.469,-344.583,231.625,-342.923,228.097,-343.634,229.274,-341.674,226.088,-340.981,225.067,-340.163,223.972,-339.328,222.93,-338.43,221.879,-337.567,221.101,-334.617,218.762,-333.409,217.964,-332.261,217.235,-331.062,216.657,-327.552,215.237,-328.835,215.731,-325.014,214.625,-323.657,214.359,-322.633,214.159,-320.937,213.987,-317.22,214.023,-318.586,213.973,-314.699,214.221,-313.353,214.464,-312.566,214.605,-310.913,215.055,-307.367,216.314,-308.268,215.929,-305.015,217.461,-303.568,218.39,-302.817,218.883,-301.4,219.845,-298.665,222.211,-299.522,221.373,-296.836,224.166,-296.249,224.892}\nlocal n=#c/2\nlocal last=s.spiral and s.spiral.index or 0\nlocal best,bestD\nlocal from,to=1,n\nif last>0 then from,to=last+1,math.min(n,last+8) end\nfor i=from,to do\n local d=(c[i*2-1]-x)^2+(c[i*2]-z)^2\n if not bestD or d<bestD then best,bestD=i,d end\nend\nif not best or bestD>9 then\n best,bestD=nil,9\n for i=1,n do\n  local d=(c[i*2-1]-x)^2+(c[i*2]-z)^2\n  if d<bestD then best,bestD=i,d end\n end\nend\nif not best then return end\ns.spiral={coords=c,index=best,expires=Now()+2000}",
+						conditions = 
+						{
+							
+							{
+								"5ed4975a-0804-b35b-b6ca-a2f584456e1f",
+								true,
+							},
+						},
+						name = "Advance spiral position",
+						uuid = "7a2cf92d-c63b-cf5a-a361-39eb0df9796e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nreturn (e and (e.spellID==9780 or e.spellID==9781)) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Ball of Ice or Rebind",
+						uuid = "5ed4975a-0804-b35b-b6ca-a2f584456e1f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/Draws",
+			eventType = 2,
+			name = "[Rabanastre] Mateus Ball of Ice spiral tracking",
+			uuid = "f54144e0-2ecf-a201-b1f8-c737df3d7af7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Mateus",
+			name = "AutoSim",
+			uuid = "351b62b7-003a-9041-84ab-889c6c47381d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal p=TensorCore.mGetPlayer()\nlocal closest,best\nfor _,boss in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=6929}) or {}) do\n if boss.pos and boss.alive and boss.targetable then\n  local d=TensorCore.getDistance2d(p.pos,boss.pos)\n  if d<80 and (not best or d<best) then closest,best=boss,d end\n end\nend\nif closest then Player:SetTarget(closest.id) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f8801961-63ae-7192-b8ee-28574575d771",
+								true,
+							},
+						},
+						name = "Target Mateus",
+						uuid = "ea1ef105-3753-5b92-8ad3-61060382beb3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.pos then return false end\nreturn (p.pos.x+320)^2+(p.pos.z-240)^2<=6400",
+						dequeueIfLuaFalse = true,
+						name = "At Mateus",
+						uuid = "f8801961-63ae-7192-b8ee-28574575d771",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/AutoSim",
+			eventType = 16,
+			name = "[Rabanastre] Mateus countdown boss target",
+			uuid = "141291c8-db2a-545a-be3f-1cfec1457976",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~=\"number\" or now<0 or now>40 then return end\ndata.rabSim=data.rabSim or {}\nif data.rabSim.mateus then return end\ndata.rabSim.mateus=true\n-- One logged kill (29-11-2026): Unbind at 15.8, death at 180.7, boss targetable throughout.\nlocal o=now-15.8\napi.setAutoSimKillTime(181+o)\nfor _,t in ipairs({\"FullDowntime\",\"Stun\"}) do api.clearAutoSimPhases(t) end\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)",
+						conditions = 
+						{
+							
+							{
+								"525f359a-6c5e-b5d9-92a2-8329ef64251c",
+								true,
+							},
+						},
+						name = "Mateus forecast",
+						uuid = "56976432-6614-dcb3-b86c-87a2783801cb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.incombat then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6929 and e.spellID==9779) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Mateus Unbind",
+						uuid = "525f359a-6c5e-b5d9-92a2-8329ef64251c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus/AutoSim",
+			eventType = 3,
+			name = "[Rabanastre AutoSim] Mateus",
+			uuid = "66f48fdd-ff96-4825-a043-cca75b05da41",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre",
+			name = "Hashmal",
+			uuid = "8d0d50eb-4c59-f779-8769-b31efe0fdc1b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Hashmal",
+			name = "Draws",
+			uuid = "59aac88c-aa22-6b07-969d-49e5e462aff2",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- The marker appears 9.3-9.7s before Towerfall (9668), already facing where the tower falls.\n-- 7 logged hits were 10-34y along that heading and within 4.3y of the centre line.\nself.used=true\nlocal e=eventArgs\nTensorCore.getStaticDrawer(0x8C0000FF,2):addTimedRect(9700,e.x,e.y,e.z,40.5,10,e.heading,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"8cc7e000-1ee4-354f-8125-88e8931333fe",
+								true,
+							},
+						},
+						name = "Red lane until the tower falls",
+						uuid = "d27d6bd5-5d11-ffa2-833a-d69858933ea1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nreturn (eventArgs and eventArgs.keyID==2009055) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Fallen-tower marker",
+						uuid = "8cc7e000-1ee4-354f-8125-88e8931333fe",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Hashmal/Draws",
+			eventType = 29,
+			name = "[Rabanastre] Hashmal Control Tower fall lanes",
+			timeout = 1,
+			uuid = "dcadd14c-8201-c48f-b5e3-26a4c98926ce",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Lands about 12.9s after the marker. Damage falls off with distance; 20y radius from BossMod Reborn.\nself.used=true\nlocal e=eventArgs\nTensorCore.getStaticDrawer(0x703333FF,2):addTimedCircle(13000,e.x,e.y,e.z,20,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"e1868c51-cb51-2086-ae4a-3507e7593bc4",
+								true,
+							},
+						},
+						name = "Hammerfall circle",
+						uuid = "3131dcca-314d-e150-8b3c-f44367716a6d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nreturn (eventArgs and eventArgs.keyID==2009057) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Hammer marker",
+						uuid = "e1868c51-cb51-2086-ae4a-3507e7593bc4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Hashmal/Draws",
+			eventType = 29,
+			name = "[Rabanastre] Hashmal Hammerfall circles",
+			timeout = 1,
+			uuid = "c5354ec9-40ce-6fe5-9d0a-8d5bff03d942",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal a=e.aoeID\n-- Submission Tower lanes (9674) use the same solid red as the Control Tower lanes.\nlocal d=TensorCore.getStaticDrawer(a==9674 and 0x8C0000FF or 0x703333FF,2)\nif a==9672 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(60),e.heading,0,false,true)\nelseif a==9687 then\n d:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(90),e.heading,0,false,true)\nelseif a==9678 or a==9680 or a==9674 then\n d:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n d:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"94c8481b-deee-41da-b921-680ea9590adf",
+								true,
+							},
+						},
+						name = "Draw Hashmal hazard",
+						uuid = "bfe940ea-0a2e-a8a4-acac-7ddbec979832",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal e=eventArgs\nif not e or e.friendly then return false end\nlocal ids={[9666]=true,[9838]=true,[9672]=true,[9677]=true,[9678]=true,[9680]=true,[9674]=true,[9683]=true,[9687]=true}\nreturn ids[e.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Hashmal hazard",
+						uuid = "94c8481b-deee-41da-b921-680ea9590adf",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Hashmal/Draws",
+			eventType = 18,
+			name = "[Rabanastre] Hashmal AOE draws",
+			uuid = "0418f2e8-e583-8f3d-968f-14924e1b2e07",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal B=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not B then return end\nB[9688]={label=\"Quake IV\",source=\"Ultimate Reactions Pack (Alliance Raid)\"}",
+						conditions = 
+						{
+							
+							{
+								"dff9fcb5-2d6e-775a-a014-957ba107fcf7",
+								true,
+							},
+						},
+						name = "Apply Rabanastre blacklist",
+						uuid = "d82d87f8-a105-b866-9a86-8062b21c5fe8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 then return false end\nlocal B=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not B then return false end\nlocal e=B[9688]\nreturn (not e or e.label~=\"Quake IV\" or e.source~=\"Ultimate Reactions Pack (Alliance Raid)\") and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "dff9fcb5-2d6e-775a-a014-957ba107fcf7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Hashmal/Draws",
+			name = "[Rabanastre] Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "0f0af25a-481a-c2f5-81a8-2c0f40af1608",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "The Royal City of Rabanastre/Hashmal",
+			name = "AutoSim",
+			uuid = "270302a0-226a-80a3-bcf0-431d7c8a4d95",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~=\"number\" or now<0 or now>40 then return end\ndata.rabSim=data.rabSim or {}\nif data.rabSim.hashmal then return end\ndata.rabSim.hashmal=true\n-- One logged kill (30-11-2026): Quake IV at 10.1, death at 216.7. Untargetable 128.6-140.7 and\n-- for about 2s each side of the Command Tower phase (the tower itself is attackable 48.7-84.5).\nlocal o=now-10.1\napi.setAutoSimKillTime(217+o)\nfor _,t in ipairs({\"FullDowntime\",\"Stun\"}) do api.clearAutoSimPhases(t) end\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)\napi.addAutoSimPhase(\"FullDowntime\",46.2+o,48.7+o,1)\napi.addAutoSimPhase(\"FullDowntime\",84.5+o,86.7+o,1)\napi.addAutoSimPhase(\"FullDowntime\",128.6+o,140.7+o,1)",
+						conditions = 
+						{
+							
+							{
+								"f081c38a-6d0b-794e-b131-93d8add1d40b",
+								true,
+							},
+						},
+						name = "Hashmal forecast",
+						uuid = "64d9a957-3ad1-fbf4-867a-319e11e384f9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=734 or not p.incombat then return false end\nlocal e=eventArgs\nreturn (e and e.entityContentID==6922 and e.spellID==9688) and true or false",
+						dequeueIfLuaFalse = true,
+						name = "Hashmal Quake IV",
+						uuid = "f081c38a-6d0b-794e-b131-93d8add1d40b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Hashmal/AutoSim",
+			eventType = 3,
+			name = "[Rabanastre AutoSim] Hashmal",
+			uuid = "5abe3f6e-b8e0-d179-be9b-075c98dba7ba",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
