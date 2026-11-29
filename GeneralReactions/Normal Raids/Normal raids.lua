@@ -7694,6 +7694,392 @@ local tbl =
 			uuid = "bd38ba18-bce2-a347-9544-48a2b54bba6c",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Alexander - The Burden of the Son",
+			uuid = "861fafdf-f772-bd9a-9dc0-e2c6f635553e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Burden of the Son",
+			name = "Brute Justice",
+			uuid = "8f6a9280-9140-d309-8066-476b70f76d32",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Burden of the Son/Brute Justice",
+			name = "AutoSim",
+			uuid = "6975bad3-af3a-6940-86c3-e9d5d9547ada",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"4af7d92b-a0d5-9828-9434-943ac662524d",
+								true,
+							},
+						},
+						name = "A8N helper setup",
+						uuid = "b4b15dab-7959-9f1d-8cfa-f3a3237333c4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 523",
+						dequeueIfLuaFalse = true,
+						name = "Duty",
+						uuid = "4af7d92b-a0d5-9828-9434-943ac662524d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/AutoSim",
+			eventType = 11,
+			name = "A8N helper setup",
+			uuid = "8fbe1cbe-6257-7c69-b8b6-3a358e5d0158",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 523 then self.used = true; return end\ndata.normalRaidsInitialTargets = data.normalRaidsInitialTargets or {}\nlocal states = data.normalRaidsInitialTargets\nlocal state = states[\"523_4707\"] or {}\nstates[\"523_4707\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Normal raids targeting] Onslaughter\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) .. \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=4707}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then boss, nearest = candidate, distance end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" .. tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e2c0b3e0-c814-43d2-bba8-0a1dc060e972",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "c4b61ed2-b39b-ecdd-be3d-06eb322a21b7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 523 then return false end\nlocal states = data.normalRaidsInitialTargets\nlocal state = states and states[\"523_4707\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "e2c0b3e0-c814-43d2-bba8-0a1dc060e972",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/AutoSim",
+			name = "A8N select Onslaughter at encounter start",
+			throttleTime = 500,
+			uuid = "0daab6fa-58e0-bbea-a691-f1e43261bb8f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- one clear (30-11-2026): kill 338 s, no attackable boss 68.1-74.2, 127.3-130.3, 180.1-200.1, 285.6-333.9\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif not ok or type(elapsed) ~= \"number\" or elapsed <= 0 then self.used = true; return end\nlocal s = {gaps = {{68.1, 74.2}, {127.3, 130.3}, {180.1, 200.1}, {285.6, 333.9}}, kill = 338, left = {1, 2, 2, 1}, phase = 1}\nfunction s.publish()\n    api.clearAutoSimPhases(\"FullDowntime\")\n    for _, w in ipairs(s.gaps) do\n        if w[2] > w[1] then api.addAutoSimPhase(\"FullDowntime\", w[1], w[2]) end\n    end\n    api.setAutoSimKillTime(s.kill)\nend\nfunction s.shift(first, delta)\n    for k = first, #s.gaps do\n        s.gaps[k][1] = s.gaps[k][1] + delta\n        s.gaps[k][2] = s.gaps[k][2] + delta\n    end\n    s.kill = s.kill + delta\nend\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0, 25)\ns.publish()\ndata.normalRaidsA8N = s\nd(\"[A8N AutoSim] forecast loaded: 338s kill, 25s timing uncertainty; one local clear\")\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"3094f4e2-dfa5-32ec-a73a-3d305a51f3b1",
+								true,
+							},
+						},
+						name = "A8N AutoSim forecast",
+						uuid = "dbf8d1e1-2709-8218-ac88-435ae8b64015",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 523 or not p.incombat or data.normalRaidsA8N ~= nil then return false end\nlocal ok, t = pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t) == \"number\" and t > 0 and t <= 60",
+						dequeueIfLuaFalse = true,
+						name = "Duty and pull start",
+						uuid = "3094f4e2-dfa5-32ec-a73a-3d305a51f3b1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/AutoSim",
+			name = "A8N AutoSim forecast",
+			throttleTime = 500,
+			uuid = "8af269f3-cada-6462-9d4b-05606a6d0f30",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s = data.normalRaidsA8N\nlocal e = eventArgs\nself.used = true\nif not s then return end\nlocal ok, now = pcall(TensorCore.API.TensorACR.getAutoSimTime)\nif not ok or type(now) ~= \"number\" or now <= 0 then return end\nlocal phaseOf = {[4707] = 1, [4703] = 2, [4706] = 2, [4699] = 3, [4705] = 3, [4708] = 4}\nlocal phase = phaseOf[e.entityContentID]\nif not e.isTargetable then\n    if s.active or phase ~= s.phase then return end\n    s.left[phase] = s.left[phase] - 1\n    if s.left[phase] > 0 then return end\n    s.shift(phase, now - s.gaps[phase][1])\n    s.active = phase\nelse\n    local nextPhase = s.active and (s.active == 4 and 4 or s.active + 1)\n    if phase ~= nextPhase then return end\n    local gap = s.gaps[s.active]\n    local delta = now - gap[2]\n    gap[2] = now\n    if s.active < 4 then s.shift(s.active + 1, delta) else s.kill = now + 4 end\n    s.phase = s.active + 1\n    s.active = nil\nend\ns.publish()\nd(\"[A8N AutoSim] targetability resync at \" .. string.format(\"%.2f\", now) .. \" phase=\" .. tostring(s.phase) .. \" gap=\" .. tostring(s.active))",
+						conditions = 
+						{
+							
+							{
+								"e7d55f1c-3ae8-85ff-98e6-9cef1478b72a",
+								true,
+							},
+						},
+						name = "A8N resync phase transitions",
+						uuid = "a1a6541a-dee8-345e-8a47-d2e56ddca2e5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 523 or data.normalRaidsA8N == nil then return false end\nlocal c = eventArgs.entityContentID\nreturn c == 4707 or c == 4703 or c == 4706 or c == 4699 or c == 4705 or c == 4708",
+						dequeueIfLuaFalse = true,
+						name = "Duty and boss",
+						uuid = "e7d55f1c-3ae8-85ff-98e6-9cef1478b72a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/AutoSim",
+			eventType = 26,
+			name = "A8N resync phase transitions",
+			uuid = "786b6ab2-f5f6-4894-8ea2-945ebbea31be",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Burden of the Son/Brute Justice",
+			name = "Draws",
+			uuid = "ffe85dd7-43ea-405c-a7ab-221332a4c99b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal rects = {[5938] = true, [5961] = true, [5967] = true}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if rects[e.aoeID] then\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    else\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x = e.x, y = e.y + 1, z = e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"394d530f-cfe9-c286-a5b8-65bc0fe1d11e",
+								true,
+							},
+						},
+						name = "A8N hazard draws",
+						uuid = "cef44a16-67b6-8824-9ff3-c5a77ec9e13e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 523 then return false end\nlocal id = eventArgs.aoeID\nreturn id == 5937 or id == 5938 or id == 5957 or id == 5961 or id == 5962 or id == 5967 or id == 5968 or id == 5972",
+						dequeueIfLuaFalse = true,
+						name = "Duty and hazard",
+						uuid = "394d530f-cfe9-c286-a5b8-65bc0fe1d11e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/Draws",
+			eventType = 18,
+			name = "A8N hazard draws",
+			uuid = "505af9cf-e64b-5cab-a869-eac997d345ab",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Burden of the Son/Brute Justice",
+			name = "Mitigations",
+			uuid = "b4448495-a44b-0dfe-94fb-27a9d488b086",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.normalRaidsA8NArrival = data.normalRaidsA8NArrival or Now()\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"0e4f96ee-9aa8-1671-93e1-5320e9af1755",
+								true,
+							},
+						},
+						name = "Remember arrival time",
+						uuid = "d547350f-f465-f232-8fbd-6c61393cbd78",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 523 and eventArgs.entityContentID == 4708 and eventArgs.isVisible == true and data.normalRaidsA8NArrival == nil",
+						dequeueIfLuaFalse = true,
+						name = "Brute Justice appears",
+						uuid = "0e4f96ee-9aa8-1671-93e1-5320e9af1755",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/Mitigations",
+			eventType = 22,
+			name = "A8N Brute Justice arrival",
+			uuid = "1e461b3f-155e-2077-9364-b5a8875bdc40",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"65741202-9e14-4228-b14e-d2c5337c9f46",
+								true,
+							},
+						},
+						gVar = "ACR_TensorWeeb4_Hotbar_ArmsLength",
+						uuid = "5624ecc1-0290-de4e-add6-612b1da2cd72",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 523 or not p.alive or data.normalRaidsA8NArrival == nil then return false end\nlocal elapsed = Now() - data.normalRaidsA8NArrival\nif elapsed < 6500 or elapsed > 9300 or TensorCore.hasBuff(p.id, 1209) then return false end\nlocal j = p.job\nreturn j == 1 or j == 2 or j == 3 or j == 4 or j == 5 or j == 19 or j == 20 or j == 21 or j == 22 or j == 23\n    or j == 29 or j == 30 or j == 31 or j == 32 or j == 34 or j == 37 or j == 38 or j == 39 or j == 41",
+						dequeueIfLuaFalse = true,
+						name = "6.5-9.3 s after arrival",
+						uuid = "65741202-9e14-4228-b14e-d2c5337c9f46",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Burden of the Son/Brute Justice/Mitigations",
+			name = "A8N Transform - Arm's Length (physical jobs)",
+			throttleTime = 250,
+			uuid = "f36e3b82-54ae-191e-9107-1618e0a68d08",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{

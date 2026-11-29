@@ -282,6 +282,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added Surecast for Light of Ascalon and Suiton: San. (23-11-2026)
 ### Normal raids
 
+- Added Alexander - The Burden of the Son: automatic Arm's Length for Brute Justice's Transform knockback (physical jobs), hazard draws, boss targeting, helper setup and an AutoSim estimate. (30-11-2026)
+
 - Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)
 
 - Eden's Verse: Refulgence: added Axe Kick, Scythe Kick, Driving Frost and Biting Frost (including reflected) draws, now disables Prepull Helper, and updated the AutoSim estimate for the last phase. (29-11-2026)
@@ -299,5 +301,3 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - The Bard Fatal Flail DoT blacklist in M9N now applies once and is also restored when you change job inside the duty. (27-11-2026)
 
 - Added Arm’s Length for Lindwurm’s Shockwave and Surecast for Furor’s Downburst. (23-11-2026)
-
-- Added Eden’s Promise: Umbra AutoSim, hazard draws, callouts, and Arm’s Length or Surecast for Waste Away. (23-11-2026)
