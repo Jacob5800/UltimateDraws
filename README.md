@@ -108,6 +108,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
+- The Mimiclot, Prodigious Punutiy and Ruins Crawler DoT blacklists now cover Bard, Black Mage, Samurai and Reaper. (29-11-2026)
+
 - Added Pharos Sirius (Hard), Halatali (Hard) and The Keeper of the Lake to highleveldungeons: attack draws, boss targeting, combat helper setup and AutoSim kill-time estimates per boss. (27-11-2026)
 
 - levelling dungeons reactions for other duties no longer wait in the queue. (27-11-2026)
@@ -125,9 +127,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - highleveldungeons reactions no longer sit in the queue outside their own dungeon. (27-11-2026)
 
 - Added The Sunken Temple of Qarn (Hard) to highleveldungeons: boss cast draws, walking mummy lane gaps, boss targeting and a Ruins Crawler DoT blacklist. The optional Paglth'an Surecast reaction was removed. (27-11-2026)
-
-- In levelling dungeons, the Origenics DoT blacklists for the Deceiver sentries and Superfluity now apply once instead of re-running constantly. (27-11-2026)
-
 ### DSR
 
 - AutoSim prepull: melee DPS target King Thordan at 3s when they are there, use True North at 2s, and Viper, Samurai (needs Kenki) and Reaper dash at 0.5s. (29-11-2026)
