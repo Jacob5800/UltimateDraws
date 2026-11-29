@@ -27462,7 +27462,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [6930] = \"[Rabanastre] Ice Azer\",\n    [6935] = \"[Rabanastre] Flume Toad\",\n    [6934] = \"[Rabanastre] Blizzard III\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 734 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceRabanastreDoT\n\n-- Restore the previous entries on leaving Rabanastre or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceRabanastreDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceRabanastreDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [6930] = \"[Rabanastre] Ice Azer\",\n    [6935] = \"[Rabanastre] Flume Toad\",\n    [6934] = \"[Rabanastre] Blizzard III\",\n    [6945] = \"[Rabanastre] Archaeodemon\",\n    [6927] = \"[Rabanastre] Shade\",\n    [6928] = \"[Rabanastre] Shard of Emptiness\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 734 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceRabanastreDoT\n\n-- Restore the previous entries on leaving Rabanastre or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceRabanastreDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceRabanastreDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -27471,7 +27471,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Manage Mateus add blacklists",
+						name = "Manage add blacklists",
 						uuid = "5c5b097a-697f-fd5c-8ee8-85fd745cde33",
 						version = 2.1,
 					},
@@ -27492,8 +27492,8 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Royal City of Rabanastre/Mateus",
-			name = "[Rabanastre] Mateus adds DoT blacklist (BRD/BLM/SAM/RPR)",
+			displayPath = "The Royal City of Rabanastre",
+			name = "[Rabanastre] Adds DoT blacklist (BRD/BLM/SAM/RPR)",
 			throttleTime = 500,
 			timeout = 0.5,
 			uuid = "8a04583e-03d5-a3c7-89bf-2610ae9e877e",
