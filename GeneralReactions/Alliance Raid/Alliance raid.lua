@@ -7004,7 +7004,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 13665\nlocal label = \"[Jeuno] Darter\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 1248 and player.job == 34\nlocal state = AllianceJeunoDarterDoT\n\n-- Restore the previous entry on leaving Jeuno or changing job.\nif state and not eligible then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == 34 and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    AllianceJeunoDarterDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    AllianceJeunoDarterDoT = { entry = {}, created = false }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            AllianceJeunoDarterDoT = {\n                entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 13665\nlocal label = \"[Jeuno] Darter\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 1248 and (j == 34 or j == 39)\nlocal state = AllianceJeunoDarterDoT\n\n-- Restore the previous entry on leaving Jeuno or changing job.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    AllianceJeunoDarterDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    AllianceJeunoDarterDoT = { job = j, entry = {}, created = false }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            AllianceJeunoDarterDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -7026,16 +7026,16 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceJeunoDarterDoT\nlocal eligible = player.localmapid == 1248 and player.job == 34\nif state then\n    return not eligible\nend\nreturn not not eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceJeunoDarterDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 1248 and (j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
-						name = "Jeuno SAM or owned cleanup",
+						name = "Jeuno SAM/RPR or owned cleanup",
 						uuid = "3c3d6085-0ff4-53cf-af8a-851aa186cfc1",
 						version = 3,
 					},
 				},
 			},
 			displayPath = "Jeuno/Fafnir/Targeting",
-			name = "[Fafnir] Darter DoT blacklist (SAM)",
+			name = "[Fafnir] Darter DoT blacklist (SAM/RPR)",
 			throttleTime = 500,
 			uuid = "eb5379c3-ebab-d042-9812-1d951ff69541",
 			version = 2,
@@ -27448,6 +27448,55 @@ local tbl =
 			eventType = 3,
 			name = "[Rabanastre AutoSim] Mateus",
 			uuid = "66f48fdd-ff96-4825-a043-cca75b05da41",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [6930] = \"[Rabanastre] Ice Azer\",\n    [6935] = \"[Rabanastre] Flume Toad\",\n    [6934] = \"[Rabanastre] Blizzard III\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 734 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceRabanastreDoT\n\n-- Restore the previous entries on leaving Rabanastre or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceRabanastreDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceRabanastreDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"89c35202-9bc5-be4c-9127-bbe212ae22ae",
+								true,
+							},
+						},
+						name = "Manage Mateus add blacklists",
+						uuid = "5c5b097a-697f-fd5c-8ee8-85fd745cde33",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceRabanastreDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 734 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Rabanastre job or owned cleanup",
+						uuid = "89c35202-9bc5-be4c-9127-bbe212ae22ae",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Royal City of Rabanastre/Mateus",
+			name = "[Rabanastre] Mateus adds DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "8a04583e-03d5-a3c7-89bf-2610ae9e877e",
 			version = 2,
 		},
 	},
