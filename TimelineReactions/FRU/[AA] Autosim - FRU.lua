@@ -465,6 +465,56 @@ local tbl =
 			{
 				actions = 
 				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "ACR_TensorRequiem4_SmartAOE = true\nFruBrdSmartAoeOff = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"7610652c-d3d9-5182-b13e-a6febdfdabcf",
+									true,
+								},
+							},
+							name = "Smart AOE on",
+							uuid = "60ce62b8-5907-de25-9bac-84613d8433bd",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (FruBrdSmartAoeOff == true and p and p.job == 23)",
+							dequeueIfLuaFalse = true,
+							name = "Still off from last pull",
+							uuid = "7610652c-d3d9-5182-b13e-a6febdfdabcf",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				eventType = 16,
+				mechanicTime = 13.7,
+				name = "[BRD] Restore Smart AOE after intermission wipe",
+				timelineIndex = 1,
+				uuid = "2190742c-d45a-b68b-9eac-94c3ada58f61",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
 				},
 				conditions = 
 				{
@@ -1160,6 +1210,59 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- outside pull data so a wipe in the intermission can still restore it\nFruBrdSmartAoeOff = true\nACR_TensorRequiem4_SmartAOE = false\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"8a0b5590-883e-bc75-98bb-9e21024ecd47",
+									true,
+								},
+							},
+							name = "Smart AOE off",
+							uuid = "f8512aa7-c524-0297-94fd-93eda3b0c51c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.job == 23 and eventArgs.entityContentID == 12809 and eventArgs.isTargetable == false and ACR_TensorRequiem4_SmartAOE == true)",
+							dequeueIfLuaFalse = true,
+							name = "P2 ended on Bard",
+							uuid = "8a0b5590-883e-bc75-98bb-9e21024ecd47",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				eventType = 26,
+				mechanicTime = 387.8,
+				name = "[BRD] Smart AOE off for intermission",
+				timeRange = true,
+				timelineIndex = 99,
+				timerEndOffset = 15,
+				timerStartOffset = -10,
+				uuid = "d9b3de87-ef17-8e3b-8678-5660575b5e3a",
+				version = 2,
+			},
+		},
 	},
 	[102] = 
 	{
@@ -1674,6 +1777,57 @@ local tbl =
 				timerEndOffset = 60,
 				timerStartOffset = -5,
 				uuid = "a5c9ec40-d3c1-92ec-b546-17afe4dd04ce",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "ACR_TensorRequiem4_SmartAOE = true\nFruBrdSmartAoeOff = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"d15d03bb-24f1-15b3-b71d-455c24eef090",
+									true,
+								},
+							},
+							name = "Smart AOE on",
+							uuid = "11784637-5b0b-b74d-b037-b5e81385fe80",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "if FruBrdSmartAoeOff ~= true then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.job ~= 23 then return false end\nreturn next(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9832}) or {}) ~= nil",
+							name = "Oracle targetable",
+							uuid = "d15d03bb-24f1-15b3-b71d-455c24eef090",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				mechanicTime = 514,
+				name = "[BRD] Smart AOE back on at P3 start",
+				timeRange = true,
+				timelineIndex = 120,
+				timerEndOffset = 30,
+				timerStartOffset = -5,
+				uuid = "20352f24-5599-2fbe-895e-7d5d74ea080c",
 				version = 2,
 			},
 		},
