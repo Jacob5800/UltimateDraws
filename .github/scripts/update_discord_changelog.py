@@ -63,14 +63,60 @@ def changelog_sections(readme: str, *, limit: int | None = ENTRIES_PER_SECTION) 
             for fight, items in grouped.items()]
 
 
+DATE_SUFFIX = re.compile(r"\s*\((\d{2}-\d{2}-\d{4})\)\s*$")
+
+
+def _entry_parts(entry: str) -> tuple[str, str, str]:
+    """Split '- Label: text (date)' into (label, text, date); label/date may be empty."""
+    text = " ".join(re.sub(r"^[-*]\s+", "", entry).split())
+    found = DATE_SUFFIX.search(text)
+    stamp = found[1] if found else ""
+    if found:
+        text = text[: found.start()]
+    label = ""
+    head = re.match(r"^([^:.]{1,60}):\s+", text)
+    if head:
+        label, text = head[1], text[head.end():]
+    return label, text, stamp
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+
+
+def only_new_text(entry: str, old_entries: list[str]) -> str | None:
+    """For an entry that extends an earlier one (same label and date), keep only new sentences."""
+    label, text, stamp = _entry_parts(entry)
+    if not label:
+        return entry
+    for old in old_entries:
+        old_label, old_text, old_stamp = _entry_parts(old)
+        if old_label != label or old_stamp != stamp or not old_text:
+            continue
+        known = set(_sentences(old_text))
+        fresh = [s for s in _sentences(text) if s not in known]
+        if not fresh:
+            return None
+        body = " ".join(fresh)
+        return "- " + (f"{label}: " if label else "") + body + (f" ({stamp})" if stamp else "")
+    return entry
+
+
 def new_changelog_sections(readme: str, previous_readme: str) -> list[tuple[str, list[str]]]:
-    """Compare whole entries per section, ignoring formatting-only whitespace."""
+    """Post new entries; for extended entries post only the sentences added since the last push."""
     previous = (dict(changelog_sections(previous_readme, limit=None))
                 if CHANGELOG_HEADING in previous_readme else {})
     result = []
     for title, entries in changelog_sections(readme):
-        known = {" ".join(entry.split()) for entry in previous.get(title, [])}
-        added = [entry for entry in entries if " ".join(entry.split()) not in known]
+        old_entries = previous.get(title, [])
+        known = {" ".join(entry.split()) for entry in old_entries}
+        added = []
+        for entry in entries:
+            if " ".join(entry.split()) in known:
+                continue
+            trimmed = only_new_text(entry, old_entries)
+            if trimmed:
+                added.append(trimmed)
         if added:
             result.append((title, added))
     return result
