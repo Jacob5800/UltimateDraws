@@ -83,6 +83,19 @@ class ChangelogTests(unittest.TestCase):
         after = '## Changelog\n### UCOB\n- Old 11 (18-10-2026)\n'
         self.assertEqual(changelog_payloads(after, before), [])
 
+    def test_extended_entry_posts_only_new_sentences(self):
+        before = ('## Changelog\n### DSR\n- LPDU draws: Fixed A. Fixed B. (30-11-2026)\n'
+                  '- LPDU draws: Older. (29-11-2026)\n')
+        after = before.replace('Fixed B. (30', 'Fixed B. Added C. Added D. (30')
+        self.assertEqual(new_changelog_sections(after, before),
+                         [('DSR', ['- LPDU draws: Added C. Added D. (30-11-2026)'])])
+
+    def test_new_day_entry_with_same_label_posts_whole(self):
+        before = '## Changelog\n### DSR\n- LPDU draws: Fixed A. (29-11-2026)\n'
+        after = before.replace('### DSR\n', '### DSR\n- LPDU draws: Fixed A. New B. (30-11-2026)\n')
+        self.assertEqual(new_changelog_sections(after, before),
+                         [('DSR', ['- LPDU draws: Fixed A. New B. (30-11-2026)'])])
+
     def test_first_changelog_is_all_new(self):
         text = '## Changelog\n### UCOB\n- First (18-10-2026)\n'
         self.assertEqual(new_changelog_sections(text, '# Old README'),
