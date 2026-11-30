@@ -363,7 +363,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local s=data.jacobRokkon;return s~=nil and (s.hammerUntil and Now()<s.hammerUntil or s.myGhost~=nil or s.statusReadUntil~=nil or s.gOrderReadUntil~=nil or next(s.shapes)~=nil or next(s.spreads)~=nil or next(s.stacks)~=nil or s.eye~=nil or s.guide~=nil or s.towerGatherAt~=nil or s.gazeUntil~=nil or s.moko~=nil or s.mUpwell~=nil or s.mokoLateral~=nil)",
+						conditionLua = "local s=data.jacobRokkon;if s==nil then return false end\nlocal now=Now()\n-- every mechanic the guidance handles must keep it running, not only leftover draws\nreturn not not (s.hammerUntil and now<s.hammerUntil or s.myGhost~=nil or s.statusReadUntil~=nil or s.gOrderReadUntil~=nil or next(s.shapes)~=nil or next(s.spreads)~=nil or next(s.stacks)~=nil or s.eye~=nil or s.guide~=nil or s.towerGatherAt~=nil or s.gazeUntil~=nil or s.moko~=nil or s.mUpwell~=nil or s.mokoLateral~=nil\n or s.g2~=nil or s.gLimit~=nil or s.gTowerMode~=nil or (s.flameUntil and now<s.flameUntil) or (s.exaUntil and now<s.exaUntil) or s.cloudGuideUntil~=nil or s.nobleGuideUntil~=nil or (s.triple and s.triple.deadline and now<s.triple.deadline) or s.myTower~=nil or s.wail~=nil)",
 						name = "Live guidance only",
 						uuid = "c99324b0-0226-9e2c-b0ce-f6d6da6e8fee",
 						version = 3,
