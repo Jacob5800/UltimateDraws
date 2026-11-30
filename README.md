@@ -220,6 +220,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Mount Rokkon
 
+- Gorai uses both Malformed Prayer debuff numbers to call the correct tower color or tether for each wave. An active assigned tower takes priority. (30-11-2026)
+
 - Shishio: players now use Sprint when Rokujo Revel (the numbered cloud waves) starts, if Sprint is ready. The Rokujo Revel arrow keeps at least 1 yalm clear of each cloud blast instead of stopping right on its edge. Gorai: Brazen Ballad and the exaflares now show a green safe floor with every hit cut out, exaflares show the next two hits as well as the current one, the bait cone callout plays once instead of once per cone, and Malformed Prayer calls your role each wave: your tower when it is your number's turn, and "Take a tether" in wave 1 for number 2 and afterwards for the two players who just soaked. Humble Hammer marks the orb that gets shrunk with a green circle, so you can see which side is safe. Worldly Pursuit (limit cut) now shows the next jump's cross, and its personal limit-cut number callout and guidance work again. Pair stack and spread countdowns now follow the player instead of staying where they started. (30-11-2026)
 
 - Kotengu Backward, Leftward and Rightward Blows cones now turn with the Kotengu instead of pointing where it faced when the cast started. (29-11-2026)
