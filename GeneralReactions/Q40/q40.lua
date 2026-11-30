@@ -6896,6 +6896,11 @@ local tbl =
 								"2d707af0-3c51-28af-8f9c-fe35f3fa38d1",
 								true,
 							},
+							
+							{
+								"67cb1b2b-c26f-4f60-87a6-66640109e078",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "1ee008b9-dcb9-ff34-a527-e9607c68f33d",
@@ -6915,6 +6920,17 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "2d707af0-3c51-28af-8f9c-fe35f3fa38d1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "67cb1b2b-c26f-4f60-87a6-66640109e078",
 						version = 3,
 					},
 				},
