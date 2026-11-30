@@ -224,6 +224,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Added Gorai draws for the Humble Hammer orb blasts and Flintlock line, the Torching Torment circle, and the Impure and Pointed Purgation bait cones. (22-11-2026)
 
+### Variant dungeons
+
+- Published the Variant general profile for Aloalo Island and the Sil'dihn Subterrane (variant difficulty): cast hazard draws, boss targeting and helper setup, plus boss AutoSim estimates for Quaqua, Ketuduke and Lala. (30-11-2026)
+
 ### Alliance raids
 
 - Added the Royal City of Rabanastre. Mateus: red AOE, spread and Snowpierce charge draws, an approximate Ball of Ice spiral preview, green soak and air-bubble circles, callouts, countdown boss targeting and AutoSim. Hashmal: early red lanes where the Control Towers will fall, Hammerfall circles, attack draws, AutoSim, and Quake IV added to the Moogle Telegraphs blacklist. Ice Azer, Flume Toad, Blizzard III, Archaeodemons, Shades and Shards of Emptiness are on a DoT blacklist for Bard, Black Mage, Samurai and Reaper, and Jeuno's Darter blacklist now covers Reaper too. Rofocale: draws for its charges, cleaves, lines, circles, binding traps and Trample, green Dark Geas soak circles, charge and Trample callouts, and AutoSim. Argath: AOE draws and Judgment Blade squares, automatic handling of Divine Commandment (keeps you still, jumps, or faces you the right way for Mask of Truth and Mask of Lies, with callouts), and AutoSim. (30-11-2026)

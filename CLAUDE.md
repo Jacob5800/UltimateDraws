@@ -77,6 +77,10 @@ Live `GeneralReactions\Eureka.lua` publishes to `GeneralReactions\Field duties\E
 
 Live `GeneralReactions\Delubrum Reginae.lua` publishes to `GeneralReactions\Field duties\Delubrum Reginae.lua` in this checkout (created 29-11-2026 at the user's request). Normal mode only; changelog entries must say so. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `DELUBRUM-REGINAE-TODO.md` in the Agent workspace.
 
+## Variant general profile
+
+Live `GeneralReactions\Variant.lua` publishes to `GeneralReactions\Variant\Variant.lua` in this checkout (created 30-11-2026 at the user's request). Variant difficulty only (Aloalo Island 1176, Sil'dihn Subterrane 1069); Advanced and Criterion difficulties do not belong here. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `VARIANT-TODO.md` in the Agent workspace.
+
 ## Normal raids general profile
 
 Live GeneralReactions\Normal raids.lua publishes to GeneralReactions\Normal Raids\Normal raids.lua in this checkout (created 22-11-2026 with user approval). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: NORMAL-RAIDS-TODO.md in the Agent workspace.
