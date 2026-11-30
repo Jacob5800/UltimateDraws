@@ -416,7 +416,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "61cee403-850a-fccf-bfc0-1f2cc77ccbcf",
@@ -483,7 +483,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "66c6831a-789c-c40b-ad33-02af9413af60",
@@ -616,7 +616,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "0e04f5eb-66ec-0d8d-9cf1-a52035d3cb39",
@@ -683,7 +683,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "66a1d0fe-d927-ac4f-ad33-51d714a7cd10",
@@ -750,7 +750,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "7d6102e8-eca7-5392-a39e-37fbd624c8ac",
@@ -817,7 +817,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\n-- the game re-sends the same debuff entry many times a second: skip one already recorded with this end time\nlocal s=data.jacobRokkon\nif not s or not eventArgs.entityID or not eventArgs.buffDuration then return true end\nlocal id=eventArgs.buffID\nlocal list=(id==3563 or id==3608 or id==3610) and s.spreads or ((id==3564 or id==3607 or id==3611) and s.stacks or nil)\nlocal known=list and list[eventArgs.entityID]\nreturn not (known and math.abs(known-(Now()+eventArgs.buffDuration*1000))<1000)",
 						dequeueIfLuaFalse = true,
 						name = "Criterion / Savage only",
 						uuid = "8def2ebf-05b7-d3c3-84da-c139a6f1e335",
