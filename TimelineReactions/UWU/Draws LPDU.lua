@@ -10688,6 +10688,69 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "232182bc-6bfa-9f03-9268-dcce78eec62a",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then send the clear twice in case one request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack1>')\n            SendTextCommand('/mk off <attack2>')\n            SendTextCommand('/mk off <attack3>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 2000\n            if state.sent >= 2 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"55811548-0a9c-706d-bbc4-54c52280a9c7",
+									true,
+								},
+							},
+							name = "Clear Attack 1-3 after the last gaol",
+							uuid = "8cc9fa9b-c04d-2693-97a7-4085ae0b4985",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 777 then return false end\nif data.uwuGaolMarkClear then return true end\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then return true end\nend\nreturn false",
+							name = "Gaols present or clear pending",
+							uuid = "55811548-0a9c-706d-bbc4-54c52280a9c7",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				loop = true,
+				mechanicTime = 639,
+				name = "[LPDU] Clear Attack 1-3 after Titan gaols",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 85,
+				timerEndOffset = 80,
+				timerStartOffset = -2,
+				uuid = "bae36f89-91f5-af6e-a60b-a1d69d3e32a8",
+				version = 2,
+			},
+		},
 	},
 	[86] = 
 	{
@@ -19741,6 +19804,69 @@ local tbl =
 				timerEndOffset = 12,
 				timerStartOffset = -8,
 				uuid = "3917bccb-213e-6d50-95ad-ab1f4649066f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "8f57cd77-38fc-f7d7-b02c-42cdb3ac7a86",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then send the clear twice in case one request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack1>')\n            SendTextCommand('/mk off <attack2>')\n            SendTextCommand('/mk off <attack3>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 2000\n            if state.sent >= 2 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"13612279-047b-99a4-a5c8-82e804bf6080",
+									true,
+								},
+							},
+							name = "Clear Attack 1-3 after the last gaol",
+							uuid = "21eee2a8-e147-d43f-a980-7df29d2a9c8b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 777 then return false end\nif data.uwuGaolMarkClear then return true end\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then return true end\nend\nreturn false",
+							name = "Gaols present or clear pending",
+							uuid = "13612279-047b-99a4-a5c8-82e804bf6080",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				loop = true,
+				mechanicTime = 1206,
+				name = "[LPDU] Clear Attack 1-3 after Suppression gaols",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 190,
+				timerEndOffset = 45,
+				timerStartOffset = -2,
+				uuid = "8a749380-7c5b-392c-832f-028e0a0fa79e",
 				version = 2,
 			},
 		},
