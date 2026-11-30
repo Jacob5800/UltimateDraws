@@ -148,7 +148,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
-- LPDU P1 Pantokrator: reduced flickering of the movement arrow. A missile route that drops out for a moment keeps the shown arrow while it is still safe, and the arrow no longer blinks when you stand on the edge of your spot. (30-11-2026)
+- LPDU P1 Pantokrator: reduced flickering of the movement arrow. The arrow now stays up if a missile route can't be recalculated and while you stand on a spread spot, and it no longer blinks when you stand on the edge of your spot. (30-11-2026)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Omega at 0.5s. (29-11-2026)
 
