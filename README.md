@@ -160,7 +160,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### FRU
 
-- LPDU Diamond Dust, Axe Kick (out): the move-in countdown for cone baiters now ends as soon as Axe Kick resolves, about a second earlier, and "Swap in" is called then instead of after the cone. The old timing left players standing in the first icicles too long. Marked players now get the center arrow only after their puddle drops. (30-11-2026)
+- LPDU Diamond Dust, Axe Kick (out): the move-in countdown for cone baiters now ends as soon as Axe Kick resolves, about a second earlier, and "Swap in" is called then instead of after the cone. The old timing left players standing in the first icicles too long. Marked players now get the center arrow only after their puddle drops, and their puddle countdown ends slightly later in the in pattern to match the drop. (30-11-2026)
 
 - LPDU: new optional "Warn about roster role mismatches" setting under General in the FRU settings (off by default). It lists any job sitting in another role's roster slot before the pull and calls it out at the P3 Apocalypse water swap, because a wrong roster order makes the swap draws wrong. (30-11-2026)
 
