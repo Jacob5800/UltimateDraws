@@ -133,7 +133,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - LPDU draws: fixed the Sanctity of the Ward safe floor keeping finished charge paths marked as danger, moved the "Dave south puddle" spot to the south edge of the prison, and fixed newer options not being saved. P2 Strength's cone stack call now follows the side your group spread to, and the cone dodge spot stays visible when its arrow is blocked. (30-11-2026)
 
-- LPDU draws: added a P1 Shining Blade green safe area (subtractive) in the P1 menu: the arena is shaded green with unexploded Bright Flares cut out. It and "Blue jump: nearest available spot arrow" are now on by default for new settings; an option you already have saved keeps its value. (30-11-2026)
+- LPDU draws: added a P1 Shining Blade green safe area (subtractive) in the P1 menu: the arena is shaded green with unexploded Bright Flares cut out. It and "Blue jump: nearest available spot arrow" are now on by default for new settings; an option you already have saved keeps its value. P1 now circles the Aetherial Tears (the clouds on the arena edge), and the green safe area covers the full square arena and leaves the tears out. (30-11-2026)
 
 - LPDU draws: added an optional alternate Pure of Heart puddle spot for P1 and the rewind. P2 Strength gives north and south group stack and cone-dodge guidance, with a darker blue tether-holder ring. P3 Dodge Lines only calls for confirmed baiters and clears on the line hits. P4 gold-pair waiting uses the blue-orb staging spot. P5 cone bait no longer shows a green destination circle, and the Doom Anchor bait call plays once. P6 hides the Moogle Swirling Blizzard donut and offers an optional light-blue Hallowed Plume preview. (30-11-2026)
 
