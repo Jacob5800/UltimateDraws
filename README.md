@@ -131,6 +131,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: fixed the Sanctity of the Ward safe floor keeping finished charge paths marked as danger, moved the "Dave south puddle" spot to the south edge of the prison, and fixed newer options not being saved. (30-11-2026)
+
 - LPDU draws: added an optional P1 Shining Blade green safe area (subtractive, off by default) in the P1 menu: the arena is shaded green with unexploded Bright Flares cut out. (30-11-2026)
 
 - LPDU draws: added an optional alternate Pure of Heart puddle spot for P1 and the rewind. P2 Strength gives north and south group stack and cone-dodge guidance, with a darker blue tether-holder ring. P3 Dodge Lines only calls for confirmed baiters and clears on the line hits. P4 gold-pair waiting uses the blue-orb staging spot. P5 cone bait no longer shows a green destination circle, and the Doom Anchor bait call plays once. P6 hides the Moogle Swirling Blizzard donut and offers an optional light-blue Hallowed Plume preview. (30-11-2026)
@@ -148,8 +150,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Fixed line AoEs being drawn half their length too far forward, the P5 conga spots not showing and the Death of the Heavens knockback spot not appearing. Your Wrath of the Heavens bait cone has a white outline. In P6, the first breath shows a fire and ice pair in green and a wrong mix in red, with cones and player rings limited to an adjustable range. P6 line AoEs stay inside the arena and darken until they hit, and Nidhogg's lane shows early on the first Hallowed Wings. Added an optional Akh Morn green safe area (off by default). Debug labels use readable names. (27-11-2026)
 
 - Removed the P5 behind-boss tank cleave draw and callout. P5 Death of the Heavens marks the warrior to face. With configured conga prepositions on, all eight conga spots show their role labels with your own spot in green. P6 breath cones show fire in green and ice in blue, and your pair partner's cone is now visible; standing in another player's cone turns it and yours red. (27-11-2026)
-
-- AutoSim: in P6, Bard now only plans for two targets at times when ranged AoE can normally reach both dragons. (26-11-2026)
 
 ### TOP
 
