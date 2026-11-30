@@ -3582,6 +3582,78 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 3,
+						conditions = 
+						{
+							
+							{
+								"fbf3c01d-181c-c3b8-8fc3-328ee2632888",
+								true,
+							},
+							
+							{
+								"9a693fe6-237b-832f-8138-6a6c73b1d95d",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						uuid = "f86f627b-43ee-e11d-958c-eb1a0b90f67b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Rokujo Revel started",
+						spellIDList = 
+						{
+							33788,
+							33827,
+						},
+						uuid = "fbf3c01d-181c-c3b8-8fc3-328ee2632888",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionID = 3,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Sprint ready",
+						uuid = "9a693fe6-237b-832f-8138-6a6c73b1d95d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Mount Rokkon/Shishio",
+			eventType = 3,
+			name = "[Shishio] Rokujo Revel - Sprint if ready",
+			throttleTime = 20000,
+			uuid = "3cfa68c5-6cdb-b27a-b44a-ad27d876601f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Mount Rokkon",
 			name = "Trash",
 			uuid = "64355708-527b-7e26-8a96-36e906749107",
