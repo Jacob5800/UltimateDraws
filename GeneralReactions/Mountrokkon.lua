@@ -2436,6 +2436,129 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.jacobRokkon\nif s.pKey~=s.gOrderReadAt then s.pKey=s.gOrderReadAt;s.pWave=0;s.pLastBurst=nil;s.pCalled=nil end\n-- two towers burst together: count each wave once\nif s.pLastBurst and Now()-s.pLastBurst<1000 then return end\ns.pLastBurst=Now();s.pWave=s.pWave+1",
+						conditions = 
+						{
+							
+							{
+								"301bcbdd-75ee-c8e3-beb6-6d8eb0b947e7",
+								true,
+							},
+							
+							{
+								"5fd9b38c-1d77-3d86-a886-6c0ac99eb4a3",
+								true,
+							},
+						},
+						name = "Count resolved wave",
+						uuid = "b53715a1-3ae6-47e8-ae17-f03cca1a828d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Tower bursts",
+						spellIDList = 
+						{
+							34073,
+							34075,
+							34116,
+							34118,
+						},
+						uuid = "301bcbdd-75ee-c8e3-beb6-6d8eb0b947e7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.jacobRokkon\nreturn s~=nil and s.gOrderReadAt~=nil and Now()<s.gOrderReadAt+50000",
+						dequeueIfLuaFalse = true,
+						name = "Malformed Prayer running",
+						uuid = "5fd9b38c-1d77-3d86-a886-6c0ac99eb4a3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Mount Rokkon/Gorai",
+			eventType = 2,
+			name = "[Gorai] Malformed Prayer wave count",
+			timeout = 1,
+			uuid = "ea23f883-f25d-fda9-a6dc-c7dc9c0fee2c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.jacobRokkon\nif s.pKey~=s.gOrderReadAt then s.pKey=s.gOrderReadAt;s.pWave=0;s.pLastBurst=nil;s.pCalled=nil end\nlocal n=s.gBlueOrder or s.gOrangeOrder\nlocal blue=s.gBlueOrder~=nil\nlocal wave=s.pWave+1\n-- wave k: number k soaks; number 2 holds a tether in wave 1, after that the previous wave's soakers do\nlocal role\nif n==wave then role='tower' elseif (wave==1 and n==2) or (wave>1 and n==wave-1) then role='tether' end\nlocal key=wave..':'..(role or 'none')\nif s.pCalled==key then return end\ns.pCalled=key\nfor _,t in ipairs(s.gTowers or {}) do if t.mine then t.pendingCall=nil end end\nif role=='tower' then\n  if wave>1 then s.call(blue and 'Blue tower' or 'Orange tower',false) end -- wave 1 is called when the tower appears\n  for _,t in ipairs(s.gTowers or {}) do if t.mine and t.wave==n and not t.resolved then s.gMyTower=t;s.guideTo(t.pos,t.deadline,'gorai-tower-'..n) end end\nelseif role=='tether' then\n  s.clearGuide();s.call('Take a tether',false)\nend",
+						conditions = 
+						{
+							
+							{
+								"f91bf6e0-75a1-b123-8f61-25a9dff2ea44",
+								true,
+							},
+						},
+						name = "Call my role for the current wave",
+						uuid = "4c063d22-85f9-ceab-9088-e726cbf6c0b1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=1155 and p.localmapid~=1156) then return false end\nlocal s=data.jacobRokkon\nreturn s~=nil and s.gOrderReadAt~=nil and Now()<s.gOrderReadAt+50000 and (s.gBlueOrder~=nil or s.gOrangeOrder~=nil) and (s.pWave or 0)<4",
+						dequeueIfLuaFalse = true,
+						name = "My number known",
+						uuid = "f91bf6e0-75a1-b123-8f61-25a9dff2ea44",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Mount Rokkon/Gorai",
+			name = "[Gorai] Malformed Prayer tower / tether calls",
+			throttleTime = 250,
+			timeout = 1,
+			uuid = "2769aeb5-6be0-2dca-a5ba-9ff0dd8caea2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Mount Rokkon",
 			name = "Moko",
 			uuid = "c3bcfe33-7a24-af13-b799-0324098f7e63",
