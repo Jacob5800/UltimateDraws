@@ -174,7 +174,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Program Loop tower countdowns track tower hits and refine upcoming timings after each wave. (19-11-2026)
 ### FRU
 
-- LPDU P3 Apocalypse: the fight log now records each player's water timer, group and spot after the water swaps, to help troubleshoot wrong swap draws. Draws and callouts are unchanged. (30-11-2026)
+- LPDU: new optional "Warn about roster role mismatches" setting under General in the FRU settings (off by default). It lists any job sitting in another role's roster slot before the pull and calls it out at the P3 Apocalypse water swap, because a wrong roster order makes the swap draws wrong. (30-11-2026)
 
 - AutoSim: Bard now turns Smart AOE off for the intermission and back on when P3 starts. (29-11-2026)
 
