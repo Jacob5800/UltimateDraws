@@ -7,3 +7,4 @@
 - 30-11-2026 rev 191: ice partner line width .06 -> .09.
 - 30-11-2026 rev 192: enum tower soak counts by distance (<=4.2y) when hitTargets empty, so wave-4 bait gets DODGE LINES (pull 20261130-0457 @679.5). Pending replay check.
 - 30-11-2026 rev 193: P4 marked partner ring purple (0xCCDD55BB).
+- 30-11-2026 rev 194: Mirage Dive rings also cleared at firstDiveAt+3*5150+1500 (user saw rings after 4 dives in replay; live data not reachable from execute_lua). Pending replay check.
