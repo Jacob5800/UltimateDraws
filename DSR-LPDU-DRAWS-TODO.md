@@ -6,3 +6,4 @@
 - 30-11-2026 rev 190: P2 tether-holder ring 0xEEA02800 (darker blue).
 - 30-11-2026 rev 191: ice partner line width .06 -> .09.
 - 30-11-2026 rev 192: enum tower soak counts by distance (<=4.2y) when hitTargets empty, so wave-4 bait gets DODGE LINES (pull 20261130-0457 @679.5). Pending replay check.
+- 30-11-2026 rev 193: P4 marked partner ring purple (0xCCDD55BB).
