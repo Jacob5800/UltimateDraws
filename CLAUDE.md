@@ -79,7 +79,7 @@ Live `GeneralReactions\Delubrum Reginae.lua` publishes to `GeneralReactions\Fiel
 
 ## Variant general profile
 
-Live `GeneralReactions\Variant.lua` publishes to `GeneralReactions\Field duties\Variant.lua` in this checkout (created 30-11-2026 at the user's request). Variant difficulty only (Aloalo Island 1176, Sil'dihn Subterrane 1069); Advanced and Criterion difficulties do not belong here. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `VARIANT-TODO.md` in the Agent workspace.
+Live `GeneralReactions\Variant.lua` publishes to `GeneralReactions\Field duties\Variant\Variant.lua` in this checkout (created 30-11-2026 at the user's request). Variant difficulty only (Aloalo Island 1176, Sil'dihn Subterrane 1069); Advanced and Criterion difficulties do not belong here. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `VARIANT-TODO.md` in the Agent workspace.
 
 ## Normal raids general profile
 
