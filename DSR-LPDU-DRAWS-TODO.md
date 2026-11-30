@@ -8,3 +8,4 @@
 - 30-11-2026 rev 192: enum tower soak counts by distance (<=4.2y) when hitTargets empty, so wave-4 bait gets DODGE LINES (pull 20261130-0457 @679.5). Pending replay check.
 - 30-11-2026 rev 193: P4 marked partner ring purple (0xCCDD55BB).
 - 30-11-2026 rev 194: Mirage Dive rings also cleared at firstDiveAt+3*5150+1500 (user saw rings after 4 dives in replay; live data not reachable from execute_lua). Pending replay check.
+- 30-11-2026 rev 195: TEMP diagnostic '[DSR Eyes] dive clear check' (batches/wavesHit) - pull 0457 log shows all 4 dive waves (799.5-814.9) yet rings stayed; remove diagnostic once read.
