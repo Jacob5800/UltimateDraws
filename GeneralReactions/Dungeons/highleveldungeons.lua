@@ -1488,6 +1488,11 @@ local tbl =
 								"e42637da-b0ea-f95a-92db-536598331dad",
 								true,
 							},
+							
+							{
+								"7a749710-77be-4ef7-818d-a7978bbef711",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "47509b0c-f6d2-af3a-bd86-3342d8998674",
@@ -1522,6 +1527,17 @@ local tbl =
 						},
 						name = "Map check",
 						uuid = "bb98852a-48ff-239a-97e0-1666de1351f4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7a749710-77be-4ef7-818d-a7978bbef711",
 						version = 3,
 					},
 				},
@@ -1681,6 +1697,11 @@ local tbl =
 								"ed38e116-6008-61af-a574-112913410be8",
 								true,
 							},
+							
+							{
+								"5a00463b-b4fc-412e-bfc4-534bd2748657",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "370b45dd-1ad7-9cad-beeb-a94503557313",
@@ -1715,6 +1736,17 @@ local tbl =
 						},
 						name = "Map check",
 						uuid = "6d9f7b70-cb50-7ef9-b7b1-c2105649e555",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5a00463b-b4fc-412e-bfc4-534bd2748657",
 						version = 3,
 					},
 				},
@@ -2264,6 +2296,11 @@ local tbl =
 								"b338f553-a1a7-78df-a536-ca615350c796",
 								true,
 							},
+							
+							{
+								"6a2a94f3-2f3f-4f5f-8744-45ad9e475351",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "4b85b2dc-f102-7e53-ac24-42c9da875542",
@@ -2298,6 +2335,17 @@ local tbl =
 						},
 						name = "Map check",
 						uuid = "112a8a79-7e62-82be-ab59-f4c0ea69dc57",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6a2a94f3-2f3f-4f5f-8744-45ad9e475351",
 						version = 3,
 					},
 				},
@@ -2847,6 +2895,11 @@ local tbl =
 								"1967a170-a1ce-ee5f-9a8e-7212a4ca828b",
 								true,
 							},
+							
+							{
+								"1259f23d-bce8-4ec9-ad6e-2d6ebf41689e",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "22c0bb8b-69e5-2e85-9d8a-e6a0c1003c89",
@@ -2881,6 +2934,17 @@ local tbl =
 						},
 						name = "Map check",
 						uuid = "54cbb743-a5d7-3a78-b85f-57f78658bf55",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1259f23d-bce8-4ec9-ad6e-2d6ebf41689e",
 						version = 3,
 					},
 				},
@@ -3929,6 +3993,11 @@ local tbl =
 								"52bfb9c5-7c29-109d-9e33-0d9776c02072",
 								true,
 							},
+							
+							{
+								"86ae47d2-02c1-4bcd-af80-6e3cea65e67f",
+								true,
+							},
 						},
 						name = "Settings",
 						uuid = "187bddad-d5d0-5040-9091-ad1a44fafefe",
@@ -3963,6 +4032,17 @@ local tbl =
 						},
 						name = "Map check",
 						uuid = "eb4aa9b3-841e-5181-a1f0-f6516fae8805",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "86ae47d2-02c1-4bcd-af80-6e3cea65e67f",
 						version = 3,
 					},
 				},
@@ -4858,7 +4938,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4839\nlocal label = \"[High Level Dungeons] Toxic Squama\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSquamaDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    LostAmdaporSquamaDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    LostAmdaporSquamaDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            LostAmdaporSquamaDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4839\nlocal label = \"[High Level Dungeons] Toxic Squama\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSquamaDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    LostAmdaporSquamaDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    LostAmdaporSquamaDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            LostAmdaporSquamaDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -4880,7 +4960,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSquamaDoT\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSquamaDoT\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs setup or cleanup",
 						uuid = "fd623bb6-3734-c459-8c50-da6bbecd6d26",
@@ -4907,7 +4987,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4815\nlocal label = \"[High Level Dungeons] Arcane Sphere\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSphereDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    LostAmdaporSphereDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    LostAmdaporSphereDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            LostAmdaporSphereDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 4815\nlocal label = \"[High Level Dungeons] Arcane Sphere\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSphereDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    LostAmdaporSphereDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    LostAmdaporSphereDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            LostAmdaporSphereDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -4929,7 +5009,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSphereDoT\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 519\nlocal state = LostAmdaporSphereDoT\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs setup or cleanup",
 						uuid = "49d45fe5-548b-5b06-8d59-dbab5804c644",
@@ -5326,7 +5406,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not PaglthanConfig then\n    local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n    local path=folder..[[Paglthan.AutoSim.lua]]\n    local values={draws=true,autoSim=true}\n    local saved=FileExists(path) and FileLoad(path)\n    for k in pairs(values) do\n        if type(saved)==\"table\" and type(saved[k])==\"boolean\" then values[k]=saved[k] end\n    end\n    local function save()\n        if not FolderExists(folder) then FolderCreate(folder) end\n        FileSave(path,values)\n    end\n    PaglthanConfig={values=values,save=save}\n    if type(saved)~=\"table\" or type(saved.draws)~=\"boolean\" or type(saved.autoSim)~=\"boolean\" then save() end\nend\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ngStartCombat=false\ndata.paglthanHelpers=true\nself.used=true",
+						actionLua = "if not PaglthanConfig then\n    local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n    local path=folder..[[Paglthan.AutoSim.lua]]\n    local values={draws=true,autoSim=true}\n    local saved=FileExists(path) and FileLoad(path)\n    for k in pairs(values) do\n        if type(saved)==\"table\" and type(saved[k])==\"boolean\" then values[k]=saved[k] end\n    end\n    local function save()\n        if not FolderExists(folder) then FolderCreate(folder) end\n        FileSave(path,values)\n    end\n    PaglthanConfig={values=values,save=save}\n    if type(saved)~=\"table\" or type(saved.draws)~=\"boolean\" or type(saved.autoSim)~=\"boolean\" then save() end\nend\nif (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ngStartCombat=false\ndata.paglthanHelpers=true\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -5353,7 +5433,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=938 then return false end\nreturn PaglthanConfig==nil or data.paglthanHelpers~=true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=938 then return false end\nreturn PaglthanConfig==nil or (data.paglthanHelpers~=true and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()))",
 						name = "Initialize settings and helpers gate",
 						uuid = "d298c461-9cb2-9dea-854f-be0720766a6d",
 						version = 3,
@@ -5394,7 +5474,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local c=PaglthanConfig\nif not c then return end\nif GUI:CollapsingHeader(\"Paglth'an settings\") then\n    local value,changed=GUI:Checkbox(\"Enable AutoSim##paglthan\",c.values.autoSim)\n    if changed then c.values.autoSim=value;c.save() end\n    value,changed=GUI:Checkbox(\"Show boss telegraphs##paglthan\",c.values.draws)\n    if changed then c.values.draws=value;c.save() end\nend\nself.used=true",
+						actionLua = "local c=PaglthanConfig\nif not c then return end\nif GUI:CollapsingHeader(\"Paglth'an settings\") then\n    local value,changed\n    if TensorCore.API.TensorACR.isAutoSimCapable() then\n        value,changed=GUI:Checkbox(\"Enable AutoSim##paglthan\",c.values.autoSim)\n        if changed then c.values.autoSim=value;c.save() end\n    end\n    value,changed=GUI:Checkbox(\"Show boss telegraphs##paglthan\",c.values.draws)\n    if changed then c.values.draws=value;c.save() end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -7086,7 +7166,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3070\nlocal label = \"[High Level Dungeons] Ruins Crawler\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 367 and (player.job == 25 or player.job == 23 or player.job == 34 or player.job == 39)\nlocal state = QarnHardCrawlerDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    QarnHardCrawlerDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    QarnHardCrawlerDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            QarnHardCrawlerDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3070\nlocal label = \"[High Level Dungeons] Ruins Crawler\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 367 and (player.job == 25 or player.job == 23 or player.job == 34 or player.job == 39)\nlocal state = QarnHardCrawlerDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    QarnHardCrawlerDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    QarnHardCrawlerDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            QarnHardCrawlerDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -7108,7 +7188,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 367 and (player.job == 25 or player.job == 23 or player.job == 34 or player.job == 39)\nlocal state = QarnHardCrawlerDoT\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 367 and (player.job == 25 or player.job == 23 or player.job == 34 or player.job == 39)\nlocal state = QarnHardCrawlerDoT\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs setup or cleanup",
 						uuid = "bbfaa4f8-13d1-eef3-9d80-33f40436e0c4",

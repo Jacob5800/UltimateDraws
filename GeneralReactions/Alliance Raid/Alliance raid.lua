@@ -19049,6 +19049,11 @@ local tbl =
 						{
 							
 							{
+								"ebd8316e-6cf7-4af6-a849-44bee37043bf",
+								true,
+							},
+							
+							{
 								"2087bba3-9df8-0fa5-adbe-f1205ded323d",
 								true,
 							},
@@ -19070,6 +19075,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Minigame target spawned",
 						uuid = "2087bba3-9df8-0fa5-adbe-f1205ded323d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ebd8316e-6cf7-4af6-a849-44bee37043bf",
 						version = 3,
 					},
 				},

@@ -26557,6 +26557,11 @@ local tbl =
 						{
 							
 							{
+								"307ad893-1b79-4b0b-8bd0-68dfd2816f6c",
+								true,
+							},
+							
+							{
 								"b690e68c-23ed-4aef-a58a-5486cae79107",
 								true,
 							},
@@ -26574,6 +26579,11 @@ local tbl =
 						actionLua = "data.sildihnPotionMode = \"boss\"\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"307ad893-1b79-4b0b-8bd0-68dfd2816f6c",
+								true,
+							},
 							
 							{
 								"b690e68c-23ed-4aef-a58a-5486cae79107",
@@ -26600,6 +26610,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "307ad893-1b79-4b0b-8bd0-68dfd2816f6c",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Potion",
 			name = "[Potion] Enable potion for bosses",
@@ -26623,6 +26644,11 @@ local tbl =
 						{
 							
 							{
+								"19d6da8c-de39-4d01-ab7f-97d4c3f10b82",
+								true,
+							},
+							
+							{
 								"fc90f9e4-8393-bb02-a3e3-465920bf708e",
 								true,
 							},
@@ -26641,6 +26667,11 @@ local tbl =
 						actionLua = "data.sildihnPotionMode = \"trash\"\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"19d6da8c-de39-4d01-ab7f-97d4c3f10b82",
+								true,
+							},
 							
 							{
 								"fc90f9e4-8393-bb02-a3e3-465920bf708e",
@@ -26664,6 +26695,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Disable potion on trash",
 						uuid = "fc90f9e4-8393-bb02-a3e3-465920bf708e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "19d6da8c-de39-4d01-ab7f-97d4c3f10b82",
 						version = 3,
 					},
 				},
@@ -26960,6 +27002,11 @@ local tbl =
 								"d00a85c1-65ee-f057-97a5-88be8e45c318",
 								true,
 							},
+							
+							{
+								"a7943c5d-859c-44d5-9729-4c057166b370",
+								true,
+							},
 						},
 						name = "Show Sil'dihn settings",
 						uuid = "a8507915-696e-a5eb-b909-e6857bc3b170",
@@ -26982,6 +27029,17 @@ local tbl =
 						},
 						name = "Sil'dihn Criterion/Savage",
 						uuid = "d00a85c1-65ee-f057-97a5-88be8e45c318",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a7943c5d-859c-44d5-9729-4c057166b370",
 						version = 3,
 					},
 				},
