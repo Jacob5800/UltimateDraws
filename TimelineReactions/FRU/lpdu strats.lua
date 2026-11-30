@@ -3315,7 +3315,7 @@ local tbl =
 				mechanicTime = 245.1,
 				name = "[LPDU] Move in to center arrow",
 				timelineIndex = 47,
-				timerOffset = -0.5,
+				timerOffset = -0.8,
 				uuid = "bbe2e59f-ef58-842e-a99b-534932dc44b1",
 				version = 2,
 			},
