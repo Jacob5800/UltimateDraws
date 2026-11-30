@@ -44,7 +44,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
-- LPDU draws: the 1-3 signs are now cleared a few seconds after the Granite Gaols are gone, and the clear after a wipe now really retries instead of being sent only once. (30-11-2026)
+- LPDU draws: the 1-3 signs are now cleared a few seconds after the Granite Gaols are gone, and after a wipe too. The three signs are now removed one at a time, so all of them clear. (30-11-2026)
 
 - LPDU draws: Black Mage's Aetherial Manipulation for Wicked Wheel now fires earlier and interrupts a cast only while you are still inside the circle. (30-11-2026)
 

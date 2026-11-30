@@ -505,7 +505,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Signs 1-3 outlast a wipe, and one request right after it can be dropped while the party is still reloading,\n-- so send the clear five times, three seconds apart.\nlocal function done()\n    data.uwuAttackMarkersPending=nil;data.uwuAttackMarkersCleared=true;data.uwuAttackMarkerRetry=nil\n    self.used=true\nend\nlocal player=TensorCore.mGetPlayer()\nif not player then return end\nif player.incombat then done() return end\nlocal retry=data.uwuAttackMarkerRetry or {count=0,nextAt=0}\ndata.uwuAttackMarkerRetry=retry\nif Now()<retry.nextAt then return end\nSendTextCommand('/mk off <attack1>')\nSendTextCommand('/mk off <attack2>')\nSendTextCommand('/mk off <attack3>')\nretry.count=retry.count+1\nretry.nextAt=Now()+3000\nif retry.count>=5 then done() end",
+							actionLua = "-- The game only takes one marking command at a time, so clear signs 1, 2 and 3 one by one,\n-- and go round three times in case a request is dropped while the party is still reloading.\nlocal function done()\n    data.uwuAttackMarkersPending=nil;data.uwuAttackMarkersCleared=true;data.uwuAttackMarkerRetry=nil\n    self.used=true\nend\nlocal player=TensorCore.mGetPlayer()\nif not player then return end\nif player.incombat then done() return end\nlocal retry=data.uwuAttackMarkerRetry or {count=0,nextAt=Now()+1000}\ndata.uwuAttackMarkerRetry=retry\nif Now()<retry.nextAt then return end\nSendTextCommand('/mk off <attack'..(retry.count%3+1)..'>')\nretry.count=retry.count+1\nretry.nextAt=Now()+1200\nif retry.count>=9 then done() end",
 							conditions = 
 							{
 								
@@ -554,6 +554,7 @@ local tbl =
 					},
 				},
 				displayPath = "LPDU Guidance",
+				eventType = 13,
 				loop = true,
 				mechanicTime = 9,
 				name = "[LPDU] Clear Attack 1-3 when alive",
@@ -10751,7 +10752,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then send the clear twice in case one request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack1>')\n            SendTextCommand('/mk off <attack2>')\n            SendTextCommand('/mk off <attack3>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 2000\n            if state.sent >= 2 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
+							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then clear signs 1, 2 and 3 one by one (the game only\n-- takes one marking command at a time), three rounds in case a request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack' .. (state.sent % 3 + 1) .. '>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 1200\n            if state.sent >= 9 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -19870,7 +19871,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then send the clear twice in case one request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack1>')\n            SendTextCommand('/mk off <attack2>')\n            SendTextCommand('/mk off <attack3>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 2000\n            if state.sent >= 2 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
+							actionLua = "-- Wait 4 s after the last Granite Gaol is gone, then clear signs 1, 2 and 3 one by one (the game only\n-- takes one marking command at a time), three rounds in case a request is dropped.\nlocal present = false\nfor _, g in pairs(TensorCore.entityList(\"contentid=1804\") or {}) do\n    if g.alive and g.targetable then present = true break end\nend\nif present then\n    data.uwuGaolMarkClear = { sent = 0 }\nelse\n    local state = data.uwuGaolMarkClear\n    if state then\n        local now = Now()\n        state.nextAt = state.nextAt or (now + 4000)\n        if now >= state.nextAt then\n            SendTextCommand('/mk off <attack' .. (state.sent % 3 + 1) .. '>')\n            state.sent = state.sent + 1\n            state.nextAt = now + 1200\n            if state.sent >= 9 then data.uwuGaolMarkClear = nil end\n        end\n    end\nend\nself.used = true",
 							conditions = 
 							{
 								
