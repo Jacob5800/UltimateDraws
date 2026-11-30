@@ -104,6 +104,11 @@ local tbl =
 						{
 							
 							{
+								"3ccd38c1-351a-4afb-82b2-6cff45ff2491",
+								true,
+							},
+							
+							{
 								"58bb4a8e-0dd4-8238-8823-1bf8bc5af75c",
 								true,
 							},
@@ -128,10 +133,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3ccd38c1-351a-4afb-82b2-6cff45ff2491",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "A Relic Reborn: The Chimera/Chimera/AutoSim",
 			eventType = 11,
 			name = "Chimera helper setup",
+			timeout = 30,
 			uuid = "9ef52d8a-ea9c-0487-9d0a-794c44dcbeae",
 			version = 2,
 		},
@@ -150,6 +167,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 368 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"368_2162\"] or {}\nstates[\"368_2162\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Chimera\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=2162}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"02a2ff4a-0749-40cc-b78f-cf0e4fd20d70",
+								true,
+							},
 							
 							{
 								"81412929-657a-86a0-ace7-1edf7707a284",
@@ -173,6 +195,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "81412929-657a-86a0-ace7-1edf7707a284",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "02a2ff4a-0749-40cc-b78f-cf0e4fd20d70",
 						version = 3,
 					},
 				},
@@ -200,6 +233,11 @@ local tbl =
 						{
 							
 							{
+								"c1224438-496d-4dc8-b110-2b3b0a48624e",
+								true,
+							},
+							
+							{
 								"62834ff0-0a38-f116-a19b-b35652c7c0fc",
 								true,
 							},
@@ -221,6 +259,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "62834ff0-0a38-f116-a19b-b35652c7c0fc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c1224438-496d-4dc8-b110-2b3b0a48624e",
 						version = 3,
 					},
 				},
@@ -434,6 +483,11 @@ local tbl =
 						{
 							
 							{
+								"6705835a-daa3-404a-bde9-e5cc097311e1",
+								true,
+							},
+							
+							{
 								"377c8fc7-f298-aafd-8adc-953bba990a93",
 								true,
 							},
@@ -458,10 +512,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6705835a-daa3-404a-bde9-e5cc097311e1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "A Relic Reborn: The Hydra/Hydra/AutoSim",
 			eventType = 11,
 			name = "Hydra helper setup",
+			timeout = 30,
 			uuid = "d385c8b0-dc88-af88-ab5b-5326bd6e9787",
 			version = 2,
 		},
@@ -480,6 +546,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 369 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"369_2161\"] or {}\nstates[\"369_2161\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Hydra\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=2161}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"e4d98c85-70f3-46a5-b0fe-4c824a98048b",
+								true,
+							},
 							
 							{
 								"2cd4b4c9-e99d-3253-8ebb-dc1aa09cafe4",
@@ -503,6 +574,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "2cd4b4c9-e99d-3253-8ebb-dc1aa09cafe4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e4d98c85-70f3-46a5-b0fe-4c824a98048b",
 						version = 3,
 					},
 				},
@@ -530,6 +612,11 @@ local tbl =
 						{
 							
 							{
+								"0b2fc359-11a0-48ae-846a-589434ca23f8",
+								true,
+							},
+							
+							{
 								"cb2ffcec-9975-2cf4-91c9-6c1783f7be76",
 								true,
 							},
@@ -551,6 +638,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "cb2ffcec-9975-2cf4-91c9-6c1783f7be76",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0b2fc359-11a0-48ae-846a-589434ca23f8",
 						version = 3,
 					},
 				},
@@ -715,6 +813,11 @@ local tbl =
 						{
 							
 							{
+								"2f769289-01d4-4a63-a695-20bc00696d9a",
+								true,
+							},
+							
+							{
 								"799f4eeb-311f-7dd7-ac06-7dd1ec23bd4d",
 								true,
 							},
@@ -739,10 +842,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2f769289-01d4-4a63-a695-20bc00696d9a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Containment Bay Z1T9/Zurvan/AutoSim",
 			eventType = 11,
 			name = "Zurvan helper setup",
+			timeout = 30,
 			uuid = "fbf15a96-13ad-aaf2-94d4-721a5c1e05c4",
 			version = 2,
 		},
@@ -761,6 +876,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 637 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"637_5567\"] or {}\nstates[\"637_5567\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zurvan\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5567}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
+								true,
+							},
 							
 							{
 								"91c11600-33b3-6549-aa01-0743c75a40f2",
@@ -784,6 +904,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "91c11600-33b3-6549-aa01-0743c75a40f2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
 						version = 3,
 					},
 				},
@@ -811,6 +942,11 @@ local tbl =
 						{
 							
 							{
+								"bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
+								true,
+							},
+							
+							{
 								"df3ce1a9-55a7-5af4-acb3-3be6082ce439",
 								true,
 							},
@@ -832,6 +968,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "df3ce1a9-55a7-5af4-acb3-3be6082ce439",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
 						version = 3,
 					},
 				},
@@ -947,6 +1094,11 @@ local tbl =
 						{
 							
 							{
+								"868aab54-7675-42d2-b7e9-781013ad4835",
+								true,
+							},
+							
+							{
 								"ba4b5ff9-3146-6086-a40f-2e37a5062c73",
 								true,
 							},
@@ -971,10 +1123,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "868aab54-7675-42d2-b7e9-781013ad4835",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Pool of Tribute/Susano/AutoSim",
 			eventType = 11,
 			name = "Susano helper setup",
+			timeout = 30,
 			uuid = "0a8fa907-d40e-3b99-879f-03c88b7dfbff",
 			version = 2,
 		},
@@ -993,6 +1157,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 674 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"674_6221\"] or {}\nstates[\"674_6221\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Susano\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=6221}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
+								true,
+							},
 							
 							{
 								"c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
@@ -1016,6 +1185,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
 						version = 3,
 					},
 				},
@@ -1043,6 +1223,11 @@ local tbl =
 						{
 							
 							{
+								"a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
+								true,
+							},
+							
+							{
 								"fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
 								true,
 							},
@@ -1064,6 +1249,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
 						version = 3,
 					},
 				},
@@ -1179,6 +1375,11 @@ local tbl =
 						{
 							
 							{
+								"382dee37-344a-4825-b8cf-145b04e4d9ca",
+								true,
+							},
+							
+							{
 								"9f4753c9-29ad-5c08-ae06-1238ee9dc4cc",
 								true,
 							},
@@ -1203,10 +1404,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "382dee37-344a-4825-b8cf-145b04e4d9ca",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Jade Stoa/Byakko/AutoSim",
 			eventType = 11,
 			name = "Byakko helper setup",
+			timeout = 30,
 			uuid = "c19a0938-7ac3-f2a3-ba47-57d61e764d39",
 			version = 2,
 		},
@@ -1225,6 +1438,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 746 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"746_7092\"] or {}\nstates[\"746_7092\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Byakko\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7092}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
+								true,
+							},
 							
 							{
 								"36381d6b-d4df-6787-baaa-b31ba74efc4e",
@@ -1248,6 +1466,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "36381d6b-d4df-6787-baaa-b31ba74efc4e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
 						version = 3,
 					},
 				},
@@ -1275,6 +1504,11 @@ local tbl =
 						{
 							
 							{
+								"5bbeff6a-d297-490e-84ee-5a67648ab841",
+								true,
+							},
+							
+							{
 								"17286af9-84e5-0c6d-9a6f-57d45ab089d3",
 								true,
 							},
@@ -1296,6 +1530,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "17286af9-84e5-0c6d-9a6f-57d45ab089d3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5bbeff6a-d297-490e-84ee-5a67648ab841",
 						version = 3,
 					},
 				},
@@ -1411,6 +1656,11 @@ local tbl =
 						{
 							
 							{
+								"dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
+								true,
+							},
+							
+							{
 								"28f59896-9db8-98c9-8e29-4f05f65e4d3a",
 								true,
 							},
@@ -1435,10 +1685,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Final Day/Endsinger/AutoSim",
 			eventType = 11,
 			name = "Endsinger helper setup",
+			timeout = 30,
 			uuid = "cd7e60dc-6e5f-7e42-8bcf-e2dcab100703",
 			version = 2,
 		},
@@ -1457,6 +1719,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 997 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"997_10448\"] or {}\nstates[\"997_10448\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Endsinger\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10448}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"7cb2f26d-2d25-40b3-b040-552e78c0454c",
+								true,
+							},
 							
 							{
 								"9a4e87c8-261c-e329-bfdf-3da929918956",
@@ -1480,6 +1747,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "9a4e87c8-261c-e329-bfdf-3da929918956",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7cb2f26d-2d25-40b3-b040-552e78c0454c",
 						version = 3,
 					},
 				},
@@ -1507,6 +1785,11 @@ local tbl =
 						{
 							
 							{
+								"6e899718-d338-4564-884c-7b4d1e7a5061",
+								true,
+							},
+							
+							{
 								"a00a9c69-08a9-77db-889d-86d62af46014",
 								true,
 							},
@@ -1528,6 +1811,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a00a9c69-08a9-77db-889d-86d62af46014",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6e899718-d338-4564-884c-7b4d1e7a5061",
 						version = 3,
 					},
 				},
@@ -1643,6 +1937,11 @@ local tbl =
 						{
 							
 							{
+								"5337074b-0b2a-4df8-a706-7b7969a70019",
+								true,
+							},
+							
+							{
 								"ed3e327b-8f66-83dc-baa0-99a101d40459",
 								true,
 							},
@@ -1667,10 +1966,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5337074b-0b2a-4df8-a706-7b7969a70019",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Dark Inside/Zodiark/AutoSim",
 			eventType = 11,
 			name = "Zodiark disable Duty Helper",
+			timeout = 30,
 			uuid = "14fd4d1e-259b-0bad-87d7-71bad0d49a56",
 			version = 2,
 		},
@@ -1689,6 +2000,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 992 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"992_10456\"] or {}\nstates[\"992_10456\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zodiark\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10456}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"99af59bb-3021-4660-bf52-a8d5b483fed0",
+								true,
+							},
 							
 							{
 								"ecc656e9-fe24-2736-814f-10d014e2f8fe",
@@ -1712,6 +2028,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "ecc656e9-fe24-2736-814f-10d014e2f8fe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "99af59bb-3021-4660-bf52-a8d5b483fed0",
 						version = 3,
 					},
 				},
@@ -1827,6 +2154,11 @@ local tbl =
 						{
 							
 							{
+								"2af37073-fa09-4d5d-b298-c75578f31ae1",
+								true,
+							},
+							
+							{
 								"2537f954-1261-202e-9afa-0dc95afbc723",
 								true,
 							},
@@ -1851,10 +2183,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2af37073-fa09-4d5d-b298-c75578f31ae1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Worqor Lar Dor/Valigarmanda/AutoSim",
 			eventType = 11,
 			name = "Valigarmanda helper setup",
+			timeout = 30,
 			uuid = "5cf5d7cc-7ee8-aed6-a343-26c12deaf1d2",
 			version = 2,
 		},
@@ -1873,6 +2217,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1195 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1195_12854\"] or {}\nstates[\"1195_12854\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Valigarmanda\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12854}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
+								true,
+							},
 							
 							{
 								"4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
@@ -1896,6 +2245,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
 						version = 3,
 					},
 				},
@@ -1923,6 +2283,11 @@ local tbl =
 						{
 							
 							{
+								"033749bf-b36e-4454-bbc5-820e475a02a0",
+								true,
+							},
+							
+							{
 								"a86ae267-686d-5011-bfb9-5651056bd136",
 								true,
 							},
@@ -1944,6 +2309,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a86ae267-686d-5011-bfb9-5651056bd136",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "033749bf-b36e-4454-bbc5-820e475a02a0",
 						version = 3,
 					},
 				},
@@ -2059,6 +2435,11 @@ local tbl =
 						{
 							
 							{
+								"1829b4b6-a3db-4865-beda-8b357aff6a54",
+								true,
+							},
+							
+							{
 								"70fda531-3a5e-557f-9288-8091f88e476d",
 								true,
 							},
@@ -2083,10 +2464,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1829b4b6-a3db-4865-beda-8b357aff6a54",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Interphos/Queen Eternal/AutoSim",
 			eventType = 11,
 			name = "Queen Eternal helper setup",
+			timeout = 30,
 			uuid = "7e7f66ac-8c84-ba37-b64f-0eadc9ec1fd8",
 			version = 2,
 		},
@@ -2105,6 +2498,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1202 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1202_13029\"] or {}\nstates[\"1202_13029\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Queen Eternal\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13029}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
+								true,
+							},
 							
 							{
 								"ece071af-40eb-f124-9b26-9634f00953c0",
@@ -2128,6 +2526,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "ece071af-40eb-f124-9b26-9634f00953c0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
 						version = 3,
 					},
 				},
@@ -2155,6 +2564,11 @@ local tbl =
 						{
 							
 							{
+								"3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
+								true,
+							},
+							
+							{
 								"530306ea-4708-4275-9ef9-92a8baa1becb",
 								true,
 							},
@@ -2176,6 +2590,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "530306ea-4708-4275-9ef9-92a8baa1becb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
 						version = 3,
 					},
 				},
@@ -2291,6 +2716,11 @@ local tbl =
 						{
 							
 							{
+								"d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
+								true,
+							},
+							
+							{
 								"5d325bb3-3f7c-3f2b-a926-b1631e97439d",
 								true,
 							},
@@ -2315,10 +2745,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Everkeep/Zoraal Ja/AutoSim",
 			eventType = 11,
 			name = "Zoraal Ja helper setup",
+			timeout = 30,
 			uuid = "fb1b1dc2-ec04-b0a0-9b93-1df6f324d867",
 			version = 2,
 		},
@@ -2337,6 +2779,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1200 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1200_12881\"] or {}\nstates[\"1200_12881\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zoraal Ja\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12881}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"3bd1bdd9-532c-4029-9abb-874c2803cfc7",
+								true,
+							},
 							
 							{
 								"57a38242-9e85-d645-b69b-5870920645f3",
@@ -2360,6 +2807,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "57a38242-9e85-d645-b69b-5870920645f3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3bd1bdd9-532c-4029-9abb-874c2803cfc7",
 						version = 3,
 					},
 				},
@@ -2387,6 +2845,11 @@ local tbl =
 						{
 							
 							{
+								"d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
+								true,
+							},
+							
+							{
 								"ec456fc9-72e2-38ea-ad30-fba887712021",
 								true,
 							},
@@ -2408,6 +2871,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "ec456fc9-72e2-38ea-ad30-fba887712021",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
 						version = 3,
 					},
 				},
@@ -2806,6 +3280,11 @@ local tbl =
 						{
 							
 							{
+								"2d374dcd-036d-4992-8754-4075242a04bc",
+								true,
+							},
+							
+							{
 								"ac4a2fe4-7b79-48d5-ab69-c3d84aaf1347",
 								true,
 							},
@@ -2830,10 +3309,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2d374dcd-036d-4992-8754-4075242a04bc",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Recollection/Zelenia/AutoSim",
 			eventType = 11,
 			name = "Zelenia helper setup",
+			timeout = 30,
 			uuid = "2e492e7f-cbf4-ea9a-a872-af752ebf7ed5",
 			version = 2,
 		},
@@ -2852,6 +3343,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1270 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1270_13861\"] or {}\nstates[\"1270_13861\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zelenia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13861}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"037a0443-7633-44db-89b3-e1b3d19b2421",
+								true,
+							},
 							
 							{
 								"4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
@@ -2875,6 +3371,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "037a0443-7633-44db-89b3-e1b3d19b2421",
 						version = 3,
 					},
 				},
@@ -2902,6 +3409,11 @@ local tbl =
 						{
 							
 							{
+								"e1cf6a07-103e-495f-af6e-712f836fd28f",
+								true,
+							},
+							
+							{
 								"9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
 								true,
 							},
@@ -2923,6 +3435,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e1cf6a07-103e-495f-af6e-712f836fd28f",
 						version = 3,
 					},
 				},
@@ -3038,6 +3561,11 @@ local tbl =
 						{
 							
 							{
+								"85b56ed8-7247-4070-af88-e6d3483e6055",
+								true,
+							},
+							
+							{
 								"4a98cb22-4813-fb0a-a584-04441b074ee8",
 								true,
 							},
@@ -3062,10 +3590,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "85b56ed8-7247-4070-af88-e6d3483e6055",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Ageless Necropolis/Necron/AutoSim",
 			eventType = 11,
 			name = "Necron helper setup",
+			timeout = 30,
 			uuid = "7f738c52-aed3-6e89-a8b7-0801f3c3b2b4",
 			version = 2,
 		},
@@ -3084,6 +3624,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1295 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1295_14093\"] or {}\nstates[\"1295_14093\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Necron\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14093}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"2b29face-4c56-45f9-905a-c534dbd69aae",
+								true,
+							},
 							
 							{
 								"0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
@@ -3107,6 +3652,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2b29face-4c56-45f9-905a-c534dbd69aae",
 						version = 3,
 					},
 				},
@@ -3134,6 +3690,11 @@ local tbl =
 						{
 							
 							{
+								"3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
+								true,
+							},
+							
+							{
 								"e6af52dd-5e66-93af-9a57-5079181bb2b2",
 								true,
 							},
@@ -3155,6 +3716,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "e6af52dd-5e66-93af-9a57-5079181bb2b2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
 						version = 3,
 					},
 				},
@@ -3318,6 +3890,11 @@ local tbl =
 						{
 							
 							{
+								"ba709533-28a3-40fa-8035-5d792ef6bacb",
+								true,
+							},
+							
+							{
 								"49f7c198-afbc-6941-ade4-7b4eed8a8170",
 								true,
 							},
@@ -3342,10 +3919,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ba709533-28a3-40fa-8035-5d792ef6bacb",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Hell on Rails/Doomtrain/AutoSim",
 			eventType = 11,
 			name = "Doomtrain helper setup",
+			timeout = 30,
 			uuid = "33fef2b1-7962-0160-af21-63864401ee0a",
 			version = 2,
 		},
@@ -3364,6 +3953,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1307 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1307_14284\"] or {}\nstates[\"1307_14284\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Doomtrain\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14284}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"6a8364c5-3336-4f18-bf26-7b923be6841c",
+								true,
+							},
 							
 							{
 								"a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
@@ -3387,6 +3981,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6a8364c5-3336-4f18-bf26-7b923be6841c",
 						version = 3,
 					},
 				},
@@ -3414,6 +4019,11 @@ local tbl =
 						{
 							
 							{
+								"1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+								true,
+							},
+							
+							{
 								"c58001c5-ee24-69fd-b91c-8634aa70fa2b",
 								true,
 							},
@@ -3435,6 +4045,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "c58001c5-ee24-69fd-b91c-8634aa70fa2b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1ad445f3-e52c-41ad-bb7c-a5a14c904730",
 						version = 3,
 					},
 				},
@@ -3550,6 +4171,11 @@ local tbl =
 						{
 							
 							{
+								"af97b3d8-2143-4955-8b12-499306deaa46",
+								true,
+							},
+							
+							{
 								"eab12d17-0486-3e20-8b3c-1b0ee2892599",
 								true,
 							},
@@ -3574,10 +4200,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "af97b3d8-2143-4955-8b12-499306deaa46",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Unmaking/Enuo/AutoSim",
 			eventType = 11,
 			name = "Enuo helper setup",
+			timeout = 30,
 			uuid = "714e5b50-cb93-fd84-9a01-7b264f7bfb3d",
 			version = 2,
 		},
@@ -3596,6 +4234,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1361 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1361_14749\"] or {}\nstates[\"1361_14749\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Enuo\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14749}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"0cba4b50-5993-4745-967f-8531cca6683f",
+								true,
+							},
 							
 							{
 								"d1c29ebc-c214-55c1-befa-eb823357d594",
@@ -3619,6 +4262,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "d1c29ebc-c214-55c1-befa-eb823357d594",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0cba4b50-5993-4745-967f-8531cca6683f",
 						version = 3,
 					},
 				},
@@ -3646,6 +4300,11 @@ local tbl =
 						{
 							
 							{
+								"637db659-1c21-4a67-8ea5-46ea26bf28e6",
+								true,
+							},
+							
+							{
 								"a9ba9c4a-7edd-9105-a409-af212ae13182",
 								true,
 							},
@@ -3667,6 +4326,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a9ba9c4a-7edd-9105-a409-af212ae13182",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "637db659-1c21-4a67-8ea5-46ea26bf28e6",
 						version = 3,
 					},
 				},
@@ -3782,6 +4452,11 @@ local tbl =
 						{
 							
 							{
+								"b429a032-75da-413b-bfc6-76c36b7c4e92",
+								true,
+							},
+							
+							{
 								"6b9aec6f-117b-0152-9764-953ed3d8f2ea",
 								true,
 							},
@@ -3806,10 +4481,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b429a032-75da-413b-bfc6-76c36b7c4e92",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Containment Bay P1T6/Sophia/AutoSim",
 			eventType = 11,
 			name = "Sophia helper setup",
+			timeout = 30,
 			uuid = "412c4f5b-f6c1-acc7-a4a8-4b10d37d8d03",
 			version = 2,
 		},
@@ -3828,6 +4515,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 576 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"576_5199\"] or {}\nstates[\"576_5199\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Sophia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5199}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"b2322629-c5f2-4a30-b808-d570da696e32",
+								true,
+							},
 							
 							{
 								"93e0f240-8680-b958-8386-c331776f621a",
@@ -3851,6 +4543,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "93e0f240-8680-b958-8386-c331776f621a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b2322629-c5f2-4a30-b808-d570da696e32",
 						version = 3,
 					},
 				},
@@ -3878,6 +4581,11 @@ local tbl =
 						{
 							
 							{
+								"9e5cf351-74f2-47fc-acaa-87c71881a129",
+								true,
+							},
+							
+							{
 								"823eacfb-441c-2b69-aaa1-3cf9238df26c",
 								true,
 							},
@@ -3899,6 +4607,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "823eacfb-441c-2b69-aaa1-3cf9238df26c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9e5cf351-74f2-47fc-acaa-87c71881a129",
 						version = 3,
 					},
 				},
@@ -4014,6 +4733,11 @@ local tbl =
 						{
 							
 							{
+								"e8611e68-7796-4fb6-be3e-e6946d3b6159",
+								true,
+							},
+							
+							{
 								"8e19d172-faa4-89ac-ac27-c7e7434afdef",
 								true,
 							},
@@ -4038,10 +4762,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e8611e68-7796-4fb6-be3e-e6946d3b6159",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Royal Menagerie/Shinryu/AutoSim",
 			eventType = 11,
 			name = "Shinryu helper setup",
+			timeout = 30,
 			uuid = "922f4c44-0fb8-2b39-bd78-6f98d8c9d676",
 			version = 2,
 		},
@@ -4060,6 +4796,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 679 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"679_5640\"] or {}\nstates[\"679_5640\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Shinryu\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5640}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"85f91001-1626-4a74-922f-6c1b4961968f",
+								true,
+							},
 							
 							{
 								"1f8bf4f1-9834-6314-8885-69a6f73a3568",
@@ -4083,6 +4824,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "1f8bf4f1-9834-6314-8885-69a6f73a3568",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "85f91001-1626-4a74-922f-6c1b4961968f",
 						version = 3,
 					},
 				},
@@ -4110,6 +4862,11 @@ local tbl =
 						{
 							
 							{
+								"b79ed46b-0951-4ae0-9c11-411742581d23",
+								true,
+							},
+							
+							{
 								"3e0be813-e198-9577-8141-0f61b77c3f71",
 								true,
 							},
@@ -4131,6 +4888,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "3e0be813-e198-9577-8141-0f61b77c3f71",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b79ed46b-0951-4ae0-9c11-411742581d23",
 						version = 3,
 					},
 				},
@@ -4246,6 +5014,11 @@ local tbl =
 						{
 							
 							{
+								"e768c5e7-b91c-42a4-8f5a-28ab3109a470",
+								true,
+							},
+							
+							{
 								"de874ed3-5e82-b2f1-b927-253ceeae472b",
 								true,
 							},
@@ -4270,10 +5043,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e768c5e7-b91c-42a4-8f5a-28ab3109a470",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Crown of the Immaculate/Innocence/AutoSim",
 			eventType = 11,
 			name = "Innocence helper setup",
+			timeout = 30,
 			uuid = "82dd50bb-9c3a-29b3-8819-4294a3528fb3",
 			version = 2,
 		},
@@ -4292,6 +5077,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 846 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"846_8353\"] or {}\nstates[\"846_8353\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Innocence\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=8353}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"fe904ecf-b09f-4729-8582-7d8afa0b0486",
+								true,
+							},
 							
 							{
 								"a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
@@ -4315,6 +5105,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fe904ecf-b09f-4729-8582-7d8afa0b0486",
 						version = 3,
 					},
 				},
@@ -4342,6 +5143,11 @@ local tbl =
 						{
 							
 							{
+								"fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
+								true,
+							},
+							
+							{
 								"c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
 								true,
 							},
@@ -4363,6 +5169,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
 						version = 3,
 					},
 				},
@@ -4763,6 +5580,11 @@ local tbl =
 						{
 							
 							{
+								"c60ccf03-bc7f-402a-9833-246180d8b84b",
+								true,
+							},
+							
+							{
 								"4a94bc88-e091-9fea-945a-1b8b168b2463",
 								true,
 							},
@@ -4787,10 +5609,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c60ccf03-bc7f-402a-9833-246180d8b84b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
 			eventType = 11,
 			name = "Thordan helper setup",
+			timeout = 30,
 			uuid = "51675976-4d4a-48ff-be55-9beb091c0ba2",
 			version = 2,
 		},
@@ -4809,6 +5643,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 437 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"437_3632\"] or {}\nstates[\"437_3632\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Thordan\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3632}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    gStartCombat = false\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"e803f205-fbd9-4c62-ab8a-9299211976c3",
+								true,
+							},
 							
 							{
 								"58219641-e0c2-4d11-8818-6481a75dfadf",
@@ -4832,6 +5671,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "58219641-e0c2-4d11-8818-6481a75dfadf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e803f205-fbd9-4c62-ab8a-9299211976c3",
 						version = 3,
 					},
 				},
@@ -4859,6 +5709,11 @@ local tbl =
 						{
 							
 							{
+								"7718fcb1-0c3a-41b5-ac6a-a1f1f9822cd8",
+								true,
+							},
+							
+							{
 								"7b6ff604-6b90-6544-9cfe-7e4394cf2f32",
 								true,
 							},
@@ -4880,6 +5735,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "7b6ff604-6b90-6544-9cfe-7e4394cf2f32",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7718fcb1-0c3a-41b5-ac6a-a1f1f9822cd8",
 						version = 3,
 					},
 				},
@@ -5241,6 +6107,11 @@ local tbl =
 							},
 							
 							{
+								"0e9e2e19-0a6d-45dd-a027-792fb9d0250d",
+								true,
+							},
+							
+							{
 								"49732708-9125-05b9-91f0-459035317cea",
 								true,
 							},
@@ -5277,6 +6148,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0e9e2e19-0a6d-45dd-a027-792fb9d0250d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			eventType = 3,
@@ -5303,6 +6185,11 @@ local tbl =
 							
 							{
 								"f62a4453-3735-99fa-904d-5dcce86e3c88",
+								true,
+							},
+							
+							{
+								"9dc1cfc9-0d78-4c3a-9640-c1e08c247e27",
 								true,
 							},
 							
@@ -5344,6 +6231,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9dc1cfc9-0d78-4c3a-9640-c1e08c247e27",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Build two-phase forecast",
@@ -5370,6 +6268,11 @@ local tbl =
 							
 							{
 								"106405f2-2d54-a0e6-95f6-815ffc36c95e",
+								true,
+							},
+							
+							{
+								"6c279389-bdac-4f79-a91e-516ea8157ad5",
 								true,
 							},
 							
@@ -5411,6 +6314,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6c279389-bdac-4f79-a91e-516ea8157ad5",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			eventType = 2,
@@ -5437,6 +6351,11 @@ local tbl =
 							
 							{
 								"07090a9b-c696-6fae-9d7a-fc691f9c79d2",
+								true,
+							},
+							
+							{
+								"c7901733-b961-4411-9801-d64db0d33a7b",
 								true,
 							},
 							
@@ -5478,6 +6397,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c7901733-b961-4411-9801-d64db0d33a7b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			eventType = 26,
@@ -5504,6 +6434,11 @@ local tbl =
 							
 							{
 								"7db58c54-ae9f-6fe5-8095-02c1de51b677",
+								true,
+							},
+							
+							{
+								"675d5a53-bfbe-41e1-95cf-6bed5a21c1d8",
 								true,
 							},
 							
@@ -5545,6 +6480,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "675d5a53-bfbe-41e1-95cf-6bed5a21c1d8",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Extend late phase-one estimate",
@@ -5571,6 +6517,11 @@ local tbl =
 							
 							{
 								"c94be8ba-a3f3-f06d-bc0d-6aaeb4497e1d",
+								true,
+							},
+							
+							{
+								"4d04563b-fc49-4a50-9a33-4ab5b81883b2",
 								true,
 							},
 							
@@ -5611,6 +6562,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4d04563b-fc49-4a50-9a33-4ab5b81883b2",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Select initial boss without pulling",
@@ -5637,6 +6599,11 @@ local tbl =
 							
 							{
 								"a5faaad1-21dd-a1dc-a8b0-d55f0a2c0f17",
+								true,
+							},
+							
+							{
+								"607c3fa0-9616-45cd-a159-99d5108cd222",
 								true,
 							},
 							
@@ -5674,6 +6641,17 @@ local tbl =
 						conditionLua = "return data.cinderTargetRequest~=nil",
 						name = "Relevant Cinder state",
 						uuid = "49cb7b23-494a-9436-af59-3c2880546533",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "607c3fa0-9616-45cd-a159-99d5108cd222",
 						version = 3,
 					},
 				},
@@ -5811,7 +6789,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal S=data.cinderForecast\nif S then for _,id in ipairs(S.ids) do TensorCore.API.TensorACR.removeAutoSimPhase(id) end end\ndata.cinderForecast=nil;data.cinderHelpersReady=nil;data.cinderTargetRequest=nil;data.cinderTargetConfirmed=nil\nself.used=true\ndata.cinderPhase=nil;data.cinderP2Entity=nil",
+						actionLua = "local S=data.cinderForecast\nif S and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then for _,id in ipairs(S.ids) do TensorCore.API.TensorACR.removeAutoSimPhase(id) end end\ndata.cinderForecast=nil;data.cinderHelpersReady=nil;data.cinderTargetRequest=nil;data.cinderTargetConfirmed=nil\nself.used=true\ndata.cinderPhase=nil;data.cinderP2Entity=nil",
 						conditions = 
 						{
 							
@@ -5860,7 +6838,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal S=data.cinderForecast\nif S then for _,id in ipairs(S.ids) do TensorCore.API.TensorACR.removeAutoSimPhase(id) end end\ndata.cinderForecast=nil;data.cinderHelpersReady=nil;data.cinderTargetRequest=nil;data.cinderTargetConfirmed=nil\nself.used=true\ndata.cinderPhase=nil;data.cinderP2Entity=nil",
+						actionLua = "local S=data.cinderForecast\nif S and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then for _,id in ipairs(S.ids) do TensorCore.API.TensorACR.removeAutoSimPhase(id) end end\ndata.cinderForecast=nil;data.cinderHelpersReady=nil;data.cinderTargetRequest=nil;data.cinderTargetConfirmed=nil\nself.used=true\ndata.cinderPhase=nil;data.cinderP2Entity=nil",
 						conditions = 
 						{
 							
@@ -5919,6 +6897,11 @@ local tbl =
 							},
 							
 							{
+								"755d7b9d-f60e-47ca-b8d5-a8e098f4a778",
+								true,
+							},
+							
+							{
 								"5025ab74-73a9-0bb9-aca0-6c18c2142e59",
 								true,
 							},
@@ -5952,6 +6935,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Phase-one boss flight",
 						uuid = "5025ab74-73a9-0bb9-aca0-6c18c2142e59",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "755d7b9d-f60e-47ca-b8d5-a8e098f4a778",
 						version = 3,
 					},
 				},
@@ -6504,6 +7498,11 @@ local tbl =
 						{
 							
 							{
+								"970960c5-9c7b-448f-b243-478715624770",
+								true,
+							},
+							
+							{
 								"a69a50bb-b350-bea2-a083-7590de82383c",
 								true,
 							},
@@ -6525,6 +7524,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Limitless Blue and forecast",
 						uuid = "a69a50bb-b350-bea2-a083-7590de82383c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "970960c5-9c7b-448f-b243-478715624770",
 						version = 3,
 					},
 				},
@@ -6552,6 +7562,11 @@ local tbl =
 						{
 							
 							{
+								"bd488b58-0729-43cd-9b2c-6a94a5e1154d",
+								true,
+							},
+							
+							{
 								"85a0042e-dfc4-755a-ada9-1a430aeac946",
 								true,
 							},
@@ -6573,6 +7588,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Limitless Blue and setup",
 						uuid = "85a0042e-dfc4-755a-ada9-1a430aeac946",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bd488b58-0729-43cd-9b2c-6a94a5e1154d",
 						version = 3,
 					},
 				},
@@ -6598,6 +7624,11 @@ local tbl =
 						actionLua = "data.bismarckOpeningSeen=true\ngStartCombat=false\nlocal current=TensorCore.mGetTarget()\nlocal target=TensorCore.mGetEntity(eventArgs.entityID)\nif target and target.alive and target.attackable and target.targetable\n    and not (current and current.alive and current.attackable and current.targetable)\n    and not ActionList:IsCasting() then\n    Player:SetTarget(target.id)\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"e56c520e-405b-4279-94ad-fbe019487e7e",
+								true,
+							},
 							
 							{
 								"3d09313e-a893-4ab3-83f6-b4b6de94f18a",
@@ -6637,6 +7668,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "3d09313e-a893-4ab3-83f6-b4b6de94f18a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e56c520e-405b-4279-94ad-fbe019487e7e",
 						version = 3,
 					},
 				},
@@ -6732,6 +7774,11 @@ local tbl =
 						{
 							
 							{
+								"e51b2083-9704-4581-9abe-001d5a533c46",
+								true,
+							},
+							
+							{
 								"3ed372a2-f54d-ef60-a520-a9ff20699264",
 								true,
 							},
@@ -6753,6 +7800,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "[Seat] Initial target and helper setup gate",
 						uuid = "3ed372a2-f54d-ef60-a520-a9ff20699264",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e51b2083-9704-4581-9abe-001d5a533c46",
 						version = 3,
 					},
 				},
@@ -6780,6 +7838,11 @@ local tbl =
 						{
 							
 							{
+								"8583c927-d664-4d30-ac5d-9da360bffc3f",
+								true,
+							},
+							
+							{
 								"42a05778-9af4-9388-9691-80a636233085",
 								true,
 							},
@@ -6801,6 +7864,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "[Seat] AutoSim forecast and cutscene stun gate",
 						uuid = "42a05778-9af4-9388-9691-80a636233085",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8583c927-d664-4d30-ac5d-9da360bffc3f",
 						version = 3,
 					},
 				},
@@ -6826,6 +7900,11 @@ local tbl =
 						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal f=data.seatForecast\nif not f then return end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" or t<90 or t>210 then return end\nlocal offset=t-145.125\nf.synced=true\nf.leave=f.leave+offset\nf.cutsceneStart=f.cutsceneStart+offset\nf.cutsceneEnd=f.cutsceneEnd+offset\nf.resume=f.resume+offset\nf.publish(f.leave,f.cutsceneStart,f.cutsceneEnd,f.resume,585+offset)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"74b074ed-fc48-4ef8-a00a-ec51709ccaae",
+								true,
+							},
 							
 							{
 								"9cfcb503-4b65-4589-9a7f-80fd52cfdd51",
@@ -6868,6 +7947,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "74b074ed-fc48-4ef8-a00a-ec51709ccaae",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Seat of Sacrifice/AutoSim",
 			eventType = 2,
@@ -6890,6 +7980,11 @@ local tbl =
 						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal f=data.seatForecast\nif not f or Argus.getEntityModel(eventArgs.entityID)~=11742 then return end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" or t<=f.cutsceneEnd then return end\nf.returned=true\nf.publish(f.leave,f.cutsceneStart,f.cutsceneEnd,t,t+289)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"71303667-0bb0-400e-b8ff-3bfaf61ef6f5",
+								true,
+							},
 							
 							{
 								"1e7c2933-b6ca-4b81-9c1d-9ed543c822a5",
@@ -6932,6 +8027,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "71303667-0bb0-400e-b8ff-3bfaf61ef6f5",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Seat of Sacrifice/AutoSim",
 			eventType = 26,
@@ -6956,6 +8062,11 @@ local tbl =
 						{
 							
 							{
+								"3ed35408-56ee-4c73-8a68-cb33350e653b",
+								true,
+							},
+							
+							{
 								"9ee023f6-48ad-32a3-a92e-257a31580b99",
 								true,
 							},
@@ -6977,6 +8088,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Boss became untargetable before the first sync",
 						uuid = "9ee023f6-48ad-32a3-a92e-257a31580b99",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3ed35408-56ee-4c73-8a68-cb33350e653b",
 						version = 3,
 					},
 				},
@@ -8338,6 +9460,11 @@ local tbl =
 						{
 							
 							{
+								"480e86f2-fc78-4b3c-83f9-8292036a890a",
+								true,
+							},
+							
+							{
 								"cbc4bf1f-ee8d-9aa4-8629-b2e014602a75",
 								true,
 							},
@@ -8363,10 +9490,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "480e86f2-fc78-4b3c-83f9-8292036a890a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Bowl of Embers/AutoSim",
 			eventType = 11,
 			name = "Configure The Bowl of Embers",
+			timeout = 30,
 			uuid = "5daf8691-25b0-1704-bb29-912f5afb82f0",
 			version = 2,
 		},
@@ -8385,6 +9524,11 @@ local tbl =
 						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 1045 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1185}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget1045 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=1045 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+								true,
+							},
 							
 							{
 								"c65477bf-91b5-1401-b83b-1b29c0a48bd5",
@@ -8412,6 +9556,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Bowl of Embers/AutoSim",
 			name = "Target The Bowl of Embers boss",
@@ -8436,6 +9591,11 @@ local tbl =
 						{
 							
 							{
+								"eee0d058-2ac9-4437-b35b-94201f0a2041",
+								true,
+							},
+							
+							{
 								"a901b126-8cf8-e41f-a50c-37ada76058f6",
 								true,
 							},
@@ -8458,6 +9618,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a901b126-8cf8-e41f-a50c-37ada76058f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "eee0d058-2ac9-4437-b35b-94201f0a2041",
 						version = 3,
 					},
 				},
@@ -8723,6 +9894,11 @@ local tbl =
 						{
 							
 							{
+								"0f899eac-8ac7-4f88-af35-2f7bb953e75e",
+								true,
+							},
+							
+							{
 								"bac4f9a4-2afb-1312-80a8-626fee74a1e7",
 								true,
 							},
@@ -8747,10 +9923,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0f899eac-8ac7-4f88-af35-2f7bb953e75e",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Striking Tree (Hard)/AutoSim",
 			eventType = 11,
 			name = "Ramuh helper setup",
+			timeout = 30,
 			uuid = "2ed61d20-b2ba-20af-9c89-af2f569158f5",
 			version = 2,
 		},
@@ -8769,6 +9957,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 374 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"374_2832\"] or {}\nstates[\"374_2832\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Ramuh\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=2832}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
+								true,
+							},
 							
 							{
 								"2f1cb588-0b7c-66f9-8580-670c9695e9a3",
@@ -8792,6 +9985,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "2f1cb588-0b7c-66f9-8580-670c9695e9a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
 						version = 3,
 					},
 				},
@@ -8819,6 +10023,11 @@ local tbl =
 						{
 							
 							{
+								"8e22e5db-18b4-4744-97a4-096fe250ac3f",
+								true,
+							},
+							
+							{
 								"e8e3a09d-4d17-3fca-b730-a327373ae08e",
 								true,
 							},
@@ -8840,6 +10049,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "e8e3a09d-4d17-3fca-b730-a327373ae08e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8e22e5db-18b4-4744-97a4-096fe250ac3f",
 						version = 3,
 					},
 				},
@@ -8936,6 +10156,11 @@ local tbl =
 						{
 							
 							{
+								"45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
+								true,
+							},
+							
+							{
 								"96294072-0df7-758e-90b6-3f6bad1d6f58",
 								true,
 							},
@@ -8957,6 +10182,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Helpers not yet disabled",
 						uuid = "96294072-0df7-758e-90b6-3f6bad1d6f58",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
 						version = 3,
 					},
 				},
@@ -8984,6 +10220,11 @@ local tbl =
 						{
 							
 							{
+								"73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
+								true,
+							},
+							
+							{
 								"b4ce23cd-4aa6-49cf-803a-2ec559224132",
 								true,
 							},
@@ -9005,6 +10246,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Boss not yet selected",
 						uuid = "b4ce23cd-4aa6-49cf-803a-2ec559224132",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
 						version = 3,
 					},
 				},
@@ -9032,6 +10284,11 @@ local tbl =
 						{
 							
 							{
+								"5352e685-9ae2-4dac-a8ad-ef15906889c1",
+								true,
+							},
+							
+							{
 								"a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
 								true,
 							},
@@ -9053,6 +10310,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Pull start without forecast",
 						uuid = "a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5352e685-9ae2-4dac-a8ad-ef15906889c1",
 						version = 3,
 					},
 				},
@@ -9080,6 +10348,11 @@ local tbl =
 						{
 							
 							{
+								"e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
+								true,
+							},
+							
+							{
 								"30d1bb54-b4a7-c256-b094-de798d17185b",
 								true,
 							},
@@ -9101,6 +10374,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Suzaku leaves or returns",
 						uuid = "30d1bb54-b4a7-c256-b094-de798d17185b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
 						version = 3,
 					},
 				},
@@ -9752,6 +11036,11 @@ local tbl =
 						{
 							
 							{
+								"f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
+								true,
+							},
+							
+							{
 								"37943254-5217-0ccb-83b5-c1d7f86f29fd",
 								true,
 							},
@@ -9773,6 +11062,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty setup due",
 						uuid = "37943254-5217-0ccb-83b5-c1d7f86f29fd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
 						version = 3,
 					},
 				},
@@ -9801,6 +11101,11 @@ local tbl =
 						{
 							
 							{
+								"0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
+								true,
+							},
+							
+							{
 								"8ddeebed-395d-9094-b76a-31b7194f8e46",
 								true,
 							},
@@ -9822,6 +11127,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and first cast",
 						uuid = "8ddeebed-395d-9094-b76a-31b7194f8e46",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
 						version = 3,
 					},
 				},
@@ -10138,6 +11454,11 @@ local tbl =
 						{
 							
 							{
+								"d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
+								true,
+							},
+							
+							{
 								"8e07d87e-e959-264f-b028-6be28a889f14",
 								true,
 							},
@@ -10163,10 +11484,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Navel (Hard)/AutoSim",
 			eventType = 11,
 			name = "Configure The Navel (Hard)",
+			timeout = 30,
 			uuid = "9486b4d7-5316-e6c3-8166-1df3d27af946",
 			version = 2,
 		},
@@ -10185,6 +11518,11 @@ local tbl =
 						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 293 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1801}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget293 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=293 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
+								true,
+							},
 							
 							{
 								"4af7db20-60bf-75f9-b5eb-52abf27d7efc",
@@ -10212,6 +11550,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Navel (Hard)/AutoSim",
 			name = "Target The Navel (Hard) boss",
@@ -10236,6 +11585,11 @@ local tbl =
 						{
 							
 							{
+								"8b92dd73-25f5-433a-baf2-7c6f6c79896d",
+								true,
+							},
+							
+							{
 								"a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
 								true,
 							},
@@ -10258,6 +11612,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8b92dd73-25f5-433a-baf2-7c6f6c79896d",
 						version = 3,
 					},
 				},
@@ -10470,6 +11835,11 @@ local tbl =
 						{
 							
 							{
+								"37e5ea6d-7a67-4487-8bb6-13b658244e08",
+								true,
+							},
+							
+							{
 								"71738c4d-f71f-1240-bb67-eb849857644f",
 								true,
 							},
@@ -10494,10 +11864,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "37e5ea6d-7a67-4487-8bb6-13b658244e08",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
 			eventType = 11,
 			name = "Tsukuyomi helper setup",
+			timeout = 30,
 			uuid = "b9ca38e0-afe1-f276-90d4-a6d056ff0171",
 			version = 2,
 		},
@@ -10516,6 +11898,11 @@ local tbl =
 						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"778_7225\"] or {}\nstates[\"778_7225\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Tsukuyomi\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7225}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"b061e611-9119-4269-a2f6-98addd2559b4",
+								true,
+							},
 							
 							{
 								"9ae1a779-d520-e846-9f7d-71ca06af4e06",
@@ -10539,6 +11926,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
 						uuid = "9ae1a779-d520-e846-9f7d-71ca06af4e06",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b061e611-9119-4269-a2f6-98addd2559b4",
 						version = 3,
 					},
 				},
@@ -10566,6 +11964,11 @@ local tbl =
 						{
 							
 							{
+								"b97c3ded-876d-40a0-a047-ab028729618f",
+								true,
+							},
+							
+							{
 								"b84f7edc-12c0-7913-9cd4-d93a9235bf67",
 								true,
 							},
@@ -10587,6 +11990,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b97c3ded-876d-40a0-a047-ab028729618f",
 						version = 3,
 					},
 				},

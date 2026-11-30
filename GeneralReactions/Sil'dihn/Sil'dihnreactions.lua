@@ -25807,6 +25807,11 @@ local tbl =
 							},
 							
 							{
+								"9fd53896-4091-44b8-a763-26cc3c427154",
+								true,
+							},
+							
+							{
 								"3684fc36-6334-8752-a52e-805fd1d436fa",
 								true,
 							},
@@ -25859,10 +25864,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9fd53896-4091-44b8-a763-26cc3c427154",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Silkie",
 			eventType = 16,
 			name = "[AutoSim] Silkie",
+			timeout = 30,
 			uuid = "1e17c2da-89cc-863a-b3a9-d749c6ff0f16",
 			version = 2,
 		},
@@ -25894,6 +25911,11 @@ local tbl =
 							
 							{
 								"2464d68c-3130-1ae0-8eb3-81ac8a8dd26f",
+								true,
+							},
+							
+							{
+								"1d646353-ca89-4311-af60-4023fd8cc59a",
 								true,
 							},
 							
@@ -25988,6 +26010,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1d646353-ca89-4311-af60-4023fd8cc59a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Silkie",
 			eventType = 3,
@@ -26029,6 +26062,11 @@ local tbl =
 							
 							{
 								"41298867-24fe-4d1f-a360-80dd3db7e005",
+								true,
+							},
+							
+							{
+								"6a9771b3-6116-4088-ba11-b58c04ec9350",
 								true,
 							},
 							
@@ -26085,10 +26123,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6a9771b3-6116-4088-ba11-b58c04ec9350",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Gladiator of Sil'dih",
 			eventType = 16,
 			name = "[AutoSim] Gladiator of Sil'dih",
+			timeout = 30,
 			uuid = "cf36192a-b81b-b53d-9db7-2441056b5cb7",
 			version = 2,
 		},
@@ -26120,6 +26170,11 @@ local tbl =
 							
 							{
 								"d6a7dbc9-3510-d5fd-ab42-4dfc00af76bd",
+								true,
+							},
+							
+							{
+								"84b65c45-bc3e-43d5-bf33-585578aa6c06",
 								true,
 							},
 							
@@ -26214,6 +26269,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "84b65c45-bc3e-43d5-bf33-585578aa6c06",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Gladiator of Sil'dih",
 			eventType = 3,
@@ -26255,6 +26321,11 @@ local tbl =
 							
 							{
 								"b3ad16f0-cd7a-c488-9db7-91937508e3cd",
+								true,
+							},
+							
+							{
+								"9faf651e-be3d-4dcb-9af9-cdddfdae327e",
 								true,
 							},
 							
@@ -26306,10 +26377,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9faf651e-be3d-4dcb-9af9-cdddfdae327e",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Shadowcaster Zeless Gah",
 			eventType = 16,
 			name = "[AutoSim] Shadowcaster Zeless Gah",
+			timeout = 30,
 			uuid = "e389dfac-216e-3748-b7ce-fb2c8af7cbdd",
 			version = 2,
 		},
@@ -26341,6 +26424,11 @@ local tbl =
 							
 							{
 								"14e269ea-5d6a-23d5-b60c-beb72b59dead",
+								true,
+							},
+							
+							{
+								"adc0273b-0865-4247-b546-c4b5363eebc8",
 								true,
 							},
 							
@@ -26421,6 +26509,17 @@ local tbl =
 						conditionLua = "local ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t>=0 and t<=30",
 						name = "AutoSim opening ready",
 						uuid = "5feae289-e633-29bf-abd5-a548bb448553",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "adc0273b-0865-4247-b546-c4b5363eebc8",
 						version = 3,
 					},
 				},
@@ -26782,7 +26881,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not SildihnControlConfig or SildihnControlConfig.fileApiVersion~=1 then\n local C=SildihnControlConfig or {reserveLL=true,reserveCD=true,countdownTarget=true,diagnostics=true,silkieNormal=283,silkieSavage=288,gladiator=285}\n C.keys={\"reserveLL\",\"reserveCD\",\"countdownTarget\",\"diagnostics\",\"silkieNormal\",\"silkieSavage\",\"gladiator\"}\n C.path=GetLuaModsPath()..[[TensorReactions\\Settings\\Sildihn.AutoSim.lua]]\n if not SildihnControlConfig and FileExists(C.path) then\n  local saved=FileLoad(C.path)\n  if type(saved)==\"table\" then\n   for _,key in ipairs(C.keys) do\n    local v=saved[key]\n    if type(v)==type(C[key]) and (type(v)~=\"number\" or (v==v and v>-math.huge and v<math.huge)) then C[key]=v end\n   end\n  end\n end\n function C.save()\n  local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local values={}\n  for _,key in ipairs(C.keys) do values[key]=C[key] end\n  FileSave(C.path,values)\n  C.status=\"Saved. Changes apply next combat.\"\n end\n C.fileApiVersion=1\n C.save()\n SildihnControlConfig=C\nend\nlocal C=SildihnControlConfig\nlocal S=data.sildihnControl\nif not S then\n S={owned={},groups={},washCount=0};data.sildihnControl=S\n S.p1groups={[11514]=1,[11510]=2,[11511]=3,[11512]=3,[11513]=4,[11481]=4}\n S.p2ids={[11515]=true,[11506]=true}\n function S.log(message)\n  if not C.diagnostics then return end\n  local line=\"[Sildihn AutoSim] \"..message;d(line)\n end\n function S.restore()\n  for var,old in pairs(S.owned) do if _G[var]==false then _G[var]=old end;S.owned[var]=nil end\n  if S.held then S.log(\"final trash reserve released\");S.held=nil end\n end\n function S.wash(args)\n  local e=TensorCore.mGetEntity(args.entityID)\n  if not e or e.castinginfo.channelingid~=args.spellID then return end\n  if args.spellID==30557 or args.spellID==30592 then\n   local ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\n   if ok and type(t)==\"number\" and t>=0 and t<30 then return 0 end\n   return\n  end\n  local start=Now()-e.castinginfo.channeltime*1000\n  if S.washBoss~=e.id then S.washBoss=e.id;S.washCount=0;S.washStart=nil end\n  if not S.washStart or math.abs(start-S.washStart)>1000 then\n   S.washStart=start;S.washCount=S.washCount+1\n   S.log(\"Total Wash=\"..S.washCount..\" assigned=\"..((S.washCount==2 or S.washCount==4) and \"caster Addle window\" or \"no caster Addle\"))\n  end\n  return S.washCount\n end\n function S.tick()\n  local p=TensorCore.mGetPlayer();local target=TensorCore.mGetTarget()\n  if not p then S.restore();return end\n  if not target or not target.hp or target.hp.current<=0 or not target.attackable then\n   if not ((p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD)) then S.restore() end\n   return\n  end\n  local stage=S.p1groups[target.contentid] and 1 or (S.p2ids[target.contentid] and 2 or 0)\n  if stage==0 then S.restore();return end\n  for k in pairs(S.groups) do S.groups[k]=nil end\n  local count=0\n  local enemies=TensorCore.getEntityGroupList(\"Enemy\")\n  for _,e in pairs(enemies) do\n   if e.targetable and e.attackable and e.hp and e.hp.current>0 then\n    if stage==1 then local g=S.p1groups[e.contentid];if g and not S.groups[g] then S.groups[g]=true;count=count+1 end\n    elseif S.p2ids[e.contentid] then count=count+1 end\n   end\n  end\n  local reserve = (stage==1 and count==1) or (stage==2 and count>=1 and count<=2)\n  if not reserve then S.restore();return end\n  local hold=(p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD)\n  if not hold then S.restore();return end\nlocal function shouldHoldApex(player)\n if player.job ~= 23 or not player.incombat or not player.pos then return false end\n local count, healthy = 0, false\n TensorCore.forEachEntity(\"alive,targetable,attackable\", function(id)\n  local enemy = TensorCore.mGetEntity(id)\n  if enemy and enemy.incombat and enemy.pos then\n   local dx, dz = enemy.pos.x - player.pos.x, enemy.pos.z - player.pos.z\n   if dx * dx + dz * dz <= 30 * 30 and math.abs(enemy.pos.y - player.pos.y) <= 8 then\n    count = count + 1\n    if not enemy.hp or not enemy.hp.percent or enemy.hp.percent > 8 then healthy = true end\n   end\n  end\n end)\n return count >= 1 and count <= 2 and not healthy\nend\n\nlocal apex = \"ACR_TensorRequiem4_Apex\"\nif (true) and (_G[apex] == true or S.owned[apex]) and shouldHoldApex(p) then\n S.owned[apex] = true\n _G[apex] = false\nelseif S.owned[apex] then\n if _G[apex] == false then _G[apex] = true end\n S.owned[apex] = nil\nend\n\n  local suffix=p.job==25 and \"_LeyLines$\" or \"_CD$\"\n  for _,option in pairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n   local var=option.var\n   if var and var:match(suffix) and type(_G[var])==\"boolean\" then\n    if _G[var] and S.owned[var]==nil then S.owned[var]=true end\n    if S.owned[var]~=nil then _G[var]=false end\n   end\n  end\n  if not S.held then S.held=true;S.log(\"reserve trash before boss \"..stage..\"; holding \"..(p.job==25 and \"new Ley Lines uses\" or \"offensive CD toggle\")) end\n end\nend\nS.tick()\nself.used=true\n",
+						actionLua = "if not SildihnControlConfig or SildihnControlConfig.fileApiVersion~=1 then\n local C=SildihnControlConfig or {reserveLL=true,reserveCD=true,countdownTarget=true,diagnostics=true,silkieNormal=283,silkieSavage=288,gladiator=285}\n C.keys={\"reserveLL\",\"reserveCD\",\"countdownTarget\",\"diagnostics\",\"silkieNormal\",\"silkieSavage\",\"gladiator\"}\n C.path=GetLuaModsPath()..[[TensorReactions\\Settings\\Sildihn.AutoSim.lua]]\n if not SildihnControlConfig and FileExists(C.path) then\n  local saved=FileLoad(C.path)\n  if type(saved)==\"table\" then\n   for _,key in ipairs(C.keys) do\n    local v=saved[key]\n    if type(v)==type(C[key]) and (type(v)~=\"number\" or (v==v and v>-math.huge and v<math.huge)) then C[key]=v end\n   end\n  end\n end\n function C.save()\n  local folder=GetLuaModsPath()..[[TensorReactions\\Settings\\]]\n  if not FolderExists(folder) then FolderCreate(folder) end\n  local values={}\n  for _,key in ipairs(C.keys) do values[key]=C[key] end\n  FileSave(C.path,values)\n  C.status=\"Saved. Changes apply next combat.\"\n end\n C.fileApiVersion=1\n C.save()\n SildihnControlConfig=C\nend\nlocal C=SildihnControlConfig\nlocal S=data.sildihnControl\nif not S then\n S={owned={},groups={},washCount=0};data.sildihnControl=S\n S.p1groups={[11514]=1,[11510]=2,[11511]=3,[11512]=3,[11513]=4,[11481]=4}\n S.p2ids={[11515]=true,[11506]=true}\n function S.log(message)\n  if not C.diagnostics then return end\n  local line=\"[Sildihn AutoSim] \"..message;d(line)\n end\n function S.restore()\n  for var,old in pairs(S.owned) do if _G[var]==false then _G[var]=old end;S.owned[var]=nil end\n  if S.held then S.log(\"final trash reserve released\");S.held=nil end\n end\n function S.wash(args)\n  local e=TensorCore.mGetEntity(args.entityID)\n  if not e or e.castinginfo.channelingid~=args.spellID then return end\n  if args.spellID==30557 or args.spellID==30592 then\n   local ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\n   if ok and type(t)==\"number\" and t>=0 and t<30 then return 0 end\n   return\n  end\n  local start=Now()-e.castinginfo.channeltime*1000\n  if S.washBoss~=e.id then S.washBoss=e.id;S.washCount=0;S.washStart=nil end\n  if not S.washStart or math.abs(start-S.washStart)>1000 then\n   S.washStart=start;S.washCount=S.washCount+1\n   S.log(\"Total Wash=\"..S.washCount..\" assigned=\"..((S.washCount==2 or S.washCount==4) and \"caster Addle window\" or \"no caster Addle\"))\n  end\n  return S.washCount\n end\n function S.tick()\n  local p=TensorCore.mGetPlayer();local target=TensorCore.mGetTarget()\n  if not p then S.restore();return end\n  if not target or not target.hp or target.hp.current<=0 or not target.attackable then\n   if not ((p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD)) then S.restore() end\n   return\n  end\n  local stage=S.p1groups[target.contentid] and 1 or (S.p2ids[target.contentid] and 2 or 0)\n  if stage==0 then S.restore();return end\n  for k in pairs(S.groups) do S.groups[k]=nil end\n  local count=0\n  local enemies=TensorCore.getEntityGroupList(\"Enemy\")\n  for _,e in pairs(enemies) do\n   if e.targetable and e.attackable and e.hp and e.hp.current>0 then\n    if stage==1 then local g=S.p1groups[e.contentid];if g and not S.groups[g] then S.groups[g]=true;count=count+1 end\n    elseif S.p2ids[e.contentid] then count=count+1 end\n   end\n  end\n  local reserve = (stage==1 and count==1) or (stage==2 and count>=1 and count<=2)\n  if not reserve then S.restore();return end\n  local hold=(p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD)\n  if not hold then S.restore();return end\nlocal function shouldHoldApex(player)\n if player.job ~= 23 or not player.incombat or not player.pos then return false end\n local count, healthy = 0, false\n TensorCore.forEachEntity(\"alive,targetable,attackable\", function(id)\n  local enemy = TensorCore.mGetEntity(id)\n  if enemy and enemy.incombat and enemy.pos then\n   local dx, dz = enemy.pos.x - player.pos.x, enemy.pos.z - player.pos.z\n   if dx * dx + dz * dz <= 30 * 30 and math.abs(enemy.pos.y - player.pos.y) <= 8 then\n    count = count + 1\n    if not enemy.hp or not enemy.hp.percent or enemy.hp.percent > 8 then healthy = true end\n   end\n  end\n end)\n return count >= 1 and count <= 2 and not healthy\nend\n\nlocal apex = \"ACR_TensorRequiem4_Apex\"\nif (true) and (_G[apex] == true or S.owned[apex]) and shouldHoldApex(p) then\n S.owned[apex] = true\n _G[apex] = false\nelseif S.owned[apex] then\n if _G[apex] == false then _G[apex] = true end\n S.owned[apex] = nil\nend\n\n  local suffix=p.job==25 and \"_LeyLines$\" or \"_CD$\"\n  for _,option in pairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n   local var=option.var\n   if var and var:match(suffix) and type(_G[var])==\"boolean\" then\n    if _G[var] and S.owned[var]==nil then S.owned[var]=true end\n    if S.owned[var]~=nil then _G[var]=false end\n   end\n  end\n  if not S.held then S.held=true;S.log(\"reserve trash before boss \"..stage..\"; holding \"..(p.job==25 and \"new Ley Lines uses\" or \"offensive CD toggle\")) end\n end\nend\nif (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then S.tick() else S.restore() end\nself.used=true\n",
 						conditions = 
 						{
 							
@@ -26826,7 +26925,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- true exactly when the script below would change something\nlocal C,S=SildihnControlConfig,data.sildihnControl\nif not C or C.fileApiVersion~=1 or not S then return true end\nif next(S.owned)~=nil or S.held then return true end\nlocal p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.hp or t.hp.current<=0 or not t.attackable then return false end\nif not (S.p1groups[t.contentid] or S.p2ids[t.contentid]) then return false end\nreturn not not ((p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD))",
+						conditionLua = "-- true exactly when the script below would change something\nlocal C,S=SildihnControlConfig,data.sildihnControl\nif not C or C.fileApiVersion~=1 or not S then return true end\nif next(S.owned)~=nil or S.held then return true end\nif not (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.hp or t.hp.current<=0 or not t.attackable then return false end\nif not (S.p1groups[t.contentid] or S.p2ids[t.contentid]) then return false end\nreturn not not ((p.job==25 and C.reserveLL) or (p.job~=25 and C.reserveCD))",
 						dequeueIfLuaFalse = true,
 						name = "Reserve work to do",
 						uuid = "f3814386-6e59-48cb-b635-4257b420bae2",
@@ -26997,6 +27096,11 @@ local tbl =
 							},
 							
 							{
+								"5d39a723-153c-46ba-a1ab-802182ab9f2a",
+								true,
+							},
+							
+							{
 								"37bec848-26df-b674-9751-7d9fd9e5a3ea",
 								true,
 							},
@@ -27022,6 +27126,11 @@ local tbl =
 							{
 								"53bd6af5-72bf-9d05-bff0-a7e3a7966c40",
 								false,
+							},
+							
+							{
+								"5d39a723-153c-46ba-a1ab-802182ab9f2a",
+								true,
 							},
 							
 							{
@@ -27125,6 +27234,17 @@ local tbl =
 						filterTargetType = "Enemy",
 						name = "Nearest eligible boss",
 						uuid = "058fe45c-9a1d-00f2-b080-cfc89ca6f910",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5d39a723-153c-46ba-a1ab-802182ab9f2a",
 						version = 3,
 					},
 				},
@@ -27265,6 +27385,11 @@ local tbl =
 						{
 							
 							{
+								"05a4be3b-b934-4da5-a745-8a131f15bd4e",
+								true,
+							},
+							
+							{
 								"1b796738-c3e9-c8c0-83de-c101ad1b5181",
 								true,
 							},
@@ -27286,6 +27411,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "First Savage Ring and active forecast",
 						uuid = "1b796738-c3e9-c8c0-83de-c101ad1b5181",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "05a4be3b-b934-4da5-a745-8a131f15bd4e",
 						version = 3,
 					},
 				},
@@ -27314,6 +27450,11 @@ local tbl =
 						{
 							
 							{
+								"c73b538e-9c07-44b3-8c73-55a71e9d42ca",
+								true,
+							},
+							
+							{
 								"3a83eaaa-b118-4b34-8c6d-429ce021ec6d",
 								true,
 							},
@@ -27335,6 +27476,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Savage Armor cast on BLM",
 						uuid = "3a83eaaa-b118-4b34-8c6d-429ce021ec6d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c73b538e-9c07-44b3-8c73-55a71e9d42ca",
 						version = 3,
 					},
 				},

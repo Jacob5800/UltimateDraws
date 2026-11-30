@@ -395,6 +395,11 @@ local tbl =
 							},
 							
 							{
+								"fac57b7c-c5ad-48e6-8f10-79ad54e401e9",
+								true,
+							},
+							
+							{
 								"660c2a90-8e42-1836-b23e-82002c2e66ed",
 								true,
 							},
@@ -439,6 +444,17 @@ local tbl =
 						conditionLua = "-- No countdown in Delubrum: set up on combat start, keyed per boss per pull.\nlocal t = Player:GetTarget()\nif not t then return false end\nlocal key = t.contentid\nif t.name == 'Stygimoloch Lord' then key = 'lord' end\nlocal KILL = { [9834] = 300, [9751] = 120, [9838] = 300, [9840] = 300, [9843] = 300, [9849] = 300, [9755] = 110, [9853] = 340, [9863] = 360, lord = 300 }\nif not KILL[key] then return false end\n-- the four Queen's Guards share one encounter\nif key == 9840 or key == 9843 or key == 9849 then key = 9838 end\nif data.drAutoSim and data.drAutoSim[key] then return false end\nlocal ok, now = pcall(TensorCore.API.TensorACR.getAutoSimTime)\nif not (ok and type(now) == 'number') then return false end\ndata.drAutoSimPending = { key = key, kill = KILL[key] }\nreturn true",
 						name = "New boss, AutoSim ready",
 						uuid = "660c2a90-8e42-1836-b23e-82002c2e66ed",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fac57b7c-c5ad-48e6-8f10-79ad54e401e9",
 						version = 3,
 					},
 				},
@@ -923,7 +939,7 @@ local tbl =
 			{
 			},
 			eventType = 3,
-			execute = "if Player.localmapid ~= 936 then self.used = true return end\n-- Coat of Arms: Aetherial Ward (9839) directional parry. BossMod DRS4: FB cast = front+back parried, LR cast = left+right.\n-- Normal IDs from 29-11-2026 log: 22518 / 22519; FB/LR assignment assumed from Savage ID order (FB lower) - unverified.\nlocal SIDES = { [22518] = 'fb', [22519] = 'lr' }\nlocal s = SIDES[eventArgs.spellID]\nif not s then self.used = true return end\nDRDraws = DRDraws or {}\nDRDraws.parry = DRDraws.parry or {}\nDRDraws.parry[eventArgs.entityID] = { sides = s, since = Now() }\n-- AutoSim: repositioning to an open side after the parry applies (estimated 3s, user-approved).\n-- All four wards cast together, so add the window once per batch.\nif not DRDraws.coatPhaseAt or (Now() - DRDraws.coatPhaseAt) > 10000 then\n  DRDraws.coatPhaseAt = Now()\n  local A = TensorCore.API.TensorACR\n  local ok, t = pcall(A.getAutoSimTime)\n  if ok and type(t) == 'number' then\n    local start = t + (eventArgs.channelTimeMax or 3.7)\n    pcall(A.addAutoSimPhase, 'CasterDowntime', start, start + 3)\n    pcall(A.addAutoSimPhase, 'Positional', start, start + 3)\n  end\nend\nself.used = true",
+			execute = "if Player.localmapid ~= 936 then self.used = true return end\n-- Coat of Arms: Aetherial Ward (9839) directional parry. BossMod DRS4: FB cast = front+back parried, LR cast = left+right.\n-- Normal IDs from 29-11-2026 log: 22518 / 22519; FB/LR assignment assumed from Savage ID order (FB lower) - unverified.\nlocal SIDES = { [22518] = 'fb', [22519] = 'lr' }\nlocal s = SIDES[eventArgs.spellID]\nif not s then self.used = true return end\nDRDraws = DRDraws or {}\nDRDraws.parry = DRDraws.parry or {}\nDRDraws.parry[eventArgs.entityID] = { sides = s, since = Now() }\n-- AutoSim: repositioning to an open side after the parry applies (estimated 3s, user-approved).\n-- All four wards cast together, so add the window once per batch.\nif not DRDraws.coatPhaseAt or (Now() - DRDraws.coatPhaseAt) > 10000 then\n  DRDraws.coatPhaseAt = Now()\n  local A = TensorCore.API.TensorACR\n  local ok, t = false, nil\n    if A.isAutoSimCapable() and A.isAutoSimReady() then ok, t = pcall(A.getAutoSimTime) end\n  if ok and type(t) == 'number' then\n    local start = t + (eventArgs.channelTimeMax or 3.7)\n    pcall(A.addAutoSimPhase, 'CasterDowntime', start, start + 3)\n    pcall(A.addAutoSimPhase, 'Positional', start, start + 3)\n  end\nend\nself.used = true",
 			executeType = 2,
 			name = "[Draw] Queen's Guard - Coat of Arms capture",
 			uuid = "3af69eaa-316a-9c92-ad3c-3a5a56c11376",

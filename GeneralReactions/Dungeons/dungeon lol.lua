@@ -46,6 +46,11 @@ local tbl =
 							},
 							
 							{
+								"b7fccd58-e8b2-4a91-ad56-a476fd1eccd2",
+								true,
+							},
+							
+							{
 								"4cf54e11-1e0d-267c-a6e8-6286f4686fb9",
 								true,
 							},
@@ -90,6 +95,17 @@ local tbl =
 						conditionLua = "return data.mistwake_autosim == nil",
 						name = "Setup not completed",
 						uuid = "4cf54e11-1e0d-267c-a6e8-6286f4686fb9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b7fccd58-e8b2-4a91-ad56-a476fd1eccd2",
 						version = 3,
 					},
 				},
@@ -214,6 +230,11 @@ local tbl =
 							},
 							
 							{
+								"86d307cd-b650-4eae-b7e0-8e5de5c004b1",
+								true,
+							},
+							
+							{
 								"8f9ad738-c1ca-0a60-9ff4-a94a73a6fc88",
 								true,
 							},
@@ -274,6 +295,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "86d307cd-b650-4eae-b7e0-8e5de5c004b1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			eventType = 3,
@@ -310,6 +342,11 @@ local tbl =
 							
 							{
 								"68e2b4d2-882f-5f22-8865-cc00b45a4512",
+								true,
+							},
+							
+							{
+								"c6bdd724-f37f-474b-9e17-b5cccce81224",
 								true,
 							},
 							
@@ -374,6 +411,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c6bdd724-f37f-474b-9e17-b5cccce81224",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			eventType = 3,
@@ -410,6 +458,11 @@ local tbl =
 							
 							{
 								"bfd429eb-f701-a569-968d-18b2acbca39a",
+								true,
+							},
+							
+							{
+								"3342a54f-e72a-4a95-bbe8-79cfb4539117",
 								true,
 							},
 							
@@ -471,6 +524,17 @@ local tbl =
 						conditionLua = "local s=data.mistwake_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "9af2f3e6-ce25-29ce-abe5-38e73c8111af",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3342a54f-e72a-4a95-bbe8-79cfb4539117",
 						version = 3,
 					},
 				},
@@ -554,6 +618,11 @@ local tbl =
 							
 							{
 								"d57c27ce-b739-e44a-8dbb-2de649f6d929",
+								true,
+							},
+							
+							{
+								"4b7b910b-db25-4e2a-86b0-158461fd6672",
 								true,
 							},
 							
@@ -689,6 +758,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4b7b910b-db25-4e2a-86b0-158461fd6672",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			name = "[Mistwake AutoSim] Recognize final trash before Treno Catoblepas",
@@ -719,6 +799,11 @@ local tbl =
 							
 							{
 								"d3032058-62c2-c0aa-86af-942f37368811",
+								true,
+							},
+							
+							{
+								"dbb5c5dc-339f-4ebb-8cda-f596e885b459",
 								true,
 							},
 							
@@ -829,6 +914,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dbb5c5dc-339f-4ebb-8cda-f596e885b459",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			name = "[Mistwake AutoSim] Recognize final trash before Amdusias",
@@ -859,6 +955,11 @@ local tbl =
 							
 							{
 								"4a0d3d21-3696-a9d3-9e51-f0253e666072",
+								true,
+							},
+							
+							{
+								"02b296d4-3029-411e-8770-1a32488c2ff8",
 								true,
 							},
 							
@@ -994,6 +1095,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "02b296d4-3029-411e-8770-1a32488c2ff8",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			name = "[Mistwake AutoSim] Recognize final trash before Thundergust Griffin",
@@ -1029,6 +1141,11 @@ local tbl =
 							
 							{
 								"c8dd7312-3ca2-3f95-a29b-dfd51dfa021b",
+								true,
+							},
+							
+							{
+								"4bbc4d4a-9922-4abb-8a7b-f740883a0220",
 								true,
 							},
 							
@@ -1091,6 +1208,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4bbc4d4a-9922-4abb-8a7b-f740883a0220",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Mistwake/AutoSim",
 			enabled = false,
@@ -1146,6 +1274,11 @@ local tbl =
 							},
 							
 							{
+								"7681251d-6f6a-41b3-9b2b-3cd0b741100b",
+								true,
+							},
+							
+							{
 								"634f2c5c-3428-5e7b-be5b-a57a1ad6774f",
 								true,
 							},
@@ -1190,6 +1323,17 @@ local tbl =
 						conditionLua = "return data.clyteum_autosim == nil",
 						name = "Setup not completed",
 						uuid = "634f2c5c-3428-5e7b-be5b-a57a1ad6774f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7681251d-6f6a-41b3-9b2b-3cd0b741100b",
 						version = 3,
 					},
 				},
@@ -1314,6 +1458,11 @@ local tbl =
 							},
 							
 							{
+								"c1e2abeb-5dd6-4879-be45-ce22290aec76",
+								true,
+							},
+							
+							{
 								"01188e78-92be-bb18-9fb6-28a639b1b1bf",
 								true,
 							},
@@ -1374,6 +1523,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c1e2abeb-5dd6-4879-be45-ce22290aec76",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			eventType = 3,
@@ -1410,6 +1570,11 @@ local tbl =
 							
 							{
 								"ee18c3f4-9b54-5540-a707-a185cfbd1de0",
+								true,
+							},
+							
+							{
+								"13977590-9f8a-4085-891f-95b05d3e624f",
 								true,
 							},
 							
@@ -1474,6 +1639,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "13977590-9f8a-4085-891f-95b05d3e624f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			eventType = 3,
@@ -1510,6 +1686,11 @@ local tbl =
 							
 							{
 								"1f135a24-8265-1dab-93f9-967ed1eaf231",
+								true,
+							},
+							
+							{
+								"fd11bc6a-c3e2-43b1-9c93-9ca23e6fda05",
 								true,
 							},
 							
@@ -1571,6 +1752,17 @@ local tbl =
 						conditionLua = "local s=data.clyteum_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "ca2c5915-91a3-dc9b-8fd7-d331883b554c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fd11bc6a-c3e2-43b1-9c93-9ca23e6fda05",
 						version = 3,
 					},
 				},
@@ -1654,6 +1846,11 @@ local tbl =
 							
 							{
 								"41e6cf89-a37c-f4bf-82d4-aba36d170dec",
+								true,
+							},
+							
+							{
+								"2826dce2-0325-489b-a5dd-b7470347347f",
 								true,
 							},
 							
@@ -1789,6 +1986,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2826dce2-0325-489b-a5dd-b7470347347f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			name = "[Clyteum AutoSim] Recognize final trash before Eye of the Scorpion",
@@ -1819,6 +2027,11 @@ local tbl =
 							
 							{
 								"481b8b0d-c02f-d699-b209-2fb9bbab467e",
+								true,
+							},
+							
+							{
+								"c02eec99-5d5f-42d2-9ca7-bafb43aa8a5e",
 								true,
 							},
 							
@@ -1954,6 +2167,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c02eec99-5d5f-42d2-9ca7-bafb43aa8a5e",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			name = "[Clyteum AutoSim] Recognize final trash before Chort",
@@ -1984,6 +2208,11 @@ local tbl =
 							
 							{
 								"bd4cf580-19e4-68e4-83f9-8e64ea1d44a9",
+								true,
+							},
+							
+							{
+								"b4785a98-51c9-4341-b576-6ff3ec3b35b6",
 								true,
 							},
 							
@@ -2144,6 +2373,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b4785a98-51c9-4341-b576-6ff3ec3b35b6",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			name = "[Clyteum AutoSim] Recognize final trash before Malphas",
@@ -2179,6 +2419,11 @@ local tbl =
 							
 							{
 								"bae5850b-6ea9-ffa4-aa28-40586d4a3b8f",
+								true,
+							},
+							
+							{
+								"0ae67460-0708-403f-9c6b-5e23d4602440",
 								true,
 							},
 							
@@ -2241,6 +2486,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0ae67460-0708-403f-9c6b-5e23d4602440",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Clyteum/AutoSim",
 			enabled = false,
@@ -2296,6 +2552,11 @@ local tbl =
 							},
 							
 							{
+								"c61a4e6c-a381-4794-af34-6d76a3927f2e",
+								true,
+							},
+							
+							{
 								"7f61651a-f6d8-7e76-aedb-05550af3e332",
 								true,
 							},
@@ -2340,6 +2601,17 @@ local tbl =
 						conditionLua = "return data.meso_autosim == nil",
 						name = "Setup not completed",
 						uuid = "7f61651a-f6d8-7e76-aedb-05550af3e332",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c61a4e6c-a381-4794-af34-6d76a3927f2e",
 						version = 3,
 					},
 				},
@@ -2464,6 +2736,11 @@ local tbl =
 							},
 							
 							{
+								"734f51fb-1479-4702-bf4f-c3650749a1ee",
+								true,
+							},
+							
+							{
 								"88690b2a-c0d9-726c-a09b-a68a19e3292e",
 								true,
 							},
@@ -2524,6 +2801,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "734f51fb-1479-4702-bf4f-c3650749a1ee",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			eventType = 3,
@@ -2560,6 +2848,11 @@ local tbl =
 							
 							{
 								"466e5666-d22b-e5be-bc69-82c26ff4054a",
+								true,
+							},
+							
+							{
+								"32f36f87-bcd3-4e96-b05d-b4cc8860f71d",
 								true,
 							},
 							
@@ -2624,6 +2917,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "32f36f87-bcd3-4e96-b05d-b4cc8860f71d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			eventType = 3,
@@ -2660,6 +2964,11 @@ local tbl =
 							
 							{
 								"d7ea8f2b-b477-e91d-92ea-e43a2c528317",
+								true,
+							},
+							
+							{
+								"449325f9-0d06-46e2-99df-7227a7779ff7",
 								true,
 							},
 							
@@ -2721,6 +3030,17 @@ local tbl =
 						conditionLua = "local s=data.meso_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "88ff6f5f-f15a-2b48-9893-4d5356426eff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "449325f9-0d06-46e2-99df-7227a7779ff7",
 						version = 3,
 					},
 				},
@@ -2804,6 +3124,11 @@ local tbl =
 							
 							{
 								"af7bee1a-310c-bf35-9686-bc3f63036376",
+								true,
+							},
+							
+							{
+								"c9f761ab-7ada-4484-8b01-f767d4babd4f",
 								true,
 							},
 							
@@ -2914,6 +3239,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c9f761ab-7ada-4484-8b01-f767d4babd4f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			name = "[Meso Terminal AutoSim] Recognize final trash before Chirurgeon General",
@@ -2944,6 +3280,11 @@ local tbl =
 							
 							{
 								"b0a96013-fb42-abe3-b261-e3e603f929bf",
+								true,
+							},
+							
+							{
+								"2f94b883-0e04-4682-bcef-ace12f54c5e4",
 								true,
 							},
 							
@@ -3079,6 +3420,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2f94b883-0e04-4682-bcef-ace12f54c5e4",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			name = "[Meso Terminal AutoSim] Recognize final trash before Bloody Headsman",
@@ -3109,6 +3461,11 @@ local tbl =
 							
 							{
 								"8704af17-c542-ed0f-b6b7-3cceb93a5a61",
+								true,
+							},
+							
+							{
+								"c6e3d72e-2ba7-40d1-8dd7-6f3702db4467",
 								true,
 							},
 							
@@ -3219,6 +3576,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c6e3d72e-2ba7-40d1-8dd7-6f3702db4467",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			name = "[Meso Terminal AutoSim] Recognize final trash before Immortal Remains",
@@ -3254,6 +3622,11 @@ local tbl =
 							
 							{
 								"69303568-d876-64e2-9d56-2d7cdd0109ea",
+								true,
+							},
+							
+							{
+								"7c203964-025e-4f1a-8b5e-e5bd8f9d7093",
 								true,
 							},
 							
@@ -3316,6 +3689,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7c203964-025e-4f1a-8b5e-e5bd8f9d7093",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Meso Terminal/AutoSim",
 			enabled = false,
@@ -3371,6 +3755,11 @@ local tbl =
 							},
 							
 							{
+								"391490cb-7a7c-4083-8e3d-3f92986b6ac0",
+								true,
+							},
+							
+							{
 								"40ac8ce0-6990-a230-8872-c1e57de37706",
 								true,
 							},
@@ -3415,6 +3804,17 @@ local tbl =
 						conditionLua = "return data.underkeep_autosim == nil",
 						name = "Setup not completed",
 						uuid = "40ac8ce0-6990-a230-8872-c1e57de37706",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "391490cb-7a7c-4083-8e3d-3f92986b6ac0",
 						version = 3,
 					},
 				},
@@ -3539,6 +3939,11 @@ local tbl =
 							},
 							
 							{
+								"82708f08-78c8-435c-a9bb-21234a6295a0",
+								true,
+							},
+							
+							{
 								"a2584adf-1068-3ee3-8597-ed5be1e24882",
 								true,
 							},
@@ -3599,6 +4004,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "82708f08-78c8-435c-a9bb-21234a6295a0",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			eventType = 3,
@@ -3635,6 +4051,11 @@ local tbl =
 							
 							{
 								"397989d1-8b2e-5ed1-8371-d40d30cf0616",
+								true,
+							},
+							
+							{
+								"c918da77-06b3-49f6-b785-0843cb5bd875",
 								true,
 							},
 							
@@ -3699,6 +4120,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c918da77-06b3-49f6-b785-0843cb5bd875",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			eventType = 3,
@@ -3735,6 +4167,11 @@ local tbl =
 							
 							{
 								"c84e73e5-f68a-9203-8151-abad2922d2de",
+								true,
+							},
+							
+							{
+								"27bfa58d-3423-4e65-bd15-9b52d865f4cf",
 								true,
 							},
 							
@@ -3796,6 +4233,17 @@ local tbl =
 						conditionLua = "local s=data.underkeep_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "98576ae7-f898-5533-acf4-38fd3283132c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "27bfa58d-3423-4e65-bd15-9b52d865f4cf",
 						version = 3,
 					},
 				},
@@ -3879,6 +4327,11 @@ local tbl =
 							
 							{
 								"4dda5b9e-27ca-d37c-b64b-6982fb03498f",
+								true,
+							},
+							
+							{
+								"e0893b32-a846-450f-a40e-e0b3ca49c40c",
 								true,
 							},
 							
@@ -3989,6 +4442,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e0893b32-a846-450f-a40e-e0b3ca49c40c",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			name = "[Underkeep AutoSim] Recognize final trash before Gargant",
@@ -4019,6 +4483,11 @@ local tbl =
 							
 							{
 								"561c70a6-8203-7ff6-8ab2-e6c7df8f943b",
+								true,
+							},
+							
+							{
+								"f2400502-837a-43d3-b986-179b2c9ee97c",
 								true,
 							},
 							
@@ -4154,6 +4623,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f2400502-837a-43d3-b986-179b2c9ee97c",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			name = "[Underkeep AutoSim] Recognize final trash before Soldier S0",
@@ -4184,6 +4664,11 @@ local tbl =
 							
 							{
 								"8ecc84c0-9f49-3541-93bc-abb681dd799e",
+								true,
+							},
+							
+							{
+								"c77bf231-eb46-41cf-b1cb-d5c88ca5e573",
 								true,
 							},
 							
@@ -4294,6 +4779,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c77bf231-eb46-41cf-b1cb-d5c88ca5e573",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			name = "[Underkeep AutoSim] Recognize final trash before Valia Pira",
@@ -4329,6 +4825,11 @@ local tbl =
 							
 							{
 								"2afa34a8-4e37-ebd9-bfdc-1264de2c0f39",
+								true,
+							},
+							
+							{
+								"bb16a177-614f-4edd-83c0-20e49c296c13",
 								true,
 							},
 							
@@ -4391,6 +4892,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bb16a177-614f-4edd-83c0-20e49c296c13",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Underkeep/AutoSim",
 			enabled = false,
@@ -4446,6 +4958,11 @@ local tbl =
 							},
 							
 							{
+								"cc175369-ad63-45d3-88a4-c3b868147523",
+								true,
+							},
+							
+							{
 								"de976e45-7271-a5b1-a0bb-ef2de5a3af2f",
 								true,
 							},
@@ -4490,6 +5007,17 @@ local tbl =
 						conditionLua = "return data.yuweyawata_autosim == nil",
 						name = "Setup not completed",
 						uuid = "de976e45-7271-a5b1-a0bb-ef2de5a3af2f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "cc175369-ad63-45d3-88a4-c3b868147523",
 						version = 3,
 					},
 				},
@@ -4614,6 +5142,11 @@ local tbl =
 							},
 							
 							{
+								"f2e225cd-e636-44b7-bb39-d6f0603e72de",
+								true,
+							},
+							
+							{
 								"b17271ef-5b16-e51d-b5ce-0feb6c326ead",
 								true,
 							},
@@ -4674,6 +5207,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f2e225cd-e636-44b7-bb39-d6f0603e72de",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			eventType = 3,
@@ -4710,6 +5254,11 @@ local tbl =
 							
 							{
 								"ff2eb189-1b37-0fa4-b2f5-67b3c5fb71f0",
+								true,
+							},
+							
+							{
+								"57d6c760-8e79-41ae-b2a8-0dba9f4e2e05",
 								true,
 							},
 							
@@ -4774,6 +5323,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "57d6c760-8e79-41ae-b2a8-0dba9f4e2e05",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			eventType = 3,
@@ -4810,6 +5370,11 @@ local tbl =
 							
 							{
 								"97659535-6535-755b-9953-27f1f2bcae40",
+								true,
+							},
+							
+							{
+								"745a4926-1727-425b-8d93-a159634643e0",
 								true,
 							},
 							
@@ -4871,6 +5436,17 @@ local tbl =
 						conditionLua = "local s=data.yuweyawata_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "f9eb178a-5509-ebc1-b75e-c2ba5fd0a246",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "745a4926-1727-425b-8d93-a159634643e0",
 						version = 3,
 					},
 				},
@@ -4954,6 +5530,11 @@ local tbl =
 							
 							{
 								"0ab15528-5f1e-cf30-bf84-4a1d609c53d3",
+								true,
+							},
+							
+							{
+								"8de3a5b1-7da2-402a-996f-0bd1b5691ee2",
 								true,
 							},
 							
@@ -5064,6 +5645,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8de3a5b1-7da2-402a-996f-0bd1b5691ee2",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			name = "[Yuweyawata Field Station AutoSim] Recognize final trash before Lindblum Zaghnal",
@@ -5094,6 +5686,11 @@ local tbl =
 							
 							{
 								"7c00a138-a5b4-efb7-a1c0-4268c641cf4f",
+								true,
+							},
+							
+							{
+								"a4a77af8-71e6-4113-bb15-5c8f167b0bdb",
 								true,
 							},
 							
@@ -5204,6 +5801,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a4a77af8-71e6-4113-bb15-5c8f167b0bdb",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			name = "[Yuweyawata Field Station AutoSim] Recognize final trash before Overseer Kanilokka",
@@ -5234,6 +5842,11 @@ local tbl =
 							
 							{
 								"2aa147b0-42a1-750a-9e63-6e8304db0469",
+								true,
+							},
+							
+							{
+								"1931f334-fa5b-47a1-b0b4-b42fc5eb56c4",
 								true,
 							},
 							
@@ -5344,6 +5957,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1931f334-fa5b-47a1-b0b4-b42fc5eb56c4",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			name = "[Yuweyawata Field Station AutoSim] Recognize final trash before Lunipyati",
@@ -5379,6 +6003,11 @@ local tbl =
 							
 							{
 								"6eb70b9f-c9f6-6aba-8f30-d5731aa89e82",
+								true,
+							},
+							
+							{
+								"696b1dec-f7cb-4c30-a53a-579a7731a610",
 								true,
 							},
 							
@@ -5441,6 +6070,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "696b1dec-f7cb-4c30-a53a-579a7731a610",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Yuweyawata Field Station/AutoSim",
 			enabled = false,
@@ -5496,6 +6136,11 @@ local tbl =
 							},
 							
 							{
+								"96f3e615-eef3-4583-91f4-c040651575eb",
+								true,
+							},
+							
+							{
 								"88d6bcf9-a77e-9885-ad03-f1f062444338",
 								true,
 							},
@@ -5540,6 +6185,17 @@ local tbl =
 						conditionLua = "return data.strayborough_autosim == nil",
 						name = "Setup not completed",
 						uuid = "88d6bcf9-a77e-9885-ad03-f1f062444338",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "96f3e615-eef3-4583-91f4-c040651575eb",
 						version = 3,
 					},
 				},
@@ -5664,6 +6320,11 @@ local tbl =
 							},
 							
 							{
+								"5698a306-2882-4521-8da7-e371d90c11a5",
+								true,
+							},
+							
+							{
 								"5e7f3c36-2d20-90fc-a184-040786a845d7",
 								true,
 							},
@@ -5724,6 +6385,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5698a306-2882-4521-8da7-e371d90c11a5",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			eventType = 3,
@@ -5760,6 +6432,11 @@ local tbl =
 							
 							{
 								"73677d10-7189-5b45-a224-263304a10b61",
+								true,
+							},
+							
+							{
+								"091bceec-efb7-4bae-88d9-c04b9e32dfec",
 								true,
 							},
 							
@@ -5824,6 +6501,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "091bceec-efb7-4bae-88d9-c04b9e32dfec",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			eventType = 3,
@@ -5860,6 +6548,11 @@ local tbl =
 							
 							{
 								"828b51c5-ee31-88df-a9be-bf8b15504801",
+								true,
+							},
+							
+							{
+								"5dac5499-ebfd-4f86-a970-cd4114e5716c",
 								true,
 							},
 							
@@ -5921,6 +6614,17 @@ local tbl =
 						conditionLua = "local s=data.strayborough_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "7794c842-948f-8863-a7c8-c4a586a410a8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5dac5499-ebfd-4f86-a970-cd4114e5716c",
 						version = 3,
 					},
 				},
@@ -6004,6 +6708,11 @@ local tbl =
 							
 							{
 								"c273baaa-aea7-e619-83c2-4b4c1c4c46a6",
+								true,
+							},
+							
+							{
+								"0af37b14-a704-4391-a614-776fd3505079",
 								true,
 							},
 							
@@ -6139,6 +6848,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0af37b14-a704-4391-a614-776fd3505079",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			name = "[Strayborough Deadwalk AutoSim] Recognize final trash before His Royal Headness Leonogg I",
@@ -6169,6 +6889,11 @@ local tbl =
 							
 							{
 								"315aeb6a-d1bb-a56e-b89b-0d6b24eb1bfd",
+								true,
+							},
+							
+							{
+								"6219c904-9c4d-4ab4-a1b4-549ccf241957",
 								true,
 							},
 							
@@ -6329,6 +7054,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6219c904-9c4d-4ab4-a1b4-549ccf241957",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			name = "[Strayborough Deadwalk AutoSim] Recognize final trash before Jack-in-the-Pot",
@@ -6359,6 +7095,11 @@ local tbl =
 							
 							{
 								"720a0d5e-1741-fb79-99f9-5c0f53d7b61f",
+								true,
+							},
+							
+							{
+								"18574aea-bd6f-4fc5-8ca6-fab7f07ee139",
 								true,
 							},
 							
@@ -6519,6 +7260,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "18574aea-bd6f-4fc5-8ca6-fab7f07ee139",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			name = "[Strayborough Deadwalk AutoSim] Recognize final trash before Träumerei",
@@ -6554,6 +7306,11 @@ local tbl =
 							
 							{
 								"1a760450-1f31-e0ba-9d1a-27f81a858e44",
+								true,
+							},
+							
+							{
+								"095da69b-476c-4634-8e41-5ce0503eb163",
 								true,
 							},
 							
@@ -6616,6 +7373,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "095da69b-476c-4634-8e41-5ce0503eb163",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Strayborough Deadwalk/AutoSim",
 			enabled = false,
@@ -6671,6 +7439,11 @@ local tbl =
 							},
 							
 							{
+								"ce96e2f1-dd11-4a85-826a-1d0bbb9a2577",
+								true,
+							},
+							
+							{
 								"88102284-0853-9d65-80de-5c56d7f601a5",
 								true,
 							},
@@ -6715,6 +7488,17 @@ local tbl =
 						conditionLua = "return data.tender_autosim == nil",
 						name = "Setup not completed",
 						uuid = "88102284-0853-9d65-80de-5c56d7f601a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ce96e2f1-dd11-4a85-826a-1d0bbb9a2577",
 						version = 3,
 					},
 				},
@@ -6839,6 +7623,11 @@ local tbl =
 							},
 							
 							{
+								"3ea1e5e0-4e07-4e67-994d-e4374b3360df",
+								true,
+							},
+							
+							{
 								"cafbb6ed-6bc6-304b-b122-db0c6d3581c6",
 								true,
 							},
@@ -6899,6 +7688,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3ea1e5e0-4e07-4e67-994d-e4374b3360df",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			eventType = 3,
@@ -6935,6 +7735,11 @@ local tbl =
 							
 							{
 								"5b1177ee-1efc-23a7-b2c6-f33bb64471f8",
+								true,
+							},
+							
+							{
+								"c8ac2331-c3d5-415a-9d82-ca097f35c45d",
 								true,
 							},
 							
@@ -6999,6 +7804,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c8ac2331-c3d5-415a-9d82-ca097f35c45d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			eventType = 3,
@@ -7035,6 +7851,11 @@ local tbl =
 							
 							{
 								"dbb28a3d-e7cb-c85a-bc31-a60f7dae843d",
+								true,
+							},
+							
+							{
+								"7b6313f1-4c41-407e-98b1-dc5699af437b",
 								true,
 							},
 							
@@ -7096,6 +7917,17 @@ local tbl =
 						conditionLua = "local s=data.tender_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "f1f5827d-d2f7-05fe-b4b2-357f75b62063",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7b6313f1-4c41-407e-98b1-dc5699af437b",
 						version = 3,
 					},
 				},
@@ -7179,6 +8011,11 @@ local tbl =
 							
 							{
 								"5f700ad4-21bd-c1e9-9698-3f92c9c8410f",
+								true,
+							},
+							
+							{
+								"7f405ee8-9512-4ac1-a29c-47a7180f47f4",
 								true,
 							},
 							
@@ -7339,6 +8176,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7f405ee8-9512-4ac1-a29c-47a7180f47f4",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			name = "[Tender Valley AutoSim] Recognize final trash before Barreltender",
@@ -7369,6 +8217,11 @@ local tbl =
 							
 							{
 								"9f97ab1a-7614-b7a2-91f1-8c3b866033b5",
+								true,
+							},
+							
+							{
+								"b3b8810d-2551-4d4a-92a9-263440ae1aba",
 								true,
 							},
 							
@@ -7479,6 +8332,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b3b8810d-2551-4d4a-92a9-263440ae1aba",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			name = "[Tender Valley AutoSim] Recognize final trash before Anthracite",
@@ -7509,6 +8373,11 @@ local tbl =
 							
 							{
 								"09d129fb-554e-8c85-a3e9-70b7a02e42fb",
+								true,
+							},
+							
+							{
+								"3ac87d25-a34d-4dc6-9ed9-f82cef1f6ea8",
 								true,
 							},
 							
@@ -7619,6 +8488,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3ac87d25-a34d-4dc6-9ed9-f82cef1f6ea8",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			name = "[Tender Valley AutoSim] Recognize final trash before The Greatest Serpent of Tural",
@@ -7654,6 +8534,11 @@ local tbl =
 							
 							{
 								"8d4a21d4-78b8-5684-b6f3-4bb9de53a870",
+								true,
+							},
+							
+							{
+								"4e3e8aff-c81b-432c-9175-a020f40cf97b",
 								true,
 							},
 							
@@ -7716,6 +8601,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4e3e8aff-c81b-432c-9175-a020f40cf97b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Tender Valley/AutoSim",
 			enabled = false,
@@ -7771,6 +8667,11 @@ local tbl =
 							},
 							
 							{
+								"2c9fa5c5-a75b-43bc-b4d7-6e2e0ce85ea6",
+								true,
+							},
+							
+							{
 								"e1cda855-ce99-060c-b71c-27f453918610",
 								true,
 							},
@@ -7815,6 +8716,17 @@ local tbl =
 						conditionLua = "return data.alexandria_autosim == nil",
 						name = "Setup not completed",
 						uuid = "e1cda855-ce99-060c-b71c-27f453918610",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2c9fa5c5-a75b-43bc-b4d7-6e2e0ce85ea6",
 						version = 3,
 					},
 				},
@@ -7939,6 +8851,11 @@ local tbl =
 							},
 							
 							{
+								"4b7bcb50-6d1a-47f3-bd57-c84cd4423f66",
+								true,
+							},
+							
+							{
 								"bb19d098-1f61-0190-9a7a-661fcc0adab3",
 								true,
 							},
@@ -7999,6 +8916,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4b7bcb50-6d1a-47f3-bd57-c84cd4423f66",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			eventType = 3,
@@ -8035,6 +8963,11 @@ local tbl =
 							
 							{
 								"7fa7631d-1bc7-81b9-a617-11c2e8fec471",
+								true,
+							},
+							
+							{
+								"825ce090-097a-4219-b088-1856a6053e89",
 								true,
 							},
 							
@@ -8099,6 +9032,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "825ce090-097a-4219-b088-1856a6053e89",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			eventType = 3,
@@ -8135,6 +9079,11 @@ local tbl =
 							
 							{
 								"4a7e7c2c-2d87-051d-9275-9f6a5e7f1efb",
+								true,
+							},
+							
+							{
+								"6a64a2f6-50fd-4017-bef4-35438865758d",
 								true,
 							},
 							
@@ -8196,6 +9145,17 @@ local tbl =
 						conditionLua = "local s=data.alexandria_autosim\nreturn s~=nil and s.enabled",
 						name = "Forecast ready",
 						uuid = "f6886956-ac6f-a349-8e19-eeca448c5983",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6a64a2f6-50fd-4017-bef4-35438865758d",
 						version = 3,
 					},
 				},
@@ -8279,6 +9239,11 @@ local tbl =
 							
 							{
 								"9e5de33c-df0a-0352-990e-d376905f6c9e",
+								true,
+							},
+							
+							{
+								"8f5c1eb7-7aef-4360-86c6-1f2a66485a9e",
 								true,
 							},
 							
@@ -8389,6 +9354,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8f5c1eb7-7aef-4360-86c6-1f2a66485a9e",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			name = "[Alexandria AutoSim] Recognize final trash before Antivirus X",
@@ -8419,6 +9395,11 @@ local tbl =
 							
 							{
 								"e696ca95-0efe-3d6e-833b-56ed6dc791f6",
+								true,
+							},
+							
+							{
+								"7a54a476-4c3d-457d-99a5-b1ac3fecbde7",
 								true,
 							},
 							
@@ -8529,6 +9510,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7a54a476-4c3d-457d-99a5-b1ac3fecbde7",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			name = "[Alexandria AutoSim] Recognize final trash before Amalgam",
@@ -8559,6 +9551,11 @@ local tbl =
 							
 							{
 								"af7324f4-317b-0eeb-b651-f47a956f98a5",
+								true,
+							},
+							
+							{
+								"deecde31-2ed5-47d5-8e81-52dfa480f4ab",
 								true,
 							},
 							
@@ -8669,6 +9666,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "deecde31-2ed5-47d5-8e81-52dfa480f4ab",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			name = "[Alexandria AutoSim] Recognize final trash before Eliminator",
@@ -8704,6 +9712,11 @@ local tbl =
 							
 							{
 								"a7d1bbfa-d1b7-8df4-801b-47e370dc4103",
+								true,
+							},
+							
+							{
+								"512edab6-89b4-4a69-bfef-78c78fae1a9b",
 								true,
 							},
 							
@@ -8766,6 +9779,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "512edab6-89b4-4a69-bfef-78c78fae1a9b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Alexandria/AutoSim",
 			enabled = false,
@@ -8802,6 +9826,11 @@ local tbl =
 							
 							{
 								"982385bc-2907-c45b-97d7-d7c73704fdc5",
+								true,
+							},
+							
+							{
+								"70ce9085-8f62-44a9-91ae-18c181a0f60e",
 								true,
 							},
 							
@@ -8863,6 +9892,17 @@ local tbl =
 						conditionLua = "local s=data.alexandria_autosim\nreturn s~=nil and s.enabled and s.boss==12729 and not s.resumeForecastDone",
 						name = "Waiting for Eliminator return",
 						uuid = "965e1af3-5ce6-fb5c-b394-c1c6ddbdbcdb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "70ce9085-8f62-44a9-91ae-18c181a0f60e",
 						version = 3,
 					},
 				},
@@ -9641,6 +10681,11 @@ local tbl =
 						{
 							
 							{
+								"9a30f573-2bb5-4a23-aa72-e6d99fb734ba",
+								true,
+							},
+							
+							{
 								"df13079d-9380-2ff3-a451-14861d7c50ec",
 								true,
 							},
@@ -9662,6 +10707,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Last trash enemy about to die",
 						uuid = "df13079d-9380-2ff3-a451-14861d7c50ec",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9a30f573-2bb5-4a23-aa72-e6d99fb734ba",
 						version = 3,
 					},
 				},

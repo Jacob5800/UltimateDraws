@@ -6947,6 +6947,11 @@ local tbl =
 							},
 							
 							{
+								"399237a4-c111-47ac-889d-364730b96905",
+								true,
+							},
+							
+							{
 								"329fddff-d754-6632-812c-3c15182a1532",
 								true,
 							},
@@ -6983,6 +6988,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "399237a4-c111-47ac-889d-364730b96905",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim",
 			eventType = 16,
@@ -7014,6 +7030,11 @@ local tbl =
 							
 							{
 								"64f33af5-0b89-8e3b-9043-52607f1d2270",
+								true,
+							},
+							
+							{
+								"0019183c-4ea8-4c83-a0a6-0348e95a33d7",
 								true,
 							},
 							
@@ -7065,6 +7086,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0019183c-4ea8-4c83-a0a6-0348e95a33d7",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim",
 			name = "[Q40 AutoSim] Combat setup fallback",
@@ -7090,6 +7122,11 @@ local tbl =
 							
 							{
 								"adfd786f-8cda-d4c7-8499-568e34bed314",
+								true,
+							},
+							
+							{
+								"805d817d-430c-468d-a339-453f53b6811b",
 								true,
 							},
 							
@@ -7128,6 +7165,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Main boss cast identity",
 						uuid = "5545db0b-94c0-37fe-8fd6-4f8dcd4d93da",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "805d817d-430c-468d-a339-453f53b6811b",
 						version = 3,
 					},
 				},
