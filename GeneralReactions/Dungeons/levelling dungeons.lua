@@ -84,6 +84,11 @@ local tbl =
 						{
 							
 							{
+								"de99c3ae-cb61-4886-b97a-f0a39c2d9d86",
+								true,
+							},
+							
+							{
 								"52c55ee4-a190-435f-b77e-cd8520a9ccd6",
 								true,
 							},
@@ -105,6 +110,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "52c55ee4-a190-435f-b77e-cd8520a9ccd6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "de99c3ae-cb61-4886-b97a-f0a39c2d9d86",
 						version = 3,
 					},
 				},
@@ -369,6 +385,11 @@ local tbl =
 							},
 							
 							{
+								"914b52fe-7e02-4971-a4d7-29bca05cc883",
+								true,
+							},
+							
+							{
 								"f612b73d-ec6d-574c-b550-07f6169581e9",
 								true,
 							},
@@ -403,6 +424,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "f612b73d-ec6d-574c-b550-07f6169581e9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "914b52fe-7e02-4971-a4d7-29bca05cc883",
 						version = 3,
 					},
 				},
@@ -579,6 +611,11 @@ local tbl =
 							},
 							
 							{
+								"794f6438-1e80-437e-8faf-f4427700d33a",
+								true,
+							},
+							
+							{
 								"fec41b4b-c53f-e03f-a4ee-f36e5145cc41",
 								true,
 							},
@@ -613,6 +650,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "fec41b4b-c53f-e03f-a4ee-f36e5145cc41",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "794f6438-1e80-437e-8faf-f4427700d33a",
 						version = 3,
 					},
 				},
@@ -789,6 +837,11 @@ local tbl =
 							},
 							
 							{
+								"60bb56af-c248-41ba-8875-c741be4930e8",
+								true,
+							},
+							
+							{
 								"35c55d19-2082-252c-9479-13a6af98c75f",
 								true,
 							},
@@ -823,6 +876,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "35c55d19-2082-252c-9479-13a6af98c75f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "60bb56af-c248-41ba-8875-c741be4930e8",
 						version = 3,
 					},
 				},
@@ -961,6 +1025,11 @@ local tbl =
 							},
 							
 							{
+								"63982268-2fec-4f7c-84c7-f20b27788b7c",
+								true,
+							},
+							
+							{
 								"f3b8d0f3-8810-5c5a-aff6-32aace433292",
 								true,
 							},
@@ -995,6 +1064,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "f3b8d0f3-8810-5c5a-aff6-32aace433292",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "63982268-2fec-4f7c-84c7-f20b27788b7c",
 						version = 3,
 					},
 				},
@@ -1123,6 +1203,11 @@ local tbl =
 							},
 							
 							{
+								"1f675a31-b93f-4b4b-a236-1f2d3e5517f3",
+								true,
+							},
+							
+							{
 								"a2396821-fc84-0d41-949e-cb128a287710",
 								true,
 							},
@@ -1157,6 +1242,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "a2396821-fc84-0d41-949e-cb128a287710",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1f675a31-b93f-4b4b-a236-1f2d3e5517f3",
 						version = 3,
 					},
 				},
@@ -1285,6 +1381,11 @@ local tbl =
 							},
 							
 							{
+								"18039fa0-faff-46f3-9431-d88b0f947203",
+								true,
+							},
+							
+							{
 								"dfda4904-f275-cdd3-9b94-39b161ecc189",
 								true,
 							},
@@ -1319,6 +1420,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "dfda4904-f275-cdd3-9b94-39b161ecc189",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "18039fa0-faff-46f3-9431-d88b0f947203",
 						version = 3,
 					},
 				},
@@ -1457,6 +1569,11 @@ local tbl =
 							},
 							
 							{
+								"86a8b0db-fadf-4b60-a939-3aae642228b0",
+								true,
+							},
+							
+							{
 								"d6b59f33-e21a-22a1-b14d-5ad8d05e05df",
 								true,
 							},
@@ -1491,6 +1608,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "d6b59f33-e21a-22a1-b14d-5ad8d05e05df",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "86a8b0db-fadf-4b60-a939-3aae642228b0",
 						version = 3,
 					},
 				},
@@ -1913,6 +2041,11 @@ local tbl =
 							},
 							
 							{
+								"5543e6b8-c861-4059-a31a-61d6086bf15f",
+								true,
+							},
+							
+							{
 								"1c065b44-f8f7-bb23-9b0a-ef76bcedd9fa",
 								true,
 							},
@@ -1947,6 +2080,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "1c065b44-f8f7-bb23-9b0a-ef76bcedd9fa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5543e6b8-c861-4059-a31a-61d6086bf15f",
 						version = 3,
 					},
 				},
@@ -2075,6 +2219,11 @@ local tbl =
 							},
 							
 							{
+								"ddb33f3e-898b-4249-9f49-7ab5ef043f30",
+								true,
+							},
+							
+							{
 								"07ac5f36-2dcc-b422-9002-1fa4b5143d4d",
 								true,
 							},
@@ -2109,6 +2258,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "07ac5f36-2dcc-b422-9002-1fa4b5143d4d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ddb33f3e-898b-4249-9f49-7ab5ef043f30",
 						version = 3,
 					},
 				},
@@ -2590,6 +2750,11 @@ local tbl =
 							},
 							
 							{
+								"167d9bb5-457e-49ce-b6b5-ffbcc34f2b3a",
+								true,
+							},
+							
+							{
 								"079ddfe1-c388-faba-b948-39dd91210b1a",
 								true,
 							},
@@ -2624,6 +2789,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "079ddfe1-c388-faba-b948-39dd91210b1a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "167d9bb5-457e-49ce-b6b5-ffbcc34f2b3a",
 						version = 3,
 					},
 				},
@@ -2752,6 +2928,11 @@ local tbl =
 							},
 							
 							{
+								"d69c4a7f-0b49-4f17-aa8b-87ccddf5e915",
+								true,
+							},
+							
+							{
 								"32c76dc6-6da8-5ddc-977b-c9b17d9384a5",
 								true,
 							},
@@ -2786,6 +2967,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "32c76dc6-6da8-5ddc-977b-c9b17d9384a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d69c4a7f-0b49-4f17-aa8b-87ccddf5e915",
 						version = 3,
 					},
 				},
@@ -2914,6 +3106,11 @@ local tbl =
 							},
 							
 							{
+								"234c071d-9b0f-462b-b102-5f65bce5e0a0",
+								true,
+							},
+							
+							{
 								"8bf32291-633a-768a-b266-6eba1eabe71c",
 								true,
 							},
@@ -2948,6 +3145,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "8bf32291-633a-768a-b266-6eba1eabe71c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "234c071d-9b0f-462b-b102-5f65bce5e0a0",
 						version = 3,
 					},
 				},
@@ -3086,6 +3294,11 @@ local tbl =
 							},
 							
 							{
+								"1b657faa-130d-4d92-99d0-d669a41ff408",
+								true,
+							},
+							
+							{
 								"317eb941-69b9-b035-b256-e5ea63409322",
 								true,
 							},
@@ -3120,6 +3333,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "317eb941-69b9-b035-b256-e5ea63409322",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1b657faa-130d-4d92-99d0-d669a41ff408",
 						version = 3,
 					},
 				},
@@ -3365,6 +3589,11 @@ local tbl =
 							},
 							
 							{
+								"9aa030a0-4a85-4ef2-8fbb-1ff2866e6de1",
+								true,
+							},
+							
+							{
 								"730f99d2-7ca1-d7be-b0ed-ed13c56e941b",
 								true,
 							},
@@ -3399,6 +3628,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "730f99d2-7ca1-d7be-b0ed-ed13c56e941b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9aa030a0-4a85-4ef2-8fbb-1ff2866e6de1",
 						version = 3,
 					},
 				},
@@ -3789,6 +4029,11 @@ local tbl =
 							},
 							
 							{
+								"27ccad76-3268-40df-b437-aa883f698804",
+								true,
+							},
+							
+							{
 								"c0d4d0af-1d06-ef2f-b799-f3656ba3cf80",
 								true,
 							},
@@ -3823,6 +4068,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "c0d4d0af-1d06-ef2f-b799-f3656ba3cf80",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "27ccad76-3268-40df-b437-aa883f698804",
 						version = 3,
 					},
 				},
@@ -4125,6 +4381,11 @@ local tbl =
 							},
 							
 							{
+								"895505e8-86b2-48b3-b2fe-dfbd25d1153d",
+								true,
+							},
+							
+							{
 								"2db048ae-3584-168c-9508-97895bfe6e03",
 								true,
 							},
@@ -4159,6 +4420,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "2db048ae-3584-168c-9508-97895bfe6e03",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "895505e8-86b2-48b3-b2fe-dfbd25d1153d",
 						version = 3,
 					},
 				},
@@ -4287,6 +4559,11 @@ local tbl =
 							},
 							
 							{
+								"f5012d3d-a0dd-46a1-acfb-3059f561be1d",
+								true,
+							},
+							
+							{
 								"b840c2c7-5b11-b9e0-921e-e92335984720",
 								true,
 							},
@@ -4321,6 +4598,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "b840c2c7-5b11-b9e0-921e-e92335984720",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f5012d3d-a0dd-46a1-acfb-3059f561be1d",
 						version = 3,
 					},
 				},
@@ -4449,6 +4737,11 @@ local tbl =
 							},
 							
 							{
+								"67e7113b-2fd7-4555-965e-a8758ccc780c",
+								true,
+							},
+							
+							{
 								"ac6be0cc-2d21-6e1a-85ba-271c3c00bc2b",
 								true,
 							},
@@ -4483,6 +4776,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "ac6be0cc-2d21-6e1a-85ba-271c3c00bc2b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "67e7113b-2fd7-4555-965e-a8758ccc780c",
 						version = 3,
 					},
 				},
@@ -4621,6 +4925,11 @@ local tbl =
 							},
 							
 							{
+								"7ff3a3a4-8ab5-4705-b756-de5cf6d231e4",
+								true,
+							},
+							
+							{
 								"a2e92942-2899-c4c7-b948-063af27d0d06",
 								true,
 							},
@@ -4655,6 +4964,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "a2e92942-2899-c4c7-b948-063af27d0d06",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7ff3a3a4-8ab5-4705-b756-de5cf6d231e4",
 						version = 3,
 					},
 				},
@@ -4783,6 +5103,11 @@ local tbl =
 							},
 							
 							{
+								"5d3e9db0-8941-49ab-be91-c5d6679a3912",
+								true,
+							},
+							
+							{
 								"ba0b123c-12f0-8d69-9c83-f86455280597",
 								true,
 							},
@@ -4817,6 +5142,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "ba0b123c-12f0-8d69-9c83-f86455280597",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5d3e9db0-8941-49ab-be91-c5d6679a3912",
 						version = 3,
 					},
 				},
@@ -4945,6 +5281,11 @@ local tbl =
 							},
 							
 							{
+								"6fda9875-0379-4b3e-b651-31ef9c558ecd",
+								true,
+							},
+							
+							{
 								"2e24b23b-4a74-e592-a48a-74d5f5a287a5",
 								true,
 							},
@@ -4979,6 +5320,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "2e24b23b-4a74-e592-a48a-74d5f5a287a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6fda9875-0379-4b3e-b651-31ef9c558ecd",
 						version = 3,
 					},
 				},
@@ -5117,6 +5469,11 @@ local tbl =
 							},
 							
 							{
+								"904332e6-34ea-4737-b31e-93e808d2134a",
+								true,
+							},
+							
+							{
 								"aee51b92-351c-e6c3-8006-71dd9d8a11cf",
 								true,
 							},
@@ -5151,6 +5508,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "aee51b92-351c-e6c3-8006-71dd9d8a11cf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "904332e6-34ea-4737-b31e-93e808d2134a",
 						version = 3,
 					},
 				},
@@ -5279,6 +5647,11 @@ local tbl =
 							},
 							
 							{
+								"5c27bcdb-551b-4775-a279-76ba3a33a3f7",
+								true,
+							},
+							
+							{
 								"9b64b43e-409a-5034-acc1-5d6ae9948f33",
 								true,
 							},
@@ -5313,6 +5686,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "9b64b43e-409a-5034-acc1-5d6ae9948f33",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5c27bcdb-551b-4775-a279-76ba3a33a3f7",
 						version = 3,
 					},
 				},
@@ -5441,6 +5825,11 @@ local tbl =
 							},
 							
 							{
+								"56455bd2-fc7e-494a-a82d-bbeb97759de6",
+								true,
+							},
+							
+							{
 								"dd59c018-a797-0486-a4d7-d3aad41f7ce7",
 								true,
 							},
@@ -5475,6 +5864,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "dd59c018-a797-0486-a4d7-d3aad41f7ce7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "56455bd2-fc7e-494a-a82d-bbeb97759de6",
 						version = 3,
 					},
 				},
@@ -5613,6 +6013,11 @@ local tbl =
 							},
 							
 							{
+								"280a691f-2389-40e0-a21d-639ab18a3e38",
+								true,
+							},
+							
+							{
 								"028a6dfc-30f9-86c4-8797-a941b1157613",
 								true,
 							},
@@ -5647,6 +6052,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "028a6dfc-30f9-86c4-8797-a941b1157613",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "280a691f-2389-40e0-a21d-639ab18a3e38",
 						version = 3,
 					},
 				},
@@ -5775,6 +6191,11 @@ local tbl =
 							},
 							
 							{
+								"10cfd66d-be8a-4a9e-b08b-03f11647a280",
+								true,
+							},
+							
+							{
 								"3d38bf46-e83d-c601-9397-b9ec874c915f",
 								true,
 							},
@@ -5809,6 +6230,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "3d38bf46-e83d-c601-9397-b9ec874c915f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "10cfd66d-be8a-4a9e-b08b-03f11647a280",
 						version = 3,
 					},
 				},
@@ -5937,6 +6369,11 @@ local tbl =
 							},
 							
 							{
+								"b626ca1f-f4f9-44a8-b119-e0fc16ebdcae",
+								true,
+							},
+							
+							{
 								"1af268ad-0799-c6c6-94e8-05250ac26ce5",
 								true,
 							},
@@ -5971,6 +6408,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "1af268ad-0799-c6c6-94e8-05250ac26ce5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b626ca1f-f4f9-44a8-b119-e0fc16ebdcae",
 						version = 3,
 					},
 				},
@@ -6109,6 +6557,11 @@ local tbl =
 							},
 							
 							{
+								"b98f4da3-1d98-4cf5-9125-e0aa75b6497b",
+								true,
+							},
+							
+							{
 								"b5e9e0c2-e49c-4d64-9600-27b3bb438482",
 								true,
 							},
@@ -6143,6 +6596,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "b5e9e0c2-e49c-4d64-9600-27b3bb438482",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b98f4da3-1d98-4cf5-9125-e0aa75b6497b",
 						version = 3,
 					},
 				},
@@ -6271,6 +6735,11 @@ local tbl =
 							},
 							
 							{
+								"e0f7a7ac-3272-408e-8777-c028129ed10b",
+								true,
+							},
+							
+							{
 								"5cf4ea47-7582-5ecd-9473-e21169b5f75c",
 								true,
 							},
@@ -6305,6 +6774,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "5cf4ea47-7582-5ecd-9473-e21169b5f75c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e0f7a7ac-3272-408e-8777-c028129ed10b",
 						version = 3,
 					},
 				},
@@ -6433,6 +6913,11 @@ local tbl =
 							},
 							
 							{
+								"d0a68fdb-e65d-4300-9cd6-782a2fc51f9c",
+								true,
+							},
+							
+							{
 								"1303dff3-0313-138f-9dc2-f1d57feca5c7",
 								true,
 							},
@@ -6467,6 +6952,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "1303dff3-0313-138f-9dc2-f1d57feca5c7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d0a68fdb-e65d-4300-9cd6-782a2fc51f9c",
 						version = 3,
 					},
 				},
@@ -6605,6 +7101,11 @@ local tbl =
 							},
 							
 							{
+								"bf493c46-97f6-4bec-82ad-12a498b922af",
+								true,
+							},
+							
+							{
 								"62989e7d-73b3-ddb2-b6a3-3005a067a26d",
 								true,
 							},
@@ -6639,6 +7140,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "62989e7d-73b3-ddb2-b6a3-3005a067a26d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bf493c46-97f6-4bec-82ad-12a498b922af",
 						version = 3,
 					},
 				},
@@ -6949,6 +7461,11 @@ local tbl =
 							},
 							
 							{
+								"e1b13b9e-6b0d-4b12-b050-de5371fb9cd9",
+								true,
+							},
+							
+							{
 								"a39b8090-2be5-9f30-a97b-8ff6db5743b9",
 								true,
 							},
@@ -6983,6 +7500,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "a39b8090-2be5-9f30-a97b-8ff6db5743b9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e1b13b9e-6b0d-4b12-b050-de5371fb9cd9",
 						version = 3,
 					},
 				},
@@ -7121,6 +7649,11 @@ local tbl =
 							},
 							
 							{
+								"8e0fdc3a-c17b-4c89-bb5b-fc4200edeced",
+								true,
+							},
+							
+							{
 								"2eaf6e19-3372-ac4b-8c65-932b69b9445b",
 								true,
 							},
@@ -7155,6 +7688,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "2eaf6e19-3372-ac4b-8c65-932b69b9445b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8e0fdc3a-c17b-4c89-bb5b-fc4200edeced",
 						version = 3,
 					},
 				},
@@ -7283,6 +7827,11 @@ local tbl =
 							},
 							
 							{
+								"b07cd33f-b367-4889-abc8-307eeb545cd4",
+								true,
+							},
+							
+							{
 								"fe21c0de-7d10-0c05-850e-8ed8e8f0a858",
 								true,
 							},
@@ -7317,6 +7866,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "fe21c0de-7d10-0c05-850e-8ed8e8f0a858",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b07cd33f-b367-4889-abc8-307eeb545cd4",
 						version = 3,
 					},
 				},
@@ -7455,6 +8015,11 @@ local tbl =
 							},
 							
 							{
+								"0b7af0ae-c639-4ca0-91a8-89beb804df1b",
+								true,
+							},
+							
+							{
 								"efa755d8-1b9b-105d-94d1-da9f9f36e228",
 								true,
 							},
@@ -7489,6 +8054,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "efa755d8-1b9b-105d-94d1-da9f9f36e228",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0b7af0ae-c639-4ca0-91a8-89beb804df1b",
 						version = 3,
 					},
 				},
@@ -7617,6 +8193,11 @@ local tbl =
 							},
 							
 							{
+								"c61164a9-caaf-457d-8f47-e22c9b9aeba7",
+								true,
+							},
+							
+							{
 								"6c7723f5-7ab0-a6a6-a99a-93f7fcf5c35a",
 								true,
 							},
@@ -7651,6 +8232,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "6c7723f5-7ab0-a6a6-a99a-93f7fcf5c35a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c61164a9-caaf-457d-8f47-e22c9b9aeba7",
 						version = 3,
 					},
 				},
@@ -7779,6 +8371,11 @@ local tbl =
 							},
 							
 							{
+								"a2e1d981-feb4-4310-9094-52a0ad37b87b",
+								true,
+							},
+							
+							{
 								"97cd85b3-f9b5-e060-9390-4c2563bbf819",
 								true,
 							},
@@ -7813,6 +8410,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "97cd85b3-f9b5-e060-9390-4c2563bbf819",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a2e1d981-feb4-4310-9094-52a0ad37b87b",
 						version = 3,
 					},
 				},
@@ -7951,6 +8559,11 @@ local tbl =
 							},
 							
 							{
+								"171c6ace-6d8b-4a60-ac25-4a365135c453",
+								true,
+							},
+							
+							{
 								"49f268ff-9d45-1143-b3ba-432d2657483c",
 								true,
 							},
@@ -7985,6 +8598,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "49f268ff-9d45-1143-b3ba-432d2657483c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "171c6ace-6d8b-4a60-ac25-4a365135c453",
 						version = 3,
 					},
 				},
@@ -8113,6 +8737,11 @@ local tbl =
 							},
 							
 							{
+								"631e6410-6de2-49d0-924e-c5be250a71d4",
+								true,
+							},
+							
+							{
 								"2081b52a-3115-9f41-b691-b7161f31b31f",
 								true,
 							},
@@ -8147,6 +8776,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "2081b52a-3115-9f41-b691-b7161f31b31f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "631e6410-6de2-49d0-924e-c5be250a71d4",
 						version = 3,
 					},
 				},
@@ -8199,6 +8839,11 @@ local tbl =
 							},
 							
 							{
+								"521c26b6-72d9-44b2-a725-89131f97439f",
+								true,
+							},
+							
+							{
 								"bc15a725-170f-27ed-a6b0-e298613f1e66",
 								true,
 							},
@@ -8233,6 +8878,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "bc15a725-170f-27ed-a6b0-e298613f1e66",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "521c26b6-72d9-44b2-a725-89131f97439f",
 						version = 3,
 					},
 				},
@@ -8371,6 +9027,11 @@ local tbl =
 							},
 							
 							{
+								"3e220f50-95e7-4f65-b46e-ecd07cda02d2",
+								true,
+							},
+							
+							{
 								"ed2aeab7-3642-1518-bd2c-a4310e758aba",
 								true,
 							},
@@ -8405,6 +9066,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "ed2aeab7-3642-1518-bd2c-a4310e758aba",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3e220f50-95e7-4f65-b46e-ecd07cda02d2",
 						version = 3,
 					},
 				},
@@ -8533,6 +9205,11 @@ local tbl =
 							},
 							
 							{
+								"a7079197-f7fe-43da-a75b-29880e41e461",
+								true,
+							},
+							
+							{
 								"fc039ae4-06c7-2c9c-8024-fcbcfca53eb7",
 								true,
 							},
@@ -8567,6 +9244,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "fc039ae4-06c7-2c9c-8024-fcbcfca53eb7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a7079197-f7fe-43da-a75b-29880e41e461",
 						version = 3,
 					},
 				},
@@ -8695,6 +9383,11 @@ local tbl =
 							},
 							
 							{
+								"9cdc2aa3-08e3-4028-869f-7e01b168eb86",
+								true,
+							},
+							
+							{
 								"2974a5d1-7f3f-e798-b2cf-f77570a76a3c",
 								true,
 							},
@@ -8729,6 +9422,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "2974a5d1-7f3f-e798-b2cf-f77570a76a3c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9cdc2aa3-08e3-4028-869f-7e01b168eb86",
 						version = 3,
 					},
 				},
@@ -8867,6 +9571,11 @@ local tbl =
 							},
 							
 							{
+								"ebce7261-7130-4de0-9754-afa6f31862af",
+								true,
+							},
+							
+							{
 								"0c991e1b-2250-0a36-9d6a-bdb14e254d09",
 								true,
 							},
@@ -8901,6 +9610,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "0c991e1b-2250-0a36-9d6a-bdb14e254d09",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ebce7261-7130-4de0-9754-afa6f31862af",
 						version = 3,
 					},
 				},
@@ -9029,6 +9749,11 @@ local tbl =
 							},
 							
 							{
+								"2e35a72f-7e50-4b30-b954-f26c026f81be",
+								true,
+							},
+							
+							{
 								"08920ec0-3a7e-3948-b4af-b8e37ebf9a3d",
 								true,
 							},
@@ -9063,6 +9788,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "08920ec0-3a7e-3948-b4af-b8e37ebf9a3d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2e35a72f-7e50-4b30-b954-f26c026f81be",
 						version = 3,
 					},
 				},
@@ -9277,6 +10013,11 @@ local tbl =
 							},
 							
 							{
+								"a877a655-d729-46dc-afc1-980edb45c3bf",
+								true,
+							},
+							
+							{
 								"19bdc6b3-21a6-7841-bfe8-b5adb8191a85",
 								true,
 							},
@@ -9311,6 +10052,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "19bdc6b3-21a6-7841-bfe8-b5adb8191a85",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a877a655-d729-46dc-afc1-980edb45c3bf",
 						version = 3,
 					},
 				},
@@ -9439,6 +10191,11 @@ local tbl =
 							},
 							
 							{
+								"23447300-6ba9-42ca-9709-0a29734860a7",
+								true,
+							},
+							
+							{
 								"3238b03f-421e-559c-8249-c72d5e79b4de",
 								true,
 							},
@@ -9473,6 +10230,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "3238b03f-421e-559c-8249-c72d5e79b4de",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "23447300-6ba9-42ca-9709-0a29734860a7",
 						version = 3,
 					},
 				},
@@ -9525,6 +10293,11 @@ local tbl =
 							},
 							
 							{
+								"ca68a115-2364-4d1b-a0a0-f47b4777eac0",
+								true,
+							},
+							
+							{
 								"3ba8bbd1-6ef0-d18c-b238-6d083aef03d4",
 								true,
 							},
@@ -9559,6 +10332,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "3ba8bbd1-6ef0-d18c-b238-6d083aef03d4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ca68a115-2364-4d1b-a0a0-f47b4777eac0",
 						version = 3,
 					},
 				},
@@ -9697,6 +10481,11 @@ local tbl =
 							},
 							
 							{
+								"cdde83ed-e102-4521-86e9-412cbc58c297",
+								true,
+							},
+							
+							{
 								"b204ea7a-4a69-6331-a996-112f48b3b95e",
 								true,
 							},
@@ -9731,6 +10520,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "b204ea7a-4a69-6331-a996-112f48b3b95e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "cdde83ed-e102-4521-86e9-412cbc58c297",
 						version = 3,
 					},
 				},
@@ -10021,6 +10821,11 @@ local tbl =
 							},
 							
 							{
+								"72db484c-f0c5-4515-b71f-dfa9ae9633db",
+								true,
+							},
+							
+							{
 								"1d842762-778d-b24c-a944-378f22600330",
 								true,
 							},
@@ -10055,6 +10860,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "1d842762-778d-b24c-a944-378f22600330",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "72db484c-f0c5-4515-b71f-dfa9ae9633db",
 						version = 3,
 					},
 				},
@@ -10447,6 +11263,11 @@ local tbl =
 							},
 							
 							{
+								"1f3ed1e9-9b77-4e1e-882f-c2a46e54ec23",
+								true,
+							},
+							
+							{
 								"462d9790-9efe-f5a1-8adb-8f38b7684059",
 								true,
 							},
@@ -10481,6 +11302,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "462d9790-9efe-f5a1-8adb-8f38b7684059",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1f3ed1e9-9b77-4e1e-882f-c2a46e54ec23",
 						version = 3,
 					},
 				},
@@ -10675,6 +11507,11 @@ local tbl =
 							},
 							
 							{
+								"d254c99f-7c0c-40a8-adde-ec6c62d37bc9",
+								true,
+							},
+							
+							{
 								"3f47530e-4715-1845-802c-8b776e9fc43f",
 								true,
 							},
@@ -10709,6 +11546,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "3f47530e-4715-1845-802c-8b776e9fc43f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d254c99f-7c0c-40a8-adde-ec6c62d37bc9",
 						version = 3,
 					},
 				},

@@ -155,6 +155,11 @@ local tbl =
 							},
 							
 							{
+								"7da8f04a-b0d9-4053-8cbc-57fa6aff2ed4",
+								true,
+							},
+							
+							{
 								"75e4df07-8d12-fc22-8d89-dc0b0b6fb40f",
 								true,
 							},
@@ -203,10 +208,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7da8f04a-b0d9-4053-8cbc-57fa6aff2ed4",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
 			eventType = 16,
 			name = "[AutoSim] Prishe of the Distant Chains",
+			timeout = 30,
 			uuid = "3638e1b9-6d56-09f7-9d9d-c861dde0343c",
 			version = 2,
 		},
@@ -233,6 +250,11 @@ local tbl =
 							
 							{
 								"827410e6-eca0-9e88-839f-f51e0aab7d29",
+								true,
+							},
+							
+							{
+								"c47e1e8a-107f-48f8-b6e6-453de80ece55",
 								true,
 							},
 							
@@ -285,10 +307,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c47e1e8a-107f-48f8-b6e6-453de80ece55",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
 			eventType = 16,
 			name = "[AutoSim] Fafnir the Forgotten",
+			timeout = 30,
 			uuid = "2d203364-5431-5e1f-bfcb-54df5e495eec",
 			version = 2,
 		},
@@ -315,6 +349,11 @@ local tbl =
 							
 							{
 								"ef98d279-92ba-df9c-8fe1-344820c74b08",
+								true,
+							},
+							
+							{
+								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
 								true,
 							},
 							
@@ -349,6 +388,11 @@ local tbl =
 							},
 							
 							{
+								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
+								true,
+							},
+							
+							{
 								"20c355a8-d694-00c7-85b9-9279c534d644",
 								true,
 							},
@@ -375,6 +419,11 @@ local tbl =
 							
 							{
 								"8e299eb8-4dc2-7daa-8270-07d8c26e949f",
+								true,
+							},
+							
+							{
+								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
 								true,
 							},
 							
@@ -409,6 +458,11 @@ local tbl =
 							},
 							
 							{
+								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
+								true,
+							},
+							
+							{
 								"20c355a8-d694-00c7-85b9-9279c534d644",
 								true,
 							},
@@ -435,6 +489,11 @@ local tbl =
 							
 							{
 								"80031283-c96a-6981-9090-65f33e7071fe",
+								true,
+							},
+							
+							{
+								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
 								true,
 							},
 							
@@ -531,10 +590,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
 			eventType = 16,
 			name = "[AutoSim] Ark Angels",
+			timeout = 30,
 			uuid = "d6f3dedd-bef9-f72d-9f22-b9605651b262",
 			version = 2,
 		},
@@ -561,6 +632,11 @@ local tbl =
 							
 							{
 								"f0f1ae5d-2b11-7eeb-b30c-7ad9c8545383",
+								true,
+							},
+							
+							{
+								"a446141d-0663-4bb2-a93a-5e2913571143",
 								true,
 							},
 							
@@ -613,10 +689,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a446141d-0663-4bb2-a93a-5e2913571143",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
 			eventType = 16,
 			name = "[AutoSim] Shadow Lord",
+			timeout = 30,
 			uuid = "fc25e2f4-8b25-6275-a5dd-c5a8e30218ad",
 			version = 2,
 		},
@@ -658,6 +746,11 @@ local tbl =
 							
 							{
 								"e09830a4-985a-6e21-9b63-3e506fc13312",
+								true,
+							},
+							
+							{
+								"9aa2b752-3aad-44c8-ab2a-68d5eeed3f4b",
 								true,
 							},
 							
@@ -758,6 +851,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9aa2b752-3aad-44c8-ab2a-68d5eeed3f4b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk/Automatic boss start",
 			eventType = 3,
@@ -794,6 +898,11 @@ local tbl =
 							
 							{
 								"9d5e8b9b-09a5-088a-b48b-96a47deb5d62",
+								true,
+							},
+							
+							{
+								"af3a84d3-fc06-4ef1-ae97-40f4953c5b40",
 								true,
 							},
 							
@@ -894,6 +1003,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "af3a84d3-fc06-4ef1-ae97-40f4953c5b40",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk/Automatic boss start",
 			eventType = 3,
@@ -930,6 +1050,11 @@ local tbl =
 							
 							{
 								"614cfa3b-da06-826e-89f0-3183a2e2c23a",
+								true,
+							},
+							
+							{
+								"887eee07-1d59-43f5-a792-88a5c383898f",
 								true,
 							},
 							
@@ -1030,6 +1155,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "887eee07-1d59-43f5-a792-88a5c383898f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk/Automatic boss start",
 			eventType = 3,
@@ -1066,6 +1202,11 @@ local tbl =
 							
 							{
 								"9984e375-044e-012e-84e8-aebd44a608b6",
+								true,
+							},
+							
+							{
+								"846337f0-b548-4c30-9f21-008cfb3ea824",
 								true,
 							},
 							
@@ -1172,6 +1313,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "846337f0-b548-4c30-9f21-008cfb3ea824",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk/Automatic boss start",
 			eventType = 3,
@@ -1213,6 +1365,11 @@ local tbl =
 							
 							{
 								"58716fcb-01c8-6f6c-937e-a1e398d4bb46",
+								true,
+							},
+							
+							{
+								"e50d9864-45ad-491c-85c2-9cbe38b63406",
 								true,
 							},
 							
@@ -1265,10 +1422,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e50d9864-45ad-491c-85c2-9cbe38b63406",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
 			eventType = 16,
 			name = "[AutoSim] Faithbound Kirin",
+			timeout = 30,
 			uuid = "c334914c-f37a-89c2-8807-c0e4a8529cd0",
 			version = 2,
 		},
@@ -1299,6 +1468,11 @@ local tbl =
 							},
 							
 							{
+								"d66dc6c0-52c0-4f60-8343-f25f101517a1",
+								true,
+							},
+							
+							{
 								"7ccd4bc8-dd77-953f-93c5-c30c0b1bff0d",
 								true,
 							},
@@ -1325,6 +1499,11 @@ local tbl =
 							
 							{
 								"13c850c0-6b8f-6c64-a064-ed4007d56b43",
+								true,
+							},
+							
+							{
+								"d66dc6c0-52c0-4f60-8343-f25f101517a1",
 								true,
 							},
 							
@@ -1388,10 +1567,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d66dc6c0-52c0-4f60-8343-f25f101517a1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
 			eventType = 16,
 			name = "[AutoSim] Ultima and Omega",
+			timeout = 30,
 			uuid = "0047f0d2-b2a2-8db2-96c2-c5aeb0c6f8d0",
 			version = 2,
 		},
@@ -1418,6 +1609,11 @@ local tbl =
 							
 							{
 								"c10329bc-7e9a-d036-800b-24826e4205ff",
+								true,
+							},
+							
+							{
+								"1056c6b7-8b8f-4e0e-9662-1432f4bce005",
 								true,
 							},
 							
@@ -1470,10 +1666,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1056c6b7-8b8f-4e0e-9662-1432f4bce005",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
 			eventType = 16,
 			name = "[AutoSim] Kam'lanaut",
+			timeout = 30,
 			uuid = "032bb28f-dcba-e50d-8916-f7950e82515d",
 			version = 2,
 		},
@@ -1500,6 +1708,11 @@ local tbl =
 							
 							{
 								"3ac6aa83-d527-e4e0-8af9-a25a90314067",
+								true,
+							},
+							
+							{
+								"d4c2e369-4932-4c5c-b4fe-07214cce8ef3",
 								true,
 							},
 							
@@ -1552,10 +1765,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d4c2e369-4932-4c5c-b4fe-07214cce8ef3",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
 			eventType = 16,
 			name = "[AutoSim] Eald'narche",
+			timeout = 30,
 			uuid = "500ea4c4-a110-7f44-b62c-2bdd070c9233",
 			version = 2,
 		},
@@ -1597,6 +1822,11 @@ local tbl =
 							
 							{
 								"62aaffca-6d88-d534-aee4-c74fbe947779",
+								true,
+							},
+							
+							{
+								"968e3f32-5e69-4b9d-baf8-088ccdc66d6c",
 								true,
 							},
 							
@@ -1697,6 +1927,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "968e3f32-5e69-4b9d-baf8-088ccdc66d6c",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Automatic boss start",
 			eventType = 3,
@@ -1733,6 +1974,11 @@ local tbl =
 							
 							{
 								"56498aae-0161-a67a-9d91-3cff13891f9e",
+								true,
+							},
+							
+							{
+								"fe171f12-5252-4fd5-9e47-257cf099b819",
 								true,
 							},
 							
@@ -1833,6 +2079,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fe171f12-5252-4fd5-9e47-257cf099b819",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Automatic boss start",
 			eventType = 3,
@@ -1869,6 +2126,11 @@ local tbl =
 							
 							{
 								"789132e7-3fa7-86fe-99e6-c40bfd910d28",
+								true,
+							},
+							
+							{
+								"da6791b7-a811-4ba9-bc2c-4c1461970462",
 								true,
 							},
 							
@@ -1969,6 +2231,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "da6791b7-a811-4ba9-bc2c-4c1461970462",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Automatic boss start",
 			eventType = 3,
@@ -2005,6 +2278,11 @@ local tbl =
 							
 							{
 								"b7d00e86-5476-bf77-8a1b-e8461466d1de",
+								true,
+							},
+							
+							{
+								"ea02c5e2-635d-4cf6-94a5-de06b83737af",
 								true,
 							},
 							
@@ -2105,6 +2383,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ea02c5e2-635d-4cf6-94a5-de06b83737af",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Automatic boss start",
 			eventType = 3,
@@ -2156,6 +2445,11 @@ local tbl =
 							
 							{
 								"bbaf62ec-0b2f-0ff4-9123-89aa24b465cc",
+								true,
+							},
+							
+							{
+								"0e1de60c-4d2b-4a15-b812-7e15ba8a9a41",
 								true,
 							},
 							
@@ -2234,6 +2528,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0e1de60c-4d2b-4a15-b812-7e15ba8a9a41",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Live timing",
 			eventType = 3,
@@ -2269,6 +2574,11 @@ local tbl =
 							
 							{
 								"84765f6b-10e5-b2a8-8ab0-68aa49845f17",
+								true,
+							},
+							
+							{
+								"9be56bba-e93c-4385-a409-d2256019ffd7",
 								true,
 							},
 							
@@ -2334,6 +2644,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9be56bba-e93c-4385-a409-d2256019ffd7",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Live timing",
 			eventType = 3,
@@ -2365,6 +2686,11 @@ local tbl =
 							
 							{
 								"682a19c8-c03d-a181-aaf4-887dc3fa2f04",
+								true,
+							},
+							
+							{
+								"ebb42e8e-1d18-4959-8f20-522fe4814dae",
 								true,
 							},
 							
@@ -2418,6 +2744,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ebb42e8e-1d18-4959-8f20-522fe4814dae",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Live timing",
 			eventType = 26,
@@ -2454,6 +2791,11 @@ local tbl =
 							
 							{
 								"54c19288-b42c-d925-9524-ec63fca07226",
+								true,
+							},
+							
+							{
+								"fded2cf1-d5d0-4145-a15b-53c56127f302",
 								true,
 							},
 							
@@ -2520,6 +2862,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fded2cf1-d5d0-4145-a15b-53c56127f302",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Live timing",
 			eventType = 8,
@@ -2561,6 +2914,11 @@ local tbl =
 							
 							{
 								"4c3af619-14f5-fe43-a495-f8052c94da45",
+								true,
+							},
+							
+							{
+								"62b98b76-8bc9-4451-bff3-38d3e10f06df",
 								true,
 							},
 							
@@ -2637,6 +2995,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "62b98b76-8bc9-4451-bff3-38d3e10f06df",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Live timing",
 			eventType = 23,
@@ -2673,6 +3042,11 @@ local tbl =
 							
 							{
 								"de4db9a0-83be-7694-bd34-a3fd66410e3e",
+								true,
+							},
+							
+							{
+								"28c75ead-c828-4a66-bf9e-75271b5def81",
 								true,
 							},
 							
@@ -2731,6 +3105,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "28c75ead-c828-4a66-bf9e-75271b5def81",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Personal positioning",
 			eventType = 18,
@@ -2757,6 +3142,11 @@ local tbl =
 							
 							{
 								"a5a0a2c9-1d18-2ac3-a028-3569ab033403",
+								true,
+							},
+							
+							{
+								"b09bc280-d848-4eb0-a4fd-2bb28b236670",
 								true,
 							},
 							
@@ -2815,6 +3205,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b09bc280-d848-4eb0-a4fd-2bb28b236670",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk/Personal positioning",
 			eventType = 18,
@@ -2841,6 +3242,11 @@ local tbl =
 							
 							{
 								"16b22c95-b180-68cb-9591-93a5ba82ecfb",
+								true,
+							},
+							
+							{
+								"367a8bee-b19c-44ac-be39-f26a0a823b44",
 								true,
 							},
 							
@@ -2879,6 +3285,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Owned cleave check active",
 						uuid = "09293246-2c11-0598-8604-0d765ee80f0f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "367a8bee-b19c-44ac-be39-f26a0a823b44",
 						version = 3,
 					},
 				},
@@ -2923,6 +3340,11 @@ local tbl =
 							
 							{
 								"7ef0d35c-caef-885a-83bd-0976532a686c",
+								true,
+							},
+							
+							{
+								"e83499e3-2aa6-4d20-98ec-6c7b2bd2fca3",
 								true,
 							},
 							
@@ -2975,10 +3397,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e83499e3-2aa6-4d20-98ec-6c7b2bd2fca3",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk",
 			eventType = 16,
 			name = "[AutoSim] Shantotto the Demon",
+			timeout = 30,
 			uuid = "42f57c10-ea33-b0a7-919e-15c2bb5ce599",
 			version = 2,
 		},
@@ -3005,6 +3439,11 @@ local tbl =
 							
 							{
 								"52264975-8938-48da-b0c4-f1fcea2d04ab",
+								true,
+							},
+							
+							{
+								"54cef56c-3f2c-46e2-96a6-67b57a613cf0",
 								true,
 							},
 							
@@ -3057,10 +3496,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "54cef56c-3f2c-46e2-96a6-67b57a613cf0",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk",
 			eventType = 16,
 			name = "[AutoSim] Alexander Resurrected",
+			timeout = 30,
 			uuid = "49a3584d-4a67-4357-88f8-9f002817c214",
 			version = 2,
 		},
@@ -3087,6 +3538,11 @@ local tbl =
 							
 							{
 								"e299553c-c530-7da2-92dc-61255a926723",
+								true,
+							},
+							
+							{
+								"a5934651-355f-40db-b6d8-861c78767e61",
 								true,
 							},
 							
@@ -3139,10 +3595,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a5934651-355f-40db-b6d8-861c78767e61",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk",
 			eventType = 16,
 			name = "[AutoSim] Promathia",
+			timeout = 30,
 			uuid = "43a8df18-d503-abb3-ba09-377d4a315384",
 			version = 2,
 		},
@@ -3173,6 +3641,11 @@ local tbl =
 							},
 							
 							{
+								"912bcf34-6653-4230-9ff8-09b1860e53aa",
+								true,
+							},
+							
+							{
 								"0ab0c86e-a85a-f51e-adfa-704b7700c834",
 								true,
 							},
@@ -3199,6 +3672,11 @@ local tbl =
 							
 							{
 								"984a220d-54db-fb66-8c7c-83c05fe959b7",
+								true,
+							},
+							
+							{
+								"912bcf34-6653-4230-9ff8-09b1860e53aa",
 								true,
 							},
 							
@@ -3262,10 +3740,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "912bcf34-6653-4230-9ff8-09b1860e53aa",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk",
 			eventType = 16,
 			name = "[AutoSim] Shinryu Paradox - Hollow King",
+			timeout = 30,
 			uuid = "cce9de42-ec93-571a-999b-3a6abdefc70c",
 			version = 2,
 		},
@@ -3307,6 +3797,11 @@ local tbl =
 							
 							{
 								"542f7e9f-bb48-e24c-8199-a9711409d365",
+								true,
+							},
+							
+							{
+								"948987fa-491a-45d1-bb59-86477c30205a",
 								true,
 							},
 							
@@ -3407,6 +3902,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "948987fa-491a-45d1-bb59-86477c30205a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
 			eventType = 3,
@@ -3443,6 +3949,11 @@ local tbl =
 							
 							{
 								"f419c5b0-a7c0-de8b-8e0d-08ee58b06df7",
+								true,
+							},
+							
+							{
+								"f6af4e13-27c6-4d6f-9211-6a624ba7ebcd",
 								true,
 							},
 							
@@ -3543,6 +4054,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f6af4e13-27c6-4d6f-9211-6a624ba7ebcd",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
 			eventType = 3,
@@ -3579,6 +4101,11 @@ local tbl =
 							
 							{
 								"f18e1dfc-c81f-ab81-98a8-3338be25bf86",
+								true,
+							},
+							
+							{
+								"5ec267fb-7954-4f40-b579-37194ff4dc74",
 								true,
 							},
 							
@@ -3679,6 +4206,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5ec267fb-7954-4f40-b579-37194ff4dc74",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
 			eventType = 3,
@@ -3715,6 +4253,11 @@ local tbl =
 							
 							{
 								"50d3b9c5-63f3-abee-8230-5e2bcd5c9cf9",
+								true,
+							},
+							
+							{
+								"5b76a46d-2321-4e05-a7b8-e833c082ec62",
 								true,
 							},
 							
@@ -3818,6 +4361,17 @@ local tbl =
 						eventEntityContentID = 14729,
 						name = "Boss 14729",
 						uuid = "50d3b9c5-63f3-abee-8230-5e2bcd5c9cf9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5b76a46d-2321-4e05-a7b8-e833c082ec62",
 						version = 3,
 					},
 				},
@@ -8920,7 +9474,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR\nlocal state = _G.JeunoTrashReserve\nlocal function clearTrashWeight(reserve)\n    local phase = reserve.phase\n    reserve.phase = nil\n    -- The combat reset may already have removed this owned phase.\n    if phase then pcall(api.removeAutoSimPhase, phase) end\nend\nlocal function isTrash(map, id)\n    if not id then return false end\n    if map == 1248 then return id >= 13597 and id <= 13609 end\n    if map == 1304 then return (id >= 14063 and id <= 14072) or (id >= 14075 and id <= 14082) end\n    if map == 1368 then return (id >= 14828 and id <= 14836) or id == 14838 or id == 14839 end\n    return false\nend\nlocal map = p and p.localmapid\nlocal inWalk = map == 1248 or map == 1304 or map == 1368\nlocal target = inWalk and TensorCore.mGetTarget()\nlocal trash = target and target.alive and target.attackable and isTrash(map, target.contentid)\nlocal keep = state and p and p.incombat and not (target and target.alive and target.attackable)\nif not inWalk or not p.alive or not (trash or keep) then\n    if state then\n        for var in pairs(state.held) do\n            if _G[var] == false then _G[var] = true end\n        end\n        clearTrashWeight(state)\n        _G.JeunoTrashReserve = nil\n    end\n    self.used = true\n    return\nend\nif not state then\n    state = {held={}}\n    _G.JeunoTrashReserve = state\n    for _, option in pairs(api.getQuickToggles() or {}) do\n        local var = option.var\n        if var and (var:match(\"_CD$\") or var:match(\"_Potion$\") or (p.job == 25 and (var == \"ACR_TensorNuke4_Triplecast\" or var == \"ACR_TensorNuke4_Xenoglossy\"))) and _G[var] == true then\n            state.held[var] = true\n            _G[var] = false\n        end\n    end\nend\n-- Short renewed hold expires on boss handoff without clearing other holds.\nif p.job == 25 and (not state.amplifierRefresh or Now() >= state.amplifierRefresh) then\n    api.holdActionFor(25796, 1)\n    state.amplifierRefresh = Now() + 500\nend\nif p.incombat then\n    local now = api.getAutoSimTime()\n    if type(now) == \"number\" and now > 0 then\n        if state.lastTime and now < state.lastTime then state.phase = nil; state.attempted = nil end\n        state.lastTime = now\n        if not state.attempted then\n            state.attempted = true\n            state.phase = api.addAutoSimPhase(\"BossModifier\", 0, now + 90, 0.7)\n        end\n    end\nelse\n    clearTrashWeight(state)\n    state.attempted = nil\n    state.lastTime = nil\nend\nself.used = true",
+						actionLua = "local p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR\nlocal state = _G.JeunoTrashReserve\nlocal function clearTrashWeight(reserve)\n    local phase = reserve.phase\n    reserve.phase = nil\n    -- The combat reset may already have removed this owned phase.\n    if phase then pcall(api.removeAutoSimPhase, phase) end\nend\nlocal function isTrash(map, id)\n    if not id then return false end\n    if map == 1248 then return id >= 13597 and id <= 13609 end\n    if map == 1304 then return (id >= 14063 and id <= 14072) or (id >= 14075 and id <= 14082) end\n    if map == 1368 then return (id >= 14828 and id <= 14836) or id == 14838 or id == 14839 end\n    return false\nend\nlocal map = p and p.localmapid\nlocal inWalk = map == 1248 or map == 1304 or map == 1368\nlocal target = inWalk and TensorCore.mGetTarget()\nlocal trash = target and target.alive and target.attackable and isTrash(map, target.contentid)\nlocal keep = state and p and p.incombat and not (target and target.alive and target.attackable)\nif not inWalk or not p.alive or not (trash or keep) or not (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then\n    if state then\n        for var in pairs(state.held) do\n            if _G[var] == false then _G[var] = true end\n        end\n        clearTrashWeight(state)\n        _G.JeunoTrashReserve = nil\n    end\n    self.used = true\n    return\nend\nif not state then\n    state = {held={}}\n    _G.JeunoTrashReserve = state\n    for _, option in pairs(api.getQuickToggles() or {}) do\n        local var = option.var\n        if var and (var:match(\"_CD$\") or var:match(\"_Potion$\") or (p.job == 25 and (var == \"ACR_TensorNuke4_Triplecast\" or var == \"ACR_TensorNuke4_Xenoglossy\"))) and _G[var] == true then\n            state.held[var] = true\n            _G[var] = false\n        end\n    end\nend\n-- Short renewed hold expires on boss handoff without clearing other holds.\nif p.job == 25 and (not state.amplifierRefresh or Now() >= state.amplifierRefresh) then\n    api.holdActionFor(25796, 1)\n    state.amplifierRefresh = Now() + 500\nend\nif p.incombat then\n    local now = api.getAutoSimTime()\n    if type(now) == \"number\" and now > 0 then\n        if state.lastTime and now < state.lastTime then state.phase = nil; state.attempted = nil end\n        state.lastTime = now\n        if not state.attempted then\n            state.attempted = true\n            state.phase = api.addAutoSimPhase(\"BossModifier\", 0, now + 90, 0.7)\n        end\n    end\nelse\n    clearTrashWeight(state)\n    state.attempted = nil\n    state.lastTime = nil\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -8942,7 +9496,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if _G.JeunoTrashReserve then return true end\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive or (p.localmapid ~= 1248 and p.localmapid ~= 1304 and p.localmapid ~= 1368) then return false end\nlocal target = TensorCore.mGetTarget()\nif not target or not target.alive or not target.attackable then return false end\nlocal function isTrash(map, id)\n    if not id then return false end\n    if map == 1248 then return id >= 13597 and id <= 13609 end\n    if map == 1304 then return (id >= 14063 and id <= 14072) or (id >= 14075 and id <= 14082) end\n    if map == 1368 then return (id >= 14828 and id <= 14836) or id == 14838 or id == 14839 end\n    return false\nend\nreturn isTrash(p.localmapid, target.contentid)",
+						conditionLua = "if _G.JeunoTrashReserve then return true end\nif not (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady()) then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive or (p.localmapid ~= 1248 and p.localmapid ~= 1304 and p.localmapid ~= 1368) then return false end\nlocal target = TensorCore.mGetTarget()\nif not target or not target.alive or not target.attackable then return false end\nlocal function isTrash(map, id)\n    if not id then return false end\n    if map == 1248 then return id >= 13597 and id <= 13609 end\n    if map == 1304 then return (id >= 14063 and id <= 14072) or (id >= 14075 and id <= 14082) end\n    if map == 1368 then return (id >= 14828 and id <= 14836) or id == 14838 or id == 14839 end\n    return false\nend\nreturn isTrash(p.localmapid, target.contentid)",
 						dequeueIfLuaFalse = true,
 						name = "Walk trash or owned hold",
 						uuid = "84a7a254-8cbc-d7ce-90c2-f1bafc4e2ea2",
@@ -10741,6 +11295,11 @@ local tbl =
 						{
 							
 							{
+								"a655cab5-3ab0-47e7-83cb-ce69e80a6a9e",
+								true,
+							},
+							
+							{
 								"15772031-949a-adb7-a04c-d58fa3c2b05b",
 								true,
 							},
@@ -10762,6 +11321,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "15772031-949a-adb7-a04c-d58fa3c2b05b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a655cab5-3ab0-47e7-83cb-ce69e80a6a9e",
 						version = 3,
 					},
 				},
@@ -10799,6 +11369,11 @@ local tbl =
 						{
 							
 							{
+								"1272e5c1-434b-4ed7-a063-10d36971afda",
+								true,
+							},
+							
+							{
 								"fac05bfe-f951-bdf8-95b3-c1682ecd7278",
 								true,
 							},
@@ -10820,6 +11395,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "fac05bfe-f951-bdf8-95b3-c1682ecd7278",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1272e5c1-434b-4ed7-a063-10d36971afda",
 						version = 3,
 					},
 				},
@@ -10857,6 +11443,11 @@ local tbl =
 						{
 							
 							{
+								"9ef760a4-6786-4aec-a355-aea49d5a0631",
+								true,
+							},
+							
+							{
 								"900b00da-6c11-ce9e-8bb3-2aa222a5e56b",
 								true,
 							},
@@ -10878,6 +11469,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "900b00da-6c11-ce9e-8bb3-2aa222a5e56b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9ef760a4-6786-4aec-a355-aea49d5a0631",
 						version = 3,
 					},
 				},
@@ -11021,6 +11623,11 @@ local tbl =
 						{
 							
 							{
+								"bac61ac3-2cb1-48d2-b62a-0a287ba81662",
+								true,
+							},
+							
+							{
 								"a66a35fa-a963-6884-8161-a5da8d6881ca",
 								true,
 							},
@@ -11042,6 +11649,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "a66a35fa-a963-6884-8161-a5da8d6881ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bac61ac3-2cb1-48d2-b62a-0a287ba81662",
 						version = 3,
 					},
 				},
@@ -11152,6 +11770,11 @@ local tbl =
 							},
 							
 							{
+								"2bf0a941-c59e-438a-a58b-7c46906b6a6e",
+								true,
+							},
+							
+							{
 								"f1e564aa-9b23-3e73-9734-bb9accb2c814",
 								true,
 							},
@@ -11231,6 +11854,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2bf0a941-c59e-438a-a58b-7c46906b6a6e",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 2,
@@ -11266,6 +11900,11 @@ local tbl =
 							
 							{
 								"29db47dc-b7c8-6271-a1b8-ea908fe4692c",
+								true,
+							},
+							
+							{
+								"05b9e839-a6fc-4ab7-93de-8c16b1e94c46",
 								true,
 							},
 							
@@ -11349,6 +11988,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "05b9e839-a6fc-4ab7-93de-8c16b1e94c46",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 2,
@@ -11384,6 +12034,11 @@ local tbl =
 							
 							{
 								"e21c32f7-441b-7e0c-b37d-75aceac1c257",
+								true,
+							},
+							
+							{
+								"a97f6620-4b25-42d5-a5bc-b7191d12a3b6",
 								true,
 							},
 							
@@ -11467,6 +12122,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a97f6620-4b25-42d5-a5bc-b7191d12a3b6",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 2,
@@ -11502,6 +12168,11 @@ local tbl =
 							
 							{
 								"8198092b-bbf5-a281-b671-5e00e5b94a50",
+								true,
+							},
+							
+							{
+								"99c4de91-56a7-4cd9-8655-fca646c14559",
 								true,
 							},
 							
@@ -11585,6 +12256,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "99c4de91-56a7-4cd9-8655-fca646c14559",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 2,
@@ -11615,6 +12297,11 @@ local tbl =
 							
 							{
 								"4192c02e-0833-75c5-b881-3cd793e221cf",
+								true,
+							},
+							
+							{
+								"fcbfbf1c-0214-4e1f-8779-33ab6ff9a753",
 								true,
 							},
 							
@@ -11669,6 +12356,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fcbfbf1c-0214-4e1f-8779-33ab6ff9a753",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 26,
@@ -11688,7 +12386,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s = data.wodAutoSim\nlocal p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR if not pcall(api.getAutoSimTime) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\nlocal now = api.getAutoSimTime()\nlocal inside = p.pos.y < -490 and p.pos.y > -510\nlocal current = TensorCore.mGetTarget()\nif s.request and current and current.id == s.request then\n    d(\"[Cerberus] Confirmed target \" .. s.request)\n    s.request = nil\nend\nlocal function target(entity, reason)\n    if not entity or (current and current.id == entity.id) then return end\n    if p.castinginfo.castingid > 0 or p.castinginfo.channelingid > 0 then return end\n    if s.request == entity.id and now < s.retryAt then return end\n    d(string.format(\"[Cerberus] %s. Request %d; current %s\", reason, entity.id, tostring(current and current.id)))\n    s.request, s.retryAt = entity.id, now + 2\n    Player:SetTarget(entity.id)\nend\nlocal function endGap()\n    if not s.gap then return end\n    if now > s.gapStart then\n        api.setAutoSimPhase(s.gap, s.gapStart, now, 1)\n    else\n        api.removeAutoSimPhase(s.gap)\n    end\n    s.gap = nil\nend\nif not inside then\n    local boss = TensorCore.mGetEntity(s.boss)\n    endGap()\n    if boss and boss.targetable and boss.attackable then\n        target(boss, \"Returned from belly\")\n    end\n    s.belly = false\n    self.used = true\n    return\nend\ns.belly = true\nlocal wall, nearest\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3238}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable then\n        local dx, dz = candidate.pos.x - p.pos.x, candidate.pos.z - p.pos.z\n        local distance = dx * dx + dz * dz\n        if current and candidate.id == current.id then\n            wall = candidate\n            break\n        end\n        if not nearest or distance < nearest then\n            wall, nearest = candidate, distance\n        end\n    end\nend\nif wall then\n    endGap()\n    target(wall, \"Attack Stomach Wall inside belly\")\nelse\n    local add\n    for _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3235}) or {}) do\n        if candidate.alive and candidate.targetable and candidate.attackable then\n            add = candidate\n            break\n        end\n    end\n    if add then\n        endGap()\n        target(add, \"Attack remaining belly add\")\n    elseif not s.gap then\n        s.gapStart = now\n        s.gapEnd = now + 8\n        s.gap = api.addAutoSimPhase(\"FullDowntime\", now, s.gapEnd, 1)\n    elseif now > s.gapEnd - 1 then\n        s.gapEnd = now + 8\n        api.setAutoSimPhase(s.gap, s.gapStart, s.gapEnd, 1)\n    end\nend\nself.used = true",
+						actionLua = "local s = data.wodAutoSim\nlocal p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR if not (api.isAutoSimCapable() and api.isAutoSimReady()) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\nlocal now = api.getAutoSimTime()\nlocal inside = p.pos.y < -490 and p.pos.y > -510\nlocal current = TensorCore.mGetTarget()\nif s.request and current and current.id == s.request then\n    d(\"[Cerberus] Confirmed target \" .. s.request)\n    s.request = nil\nend\nlocal function target(entity, reason)\n    if not entity or (current and current.id == entity.id) then return end\n    if p.castinginfo.castingid > 0 or p.castinginfo.channelingid > 0 then return end\n    if s.request == entity.id and now < s.retryAt then return end\n    d(string.format(\"[Cerberus] %s. Request %d; current %s\", reason, entity.id, tostring(current and current.id)))\n    s.request, s.retryAt = entity.id, now + 2\n    Player:SetTarget(entity.id)\nend\nlocal function endGap()\n    if not s.gap then return end\n    if now > s.gapStart then\n        api.setAutoSimPhase(s.gap, s.gapStart, now, 1)\n    else\n        api.removeAutoSimPhase(s.gap)\n    end\n    s.gap = nil\nend\nif not inside then\n    local boss = TensorCore.mGetEntity(s.boss)\n    endGap()\n    if boss and boss.targetable and boss.attackable then\n        target(boss, \"Returned from belly\")\n    end\n    s.belly = false\n    self.used = true\n    return\nend\ns.belly = true\nlocal wall, nearest\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3238}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable then\n        local dx, dz = candidate.pos.x - p.pos.x, candidate.pos.z - p.pos.z\n        local distance = dx * dx + dz * dz\n        if current and candidate.id == current.id then\n            wall = candidate\n            break\n        end\n        if not nearest or distance < nearest then\n            wall, nearest = candidate, distance\n        end\n    end\nend\nif wall then\n    endGap()\n    target(wall, \"Attack Stomach Wall inside belly\")\nelse\n    local add\n    for _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3235}) or {}) do\n        if candidate.alive and candidate.targetable and candidate.attackable then\n            add = candidate\n            break\n        end\n    end\n    if add then\n        endGap()\n        target(add, \"Attack remaining belly add\")\n    elseif not s.gap then\n        s.gapStart = now\n        s.gapEnd = now + 8\n        s.gap = api.addAutoSimPhase(\"FullDowntime\", now, s.gapEnd, 1)\n    elseif now > s.gapEnd - 1 then\n        s.gapEnd = now + 8\n        api.setAutoSimPhase(s.gap, s.gapStart, s.gapEnd, 1)\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -11763,6 +12461,11 @@ local tbl =
 								"af3c1437-ff44-e699-ad39-9725c76418c7",
 								true,
 							},
+							
+							{
+								"08c83c9d-2638-4abf-9aff-7d9a5218c92d",
+								true,
+							},
 						},
 						name = "Disable duty and prepull helpers",
 						uuid = "e9785a69-946d-7fc2-9895-2f8cf942fa58",
@@ -11785,10 +12488,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "08c83c9d-2638-4abf-9aff-7d9a5218c92d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The World of Darkness/AutoSim",
 			eventType = 11,
 			name = "[World of Darkness] Helper setup",
+			timeout = 30,
 			uuid = "a9ac6471-0f02-64ca-847c-aebd8a694c71",
 			version = 2,
 		},
@@ -12873,6 +13588,11 @@ local tbl =
 						{
 							
 							{
+								"42254faf-4846-4e68-a52c-05feca4f78ec",
+								true,
+							},
+							
+							{
 								"61251606-f2a7-4c07-8ceb-17c5880cb260",
 								true,
 							},
@@ -12894,6 +13614,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Aegis Unit arena and mechanic",
 						uuid = "61251606-f2a7-4c07-8ceb-17c5880cb260",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "42254faf-4846-4e68-a52c-05feca4f78ec",
 						version = 3,
 					},
 				},
@@ -12969,6 +13700,11 @@ local tbl =
 						{
 							
 							{
+								"289dd0d7-c372-474a-99fa-a68df4f1136a",
+								true,
+							},
+							
+							{
 								"875bb126-b556-6305-9247-bd81f950afda",
 								true,
 							},
@@ -12990,6 +13726,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Aegis Unit arena and mechanic",
 						uuid = "875bb126-b556-6305-9247-bd81f950afda",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "289dd0d7-c372-474a-99fa-a68df4f1136a",
 						version = 3,
 					},
 				},
@@ -13022,7 +13769,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal b=TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos or not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal ms=math.floor((e.channelTimeMax+.65)*1000)\nlocal drawer=TensorCore.getStaticDrawer(0xD02020FF,2)\nlocal p=b.pos\nlocal player=TensorCore.mGetPlayer()\nlocal dx,dz=player.pos.x-p.x,player.pos.z-p.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal collider=e.spellID==20604 or e.spellID==20605\nlocal unsafe=false\nlocal cones={}\nlocal angles={0,-72,-144,144,72}\nlocal widths={30,45,15,45,30}\nfor i=1,5 do\n local degrees,half=angles[i],widths[i]\n if e.spellID~=20595 then\n  degrees=(i-1)*72+(e.spellID==20605 and -90 or e.spellID==20607 and -18 or e.spellID==20608 and 18 or 0)\n  half=(e.spellID==20607 or e.spellID==20608) and 18 or 15\n end\n local heading=p.h+math.rad(degrees)\n cones[#cones+1]={heading=heading,half=math.rad(half),dDeg=degrees,hDeg=half}\n if not collider then drawer:addTimedCone(ms,p.x,p.y,p.z,30,math.rad(2*half),heading) end\n if distance<=30 and dx*math.sin(heading)+dz*math.cos(heading)>=distance*math.cos(math.rad(half)) then\n  unsafe=true\n end\nend\n-- Mark every safe lane (the gaps between the cones) green, for Beam and Collider Cannons.\ndo\n local iv={}\n for _,c in ipairs(cones) do\n  local s=(c.dDeg-c.hDeg)%360\n  local en=s+2*c.hDeg\n  if en>360 then\n   iv[#iv+1]={s,360}\n   iv[#iv+1]={0,en-360}\n  else\n   iv[#iv+1]={s,en}\n  end\n end\n table.sort(iv,function(a,b) return a[1]<b[1] end)\n local green=TensorCore.getStaticDrawer(0xB033FF33,2)\n local function lane(a,z)\n  green:addTimedCone(ms,p.x,p.y,p.z,30,math.rad(z-a),p.h+math.rad((a+z)/2))\n end\n local cur=0\n for _,v in ipairs(iv) do\n  if v[1]>cur+.5 then lane(cur,v[1]) end\n  if v[2]>cur then cur=v[2] end\n end\n if cur<359.5 then lane(cur,360) end\nend\nlocal function onFloor(x,z)\n local dx,dz=x+230,z-192\n local r2=dx*dx+dz*dz\n if r2<12^2 then return false end\n if r2<=23.5^2 then return true end\n return (dx+15.155)^2+(dz+8.75)^2<=10.65^2 or\n        (dx-15.155)^2+(dz+8.75)^2<=10.65^2 or\n        dx*dx+(dz-17.5)^2<=10.65^2\nend\nlocal best,bestDist\nfor degrees=0,358,2 do\n local angle=math.rad(degrees)\n for radius=13,28 do\n  local x,z=p.x+radius*math.sin(angle),p.z+radius*math.cos(angle)\n  if onFloor(x,z) then\n   local clear=true\n   for _,cone in ipairs(cones) do\n    if math.cos(angle-cone.heading)>=math.cos(cone.half+math.asin(1.45/radius)) then\n     clear=false\n     break\n    end\n   end\n   if clear then\n    local dist=(x-player.pos.x)^2+(z-player.pos.z)^2\n    if not bestDist or dist<bestDist then best,bestDist={x=x,y=player.pos.y+.05,z=z},dist end\n   end\n  end\n end\nend\nif best then\n data.a21CannonGuide={pos=best,deadline=Now()+ms,boss=e.entityID,collider=collider}\nelse\n data.a21CannonGuide=nil\nend\nlocal s=data.a21\nif s and not s.finished and unsafe then\n local api=TensorCore.API.TensorACR if not pcall(api.getAutoSimTime) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+e.channelTimeMax\n  api.addAutoSimPhase(\"CasterDowntime\",math.max(now,hit-2),hit,1)\n end\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal b=TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos or not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal ms=math.floor((e.channelTimeMax+.65)*1000)\nlocal drawer=TensorCore.getStaticDrawer(0xD02020FF,2)\nlocal p=b.pos\nlocal player=TensorCore.mGetPlayer()\nlocal dx,dz=player.pos.x-p.x,player.pos.z-p.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal collider=e.spellID==20604 or e.spellID==20605\nlocal unsafe=false\nlocal cones={}\nlocal angles={0,-72,-144,144,72}\nlocal widths={30,45,15,45,30}\nfor i=1,5 do\n local degrees,half=angles[i],widths[i]\n if e.spellID~=20595 then\n  degrees=(i-1)*72+(e.spellID==20605 and -90 or e.spellID==20607 and -18 or e.spellID==20608 and 18 or 0)\n  half=(e.spellID==20607 or e.spellID==20608) and 18 or 15\n end\n local heading=p.h+math.rad(degrees)\n cones[#cones+1]={heading=heading,half=math.rad(half),dDeg=degrees,hDeg=half}\n if not collider then drawer:addTimedCone(ms,p.x,p.y,p.z,30,math.rad(2*half),heading) end\n if distance<=30 and dx*math.sin(heading)+dz*math.cos(heading)>=distance*math.cos(math.rad(half)) then\n  unsafe=true\n end\nend\n-- Mark every safe lane (the gaps between the cones) green, for Beam and Collider Cannons.\ndo\n local iv={}\n for _,c in ipairs(cones) do\n  local s=(c.dDeg-c.hDeg)%360\n  local en=s+2*c.hDeg\n  if en>360 then\n   iv[#iv+1]={s,360}\n   iv[#iv+1]={0,en-360}\n  else\n   iv[#iv+1]={s,en}\n  end\n end\n table.sort(iv,function(a,b) return a[1]<b[1] end)\n local green=TensorCore.getStaticDrawer(0xB033FF33,2)\n local function lane(a,z)\n  green:addTimedCone(ms,p.x,p.y,p.z,30,math.rad(z-a),p.h+math.rad((a+z)/2))\n end\n local cur=0\n for _,v in ipairs(iv) do\n  if v[1]>cur+.5 then lane(cur,v[1]) end\n  if v[2]>cur then cur=v[2] end\n end\n if cur<359.5 then lane(cur,360) end\nend\nlocal function onFloor(x,z)\n local dx,dz=x+230,z-192\n local r2=dx*dx+dz*dz\n if r2<12^2 then return false end\n if r2<=23.5^2 then return true end\n return (dx+15.155)^2+(dz+8.75)^2<=10.65^2 or\n        (dx-15.155)^2+(dz+8.75)^2<=10.65^2 or\n        dx*dx+(dz-17.5)^2<=10.65^2\nend\nlocal best,bestDist\nfor degrees=0,358,2 do\n local angle=math.rad(degrees)\n for radius=13,28 do\n  local x,z=p.x+radius*math.sin(angle),p.z+radius*math.cos(angle)\n  if onFloor(x,z) then\n   local clear=true\n   for _,cone in ipairs(cones) do\n    if math.cos(angle-cone.heading)>=math.cos(cone.half+math.asin(1.45/radius)) then\n     clear=false\n     break\n    end\n   end\n   if clear then\n    local dist=(x-player.pos.x)^2+(z-player.pos.z)^2\n    if not bestDist or dist<bestDist then best,bestDist={x=x,y=player.pos.y+.05,z=z},dist end\n   end\n  end\n end\nend\nif best then\n data.a21CannonGuide={pos=best,deadline=Now()+ms,boss=e.entityID,collider=collider}\nelse\n data.a21CannonGuide=nil\nend\nlocal s=data.a21\nif s and not s.finished and unsafe then\n local api=TensorCore.API.TensorACR if not (api.isAutoSimCapable() and api.isAutoSimReady()) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+e.channelTimeMax\n  api.addAutoSimPhase(\"CasterDowntime\",math.max(now,hit-2),hit,1)\n end\nend",
 						conditions = 
 						{
 							
@@ -13239,6 +13986,11 @@ local tbl =
 						{
 							
 							{
+								"5d3959c8-2efb-45a7-bdc1-0a2cb3e3e20b",
+								true,
+							},
+							
+							{
 								"f766f841-1468-c30a-92bb-6226c0207702",
 								true,
 							},
@@ -13260,6 +14012,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Superior Flight Units arena and mechanic",
 						uuid = "f766f841-1468-c30a-92bb-6226c0207702",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5d3959c8-2efb-45a7-bdc1-0a2cb3e3e20b",
 						version = 3,
 					},
 				},
@@ -13287,6 +14050,11 @@ local tbl =
 						{
 							
 							{
+								"37385e42-6f54-4377-be39-9e69ce784b22",
+								true,
+							},
+							
+							{
 								"bae8699a-5c27-8ee9-9770-3aa599f97c4e",
 								true,
 							},
@@ -13308,6 +14076,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Superior Flight Units arena and mechanic",
 						uuid = "bae8699a-5c27-8ee9-9770-3aa599f97c4e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "37385e42-6f54-4377-be39-9e69ce784b22",
 						version = 3,
 					},
 				},
@@ -13340,7 +14119,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal b=TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos or not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal id=e.spellID\nlocal sharp=id==20393 or id==20394 or id>=21777\nlocal right=id==20393 or id==20396 or (id>=21773 and id%2==1)\nlocal p=b.pos\nlocal heading=p.h+(right and -math.pi/2 or math.pi/2)\nlocal x,z=p.x,p.z\nif sharp then\n -- The cast rotation is the unit's final facing, which points at the next unit in the ring.\n local ring={}\n for _,c in ipairs({9364,9617,9618}) do\n  for uid,_ in pairs(TensorCore.entityList(\"contentid=\"..c) or {}) do\n   local un=TensorCore.mGetEntity(uid)\n   local ci=un and un.castinginfo\n   local cid=ci and ci.channelingid\n   if un and un.alive and un.pos and cid and ((cid>=20393 and cid<=20394) or (cid>=21777 and cid<=21780)) then ring[c]=un.pos end\n  end\n end\n local order=right and {[9364]=9618,[9618]=9617,[9617]=9364} or {[9364]=9617,[9617]=9618,[9618]=9364}\n local q=ring[order[e.entityContentID]]\n if q then heading=math.atan2(q.x-p.x,q.z-p.z)+(right and -math.pi/2 or math.pi/2) end\nend\nif sharp and right then\n -- Confirmed right-turn formation, including the final helper poses.\n local sx,sz,facing\n if id==20393 then sx,sz,facing=-250.118,-160.204,math.pi/2\n elseif id==21777 then sx,sz,facing=-230,-195,-math.pi/6\n else sx,sz,facing=-209.865,-160.234,-5*math.pi/6 end\n if (x-sx)^2+(z-sz)^2<=36 then\n  x,z,heading=sx,sz,facing-math.pi/2\n end\nend\nlocal duration=e.channelTimeMax+(sharp and 1.5 or .5)\nlocal ms=math.floor(duration*1000)\nlocal draw=TensorCore.getStaticDrawer(0x503333FF,2)\nif sharp then\n draw:addTimedRect(ms,x,p.y,z,30,200,heading,0,false,true)\nelse\n local now=Now()\n local s=data.a23Swipes\n if not s or now>s.expires then\n  s={queue={},seen={},expires=now}\n  data.a23Swipes=s\n end\n local deadline=now+ms\n if not s.seen[e.entityID] then\n  s.seen[e.entityID]=true\n  s.queue[#s.queue+1]={content=e.entityContentID,hit=right and 20591 or 20592,\n   x=p.x,z=p.z,heading=heading,deadline=deadline}\n  table.sort(s.queue,function(a,b)return a.deadline<b.deadline end)\n  s.expires=math.max(s.expires,deadline+1000)\n end\nend\nlocal player=TensorCore.mGetPlayer()\nlocal dx,dz=player.pos.x-x,player.pos.z-z\nlocal forward=dx*math.sin(heading)+dz*math.cos(heading)\nlocal s=data.a23\nif s and forward>0 and (not sharp or (forward<30 and math.abs(dx*math.cos(heading)-dz*math.sin(heading))<100)) then\n local api=TensorCore.API.TensorACR if not pcall(api.getAutoSimTime) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+duration\n  if not s.movementAt or math.abs(s.movementAt-hit)>1.5 then\n   s.movementAt=hit\n   api.addAutoSimPhase(\"CasterDowntime\",hit-2,hit,1)\n  end\n end\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal b=TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos or not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal id=e.spellID\nlocal sharp=id==20393 or id==20394 or id>=21777\nlocal right=id==20393 or id==20396 or (id>=21773 and id%2==1)\nlocal p=b.pos\nlocal heading=p.h+(right and -math.pi/2 or math.pi/2)\nlocal x,z=p.x,p.z\nif sharp then\n -- The cast rotation is the unit's final facing, which points at the next unit in the ring.\n local ring={}\n for _,c in ipairs({9364,9617,9618}) do\n  for uid,_ in pairs(TensorCore.entityList(\"contentid=\"..c) or {}) do\n   local un=TensorCore.mGetEntity(uid)\n   local ci=un and un.castinginfo\n   local cid=ci and ci.channelingid\n   if un and un.alive and un.pos and cid and ((cid>=20393 and cid<=20394) or (cid>=21777 and cid<=21780)) then ring[c]=un.pos end\n  end\n end\n local order=right and {[9364]=9618,[9618]=9617,[9617]=9364} or {[9364]=9617,[9617]=9618,[9618]=9364}\n local q=ring[order[e.entityContentID]]\n if q then heading=math.atan2(q.x-p.x,q.z-p.z)+(right and -math.pi/2 or math.pi/2) end\nend\nif sharp and right then\n -- Confirmed right-turn formation, including the final helper poses.\n local sx,sz,facing\n if id==20393 then sx,sz,facing=-250.118,-160.204,math.pi/2\n elseif id==21777 then sx,sz,facing=-230,-195,-math.pi/6\n else sx,sz,facing=-209.865,-160.234,-5*math.pi/6 end\n if (x-sx)^2+(z-sz)^2<=36 then\n  x,z,heading=sx,sz,facing-math.pi/2\n end\nend\nlocal duration=e.channelTimeMax+(sharp and 1.5 or .5)\nlocal ms=math.floor(duration*1000)\nlocal draw=TensorCore.getStaticDrawer(0x503333FF,2)\nif sharp then\n draw:addTimedRect(ms,x,p.y,z,30,200,heading,0,false,true)\nelse\n local now=Now()\n local s=data.a23Swipes\n if not s or now>s.expires then\n  s={queue={},seen={},expires=now}\n  data.a23Swipes=s\n end\n local deadline=now+ms\n if not s.seen[e.entityID] then\n  s.seen[e.entityID]=true\n  s.queue[#s.queue+1]={content=e.entityContentID,hit=right and 20591 or 20592,\n   x=p.x,z=p.z,heading=heading,deadline=deadline}\n  table.sort(s.queue,function(a,b)return a.deadline<b.deadline end)\n  s.expires=math.max(s.expires,deadline+1000)\n end\nend\nlocal player=TensorCore.mGetPlayer()\nlocal dx,dz=player.pos.x-x,player.pos.z-z\nlocal forward=dx*math.sin(heading)+dz*math.cos(heading)\nlocal s=data.a23\nif s and forward>0 and (not sharp or (forward<30 and math.abs(dx*math.cos(heading)-dz*math.sin(heading))<100)) then\n local api=TensorCore.API.TensorACR if not (api.isAutoSimCapable() and api.isAutoSimReady()) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+duration\n  if not s.movementAt or math.abs(s.movementAt-hit)>1.5 then\n   s.movementAt=hit\n   api.addAutoSimPhase(\"CasterDowntime\",hit-2,hit,1)\n  end\n end\nend",
 						conditions = 
 						{
 							
@@ -13636,6 +14415,11 @@ local tbl =
 						{
 							
 							{
+								"6cf137b4-fa54-4d0a-ad3b-0209c1e36b33",
+								true,
+							},
+							
+							{
 								"dae904f3-869b-a858-b308-2fb3798af9e1",
 								true,
 							},
@@ -13660,6 +14444,17 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6cf137b4-fa54-4d0a-ad3b-0209c1e36b33",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Puppets' Bunker/Heavy Artillery Unit/AutoSim",
 			name = "Heavy Artillery Unit pre-pull setup",
@@ -13679,7 +14474,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nself.used=true\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~=\"number\" or now<=0 or now>20 then return end\napi.setAutoSimKillTime(now+335)\napi.addAutoSimUncertainty(0,45)\ndata.a24={boss=eventArgs.entityID,moves={},towers={}}",
+						actionLua = "local api=TensorCore.API.TensorACR\nlocal capable=api.isAutoSimCapable()\nif capable and not api.isAutoSimReady() then return end\nself.used=true\nif capable then\n local now=api.getAutoSimTime()\n if type(now)~=\"number\" or now<=0 or now>20 then return end\n api.setAutoSimKillTime(now+335)\n api.addAutoSimUncertainty(0,45)\nend\ndata.a24={boss=eventArgs.entityID,moves={},towers={}}",
 						conditions = 
 						{
 							
@@ -13737,7 +14532,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal id=e.aoeID\nlocal drawer=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal player=TensorCore.mGetPlayer()\nlocal x,z=e.x,e.z\nlocal dx,dz=player.pos.x-x,player.pos.z-z\nlocal r2=dx*dx+dz*dz\nlocal unsafe=false\nif id>=20614 and id<=20617 then\n x,z=200,-100\n dx,dz=player.pos.x-x,player.pos.z-z\n r2=dx*dx+dz*dz\n local low=({[20616]=14,[20617]=21})[id] or 0\n local high=({[20614]=30,[20615]=16,[20616]=23,[20617]=30})[id]\n -- Outer bands start only once the previous band has fired.\n local delay=id==20616 and math.max(0,ms-2100) or id==20617 and math.max(0,ms-2100) or 0\n local linger=id==20614 and 3700 or 2700\n if low==0 then\n  drawer:addTimedCone(ms+linger,x,e.y,z,high,math.pi/3,e.heading,delay,false,true)\n else\n  drawer:addTimedDonutCone(ms+linger,x,e.y,z,low,high,math.pi/3,e.heading,delay,false,true)\n end\n unsafe=r2>=low*low and r2<=high*high and\n  dx*math.sin(e.heading)+dz*math.cos(e.heading)>=math.sqrt(r2)*math.cos(math.pi/6)\nelseif id==20480 then\n drawer:addTimedDonut(ms,x,e.y,z,12,60,0,false,true)\n unsafe=r2>=144\nelseif id==20464 then\n drawer:addTimedRect(ms,x,e.y,z,60,12,e.heading,0,false,true)\n local forward=dx*math.sin(e.heading)+dz*math.cos(e.heading)\n unsafe=forward>=0 and forward<=60 and math.abs(dx*math.cos(e.heading)-dz*math.sin(e.heading))<=6\nelse\n local radius=id==20465 and 18 or id==20479 and 8 or 4\n drawer:addTimedCircle(ms,x,e.y,z,radius,0,false,true)\n unsafe=r2<=radius*radius\nend\nlocal s=data.a24\nif s and unsafe and (id==20479 or id==20480 or id==20464 or id==20465) then\n local api=TensorCore.API.TensorACR if not pcall(api.getAutoSimTime) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+ms/1000\n  if not s.moves[id] or math.abs(hit-s.moves[id])>1.5 then\n   s.moves[id]=hit\n   api.addAutoSimPhase(\"CasterDowntime\",math.max(now,hit-2),hit,1)\n  end\n end\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal id=e.aoeID\nlocal drawer=TensorCore.getStaticDrawer(0x703333FF,2)\nlocal player=TensorCore.mGetPlayer()\nlocal x,z=e.x,e.z\nlocal dx,dz=player.pos.x-x,player.pos.z-z\nlocal r2=dx*dx+dz*dz\nlocal unsafe=false\nif id>=20614 and id<=20617 then\n x,z=200,-100\n dx,dz=player.pos.x-x,player.pos.z-z\n r2=dx*dx+dz*dz\n local low=({[20616]=14,[20617]=21})[id] or 0\n local high=({[20614]=30,[20615]=16,[20616]=23,[20617]=30})[id]\n -- Outer bands start only once the previous band has fired.\n local delay=id==20616 and math.max(0,ms-2100) or id==20617 and math.max(0,ms-2100) or 0\n local linger=id==20614 and 3700 or 2700\n if low==0 then\n  drawer:addTimedCone(ms+linger,x,e.y,z,high,math.pi/3,e.heading,delay,false,true)\n else\n  drawer:addTimedDonutCone(ms+linger,x,e.y,z,low,high,math.pi/3,e.heading,delay,false,true)\n end\n unsafe=r2>=low*low and r2<=high*high and\n  dx*math.sin(e.heading)+dz*math.cos(e.heading)>=math.sqrt(r2)*math.cos(math.pi/6)\nelseif id==20480 then\n drawer:addTimedDonut(ms,x,e.y,z,12,60,0,false,true)\n unsafe=r2>=144\nelseif id==20464 then\n drawer:addTimedRect(ms,x,e.y,z,60,12,e.heading,0,false,true)\n local forward=dx*math.sin(e.heading)+dz*math.cos(e.heading)\n unsafe=forward>=0 and forward<=60 and math.abs(dx*math.cos(e.heading)-dz*math.sin(e.heading))<=6\nelse\n local radius=id==20465 and 18 or id==20479 and 8 or 4\n drawer:addTimedCircle(ms,x,e.y,z,radius,0,false,true)\n unsafe=r2<=radius*radius\nend\nlocal s=data.a24\nif s and unsafe and (id==20479 or id==20480 or id==20464 or id==20465) then\n local api=TensorCore.API.TensorACR if not (api.isAutoSimCapable() and api.isAutoSimReady()) then api=setmetatable({getAutoSimTime=function() return 0 end},{__index=function() return function() end end}) end\n local now=api.getAutoSimTime()\n if type(now)==\"number\" and now>0 then\n  local hit=now+ms/1000\n  if not s.moves[id] or math.abs(hit-s.moves[id])>1.5 then\n   s.moves[id]=hit\n   api.addAutoSimPhase(\"CasterDowntime\",math.max(now,hit-2),hit,1)\n  end\n end\nend",
 						conditions = 
 						{
 							
@@ -15137,6 +15932,11 @@ local tbl =
 						{
 							
 							{
+								"f686e83f-42a8-4e46-a136-5c73a76592ee",
+								true,
+							},
+							
+							{
 								"23ec1e5c-383a-9a7f-a71f-c47df0680445",
 								true,
 							},
@@ -15158,6 +15958,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "The Compound and 2P arena and mechanic",
 						uuid = "23ec1e5c-383a-9a7f-a71f-c47df0680445",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "f686e83f-42a8-4e46-a136-5c73a76592ee",
 						version = 3,
 					},
 				},
@@ -15185,6 +15996,11 @@ local tbl =
 						{
 							
 							{
+								"e643addb-318c-4951-96c9-64bb0354a7cf",
+								true,
+							},
+							
+							{
 								"19656dc4-d337-5e03-84a4-5b4f35bcb91f",
 								true,
 							},
@@ -15206,6 +16022,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "The Compound and 2P arena and mechanic",
 						uuid = "19656dc4-d337-5e03-84a4-5b4f35bcb91f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e643addb-318c-4951-96c9-64bb0354a7cf",
 						version = 3,
 					},
 				},
@@ -15231,6 +16058,11 @@ local tbl =
 						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nself.used=true\nlocal s=data.a25\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~=\"number\" or now<=s.down+10 then return end\ns.returned=true\nif s.gap then api.removeAutoSimPhase(s.gap) end\nif s.stun then api.removeAutoSimPhase(s.stun) end\napi.setAutoSimKillTime(now+279)",
 						conditions = 
 						{
+							
+							{
+								"d695d95b-ae75-483a-b54c-c153fd8d2417",
+								true,
+							},
 							
 							{
 								"ca35743d-eba6-42e5-8ebe-ef11a10fd453",
@@ -15270,6 +16102,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "ca35743d-eba6-42e5-8ebe-ef11a10fd453",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d695d95b-ae75-483a-b54c-c153fd8d2417",
 						version = 3,
 					},
 				},
@@ -16459,6 +17302,11 @@ local tbl =
 						{
 							
 							{
+								"8a677873-cb61-495b-8779-398aaf43f06d",
+								true,
+							},
+							
+							{
 								"63cda0eb-b0f8-a75f-8995-03f106d753db",
 								true,
 							},
@@ -16480,6 +17328,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Knave of Hearts opening cast",
 						uuid = "63cda0eb-b0f8-a75f-8995-03f106d753db",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8a677873-cb61-495b-8779-398aaf43f06d",
 						version = 3,
 					},
 				},
@@ -17058,6 +17917,11 @@ local tbl =
 						{
 							
 							{
+								"ed2ddc64-f670-4110-af67-fa668621bbd5",
+								true,
+							},
+							
+							{
 								"b99756b8-ba64-d6f4-bea5-45e4ea279ffb",
 								true,
 							},
@@ -17079,6 +17943,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hansel and Gretel arena in combat",
 						uuid = "b99756b8-ba64-d6f4-bea5-45e4ea279ffb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ed2ddc64-f670-4110-af67-fa668621bbd5",
 						version = 3,
 					},
 				},
@@ -17184,6 +18059,11 @@ local tbl =
 						{
 							
 							{
+								"36dedd3f-121d-4608-8ab0-bf7d842ccc9b",
+								true,
+							},
+							
+							{
 								"62c8125b-a70c-c30e-b672-bfe76d9465e1",
 								true,
 							},
@@ -17205,6 +18085,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P opening cast",
 						uuid = "62c8125b-a70c-c30e-b672-bfe76d9465e1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "36dedd3f-121d-4608-8ab0-bf7d842ccc9b",
 						version = 3,
 					},
 				},
@@ -18030,6 +18921,11 @@ local tbl =
 						{
 							
 							{
+								"92657be2-0da3-4c38-958a-f43f93ac6f58",
+								true,
+							},
+							
+							{
 								"9d758864-7b85-6cde-9709-4110c980f0fe",
 								true,
 							},
@@ -18051,6 +18947,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Red Girl intermission opening cast",
 						uuid = "9d758864-7b85-6cde-9709-4110c980f0fe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "92657be2-0da3-4c38-958a-f43f93ac6f58",
 						version = 3,
 					},
 				},
@@ -18078,6 +18985,11 @@ local tbl =
 						{
 							
 							{
+								"e1e845a2-2e68-466c-b81d-31111d005c19",
+								true,
+							},
+							
+							{
 								"cde203d4-681a-e87c-8bb5-4aa7221e0a8b",
 								true,
 							},
@@ -18099,6 +19011,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "In the duty",
 						uuid = "cde203d4-681a-e87c-8bb5-4aa7221e0a8b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e1e845a2-2e68-466c-b81d-31111d005c19",
 						version = 3,
 					},
 				},
@@ -18657,6 +19580,11 @@ local tbl =
 						{
 							
 							{
+								"4260104e-c7e5-482c-ac78-d37913fdc68f",
+								true,
+							},
+							
+							{
 								"b3c34766-3839-0e8d-8d29-495049efd144",
 								true,
 							},
@@ -18678,6 +19606,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Xun-Zi and Meng-Zi opening cast",
 						uuid = "b3c34766-3839-0e8d-8d29-495049efd144",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4260104e-c7e5-482c-ac78-d37913fdc68f",
 						version = 3,
 					},
 				},
@@ -19455,6 +20394,11 @@ local tbl =
 						{
 							
 							{
+								"52d2e5a2-2556-4b53-8e63-ea9e614c919f",
+								true,
+							},
+							
+							{
 								"44dba8b7-b16a-f36c-8a69-98def87325b6",
 								true,
 							},
@@ -19476,6 +20420,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "False Idol opening cast",
 						uuid = "44dba8b7-b16a-f36c-8a69-98def87325b6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "52d2e5a2-2556-4b53-8e63-ea9e614c919f",
 						version = 3,
 					},
 				},
@@ -19503,6 +20458,11 @@ local tbl =
 						{
 							
 							{
+								"2793b65a-3020-41d6-ba85-40799b59ee69",
+								true,
+							},
+							
+							{
 								"ebc3ea0e-b146-7191-b166-776e64650729",
 								true,
 							},
@@ -19524,6 +20484,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Her Inflorescence opening cast",
 						uuid = "ebc3ea0e-b146-7191-b166-776e64650729",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2793b65a-3020-41d6-ba85-40799b59ee69",
 						version = 3,
 					},
 				},
@@ -20109,6 +21080,11 @@ local tbl =
 						{
 							
 							{
+								"96764a4c-985c-42f9-84d5-1269d6c46edc",
+								true,
+							},
+							
+							{
 								"c84c2354-861b-9143-aac0-8d6ec2bc350f",
 								true,
 							},
@@ -20130,6 +21106,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Mustadio opening cast",
 						uuid = "c84c2354-861b-9143-aac0-8d6ec2bc350f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "96764a4c-985c-42f9-84d5-1269d6c46edc",
 						version = 3,
 					},
 				},
@@ -20157,6 +21144,11 @@ local tbl =
 						{
 							
 							{
+								"dba4067b-4eec-46a6-a4c6-71f434afb9d9",
+								true,
+							},
+							
+							{
 								"e531f152-b960-ccae-8610-d62250b5c85f",
 								true,
 							},
@@ -20178,6 +21170,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Mustadio arena and initial target",
 						uuid = "e531f152-b960-ccae-8610-d62250b5c85f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dba4067b-4eec-46a6-a4c6-71f434afb9d9",
 						version = 3,
 					},
 				},
@@ -20650,6 +21653,11 @@ local tbl =
 						{
 							
 							{
+								"80732a1e-0a64-4130-be29-e43416df389a",
+								true,
+							},
+							
+							{
 								"7886b7b4-107b-07d6-abfe-d3e3d79a2f13",
 								true,
 							},
@@ -20671,6 +21679,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Agrias opening cast",
 						uuid = "7886b7b4-107b-07d6-abfe-d3e3d79a2f13",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "80732a1e-0a64-4130-be29-e43416df389a",
 						version = 3,
 					},
 				},
@@ -20698,6 +21717,11 @@ local tbl =
 						{
 							
 							{
+								"2bee8e15-c1c3-43a2-a63d-2192aae1e878",
+								true,
+							},
+							
+							{
 								"166b8d8c-ca14-f20c-98a4-b360ddbaa861",
 								true,
 							},
@@ -20719,6 +21743,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Agrias arena and initial target",
 						uuid = "166b8d8c-ca14-f20c-98a4-b360ddbaa861",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2bee8e15-c1c3-43a2-a63d-2192aae1e878",
 						version = 3,
 					},
 				},
@@ -21559,6 +22594,11 @@ local tbl =
 						{
 							
 							{
+								"6ba7221c-63db-44c1-b8c4-8294971bd813",
+								true,
+							},
+							
+							{
 								"f64d8279-3006-5338-b70d-d9ed4adb4abe",
 								true,
 							},
@@ -21580,6 +22620,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Thunder God opening cast",
 						uuid = "f64d8279-3006-5338-b70d-d9ed4adb4abe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6ba7221c-63db-44c1-b8c4-8294971bd813",
 						version = 3,
 					},
 				},
@@ -21607,6 +22658,11 @@ local tbl =
 						{
 							
 							{
+								"18addd7d-14ca-4e92-aac2-023a5a9b13f1",
+								true,
+							},
+							
+							{
 								"78284118-94e7-f7a7-8145-570456c5be1d",
 								true,
 							},
@@ -21628,6 +22684,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Thunder God arena and initial target",
 						uuid = "78284118-94e7-f7a7-8145-570456c5be1d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "18addd7d-14ca-4e92-aac2-023a5a9b13f1",
 						version = 3,
 					},
 				},
@@ -21733,6 +22800,11 @@ local tbl =
 						{
 							
 							{
+								"c64a6737-b50e-4a8f-911e-fb4ff4732942",
+								true,
+							},
+							
+							{
 								"81ccdbd4-0277-2fc2-99c5-4073a279aef8",
 								true,
 							},
@@ -21754,6 +22826,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Dark Crusader opening cast",
 						uuid = "81ccdbd4-0277-2fc2-99c5-4073a279aef8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c64a6737-b50e-4a8f-911e-fb4ff4732942",
 						version = 3,
 					},
 				},
@@ -21781,6 +22864,11 @@ local tbl =
 						{
 							
 							{
+								"9f76a9c8-c711-480f-8333-16d424c90d3c",
+								true,
+							},
+							
+							{
 								"b71c4400-f4ea-e914-bf30-1a4d097b23d4",
 								true,
 							},
@@ -21802,6 +22890,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Dark Crusader arena and initial target",
 						uuid = "b71c4400-f4ea-e914-bf30-1a4d097b23d4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9f76a9c8-c711-480f-8333-16d424c90d3c",
 						version = 3,
 					},
 				},
@@ -23012,6 +24111,11 @@ local tbl =
 						{
 							
 							{
+								"26f1f37a-1679-4eef-9014-4ace13049466",
+								true,
+							},
+							
+							{
 								"31fc2939-1a05-8766-8284-c60b34b8848a",
 								true,
 							},
@@ -23033,6 +24137,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ultima opening cast",
 						uuid = "31fc2939-1a05-8766-8284-c60b34b8848a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "26f1f37a-1679-4eef-9014-4ace13049466",
 						version = 3,
 					},
 				},
@@ -23060,6 +24175,11 @@ local tbl =
 						{
 							
 							{
+								"7b9ec427-743d-49a7-9281-c56c968cd2c1",
+								true,
+							},
+							
+							{
 								"4542bcfd-45df-b4a0-927b-effb9f46073e",
 								true,
 							},
@@ -23081,6 +24201,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ultima arena and initial target",
 						uuid = "4542bcfd-45df-b4a0-927b-effb9f46073e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7b9ec427-743d-49a7-9281-c56c968cd2c1",
 						version = 3,
 					},
 				},
@@ -26752,6 +27883,11 @@ local tbl =
 						{
 							
 							{
+								"3e0a8a94-7a3e-4285-9557-d0945c7a5ee5",
+								true,
+							},
+							
+							{
 								"1d570d3f-1614-33be-a19b-b0abeea9d7f2",
 								true,
 							},
@@ -26773,6 +27909,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Engaged Factory boss",
 						uuid = "1d570d3f-1614-33be-a19b-b0abeea9d7f2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3e0a8a94-7a3e-4285-9557-d0945c7a5ee5",
 						version = 3,
 					},
 				},
@@ -27371,6 +28518,11 @@ local tbl =
 						{
 							
 							{
+								"2881610b-bcff-4be9-bd23-5e6631dff34b",
+								true,
+							},
+							
+							{
 								"f8801961-63ae-7192-b8ee-28574575d771",
 								true,
 							},
@@ -27395,10 +28547,22 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2881610b-bcff-4be9-bd23-5e6631dff34b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "The Royal City of Rabanastre/Mateus/AutoSim",
 			eventType = 16,
 			name = "[Rabanastre] Mateus countdown boss target",
+			timeout = 30,
 			uuid = "141291c8-db2a-545a-be3f-1cfec1457976",
 			version = 2,
 		},
@@ -27417,6 +28581,11 @@ local tbl =
 						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~=\"number\" or now<0 or now>40 then return end\ndata.rabSim=data.rabSim or {}\nif data.rabSim.mateus then return end\ndata.rabSim.mateus=true\n-- One logged kill (29-11-2026): Unbind at 15.8, death at 180.7, boss targetable throughout.\nlocal o=now-15.8\napi.setAutoSimKillTime(181+o)\nfor _,t in ipairs({\"FullDowntime\",\"Stun\"}) do api.clearAutoSimPhases(t) end\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)",
 						conditions = 
 						{
+							
+							{
+								"4866a0ca-c2c5-47a5-8d06-8d7be174ed0b",
+								true,
+							},
 							
 							{
 								"525f359a-6c5e-b5d9-92a2-8329ef64251c",
@@ -27440,6 +28609,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Mateus Unbind",
 						uuid = "525f359a-6c5e-b5d9-92a2-8329ef64251c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4866a0ca-c2c5-47a5-8d06-8d7be174ed0b",
 						version = 3,
 					},
 				},
@@ -27740,6 +28920,11 @@ local tbl =
 						{
 							
 							{
+								"0e8d4a6f-c3b7-4025-b762-8135da798f1d",
+								true,
+							},
+							
+							{
 								"f081c38a-6d0b-794e-b131-93d8add1d40b",
 								true,
 							},
@@ -27761,6 +28946,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hashmal Quake IV",
 						uuid = "f081c38a-6d0b-794e-b131-93d8add1d40b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0e8d4a6f-c3b7-4025-b762-8135da798f1d",
 						version = 3,
 					},
 				},
@@ -28106,6 +29302,11 @@ local tbl =
 						{
 							
 							{
+								"75c95b93-28af-4bc3-9840-6f7721130cdd",
+								true,
+							},
+							
+							{
 								"5c0648e2-3f45-1267-9e51-b1d8d0c933c3",
 								true,
 							},
@@ -28127,6 +29328,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Rofocale Crush Helm",
 						uuid = "5c0648e2-3f45-1267-9e51-b1d8d0c933c3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "75c95b93-28af-4bc3-9840-6f7721130cdd",
 						version = 3,
 					},
 				},
@@ -28617,6 +29829,11 @@ local tbl =
 						{
 							
 							{
+								"dc97e11d-408c-4245-b9be-96c1cdcb2bdd",
+								true,
+							},
+							
+							{
 								"50b53ded-3683-153c-9101-e831bcbfccd2",
 								true,
 							},
@@ -28638,6 +29855,17 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Argath Crippling Blow",
 						uuid = "50b53ded-3683-153c-9101-e831bcbfccd2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dc97e11d-408c-4245-b9be-96c1cdcb2bdd",
 						version = 3,
 					},
 				},
