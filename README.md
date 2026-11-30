@@ -148,6 +148,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- LPDU P1 Pantokrator: reduced flickering of the movement arrow. A missile route that drops out for a moment keeps the shown arrow while it is still safe, and the arrow no longer blinks when you stand on the edge of your spot. (30-11-2026)
+
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Omega at 0.5s. (29-11-2026)
 
 - P5 Delta now calls "Wait: don't go far" (blue tether) or "Wait: don't break" (green tether) while anyone still has a Ruin or vulnerability debuff, so you hold the tether until it's safe. The inner blue tether also waits until the monitors appear. (23-11-2026)
