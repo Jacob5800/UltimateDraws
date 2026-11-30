@@ -131,6 +131,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: added an optional P1 Shining Blade green safe area (subtractive, off by default) in the P1 menu: the arena is shaded green with unexploded Bright Flares cut out. (30-11-2026)
+
 - LPDU draws: added an optional alternate Pure of Heart puddle spot for P1 and the rewind. P2 Strength gives north and south group stack and cone-dodge guidance, with a darker blue tether-holder ring. P3 Dodge Lines only calls for confirmed baiters and clears on the line hits. P4 gold-pair waiting uses the blue-orb staging spot. P5 cone bait no longer shows a green destination circle, and the Doom Anchor bait call plays once. P6 hides the Moogle Swirling Blizzard donut and offers an optional light-blue Hallowed Plume preview. (30-11-2026)
 
 - AutoSim prepull: melee DPS target King Thordan at 3s when they are there, use True North at 2s, and Viper, Samurai (needs Kenki) and Reaper dash at 0.5s. (29-11-2026)
@@ -148,8 +150,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Removed the P5 behind-boss tank cleave draw and callout. P5 Death of the Heavens marks the warrior to face. With configured conga prepositions on, all eight conga spots show their role labels with your own spot in green. P6 breath cones show fire in green and ice in blue, and your pair partner's cone is now visible; standing in another player's cone turns it and yours red. (27-11-2026)
 
 - AutoSim: in P6, Bard now only plans for two targets at times when ranged AoE can normally reach both dragons. (26-11-2026)
-
-- Fixed a missing render flag on the optional P4 blue-orb outline label. (22-11-2026)
 
 ### TOP
 
