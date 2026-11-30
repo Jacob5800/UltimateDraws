@@ -3278,11 +3278,41 @@ local tbl =
 									"c9d9fa43-33db-858c-afc9-2d08f583de62",
 									true,
 								},
+								
+								{
+									"ea34cf17-d380-980a-8f2a-cfa28b2036cc",
+									true,
+								},
 							},
 							ignoreWeaveRules = true,
 							name = "Aetherial Manipulation to nearest healer",
 							targetType = "Healer",
 							uuid = "840ba3fb-b155-8f95-9e3a-3c4bf95ffee2",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 155,
+							conditions = 
+							{
+								
+								{
+									"c9d9fa43-33db-858c-afc9-2d08f583de62",
+									true,
+								},
+								
+								{
+									"ea34cf17-d380-980a-8f2a-cfa28b2036cc",
+									false,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Aetherial Manipulation without interrupt (already out)",
+							targetType = "Healer",
+							uuid = "936f6d23-082a-836b-8211-691b7f93c154",
 							version = 2.1,
 						},
 					},
@@ -3301,6 +3331,17 @@ local tbl =
 							},
 							name = "Job = BLM",
 							uuid = "c9d9fa43-33db-858c-afc9-2d08f583de62",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Wicked Wheel (11086) is an 8.7y circle on Garuda (BossMod UWU). If the cast cannot be found, assume inside.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.pos then return false end\nfor _, g in pairs(TensorCore.entityList(\"contentid=1644\") or {}) do\n    local c = g.castinginfo\n    if c and c.channelingid == 11086 and g.pos then\n        return TensorCore.getDistance2d(p.pos, g.pos) <= 9\n    end\nend\nreturn true",
+							name = "Still inside Wicked Wheel",
+							uuid = "ea34cf17-d380-980a-8f2a-cfa28b2036cc",
 							version = 3,
 						},
 					},
