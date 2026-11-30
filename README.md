@@ -226,7 +226,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Variant dungeons
 
-- Published the Variant general profile for Aloalo Island and the Sil'dihn Subterrane (variant difficulty): cast hazard draws, boss targeting and helper setup, plus boss AutoSim estimates for Quaqua, Ketuduke and Lala. (30-11-2026)
+- Published the Variant general profile under Field duties for Aloalo Island and the Sil'dihn Subterrane (variant difficulty): cast hazard draws, boss targeting and helper setup, plus boss AutoSim estimates for Quaqua, Ketuduke and Lala. (30-11-2026)
 
 ### Alliance raids
 
