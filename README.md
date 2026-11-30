@@ -22,6 +22,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Alliance raid, dungeon, Normal raids, Trials, Delubrum Reginae, Sil'dihn and Quantum 40 profiles: AutoSim setup, boss targeting and forecasts now run only on AutoSim ACRs and wait for AutoSim to finish loading. Draws and mitigations keep working on any ACR, and the Alliance raid Heavy Artillery tower timers no longer need an AutoSim ACR. (30-11-2026)
 
+### Advanced Variant
+
+- Published a new Advanced Variant general profile under Field duties for The Merchant's Tale (Advanced): draws and guidance for all three bosses, including a forced-march end point that turns you to a safe spot, Tidal Wave knockback immunity, safe sides for the Lone Swordmaster's debuffs, tether callouts, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
+
 ### Delubrum Reginae
 
 - Added an Aetherial Ward DoT blacklist for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
