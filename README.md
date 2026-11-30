@@ -131,7 +131,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
-- LPDU draws: fixed the Sanctity of the Ward safe floor keeping finished charge paths marked as danger, moved the "Dave south puddle" spot to the south edge of the prison, and fixed newer options not being saved. (30-11-2026)
+- LPDU draws: fixed the Sanctity of the Ward safe floor keeping finished charge paths marked as danger, moved the "Dave south puddle" spot to the south edge of the prison, and fixed newer options not being saved. P2 Strength's cone stack call now follows the side your group spread to, and the cone dodge spot stays visible when its arrow is blocked. (30-11-2026)
 
 - LPDU draws: added an optional P1 Shining Blade green safe area (subtractive, off by default) in the P1 menu: the arena is shaded green with unexploded Bright Flares cut out. (30-11-2026)
 
