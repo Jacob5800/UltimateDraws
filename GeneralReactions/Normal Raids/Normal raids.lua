@@ -9403,6 +9403,278 @@ local tbl =
 			uuid = "f36e3b82-54ae-191e-9107-1618e0a68d08",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Alexander - The Fist of the Father",
+			uuid = "07fcc1a2-63e1-21eb-99fc-fded03d07965",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Fist of the Father",
+			name = "Draws",
+			uuid = "883fed30-3df0-4d8b-b72c-bbfeecdcda3f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if e.aoeID == 4376 then\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    else\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6d6a20ac-eca9-7b2e-8d8d-beb552cf15e0",
+								true,
+							},
+						},
+						name = "Photon Spaser line and Resin Bomb circles",
+						uuid = "b5ec962e-5c2d-e1a1-a82d-ef7a97d209af",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 442 and (eventArgs.aoeID == 4376 or eventArgs.aoeID == 4381)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6d6a20ac-eca9-7b2e-8d8d-beb552cf15e0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Fist of the Father/Draws",
+			eventType = 18,
+			name = "A1N hazard draws",
+			timeout = 1,
+			uuid = "d2499285-5b84-fb7a-80b5-e19534b6c53d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Alexander - The Fist of the Father",
+			name = "AutoSim",
+			uuid = "41f9a96d-ec04-7c17-8a9e-a2d36f171bdc",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"278c4942-6875-f860-9843-f8f955b7b83b",
+								true,
+							},
+							
+							{
+								"50e396f5-7efe-9c3c-913e-1f590105eae0",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "56449f6f-3f43-274f-b3cc-ee22bfc19ec3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 442",
+						dequeueIfLuaFalse = true,
+						name = "Duty",
+						uuid = "50e396f5-7efe-9c3c-913e-1f590105eae0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "278c4942-6875-f860-9843-f8f955b7b83b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Fist of the Father/AutoSim",
+			eventType = 11,
+			name = "A1N helper setup",
+			timeout = 30,
+			uuid = "18e1a0c0-87d5-9e3f-83d8-a56a2e71b4be",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 442 then self.used = true; return end\ndata.normalRaidsInitialTargets = data.normalRaidsInitialTargets or {}\nlocal states = data.normalRaidsInitialTargets\nlocal state = states[\"442_3745\"] or {}\nstates[\"442_3745\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Normal raids targeting] Faust\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) .. \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=3745}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then boss, nearest = candidate, distance end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" .. tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"17f807db-4d9d-6895-a9e7-d2ee7485cfe4",
+								true,
+							},
+							
+							{
+								"b73e4096-d105-7b68-bcdd-90367691c90e",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "dcc076ee-91a3-9d7f-9721-a422e0862c46",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 442 then return false end\nlocal states = data.normalRaidsInitialTargets\nlocal state = states and states[\"442_3745\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "b73e4096-d105-7b68-bcdd-90367691c90e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "17f807db-4d9d-6895-a9e7-d2ee7485cfe4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Fist of the Father/AutoSim",
+			name = "A1N select Faust at encounter start",
+			throttleTime = 500,
+			uuid = "1c528a72-85fc-e977-aac5-24083849a09a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- four clears (25-11-2026): last enemy gone at 145-175 s, no meaningful downtime\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(155)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    data.normalRaidForecastSet = true\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"1adb402d-56d6-e8a8-b991-5e71df3be260",
+								true,
+							},
+							
+							{
+								"2089d075-36dc-3085-87a2-01d626f374c8",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "8b4f07bf-5feb-8e7e-8cc0-6b389e9a0c91",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 442 and p.incombat == true and not data.normalRaidForecastSet",
+						dequeueIfLuaFalse = true,
+						name = "Duty and pull start",
+						uuid = "2089d075-36dc-3085-87a2-01d626f374c8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1adb402d-56d6-e8a8-b991-5e71df3be260",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Alexander - The Fist of the Father/AutoSim",
+			name = "A1N AutoSim baseline",
+			throttleTime = 1000,
+			uuid = "7afce82a-f78c-a1c7-a9ec-6c257122426e",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
