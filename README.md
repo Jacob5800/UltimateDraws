@@ -220,7 +220,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Mount Rokkon
 
-- Shishio: players now use Sprint when Rokujo Revel (the numbered cloud waves) starts, if Sprint is ready. The Rokujo Revel arrow keeps at least 1 yalm clear of each cloud blast instead of stopping right on its edge. (30-11-2026)
+- Shishio: players now use Sprint when Rokujo Revel (the numbered cloud waves) starts, if Sprint is ready. The Rokujo Revel arrow keeps at least 1 yalm clear of each cloud blast instead of stopping right on its edge. Gorai: Brazen Ballad and the exaflares now show a green safe floor with every hit cut out, exaflares show the next hit as well as the current one, the bait cone callout plays once instead of once per cone, and your tower is only called once the tower wave before yours has resolved. (30-11-2026)
 
 - Kotengu Backward, Leftward and Rightward Blows cones now turn with the Kotengu instead of pointing where it faced when the cast started. (29-11-2026)
 
