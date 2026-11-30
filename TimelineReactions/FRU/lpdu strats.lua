@@ -7703,6 +7703,25 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local a=data.lpdu_p3_apoc_assignment\nif a==nil then return end\nlocal roster=AnyoneCore.Roster\nlocal parts={}\nfor _,slot in ipairs({\"T1\",\"T2\",\"H1\",\"H2\",\"M1\",\"M2\",\"R1\",\"R2\"}) do\n    local ent=roster.entOf(slot)\n    parts[#parts+1]=string.format(\"%s(%s) water=%s side=%s spot=%s\",slot,tostring(ent and ent.name),tostring(a.category[slot]),tostring(a.side[slot]),tostring(a.owner[slot]))\nend\nTensorCore.timelineLogToFile(string.format(\"[FRU Apoc swap] me=%s | %s\\n\",tostring(roster.mySlot()),table.concat(parts,\" | \")))\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"018a1525-106d-d8e1-94bb-954497d3105f",
+									true,
+								},
+							},
+							name = "Log Water Swaps",
+							uuid = "534801a2-4c54-9eb7-b1e0-be9f820d94f9",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{

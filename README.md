@@ -174,6 +174,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Program Loop tower countdowns track tower hits and refine upcoming timings after each wave. (19-11-2026)
 ### FRU
 
+- LPDU P3 Apocalypse: the fight log now records each player's water timer, group and spot after the water swaps, to help troubleshoot wrong swap draws. Draws and callouts are unchanged. (30-11-2026)
+
 - AutoSim: Bard now turns Smart AOE off for the intermission and back on when P3 starts. (29-11-2026)
 
 - AutoSim: the "FRU AutoSim" kill time window now hides 15 seconds into the pull, like the other FRU settings windows. (27-11-2026)
@@ -191,8 +193,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - AutoSim: Bard no longer moves on to the next intermission target by itself. It still starts on your assigned Light crystal and then follows the crystal or Ice Veil you target. (26-11-2026)
 
 - Updated the subtractive draw for all three P5 exaflare sets. The green arena now appears only while incoming exaflare lines are being cut out. (26-11-2026)
-
-- Added an optional "Exaflare draw" setting in the P5 section of the FRU settings (Standard or Subtractive). Subtractive shows only the safe area, with the incoming exaflare lines cut out of the green arena, and hides the green triangles. Standard stays the default. (23-11-2026)
 
 ### M1S
 
