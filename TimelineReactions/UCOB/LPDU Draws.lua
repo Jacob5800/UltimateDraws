@@ -7820,6 +7820,40 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobBeamTiming\nlocal now=Now()\nif not s or now>=s.expires or s.dive then self.used=true return end\nlocal id=s.seq[s.step]\nif id~=9918 and id~=9920 then self.used=true return end\nif now>s.nextAt+600 then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal r=(id==9918) and 3 or 4\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.6,.4,1,.3),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,r,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nif s.spreadStep~=s.step then\n s.spreadStep=s.step\n AnyoneCore.Shotcall('Spread',true,3,false)\nend\nself.used=true",
+							name = "Draw spread circles around every player",
+							uuid = "810d6f48-e628-53e7-aeed-c8b30ea1db1f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 230.6,
+				name = "[LPDU] P2 Nael Quote - Raven Dive and Meteor Stream spread circles",
+				timeRange = true,
+				timelineIndex = 48,
+				timerEndOffset = 88,
+				timerStartOffset = -3,
+				uuid = "bfeecdaa-ad72-5bc0-8e97-b1eae0db7642",
+				version = 2,
+			},
+		},
 	},
 	[50] = 
 	{
