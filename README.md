@@ -16,6 +16,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ## Changelog
 
+### Deep Dungeons
+
+- Added boss draws and callouts for Palace of the Dead floors 10–40 and Pilgrim's Traverse floors 10–90. (01-12-2026)
+
 ### General profiles
 
 - On ACRs without AutoSim, the AutoSim settings windows, AutoSim-folder DoT blacklists and potion toggles, and the shared dungeon cooldown pooling in the dungeon profile are now inactive too. (30-11-2026)
