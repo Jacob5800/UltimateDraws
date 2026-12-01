@@ -140,6 +140,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: Moogle now hides the Revenge of the Horde telegraph. (01-12-2026)
+
 - LPDU draws: fixed the P5 Death of the Heavens conga lineup being skipped. The draws now stay active between Wrath of the Heavens and Death of the Heavens, and find the untargetable warrior used for the north reference. (30-11-2026)
 
 - LPDU draws: P2 Strength keeps Move In guidance and uses your light party’s side, with a thicker ice partner line. P3 Gnash and Lash previews switch on the first hit. P5 Twister and knockback call once, third-ring guidance looks for a clear nearby path, and green meteor circles are removed. P6 removes the first breath status rings, shows both Mortal Vow participants and a holder-only countdown, and shows only your own Wroth Flames status circle. Moogle hides Ancient Quaga and Hot Wing. The final Wroth Flames orb cross previews appear up to two seconds later. Wroth Flames calls out whether to stack with your partner or spread and stay clear of stacks. Hallowed Plume previews rank living players and still show with an incomplete party. P5 adds an optional Wrath safe floor and post-knockback Heavensflame circles, and calls the third-ring move once. P6 reduces other players' breath cone fill, shows the initial Mortal Vow spread circles and countdown in the last five seconds, limits Mortal Vow pass circles to the last five seconds, improves the holder countdown, and marks all four Wroth Flames spread spots. Moogle hides Steep in Rage. (30-11-2026)
