@@ -156,6 +156,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- LPDU draws: Omega's Firewall is now added to the Moogle Telegraphs blacklist. (01-12-2026)
+
 - LPDU P1 Pantokrator: reduced flickering of the movement arrow. If a missile route can't be recalculated, the arrow now stays and moves to the closest safe spot on your party's side instead of disappearing. It also stays marked while you stand on a spread spot and no longer blinks on the edge of it. (30-11-2026)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Omega at 0.5s. (29-11-2026)
