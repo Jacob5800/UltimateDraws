@@ -85,6 +85,10 @@ Live `GeneralReactions\Variant.lua` publishes to `GeneralReactions\Field duties\
 
 Live `GeneralReactions\Advanced Variant.lua` publishes to `GeneralReactions\Field duties\Variant\Advanced Variant.lua` in this checkout (created 01-12-2026 with user approval). Advanced difficulty only (The Merchant's Tale (Advanced), map 1316). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `ADVANCED-VARIANT-TODO.md` in the Agent workspace.
 
+## Criterion-merchant general profile
+
+Live `GeneralReactions\Criterion-merchant.lua` publishes to `GeneralReactions\Field duties\Variant\Criterion-merchant.lua` in this checkout (created 01-12-2026 with user approval). Criterion difficulty only (Another Merchant's Tale, map 1317). Apply the shared copy/hash/changelog/commit/push checks; general profile without a timeline version. TODO: `CRITERION-MERCHANT-TODO.md` in the Agent workspace.
+
 ## Normal raids general profile
 
 Live GeneralReactions\Normal raids.lua publishes to GeneralReactions\Normal Raids\Normal raids.lua in this checkout (created 22-11-2026 with user approval). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: NORMAL-RAIDS-TODO.md in the Agent workspace.
