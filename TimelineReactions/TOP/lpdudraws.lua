@@ -1621,7 +1621,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1122 then self.used=true;return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R then TensorCore.timelineLogToFile('[LPDU Roster] AnyoneCore.Roster unavailable\\n');self.used=true;return end\nlocal cur=R.current()\nlocal n=0\nif cur and cur.members then for _ in pairs(cur.members) do n=n+1 end end\nTensorCore.timelineLogToFile(string.format('[LPDU Roster] current=%s confirmed=%s members=%d mySlot=%s ready=%s\\n',tostring(not not cur),tostring(cur and cur.confirmed),n,tostring(R.mySlot()),tostring(R.isReady())))\nself.used=true\n",
+							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R then TensorCore.timelineLogToFile('[LPDU Roster] AnyoneCore.Roster unavailable\\n');self.used=true;return end\nlocal cur=R.current()\nlocal n=0\nif cur and cur.members then for _ in pairs(cur.members) do n=n+1 end end\nTensorCore.timelineLogToFile(string.format('[LPDU Roster] current=%s confirmed=%s members=%d mySlot=%s ready=%s\\n',tostring(not not cur),tostring(cur and cur.confirmed),n,tostring(R.mySlot()),tostring(R.isReady())))\nself.used=true\n",
 							name = "Log roster state once",
 							uuid = "2950828b-4586-3ec6-afe9-b8408e6d8b0d",
 							version = 2.1,
@@ -1634,9 +1634,9 @@ local tbl =
 				mechanicTime = 15,
 				name = "[LPDU TOP] Log Party Roster state",
 				throttleTime = 1000,
-				timeRange = true,
 				timelineIndex = 3,
 				timerEndOffset = 15,
+				timerOffset = -15,
 				timerStartOffset = -15,
 				uuid = "6a0050b5-53b1-10c5-ac26-842d3ce09346",
 				version = 2,
