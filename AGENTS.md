@@ -74,3 +74,7 @@ Live GeneralReactions\Normal raids.lua publishes to GeneralReactions\Normal Raid
 ## Q40 general profile
 
 Live GeneralReactions\q40.lua (identical to GeneralReactions\Q40\q40.lua) publishes to the existing GeneralReactions\Q40\q40.lua in this checkout. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: Q40-TODO.md in the Agent workspace.
+
+## Deep Dungeons
+
+Live GeneralReactions/Deep Dungeons.lua publishes to GeneralReactions/Deep Dungeons/Deep Dungeons.lua with user approval. Follow the shared publishing procedure. TODO: DEEP-DUNGEONS-TODO.md in the Agent workspace.
