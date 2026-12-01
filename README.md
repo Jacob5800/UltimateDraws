@@ -156,6 +156,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- TOP LPDU fixes the Monitor lineup to put healers first, labels Pantokrator puddles in debug mode, removes the south transition circle, and adds Hello, World to the Moogle blacklist. (01-12-2026)
 - TOP LPDU adds a Party Synergy destination label toggle, shorter Hello World destination instructions and callouts, and an optional subtractive safe floor for P6 exasquares. (01-12-2026)
 - TOP LPDU Intermission guidance starts two seconds earlier, shows MT and OT, and identifies its circles and arrow when Label our draws is enabled. The monitor conga shows labels and circles for all eight roles. (01-12-2026)
 - TOP LPDU Draws shows the P3 south lineup spot without an arrow and hides the duplicate Moogle telegraph for Critical Error. (01-12-2026)
@@ -165,7 +166,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - P5 Delta now calls "Wait: don't go far" (blue tether) or "Wait: don't break" (green tether) while anyone still has a Ruin or vulnerability debuff, so you hold the tether until it's safe. The inner blue tether also waits until the monitors appear. (23-11-2026)
 - Hello World now calls "Wait for the vuln" for the blue tether holder at the last tower set, with a green circle and label on their spot, before the tether break. (23-11-2026)
 - Added a "Masado(LPDU) P5" option in TOP LPDU Settings (on by default). It swaps our P5 draws for Masado1170's Delta, Sigma and Omega guidance, world bounces, monitor facing and boss AoE draws (LPDU preset, used with his permission). Our spoken and text callouts stay on. Switch it off to keep our own P5 draws. (23-11-2026)
-- Added a "Masado(LPDU)" option in TOP LPDU Settings (P3 Intermission, on by default). When on, it swaps our Intermission spread/pair and hand slam guidance for Masado1170's: the conga line, named wall spots, an arrow to your spot and the hand dodge. Used with his permission. (23-11-2026)
 
 ### FRU
 
