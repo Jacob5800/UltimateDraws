@@ -210,6 +210,39 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1238 then self.used=true;return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R then TensorCore.timelineLogToFile('[LPDU Roster] AnyoneCore.Roster unavailable\\n');self.used=true;return end\nlocal cur=R.current()\nlocal n=0\nif cur and cur.members then for _ in pairs(cur.members) do n=n+1 end end\nTensorCore.timelineLogToFile(string.format('[LPDU Roster] current=%s confirmed=%s members=%d mySlot=%s ready=%s\\n',tostring(not not cur),tostring(cur and cur.confirmed),n,tostring(R.mySlot()),tostring(R.isReady())))\nself.used=true\n",
+							name = "Log roster state once",
+							uuid = "60a866df-ead9-bc82-aeb7-de6cac0f16d3",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				executeType = 2,
+				mechanicTime = 13.7,
+				name = "[LPDU FRU] Log Party Roster state",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 1,
+				timerEndOffset = 16.3,
+				timerStartOffset = -13.7,
+				uuid = "2f9f8a0a-f899-a6c3-98bb-d9e6178b6152",
+				version = 2,
+			},
+		},
 	}, 
 	[7] = 
 	{
