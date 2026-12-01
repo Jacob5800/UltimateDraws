@@ -1631,7 +1631,6 @@ local tbl =
 				conditions = 
 				{
 				},
-				executeType = 2,
 				mechanicTime = 15,
 				name = "[LPDU TOP] Log Party Roster state",
 				throttleTime = 1000,

@@ -155,14 +155,13 @@ local tbl =
 				conditions = 
 				{
 				},
-				executeType = 2,
 				mechanicTime = 11.4,
 				name = "[LPDU TEA] Log Party Roster state",
 				throttleTime = 1000,
 				timeRange = true,
 				timelineIndex = 2,
-				timerEndOffset = 18.6,
-				timerStartOffset = -11.4,
+				timerEndOffset = 18.60000038147,
+				timerStartOffset = -11.39999961853,
 				uuid = "2e4893b8-e1f5-5d75-a03d-18d55d8b7be1",
 				version = 2,
 			},
