@@ -26,6 +26,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Published a new Advanced Variant general profile under Field duties for The Merchant's Tale (Advanced): draws and guidance for all three bosses, including a forced-march end point that turns you to a safe spot, Tidal Wave knockback immunity, safe sides for the Lone Swordmaster's debuffs, tether callouts, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
 
+### Criterion-merchant
+
+- Published a new Criterion-merchant general profile under Field duties for Another Merchant's Tale (Criterion): draws and guidance for all three bosses, forced marches that turn you to your pair's corner or donut, Swordmaster debuff-aware cones and safe sides, tether and stack/spread circles, puddles, a Fallen Rock DoT blacklist, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
+
 ### Delubrum Reginae
 
 - Added an Aetherial Ward DoT blacklist for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
