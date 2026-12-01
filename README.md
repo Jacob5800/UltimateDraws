@@ -156,6 +156,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- TOP LPDU adds a Party Synergy destination label toggle, shorter Hello World destination instructions and callouts, and an optional subtractive safe floor for P6 exasquares. (01-12-2026)
 - TOP LPDU Intermission guidance starts two seconds earlier, shows MT and OT, and identifies its circles and arrow when Label our draws is enabled. The monitor conga shows labels and circles for all eight roles. (01-12-2026)
 - TOP LPDU Draws shows the P3 south lineup spot without an arrow and hides the duplicate Moogle telegraph for Critical Error. (01-12-2026)
 - LPDU draws: Omega's Firewall is now added to the Moogle Telegraphs blacklist. (01-12-2026)
