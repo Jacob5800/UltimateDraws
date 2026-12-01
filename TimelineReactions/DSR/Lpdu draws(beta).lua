@@ -717,7 +717,6 @@ local tbl =
 				{
 				},
 				displayPath = "LPDU Draws/Setup",
-				executeType = 2,
 				name = "[LPDU DSR] Log Party Roster state",
 				throttleTime = 1000,
 				timeRange = true,
