@@ -11647,6 +11647,94 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id=eventArgs.aoeID\nlocal now=Now()\nlocal dur=(eventArgs.duration or 3.7)*1000\nif id==9949 then\n local s=data.ucobFlares\n if not s then s={};data.ucobFlares=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 6,expires=now+dur}\nelse\n local s=data.ucobDiveLanes\n if not s then s={};data.ucobDiveLanes=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=now+dur}\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"2b055f75-147a-c615-95f0-b18a058a4264",
+									true,
+								},
+							},
+							name = "Store AOE shape",
+							uuid = "e5c4d86e-2df2-e5b0-8c85-9c3863ca0626",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							dequeueIfLuaFalse = true,
+							name = "Ground AOE",
+							uuid = "2b055f75-147a-c615-95f0-b18a058a4264",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 550,
+				name = "P3 543 ground AOEs - Capture",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 3,
+				timerStartOffset = -9,
+				uuid = "f6208fb9-1609-d1b5-a2dd-49a18f6aab29",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local now=Now()\nlocal L=data.ucobDiveLanes\nlocal F=data.ucobFlares\nif (not L or #L==0) and (not F or #F==0) then self.used=true return end\nlocal fl=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nif L then for i=#L,1,-1 do local c=L[i]; if now>=c.expires then table.remove(L,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,fl) end end end\nif F then for i=#F,1,-1 do local c=F[i]; if now>=c.expires then table.remove(F,i) else d:addCircle(c.x,c.y,c.z,c.r,false,fl) end end end\nself.used=true",
+							name = "Draw AOE shapes",
+							uuid = "93143bbb-6193-82b7-b061-3bda3eac2cb2",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 550,
+				name = "P3 543 ground AOEs - Draw",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 3,
+				timerStartOffset = -9,
+				uuid = "6e4df503-f69c-e646-a8db-0e9851828f53",
+				version = 2,
+			},
+		},
 	},
 	[98] = 
 	{
@@ -12205,6 +12293,94 @@ local tbl =
 				timerEndOffset = 4.5,
 				timerStartOffset = -1,
 				uuid = "d1927804-ff13-1c9b-b098-049a42659212",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id=eventArgs.aoeID\nlocal now=Now()\nlocal dur=(eventArgs.duration or 3.7)*1000\nif id==9949 then\n local s=data.ucobFlares\n if not s then s={};data.ucobFlares=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 6,expires=now+dur}\nelse\n local s=data.ucobDiveLanes\n if not s then s={};data.ucobDiveLanes=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=now+dur}\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"ec3a195f-6e3e-e176-a8fa-cc818c6570e5",
+									true,
+								},
+							},
+							name = "Store AOE shape",
+							uuid = "a6c9bf29-1739-8e20-b66e-91d252e0a039",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							dequeueIfLuaFalse = true,
+							name = "Ground AOE",
+							uuid = "ec3a195f-6e3e-e176-a8fa-cc818c6570e5",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 576,
+				name = "P3 576 ground AOEs - Capture",
+				timeRange = true,
+				timelineIndex = 103,
+				timerEndOffset = 8,
+				timerStartOffset = -4,
+				uuid = "53cebcbf-46cf-ff6d-ab65-5edd4b095779",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local now=Now()\nlocal L=data.ucobDiveLanes\nlocal F=data.ucobFlares\nif (not L or #L==0) and (not F or #F==0) then self.used=true return end\nlocal fl=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nif L then for i=#L,1,-1 do local c=L[i]; if now>=c.expires then table.remove(L,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,fl) end end end\nif F then for i=#F,1,-1 do local c=F[i]; if now>=c.expires then table.remove(F,i) else d:addCircle(c.x,c.y,c.z,c.r,false,fl) end end end\nself.used=true",
+							name = "Draw AOE shapes",
+							uuid = "88c7daab-081d-eca3-89bd-2b7fb42d7f45",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 576,
+				name = "P3 576 ground AOEs - Draw",
+				timeRange = true,
+				timelineIndex = 103,
+				timerEndOffset = 8,
+				timerStartOffset = -4,
+				uuid = "595fb5f6-cb72-7654-abfc-1ecf5d280136",
 				version = 2,
 			},
 		},
@@ -14641,6 +14817,94 @@ local tbl =
 				timerEndOffset = 5,
 				timerStartOffset = -1,
 				uuid = "f762d7f7-c7c9-0d5e-9c24-00c56c4ddf24",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id=eventArgs.aoeID\nlocal now=Now()\nlocal dur=(eventArgs.duration or 3.7)*1000\nif id==9949 then\n local s=data.ucobFlares\n if not s then s={};data.ucobFlares=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 6,expires=now+dur}\nelse\n local s=data.ucobDiveLanes\n if not s then s={};data.ucobDiveLanes=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=now+dur}\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9cd9f8e3-5b44-f4de-b84d-12f27879560a",
+									true,
+								},
+							},
+							name = "Store AOE shape",
+							uuid = "2c49b264-052f-b505-a8cf-5dbda826dc26",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							dequeueIfLuaFalse = true,
+							name = "Ground AOE",
+							uuid = "9cd9f8e3-5b44-f4de-b84d-12f27879560a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 686.9,
+				name = "P3 684 ground AOEs - Capture",
+				timeRange = true,
+				timelineIndex = 128,
+				timerEndOffset = 4,
+				timerStartOffset = -5,
+				uuid = "698f71c6-2592-f7a9-8dc0-70d0656c2500",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local now=Now()\nlocal L=data.ucobDiveLanes\nlocal F=data.ucobFlares\nif (not L or #L==0) and (not F or #F==0) then self.used=true return end\nlocal fl=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nif L then for i=#L,1,-1 do local c=L[i]; if now>=c.expires then table.remove(L,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,fl) end end end\nif F then for i=#F,1,-1 do local c=F[i]; if now>=c.expires then table.remove(F,i) else d:addCircle(c.x,c.y,c.z,c.r,false,fl) end end end\nself.used=true",
+							name = "Draw AOE shapes",
+							uuid = "1a01d581-f81c-8b92-a995-efc61fd7626b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 686.9,
+				name = "P3 684 ground AOEs - Draw",
+				timeRange = true,
+				timelineIndex = 128,
+				timerEndOffset = 4,
+				timerStartOffset = -5,
+				uuid = "e88527b7-d380-d60d-8c3d-310ecc7f2582",
 				version = 2,
 			},
 		},
@@ -17132,6 +17396,94 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id=eventArgs.aoeID\nlocal now=Now()\nlocal dur=(eventArgs.duration or 3.7)*1000\nif id==9949 then\n local s=data.ucobFlares\n if not s then s={};data.ucobFlares=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 6,expires=now+dur}\nelse\n local s=data.ucobDiveLanes\n if not s then s={};data.ucobDiveLanes=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=now+dur}\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"681f6a68-e0dc-7619-a46a-adf75675a438",
+									true,
+								},
+							},
+							name = "Store AOE shape",
+							uuid = "277f4e2f-6838-d36a-b09b-e65150ff040a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							dequeueIfLuaFalse = true,
+							name = "Ground AOE",
+							uuid = "681f6a68-e0dc-7619-a46a-adf75675a438",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 797.4,
+				name = "P3 Cauterize ground AOEs - Capture",
+				timeRange = true,
+				timelineIndex = 154,
+				timerEndOffset = 22,
+				timerStartOffset = 4,
+				uuid = "978adb0b-2496-e17f-b83b-44dafdc1386f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local now=Now()\nlocal L=data.ucobDiveLanes\nlocal F=data.ucobFlares\nif (not L or #L==0) and (not F or #F==0) then self.used=true return end\nlocal fl=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nif L then for i=#L,1,-1 do local c=L[i]; if now>=c.expires then table.remove(L,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,fl) end end end\nif F then for i=#F,1,-1 do local c=F[i]; if now>=c.expires then table.remove(F,i) else d:addCircle(c.x,c.y,c.z,c.r,false,fl) end end end\nself.used=true",
+							name = "Draw AOE shapes",
+							uuid = "a2f9e79b-085b-f2ea-ac39-a3ff6da0d782",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 797.4,
+				name = "P3 Cauterize ground AOEs - Draw",
+				timeRange = true,
+				timelineIndex = 154,
+				timerEndOffset = 22,
+				timerStartOffset = 4,
+				uuid = "704eacf0-62cf-3bb7-a194-e2b79f1e71ee",
+				version = 2,
+			},
+		},
 	},
 	[155] = 
 	{
@@ -17218,6 +17570,104 @@ local tbl =
 			inheritedOverwrites = 
 			{
 				enabled = false,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "9d3780b8-e229-e76f-adc4-961190ed6659",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id=eventArgs.aoeID\nlocal now=Now()\nlocal dur=(eventArgs.duration or 3.7)*1000\nif id==9949 then\n local s=data.ucobFlares\n if not s then s={};data.ucobFlares=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 6,expires=now+dur}\nelse\n local s=data.ucobDiveLanes\n if not s then s={};data.ucobDiveLanes=s end\n s[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=now+dur}\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"59c7e448-3a31-0c00-b610-fb799270bf40",
+									true,
+								},
+							},
+							name = "Store AOE shape",
+							uuid = "682df539-b1e6-6357-aa74-68101f04513c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							dequeueIfLuaFalse = true,
+							name = "Ground AOE",
+							uuid = "59c7e448-3a31-0c00-b610-fb799270bf40",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 814.4,
+				name = "P3 814 ground AOEs - Capture",
+				timeRange = true,
+				timelineIndex = 159,
+				timerEndOffset = 8,
+				timerStartOffset = -3,
+				uuid = "c42e1ca0-a680-fc66-8ed8-7cf2d0c94c50",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local now=Now()\nlocal L=data.ucobDiveLanes\nlocal F=data.ucobFlares\nif (not L or #L==0) and (not F or #F==0) then self.used=true return end\nlocal fl=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nif L then for i=#L,1,-1 do local c=L[i]; if now>=c.expires then table.remove(L,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,fl) end end end\nif F then for i=#F,1,-1 do local c=F[i]; if now>=c.expires then table.remove(F,i) else d:addCircle(c.x,c.y,c.z,c.r,false,fl) end end end\nself.used=true",
+							name = "Draw AOE shapes",
+							uuid = "500bd2d5-027a-ad2c-92f9-80cf5a5cb562",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 814.4,
+				name = "P3 814 ground AOEs - Draw",
+				timeRange = true,
+				timelineIndex = 159,
+				timerEndOffset = 8,
+				timerStartOffset = -3,
+				uuid = "46a9cab8-bd5e-c665-94d4-a479e4265525",
+				version = 2,
 			},
 		},
 	},

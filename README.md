@@ -82,6 +82,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: P3 now also draws the dive lanes (Twisting, Lunar and Megaflare Dive), the Cauterize lanes and the Megaflare puddles from the game's own ground-effect data, including at the 576 and 814 mechanics. (02-12-2026)
+
 - LPDU draws: before the P3 start knockback (Seventh Umbral Era) an arrow now guides you to the stack spot and a marker shows where the knockback will land you. Liquid Hell puddle outlines now also show in P3. (01-12-2026)
 
 - LPDU draws: the Nael quote in P2 now also draws spread circles around every player for Raven Dive (radius 3) and Meteor Stream (radius 4), with a Spread call. (01-12-2026)
