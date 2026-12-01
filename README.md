@@ -156,6 +156,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- TOP LPDU Intermission guidance starts two seconds earlier, shows MT and OT, and identifies its circles and arrow when Label our draws is enabled. The monitor conga shows labels and circles for all eight roles. (01-12-2026)
 - TOP LPDU Draws shows the P3 south lineup spot without an arrow and hides the duplicate Moogle telegraph for Critical Error. (01-12-2026)
 - LPDU draws: Omega's Firewall is now added to the Moogle Telegraphs blacklist. (01-12-2026)
 - LPDU P1 Pantokrator: reduced flickering of the movement arrow. If a missile route can't be recalculated, the arrow now stays and moves to the closest safe spot on your party's side instead of disappearing. It also stays marked while you stand on a spread spot and no longer blinks on the edge of it. (30-11-2026)
