@@ -82,6 +82,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: before the P3 start knockback (Seventh Umbral Era) an arrow now guides you to the stack spot and a marker shows where the knockback will land you. Liquid Hell puddle outlines now also show in P3. (01-12-2026)
+
 - LPDU draws: the Nael quote in P2 now also draws spread circles around every player for Raven Dive (radius 3) and Meteor Stream (radius 4), with a Spread call. (01-12-2026)
 
 - LPDU draws: added our own draws so the Anyone UCOB profile is no longer needed for them. P1: Liquid Hell puddle outlines with a next-puddle preview and timer, Fireball stack circles with a Stack call (at 36, 124.6 and 172), and Twister circles under the party. P2: Iron Chariot (Out) circle and Lunar Dynamo (In) donut from the Nael quote, Thermionic Burst cones, Dalamud Dive circle on the tank, Wings of Salvation circles, Bahamut's Favor Fireball stack circle, and Chain Lightning spread circles. P3 and later: Twisting, Lunar and Megaflare dive lanes, Earth Shaker cones, and Hypernova puddles. (01-12-2026)

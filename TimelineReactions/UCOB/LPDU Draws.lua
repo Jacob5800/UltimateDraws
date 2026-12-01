@@ -688,7 +688,7 @@ local tbl =
 				name = "[LPDU] P1 Liquid Hell - Puddle outlines and next puddle preview",
 				timeRange = true,
 				timelineIndex = 2,
-				timerEndOffset = 193,
+				timerEndOffset = 893,
 				timerStartOffset = -7,
 				uuid = "f224df3d-61ce-2294-9569-a642de672b87",
 				version = 2,
@@ -10362,6 +10362,53 @@ local tbl =
 			},
 		},
 	},
+	[84] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "1af0cffb-f271-d775-a7f3-5131490efb1f",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then self.used=true return end\nlocal dest={x=0,y=p.pos.y,z=9}\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal dist=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif dist>0.8 then\n local tip=math.min(1.5,dist*0.35)\n drawer:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,p.pos.x and dest),math.max(0.1,dist-tip),0.55,tip,1.1,false,flags)\nend\ndrawer:addCircle(dest.x,dest.y,dest.z,0.8,false,flags)\nlocal r=math.sqrt(p.pos.x^2+p.pos.z^2)\nlocal ux,uz\nif r<0.05 then ux,uz=0,1 else ux,uz=p.pos.x/r,p.pos.z/r end\nlocal land={x=p.pos.x+ux*11,y=p.pos.y,z=p.pos.z+uz*11}\nlocal kb=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,0.5,0.1,0.6),2)\nkb:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,land),9.5,0.35,1.5,0.9,false,flags)\nkb:addCircle(land.x,land.y,land.z,0.8,false,flags)\nself.used=true",
+							name = "Draw arrow to Seventh Umbral Era stack spot",
+							uuid = "f1c911ad-6c91-7a28-8e06-6af9d541fe25",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 500,
+				name = "[LPDU] P3 Start - Arrow to knockback stack spot and landing marker",
+				timeRange = true,
+				timelineIndex = 84,
+				timerEndOffset = 0.4,
+				timerStartOffset = -7,
+				uuid = "9960b5e0-1663-7fe7-a463-d6484459efad",
+				version = 2,
+			},
+		},
+	},
 	[87] = 
 	{
 		
@@ -12123,6 +12170,41 @@ local tbl =
 				timerEndOffset = 7,
 				timerStartOffset = -3,
 				uuid = "aa3bf50f-3ca7-1758-b3be-95edea3ca862",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then self.used=true return end\nlocal nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.targetable then nael=e break end\nend\nif not nael or not nael.pos then self.used=true return end\nlocal now=Now()\nlocal lh=data.ucobLiquidAlert\nlocal function bad(x,z)\n if lh and lh.puddles then\n  for _,q in ipairs(lh.puddles) do\n   if now<q.expires-16000 and (x-q.x)^2+(z-q.z)^2<42 then return true end\n  end\n end\n return false\nend\nlocal base=math.atan2(p.pos.x-nael.pos.x,p.pos.z-nael.pos.z)\nlocal dest\nfor _,off in ipairs({0,0.35,-0.35,0.7,-0.7,1.05,-1.05,1.4,-1.4,1.75,-1.75,2.1,-2.1,2.45,-2.45,2.8,-2.8,3.14}) do\n local a=base+off\n local x,z=nael.pos.x+math.sin(a)*2.5,nael.pos.z+math.cos(a)*2.5\n if not bad(x,z) then dest={x=x,y=p.pos.y,z=z} break end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal travel=math.sqrt(dx*dx+dz*dz)\nif travel<=1 then self.used=true return end\nlocal tip=math.min(1.5,travel*0.35)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\ndrawer:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),math.max(0.1,travel-tip),0.55,tip,1.1,false,flags)\ndrawer:addCircle(dest.x,dest.y,dest.z,0.8,false,flags)\nself.used=true",
+							name = "Draw arrow to Nael",
+							uuid = "bd2e2c28-7995-960c-9788-fd44a075fd9b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				enabled = false,
+				eventType = 12,
+				loop = true,
+				mechanicTime = 576,
+				name = "[LPDU] P3 Start - Arrow to Nael for Thermionic Beam",
+				timeRange = true,
+				timelineIndex = 103,
+				timerEndOffset = 4.5,
+				timerStartOffset = -1,
+				uuid = "d1927804-ff13-1c9b-b098-049a42659212",
 				version = 2,
 			},
 		},
