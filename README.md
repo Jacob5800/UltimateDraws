@@ -82,6 +82,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: added our own draws so the Anyone UCOB profile is no longer needed for them. P1: Liquid Hell puddle outlines with a next-puddle preview and timer, Fireball stack circles with a Stack call (at 36, 124.6 and 172), and Twister circles under the party. P2: Iron Chariot (Out) circle and Lunar Dynamo (In) donut from the Nael quote, Thermionic Burst cones, Dalamud Dive circle on the tank, Wings of Salvation circles, Bahamut's Favor Fireball stack circle, and Chain Lightning spread circles. P3 and later: Twisting, Lunar and Megaflare dive lanes, Earth Shaker cones, and Hypernova puddles. (01-12-2026)
+
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Twintania at 0.5s. (29-11-2026)
