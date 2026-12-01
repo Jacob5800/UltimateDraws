@@ -56,6 +56,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
+
 - LPDU draws: signs 1-3 are now cleared straight from each player (no chat commands), within about a second after the Granite Gaols and after a wipe, and only resent while a sign is still up. (01-12-2026)
 
 - LPDU draws: the 1-3 signs are now cleared a few seconds after the Granite Gaols are gone, and after a wipe too. The three signs are now removed one at a time, so all of them clear. (30-11-2026)
@@ -80,6 +82,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
+
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Twintania at 0.5s. (29-11-2026)
 
 - Fixed the Golden Exaflare draw: it was one blast late, so the blast about to land was left uncovered. Both draw modes now cover the next blast plus the two after it in every lane, and the Subtractive mode no longer hides itself when a lane update arrives late. (23-11-2026)
@@ -89,6 +93,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Fixed the personal Earthshaker cone during Quickmarch and Tenstrike, which could not find its source. (22-11-2026)
 
 ### TEA
+
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Living Liquid at 0.5s. (29-11-2026)
 
@@ -140,6 +146,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
+
 - LPDU draws: Moogle now hides the Revenge of the Horde telegraph. (01-12-2026)
 
 - LPDU draws: fixed the P5 Death of the Heavens conga lineup being skipped. The draws now stay active between Wrath of the Heavens and Death of the Heavens, and find the untargetable warrior used for the north reference. (30-11-2026)
@@ -164,6 +172,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
+
 - TOP LPDU fixes the Monitor lineup to put healers first, labels Pantokrator puddles in debug mode, removes the south transition circle, and adds Hello, World to the Moogle blacklist. (01-12-2026)
 - TOP LPDU adds a Party Synergy destination label toggle, shorter Hello World destination instructions and callouts, and an optional subtractive safe floor for P6 exasquares. (01-12-2026)
 - TOP LPDU Intermission guidance starts two seconds earlier, shows MT and OT, and identifies its circles and arrow when Label our draws is enabled. The monitor conga shows labels and circles for all eight roles. (01-12-2026)
@@ -176,6 +186,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added a "Masado(LPDU) P5" option in TOP LPDU Settings (on by default). It swaps our P5 draws for Masado1170's Delta, Sigma and Omega guidance, world bounces, monitor facing and boss AoE draws (LPDU preset, used with his permission). Our spoken and text callouts stay on. Switch it off to keep our own P5 draws. (23-11-2026)
 
 ### FRU
+
+- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - LPDU P5: the subtractive exaflare safe area is a brighter green with an outline and is no longer washed out by spell effects. The doubled "dark first / light first" callout during Paradise Regained is gone; the draws are unchanged. (01-12-2026)
 
