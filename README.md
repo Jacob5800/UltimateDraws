@@ -170,6 +170,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### FRU
 
+- LPDU P5: the subtractive exaflare safe area is a brighter green with an outline and is no longer washed out by spell effects. The doubled "dark first / light first" callout during Paradise Regained is gone; the draws are unchanged. (01-12-2026)
+
 - LPDU Darklit Dragonsong: the Spirit Taker spread now shows a single callout instead of two; the spot draw is unchanged. (01-12-2026)
 
 - LPDU Diamond Dust, Axe Kick (out): the move-in countdown for cone baiters now ends as soon as Axe Kick resolves, about a second earlier, and "Swap in" is called then instead of after the cone. The old timing left players standing in the first icicles too long. Marked players now get the center arrow only after their puddle drops, and their puddle countdown ends slightly later in the in pattern to match the drop. The center arrow for the others appears right after the kick. (30-11-2026)
