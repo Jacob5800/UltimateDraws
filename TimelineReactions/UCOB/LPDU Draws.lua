@@ -7,17 +7,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "e3ea7a9e-5986-9d62-915f-9a3ca76a038e",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "5beca012-20ed-f9b0-a059-f8ee9d4fedee",
 			},
@@ -682,6 +671,40 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
+							actionLua = "local s=data.ucobLiquidAlert\nlocal list=s and s.puddles\nif not list or #list==0 then self.used=true return end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.45,.1,.35),2)\nfor i=1,#list do\n local q=list[i]\n if now<q.expires-16000 then d:addCircle(q.x,p.pos.y,q.z,6,false,f) end\nend\nif s.count<5 and now-s.last<1300 then\n local R=AnyoneCore and AnyoneCore.Roster\n local b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n if R and R.current() and R.isReady() and b then\n  local best,bd\n  for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n   local e=R.entOf(slot)\n   if e and e.hp.current>0 then\n    local dd=(e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2\n    if not bd or dd>bd then best,bd=e,dd end\n   end\n  end\n  if best then\n   local pd=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.9,.1,.3),2)\n   pd:addCircle(best.pos.x,best.pos.y,best.pos.z,6,false,f)\n   if s.previewStep~=s.count then\n    s.previewStep=s.count\n    AnyoneCore.addTimedWorldTextOnEnt(math.max(200,s.last+1150-now),'Next puddle',best.id,0xFFFFFFFF,true,.8,2.5)\n   end\n  end\n end\nend\nself.used=true",
+							name = "Liquid Hell - Puddles and preview",
+							uuid = "8f00ea03-fc07-f78a-a8f5-bb3540a1c592",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 7,
+				name = "[LPDU] P1 Liquid Hell - Puddle outlines and next puddle preview",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 193,
+				timerStartOffset = -7,
+				uuid = "f224df3d-61ce-2294-9569-a642de672b87",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
 							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nif not R then TensorCore.timelineLogToFile('[LPDU Roster] AnyoneCore.Roster unavailable\\n');self.used=true;return end\nlocal cur=R.current()\nlocal n=0\nlocal list={}\nif cur and cur.members then for id,slot in pairs(cur.members) do n=n+1;list[#list+1]=tostring(slot)..'='..tostring(cur.names and cur.names[id] or '?')..'('..tostring(cur.jobs and cur.jobs[id] or '?')..')' end end\ntable.sort(list)\nTensorCore.timelineLogToFile(string.format('[LPDU Roster] current=%s confirmed=%s members=%d mySlot=%s ready=%s | %s\\n',tostring(not not cur),tostring(cur and cur.confirmed),n,tostring(R.mySlot()),tostring(R.isReady()),table.concat(list,' ')))\nself.used=true\n",
 							name = "Log roster state once",
 							uuid = "384c49ed-7644-dd39-a8ee-15a181e7a4f7",
@@ -706,17 +729,6 @@ local tbl =
 	},
 	[3] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "e940bb31-195c-ccf5-7665-15a72f7b3061",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -1023,17 +1035,6 @@ local tbl =
 	},
 	[4] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "c12f8190-f753-c9dc-bae4-8e4274978a80",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -1572,20 +1573,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[8] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "b408c534-d82c-9788-a00d-363693ad4ca4",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobTwisterPrev={endAt=Now()+(eventArgs.channelTimeMax or 1.7)*1000+250}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9bfd9e55-57a5-bd5b-b3e0-32fb17643edb",
+									true,
+								},
+							},
+							name = "Start Twister preview",
+							uuid = "1abeace4-6b6f-20aa-8c73-91f7d82067a7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9898",
+							dequeueIfLuaFalse = true,
+							name = "Twister channel",
+							uuid = "9bfd9e55-57a5-bd5b-b3e0-32fb17643edb",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 32.8,
+				name = "P1 Twister 32.8 - Capture channel",
+				timeRange = true,
+				timelineIndex = 7,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "c8ffc6fa-02b0-3ee2-ad85-343ac491d2a7",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobTwisterPrev\nif not s then self.used=true return end\nif Now()>=s.endAt then data.ucobTwisterPrev=nil self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Twister circles under party",
+							uuid = "444f577d-8c5b-39f2-bc07-4eb7d13c3e38",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 32.8,
+				name = "P1 Twister 32.8 - Party circles",
+				timeRange = true,
+				timelineIndex = 7,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "4feea258-d153-8f0a-9794-8acaac3457c2",
+				version = 2,
+			},
+		},
+	},
+	[8] = 
+	{
 		
 		{
 			data = 
@@ -1630,20 +1708,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[10] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "f51006b7-e811-16a3-5c56-18c523bcd227",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobFireballRadius = {target=eventArgs.entityID, expires=Now()+7500}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"bd168e11-a180-0c93-9514-dd27d1997bad",
+									true,
+								},
+							},
+							name = "Capture Fireball target",
+							uuid = "b0c3aac2-947d-284c-9f7e-f056a0c2ef2c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID == 117",
+							dequeueIfLuaFalse = true,
+							name = "Fireball marker",
+							uuid = "bd168e11-a180-0c93-9514-dd27d1997bad",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 36,
+				name = "Fireball 36 - Capture stack target",
+				timeRange = true,
+				timelineIndex = 8,
+				timerEndOffset = 1,
+				timerStartOffset = -9,
+				uuid = "1c4a0b96-afbf-2820-be7a-1c6da9834086",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local stack=data.ucobFireballRadius\nif not stack or Now()>=stack.expires then self.used=true return end\nlocal t=TensorCore.mGetEntity(stack.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif not stack.called then\n stack.called=true\n local p=TensorCore.mGetPlayer()\n if p and p.id~=stack.target then AnyoneCore.Shotcall('Stack',true,3,false) end\nend\nself.used=true",
+							name = "Green stack circle and Stack call",
+							uuid = "29fb3f74-fdfc-cbfa-a45c-508f87069897",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 36,
+				name = "Fireball 36 - Stack radius circle and callout",
+				timeRange = true,
+				timelineIndex = 8,
+				timerEndOffset = 3,
+				timerStartOffset = -9,
+				uuid = "e85956ab-7886-3930-9eab-551d63c44d2d",
+				version = 2,
+			},
+		},
+	},
+	[10] = 
+	{
 		
 		{
 			data = 
@@ -1691,17 +1846,6 @@ local tbl =
 	},
 	[12] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "7e203981-18cb-3efd-611c-922b21232df1",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -2193,17 +2337,6 @@ local tbl =
 	},
 	[13] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "b51cb22e-a1bd-b48a-f343-248082a7f25e",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -2797,6 +2930,107 @@ local tbl =
 			},
 		},
 	},
+	[16] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "fe5ba16f-10ff-0882-a577-7946c2a72e90",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobTwisterPrev={endAt=Now()+(eventArgs.channelTimeMax or 1.7)*1000+250}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"d7d4b4ae-b30b-2b9d-a0c7-0971da787be8",
+									true,
+								},
+							},
+							name = "Start Twister preview",
+							uuid = "04905b51-d199-4b2b-8843-15e569c887bc",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9898",
+							dequeueIfLuaFalse = true,
+							name = "Twister channel",
+							uuid = "d7d4b4ae-b30b-2b9d-a0c7-0971da787be8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 80.6,
+				name = "P1 Twister 80.6 - Capture channel",
+				timeRange = true,
+				timelineIndex = 16,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "f951e3ad-7d81-1c4b-a6b4-184e03a7598b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobTwisterPrev\nif not s then self.used=true return end\nif Now()>=s.endAt then data.ucobTwisterPrev=nil self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Twister circles under party",
+							uuid = "27de1108-e0aa-1548-83c7-535bed1bcf69",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 80.6,
+				name = "P1 Twister 80.6 - Party circles",
+				timeRange = true,
+				timelineIndex = 16,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "16ad3779-e242-f200-963d-25b3dcc869c1",
+				version = 2,
+			},
+		},
+	},
 	[17] = 
 	{
 		
@@ -2850,17 +3084,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "940780ef-85f9-c26b-b941-08bd0360651f",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "b4a85fc7-8bc6-fbf0-91fb-0f07b9147a4a",
 			},
@@ -2903,17 +3126,6 @@ local tbl =
 	},
 	[20] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "6bfdedf4-91db-1f80-2ff6-ac7e00792d24",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -3195,17 +3407,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "bc11f968-122e-13ac-7763-00e27e3b3bd8",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "44ab8bb5-606d-aada-bf00-9e9a8cafb143",
 			},
@@ -3348,6 +3549,40 @@ local tbl =
 				timerEndOffset = 3,
 				timerStartOffset = -4,
 				uuid = "53b004bd-bd94-6f4d-9e22-89795bbee4e1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local stack=data.ucobFireball124\nif not stack or Now()>=stack.expires then self.used=true return end\nlocal t=TensorCore.mGetEntity(stack.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif not stack.called then\n stack.called=true\n local p=TensorCore.mGetPlayer()\n if p and p.id~=stack.target then AnyoneCore.Shotcall('Stack',true,3,false) end\nend\nself.used=true",
+							name = "Fireball 124.6 - Green stack circle and Stack call",
+							uuid = "a2c0a4cd-916f-704c-a7bc-cfd476417fae",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 124.6,
+				name = "Fireball 124.6 - Stack radius circle and callout",
+				timeRange = true,
+				timelineIndex = 24,
+				timerEndOffset = 2,
+				timerStartOffset = -4,
+				uuid = "b3e16c61-6c40-7dc1-82cf-1465102de096",
 				version = 2,
 			},
 		},
@@ -3685,6 +3920,107 @@ local tbl =
 			},
 		},
 	},
+	[28] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "070e7688-56f3-2e45-9f7b-15164763f8d7",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobTwisterPrev={endAt=Now()+(eventArgs.channelTimeMax or 1.7)*1000+250}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"c49d803d-a789-8542-9e62-00f934ecef00",
+									true,
+								},
+							},
+							name = "Start Twister preview",
+							uuid = "cd1b23ed-141c-252a-9b40-459cf69decd5",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9898",
+							dequeueIfLuaFalse = true,
+							name = "Twister channel",
+							uuid = "c49d803d-a789-8542-9e62-00f934ecef00",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 146.6,
+				name = "P1 Twister 146.6 - Capture channel",
+				timeRange = true,
+				timelineIndex = 28,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "9a4bed48-c7eb-ec37-b536-41bfd1abeab3",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobTwisterPrev\nif not s then self.used=true return end\nif Now()>=s.endAt then data.ucobTwisterPrev=nil self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Twister circles under party",
+							uuid = "cab9649b-dbcf-0103-972a-0a8d62c26bdc",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 146.6,
+				name = "P1 Twister 146.6 - Party circles",
+				timeRange = true,
+				timelineIndex = 28,
+				timerEndOffset = 6,
+				timerStartOffset = -3,
+				uuid = "331fce00-7c8b-1338-90f2-06e57de03d66",
+				version = 2,
+			},
+		},
+	},
 	[29] = 
 	{
 		
@@ -3733,17 +4069,6 @@ local tbl =
 	},
 	[30] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "c4849305-1b01-0d91-dc92-3777255976f5",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -4025,11 +4350,98 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "73ca4cc0-b3c8-285c-19f3-b4ee617abdf0",
+				name = "LPDU Personal Guidance",
+				uuid = "52ab792d-2a2e-f5fe-bbd2-a71ded4c306d",
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.ucobFireballRadius = {target=eventArgs.entityID, expires=Now()+7500}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"acd5947c-eab3-a576-bfa8-fc4758be1649",
+									true,
+								},
+							},
+							name = "Capture Fireball target",
+							uuid = "a81718ec-7e3d-db43-b4c9-35779e318fce",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID == 117",
+							dequeueIfLuaFalse = true,
+							name = "Fireball marker",
+							uuid = "acd5947c-eab3-a576-bfa8-fc4758be1649",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 172,
+				name = "Fireball 172 - Capture stack target",
+				timeRange = true,
+				timelineIndex = 33,
+				timerEndOffset = 1,
+				timerStartOffset = -9,
+				uuid = "8ca259d3-78b4-4685-851d-62b53af76a80",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local stack=data.ucobFireballRadius\nif not stack or Now()>=stack.expires then self.used=true return end\nlocal t=TensorCore.mGetEntity(stack.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif not stack.called then\n stack.called=true\n local p=TensorCore.mGetPlayer()\n if p and p.id~=stack.target then AnyoneCore.Shotcall('Stack',true,3,false) end\nend\nself.used=true",
+							name = "Green stack circle and Stack call",
+							uuid = "f2500d66-aa63-f56d-b4dd-dec21e3e128f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 172,
+				name = "Fireball 172 - Stack radius circle and callout",
+				timeRange = true,
+				timelineIndex = 33,
+				timerEndOffset = 3,
+				timerStartOffset = -9,
+				uuid = "3bfc12f9-f40f-c7dc-9edc-8b256cb467c2",
+				version = 2,
+			},
 		},
 	},
 	[35] = 
@@ -4372,17 +4784,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "dd2563fd-1852-c7c9-339f-11af2c55b62d",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "f39210c1-50b1-afc2-9b90-b7ace3f837f8",
 			},
@@ -4424,17 +4825,6 @@ local tbl =
 	},
 	[39] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "6617d98a-a182-d156-9f76-3a8495c9e77a",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -5139,6 +5529,94 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then self.used=true return end\nlocal s=data.ucobBurst\nlocal now=Now()\nif not s or now>s.last+6000 then s={cones={},last=now};data.ucobBurst=s end\ns.last=now\ns.cones[eventArgs.entityID]={x=e.pos.x,y=e.pos.y,z=e.pos.z,h=e.pos.h,expires=now+(eventArgs.channelTimeMax or 2.7)*1000+300}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"4e7184f3-bb60-abd0-b8a3-b9bf232c6940",
+									true,
+								},
+							},
+							name = "Store Burst cone",
+							uuid = "48a4011f-135c-272d-86d4-1c394665a07d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9913",
+							dequeueIfLuaFalse = true,
+							name = "Thermionic Burst channel",
+							uuid = "4e7184f3-bb60-abd0-b8a3-b9bf232c6940",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 200,
+				name = "P2 Thermionic Burst - Capture cones",
+				timeRange = true,
+				timelineIndex = 39,
+				timerEndOffset = 16,
+				timerStartOffset = -2,
+				uuid = "01d8c270-9fb1-3ab8-b7d1-00210e5952b0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobBurst\nif not s then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2)\nlocal any=false\nfor id,c in pairs(s.cones) do\n if now>=c.expires then s.cones[id]=nil else any=true d:addCone(c.x,c.y,c.z,24.5,math.rad(22.5),c.h,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nif not any then data.ucobBurst=nil end\nself.used=true",
+							name = "Draw Burst cones",
+							uuid = "15e2ba67-4ac9-7b94-bc92-f16f263b28aa",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 200,
+				name = "P2 Thermionic Burst - Draw cones",
+				timeRange = true,
+				timelineIndex = 39,
+				timerEndOffset = 16,
+				timerStartOffset = -2,
+				uuid = "04ac32ca-4476-39b9-b905-5b57959da243",
+				version = 2,
+			},
+		},
 	},
 	[40] = 
 	{
@@ -5252,17 +5730,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "7ddecad6-eac9-2882-7776-8c8c271e33c6",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "7de50f15-08ee-d0be-b96a-ed2f352faee4",
 			},
@@ -5326,20 +5793,43 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[45] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "f4aec149-35f7-fb95-40f4-f877201cb1f9",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.targetable then nael=e break end\nend\nif not nael or not nael.targetid or nael.targetid==0 then self.used=true return end\nlocal t=TensorCore.mGetEntity(nael.targetid)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Draw Dalamud Dive circle on Nael target",
+							uuid = "32644dcd-bca8-2647-99ff-81a5fc4d4f95",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 211.5,
+				name = "[LPDU] P2 Dalamud Dive - Tank circle",
+				timeRange = true,
+				timelineIndex = 44,
+				timerEndOffset = 1.5,
+				timerStartOffset = -5,
+				uuid = "ee1acc27-8aca-7c5b-8a45-f14b11b792a1",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+	},
+	[45] = 
+	{
 		
 		{
 			data = 
@@ -5484,17 +5974,6 @@ local tbl =
 	},
 	[47] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "569e523f-b684-55bb-7c3d-5c418398686f",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -6454,17 +6933,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "f256f562-b6d6-ec76-7653-4bb8ce10f9d2",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "cb1889f4-1356-ce5f-bdd9-3b7307f13baf",
 			},
@@ -7230,34 +7698,232 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobBeamTiming\nlocal now=Now()\nif not s or now>=s.expires or s.dive then self.used=true return end\nlocal id=s.seq[s.step]\nif id~=9915 and id~=9916 then self.used=true return end\nif now>s.nextAt+600 then self.used=true return end\nlocal nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.targetable then nael=e break end\n nael=nael or e\nend\nif not nael or not nael.pos then self.used=true return end\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal col=GUI:ColorConvertFloat4ToU32(1,.45,.1,.4)\nlocal d=TensorCore.getStaticDrawer(col,2)\nif id==9915 then d:addCircle(nael.pos.x,nael.pos.y,nael.pos.z,8.55,false,f)\nelse d:addDonut(nael.pos.x,nael.pos.y,nael.pos.z,6,22,false,f) end\nif s.drawStep~=s.step then\n s.drawStep=s.step\n if id==9915 then AnyoneCore.Shotcall('Out',true,3,false) else AnyoneCore.Shotcall('In',true,3,false) end\nend\nself.used=true",
+							name = "Draw current In/Out AoE",
+							uuid = "8cae45cb-fbf3-d43c-b992-59cd919201f9",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 230.6,
+				name = "[LPDU] P2 Nael Quote - Iron Chariot circle and Lunar Dynamo donut",
+				timeRange = true,
+				timelineIndex = 48,
+				timerEndOffset = 88,
+				timerStartOffset = -3,
+				uuid = "8f459173-6d5b-7dab-91ef-e2a8845e3d16",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "if eventArgs.spellID==9927 then\n local t={}\n for _,id in ipairs(eventArgs.hitTargets or {}) do t[#t+1]=id end\n if #t>0 then data.ucobThunder={targets=t,expires=Now()+9000} end\nelse\n data.ucobThunder=nil\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"6871baca-0b7a-c9ae-af85-e2b58c9d485b",
+									true,
+								},
+							},
+							name = "Store or clear Thunderstruck spread",
+							uuid = "7bfaeeac-0fb0-41c8-97bf-a3b0fd71b03c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9927 or eventArgs.spellID == 9928",
+							dequeueIfLuaFalse = true,
+							name = "Chain Lightning cast",
+							uuid = "6871baca-0b7a-c9ae-af85-e2b58c9d485b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 230.6,
+				name = "P2 Chain Lightning - Capture Thunderstruck targets",
+				timeRange = true,
+				timelineIndex = 48,
+				timerEndOffset = 82,
+				timerStartOffset = -3,
+				uuid = "c4254b23-56be-f06d-b672-6f5356f53af3",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobThunder\nif not s then self.used=true return end\nif Now()>=s.expires then data.ucobThunder=nil self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.6,.4,1,.35),2)\nlocal mine=false\nfor _,id in ipairs(s.targets) do\n local e=TensorCore.mGetEntity(id)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n if p and p.id==id then mine=true end\nend\nif mine and not s.called then s.called=true AnyoneCore.Shotcall('Spread',true,3,false) end\nself.used=true",
+							name = "Draw Thunderstruck spread r5",
+							uuid = "e4eb2e31-9d5b-1ed2-8521-2a3e553a5c41",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 230.6,
+				name = "P2 Chain Lightning - Spread circles and callout",
+				timeRange = true,
+				timelineIndex = 48,
+				timerEndOffset = 82,
+				timerStartOffset = -3,
+				uuid = "9ad2aec6-81c6-e4ed-a69a-84e68c78af09",
+				version = 2,
+			},
+		},
 	},
-	[49] = 
+	[50] = 
 	{
 		
 		{
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "b22d24f5-8f48-8ee9-def5-36c3f5f94ae5",
+				name = "LPDU Personal Guidance",
+				uuid = "e137c0da-cb05-2773-b139-4f8489ec4015",
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobWings\nif not s then s={};data.ucobWings=s end\ns[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,r=eventArgs.aoeLength or 4,expires=Now()+(eventArgs.duration or 2.7)*1000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"2631ff54-1d63-23e9-a526-bfb2f3c7155a",
+									true,
+								},
+							},
+							name = "Store Wings circle",
+							uuid = "e35542a8-0efd-c3f7-abdb-a570a01c4150",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID == 9930",
+							dequeueIfLuaFalse = true,
+							name = "Wings of Salvation AOE",
+							uuid = "2631ff54-1d63-23e9-a526-bfb2f3c7155a",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 239.1,
+				name = "P2 Wings of Salvation - Capture circles",
+				timeRange = true,
+				timelineIndex = 50,
+				timerEndOffset = 45,
+				timerStartOffset = -3,
+				uuid = "18d62b16-e847-ac59-9e2f-5d7a9d11532c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobWings\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.45,.1,.35),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addCircle(c.x,c.y,c.z,c.r,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Wings circles",
+							uuid = "a3969d94-c2e9-0a7c-a388-a53368a83dec",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 239.1,
+				name = "P2 Wings of Salvation - Draw circles",
+				timeRange = true,
+				timelineIndex = 50,
+				timerEndOffset = 45,
+				timerStartOffset = -3,
+				uuid = "01874400-e850-02c6-afdb-3dd605038aec",
+				version = 2,
+			},
 		},
 	},
 	[51] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "8ce47f38-adcb-52ac-f8ea-6cde8abb4ca8",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -7545,20 +8211,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[54] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "ae93062f-9b51-cc2b-0651-6e55e192e05f",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "if eventArgs.newTetherID==5 and eventArgs.newTargetID and eventArgs.newTargetID~=0 then\n data.ucobFavorFireball={target=eventArgs.newTargetID,expires=Now()+9000}\nelse\n data.ucobFavorFireball=nil\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"e6d997ca-d4a7-ae5e-bf3b-bb36881ea486",
+									true,
+								},
+							},
+							name = "Store or clear Fireball tether target",
+							uuid = "c65f4c0c-a10a-795e-bd1c-06609b21d803",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.sourceEntityContentID == 2630 and (eventArgs.newTetherID == 5 or eventArgs.oldTetherID == 5)",
+							dequeueIfLuaFalse = true,
+							name = "Firehorn tether",
+							uuid = "e6d997ca-d4a7-ae5e-bf3b-bb36881ea486",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 15,
+				loop = true,
+				mechanicTime = 241.1,
+				name = "P2 Bahamut's Favor Fireball - Capture tether stack target",
+				timeRange = true,
+				timelineIndex = 51,
+				timerEndOffset = 66,
+				timerStartOffset = -8,
+				uuid = "3a6f07bc-74fd-4269-82af-0c1109eae58b",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobFavorFireball\nif not s then self.used=true return end\nif Now()>=s.expires then data.ucobFavorFireball=nil self.used=true return end\nlocal t=TensorCore.mGetEntity(s.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif not s.called then\n s.called=true\n local p=TensorCore.mGetPlayer()\n if p and p.id~=s.target then AnyoneCore.Shotcall('Stack',true,3,false) end\nend\nself.used=true",
+							name = "Green stack circle and Stack call",
+							uuid = "56f5d544-7a44-a2af-8b36-8be4eca57daa",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 241.1,
+				name = "P2 Bahamut's Favor Fireball - Stack circle and callout",
+				timeRange = true,
+				timelineIndex = 51,
+				timerEndOffset = 66,
+				timerStartOffset = -8,
+				uuid = "2704cbcd-d161-cd80-900b-d1af7976f965",
+				version = 2,
+			},
+		},
+	},
+	[54] = 
+	{
 		
 		{
 			data = 
@@ -7847,61 +8590,8 @@ local tbl =
 			},
 		},
 	},
-	[55] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "1a6a2f04-2d78-5e80-de7e-c542343a0534",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
-	[56] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "fccb33b9-968b-52c5-935c-5e7b43339b69",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
-	[59] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "54c3a460-4c8e-20a4-c3a7-6d364160c190",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[60] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "4abe5320-9be4-5ad4-bcab-a93abd34fd50",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -8523,17 +9213,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "6acb2465-e057-5f09-ac74-0013f471b4d5",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "1512858c-65d2-6c21-b989-8fdfbded4f4f",
 			},
@@ -8817,33 +9496,8 @@ local tbl =
 			},
 		},
 	},
-	[65] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "5972c7b7-e6a9-3a13-a622-2509881f9327",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[68] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "72a4f1f8-79ce-ec9c-3256-872293a10c68",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9306,34 +9960,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[73] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "7ac2817c-2201-6d20-6411-aaea4b3770ec",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobHyper\nif not s then s={};data.ucobHyper=s end\ns[#s+1]={x=eventArgs.castPosX,y=eventArgs.castPosY or 0,z=eventArgs.castPosZ,expires=Now()+12000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"ce875de1-5a72-2011-863f-0e866e77ebaf",
+									true,
+								},
+							},
+							name = "Store Hypernova puddle",
+							uuid = "708dd5e1-08fe-f67b-b87a-e6e9c7c9554e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9919 and eventArgs.castPosX ~= nil",
+							dequeueIfLuaFalse = true,
+							name = "Hypernova cast",
+							uuid = "ce875de1-5a72-2011-863f-0e866e77ebaf",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 333.5,
+				name = "Hypernova 333 - Capture puddles",
+				timeRange = true,
+				timelineIndex = 68,
+				timerEndOffset = 20,
+				timerStartOffset = -3,
+				uuid = "04b1ab42-da39-2e6d-83b5-abc7eec9c9a3",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobHyper\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.45,.1,.35),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addCircle(c.x,c.y,c.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Hypernova puddles r5",
+							uuid = "bf327245-8db6-53d3-a84e-8ee747493aec",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 333.5,
+				name = "Hypernova 333 - Draw puddles",
+				timeRange = true,
+				timelineIndex = 68,
+				timerEndOffset = 20,
+				timerStartOffset = -3,
+				uuid = "cffbe4f6-7a85-cccb-b9b0-30ab3aef5f81",
+				version = 2,
+			},
 		},
 	},
 	[77] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "b6329b10-122c-05cc-38fd-ed464b595fc0",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9421,17 +10138,6 @@ local tbl =
 	},
 	[82] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "128470e4-7655-3370-bb00-953ee68cef14",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9622,47 +10328,8 @@ local tbl =
 			},
 		},
 	},
-	[84] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "ca7a9a8a-32f1-687e-c0df-4330fa2ca87a",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
-	[85] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "418824fd-7f63-ce91-5cee-ecdb90b8772d",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[87] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "10cdfca3-f88b-ac47-cb80-f83577ba5e53",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9764,17 +10431,6 @@ local tbl =
 	},
 	[88] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "65ef44ce-aaa4-5cfa-ae10-0d548279b3fe",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9894,17 +10550,6 @@ local tbl =
 	},
 	[89] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "d09a9fa1-4130-2bad-d62d-677fceec1a11",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -10074,33 +10719,8 @@ local tbl =
 			},
 		},
 	},
-	[91] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "c4a140d4-dcca-6be0-5aee-f71af1f94204",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[92] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "09144509-95ac-e525-71cd-df73d45a46b9",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -10239,6 +10859,94 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s then s={};data.ucobDiveLanes=s end\ns[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=Now()+(eventArgs.duration or 3.7)*1000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"2ebbac29-9bb4-4cd1-9e47-abc579f249fa",
+									true,
+								},
+							},
+							name = "Store dive lane",
+							uuid = "ce9bf7b9-ae0d-7b4a-8db7-8f14fac821cb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID == 9906 or eventArgs.aoeID == 9923 or eventArgs.aoeID == 9953",
+							dequeueIfLuaFalse = true,
+							name = "Dive AOE",
+							uuid = "2ebbac29-9bb4-4cd1-9e47-abc579f249fa",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 540,
+				name = "P3 Dive lanes - Capture AOE",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "0fe5be1b-1497-076c-9d96-c0ddf64932fa",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw dive lanes",
+							uuid = "3c328be9-3ec2-4bf8-a338-a40ff43b00cc",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 540,
+				name = "P3 Dive lanes - Draw lanes",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "e4213a2a-c4d4-1f5e-bb1e-0e2d81133fe7",
+				version = 2,
+			},
+		},
 	},
 	[93] = 
 	{
@@ -10289,17 +10997,6 @@ local tbl =
 	},
 	[94] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "0f662013-df8c-f377-b976-15e9cd157d43",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -10586,17 +11283,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "1f9dc93a-1cee-70ee-aa7c-7fb4dbada32a",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Draw Earth Shakers",
 				uuid = "eba79dd8-483d-df96-bd3d-58d503576f8b",
 				version = 2,
@@ -10792,20 +11478,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[98] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "64679287-7d8d-31c3-6025-82952f153ef7",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobEShake\nif not s then s={};data.ucobEShake=s end\ns[#s+1]={target=eventArgs.entityID,expires=Now()+5300}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"8da48558-508c-107a-86d7-48dee368aaab",
+									true,
+								},
+							},
+							name = "Store Earth Shaker target",
+							uuid = "aa4d4625-6425-0cf4-9a7b-c0f776ee80f7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID == 40",
+							dequeueIfLuaFalse = true,
+							name = "Earthshaker marker",
+							uuid = "8da48558-508c-107a-86d7-48dee368aaab",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 550,
+				name = "P3 Earth Shaker 550 - Capture marked players",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 12,
+				timerStartOffset = -9,
+				uuid = "7c7a6050-93bb-4674-b967-993fe724a2e7",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.3,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then d:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),TensorCore.getHeadingToTarget(boss.pos,t.pos),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
+							name = "Draw Earth Shaker cones",
+							uuid = "c6ce1f37-64e4-9a48-a382-a1e6e8bad31e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 550,
+				name = "P3 Earth Shaker 550 - Draw cones",
+				timeRange = true,
+				timelineIndex = 97,
+				timerEndOffset = 12,
+				timerStartOffset = -9,
+				uuid = "872074ae-faf4-20c8-b30e-189680b29cff",
+				version = 2,
+			},
+		},
+	},
+	[98] = 
+	{
 		
 		{
 			data = 
@@ -10911,17 +11674,6 @@ local tbl =
 	},
 	[99] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a28bd29c-14eb-46b8-14f6-af826596d30c",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -11041,17 +11793,6 @@ local tbl =
 	},
 	[100] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "baa978c7-0b66-ce1b-abea-5fa13daff4f7",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -11281,33 +12022,8 @@ local tbl =
 			},
 		},
 	},
-	[102] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "41819b11-6306-1675-ea4c-4bd778f858c1",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[103] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "f50f34fe-a32f-e6e2-b35a-deec7b11726e",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -11377,33 +12093,8 @@ local tbl =
 			},
 		},
 	},
-	[104] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a4b2709b-215d-d647-0437-1405ab45548b",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[106] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "fc51b8f5-a835-f891-8a06-686bf3cfe6a5",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -11502,20 +12193,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[108] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a0c2e63f-5104-3cd3-fe37-059994bccf2f",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobHyper\nif not s then s={};data.ucobHyper=s end\ns[#s+1]={x=eventArgs.castPosX,y=eventArgs.castPosY or 0,z=eventArgs.castPosZ,expires=Now()+12000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"7abe377d-ec82-bac6-b49f-46793daa89b0",
+									true,
+								},
+							},
+							name = "Store Hypernova puddle",
+							uuid = "da456514-dc97-36ec-ba22-085f1b431a0d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9919 and eventArgs.castPosX ~= nil",
+							dequeueIfLuaFalse = true,
+							name = "Hypernova cast",
+							uuid = "7abe377d-ec82-bac6-b49f-46793daa89b0",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 586.1,
+				name = "Hypernova 586 - Capture puddles",
+				timeRange = true,
+				timelineIndex = 106,
+				timerEndOffset = 20,
+				timerStartOffset = -3,
+				uuid = "6a2b12d6-1985-638c-8d03-01ad6f4186e0",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobHyper\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.45,.1,.35),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addCircle(c.x,c.y,c.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw Hypernova puddles r5",
+							uuid = "729a26ea-879b-9499-bafb-bfc86a39779d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 586.1,
+				name = "Hypernova 586 - Draw puddles",
+				timeRange = true,
+				timelineIndex = 106,
+				timerEndOffset = 20,
+				timerStartOffset = -3,
+				uuid = "b9da0c42-2db0-a76c-b3d8-0f5391940595",
+				version = 2,
+			},
+		},
+	},
+	[108] = 
+	{
 		
 		{
 			data = 
@@ -11885,17 +12653,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "59227014-21d5-e108-07f7-92e60093f804",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Find Target",
 				uuid = "49fd5678-0868-e77a-a348-68aedff2d24b",
 				version = 2,
@@ -11975,20 +12732,6 @@ local tbl =
 					},
 				},
 			},
-		},
-	},
-	[110] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "eb2e260e-01f0-a5b2-2558-6b50911469fe",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
 	},
 	[111] = 
@@ -12207,17 +12950,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "36a21117-8ce9-782b-5c95-22d556aeadc7",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Draw Flare Breath",
 				uuid = "72c76680-d807-08d9-a39d-75772cfe3bee",
 				version = 2,
@@ -12331,33 +13063,8 @@ local tbl =
 			},
 		},
 	},
-	[115] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "216ea145-d9f3-b061-f043-01279856edf5",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[116] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "b85bad00-9f62-feac-4f2e-215ed47834f0",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -12500,17 +13207,6 @@ local tbl =
 	},
 	[118] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "aeb3c126-b981-3a4a-fbc4-7a68640893d6",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -12692,17 +13388,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "f4960dd9-e50d-eebd-c4bd-79b3dad88a49",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Find Target",
 				uuid = "dc41270d-227f-92ad-811f-605e630912f2",
 				version = 2,
@@ -12786,17 +13471,6 @@ local tbl =
 	},
 	[122] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "4167a43b-1f3f-7fdf-e068-4a4dc23a4fab",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -12921,17 +13595,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "18590390-71e6-a4b4-4ccf-ea9a5460e200",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "2a5d617e-e45b-2815-88da-ed1124b87390",
 			},
@@ -12993,17 +13656,6 @@ local tbl =
 	},
 	[124] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "406a3d31-b5f1-7bcd-49b6-4e5f0f4487e1",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -13369,33 +14021,8 @@ local tbl =
 			},
 		},
 	},
-	[126] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "06684867-3938-0473-ab57-0969d2a74617",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[127] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "dce8e9fc-c867-ec28-d2e5-66f6d4b3d62c",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -13708,20 +14335,97 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[128] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "4f3d1e4d-a71e-9ab1-d292-d03b1a5ec63d",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s then s={};data.ucobDiveLanes=s end\ns[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=Now()+(eventArgs.duration or 3.7)*1000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"985b9acf-a851-4012-b7ad-0059c01cfa34",
+									true,
+								},
+							},
+							name = "Store dive lane",
+							uuid = "f65185a2-756b-f877-9b5e-84e2e1f8c904",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID == 9906 or eventArgs.aoeID == 9923 or eventArgs.aoeID == 9953",
+							dequeueIfLuaFalse = true,
+							name = "Dive AOE",
+							uuid = "985b9acf-a851-4012-b7ad-0059c01cfa34",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 681.4,
+				name = "P3 Dive lanes 681 - Capture AOE",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "f14404fd-e01e-25e8-83c6-eb08403a0661",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw dive lanes",
+							uuid = "bd3fa1ef-a01d-58a6-a568-88231fe0ddda",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 681.4,
+				name = "P3 Dive lanes 681 - Draw lanes",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "1d315a11-f812-1700-b0f8-e1c12588ad6f",
+				version = 2,
+			},
+		},
+	},
+	[128] = 
+	{
 		
 		{
 			data = 
@@ -14145,17 +14849,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "d4cb5a78-3c90-7ec4-8f41-a1c6fdb8c3a8",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Find Target",
 				uuid = "841df22b-e3f7-41d3-ba53-68c3416fe310",
 				version = 2,
@@ -14239,17 +14932,6 @@ local tbl =
 	},
 	[135] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a1b11783-c145-07ef-8840-1ff96e88dbf3",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -14569,17 +15251,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "bb993037-cf04-144b-5e1c-b8e5a26d7d67",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Draw Flare Breath",
 				uuid = "e97939fc-cd5b-2f0c-9b40-fb8ec79bb900",
 				version = 2,
@@ -14693,33 +15364,8 @@ local tbl =
 			},
 		},
 	},
-	[141] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "fe2cfec8-d82d-bdc4-cda6-b56270d08f78",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[142] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "affd1f6d-f966-9079-35dd-9c9b2be11ddd",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -15318,33 +15964,8 @@ local tbl =
 			},
 		},
 	},
-	[143] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "81c431ba-0068-1246-c99e-2bf0c52f686a",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[146] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "6b3aad89-922d-855d-4bd4-a4c7931a28f9",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -15876,17 +16497,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "d5a688db-bdea-ccb7-9479-242d0454ebcb",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Draw Earth Shakers",
 				uuid = "99df006f-a758-8415-a896-894a1fb0e2f1",
 				version = 2,
@@ -15897,20 +16507,107 @@ local tbl =
 				enabled = false,
 			},
 		},
-	},
-	[150] = 
-	{
 		
 		{
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "2ca1030a-3edf-f496-689c-9b241dc966ba",
+				name = "LPDU Personal Guidance",
+				uuid = "24b42788-5892-0c3c-8493-757a26712aa3",
 			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobEShake\nif not s then s={};data.ucobEShake=s end\ns[#s+1]={target=eventArgs.entityID,expires=Now()+5300}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"b0359d72-d013-b747-b22f-7c108d5e0274",
+									true,
+								},
+							},
+							name = "Store Earth Shaker target",
+							uuid = "aa2cb0a7-9a25-d3ee-a0ea-cb6d7ad0cfb2",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID == 40",
+							dequeueIfLuaFalse = true,
+							name = "Earthshaker marker",
+							uuid = "b0359d72-d013-b747-b22f-7c108d5e0274",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 759.4,
+				name = "P3 Earth Shaker 759 - Capture marked players",
+				timeRange = true,
+				timelineIndex = 148,
+				timerEndOffset = 12,
+				timerStartOffset = -9,
+				uuid = "b391b8fb-bec1-68af-b8e3-4e18172468cf",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.3,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then d:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),TensorCore.getHeadingToTarget(boss.pos,t.pos),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
+							name = "Draw Earth Shaker cones",
+							uuid = "e8c0f21e-6bfa-8654-824d-fbbb8fb776f7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 759.4,
+				name = "P3 Earth Shaker 759 - Draw cones",
+				timeRange = true,
+				timelineIndex = 148,
+				timerEndOffset = 12,
+				timerStartOffset = -9,
+				uuid = "49e66404-4a7c-13e7-b15a-1bbd89cc14c7",
+				version = 2,
+			},
+		},
+	},
+	[150] = 
+	{
 		
 		{
 			data = 
@@ -15977,17 +16674,6 @@ local tbl =
 	},
 	[151] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a3ae8d7d-6d8c-4a09-f984-f1cf4c02546d",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -16176,33 +16862,8 @@ local tbl =
 			},
 		},
 	},
-	[153] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "72f46523-5136-9fff-85c1-39d90d91bd93",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[154] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "8ece3b66-8415-ce3a-e65e-a9d8d8938d16",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -16433,17 +17094,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "8b0dbc85-ff6c-e0d1-c7cd-3d17e03dc935",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Call Twintania Baiter",
 				uuid = "72874c48-fb9e-2a04-9138-001232be33ee",
 				version = 2,
@@ -16457,17 +17107,6 @@ local tbl =
 	},
 	[165] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "9d8bd892-911f-d7e6-c0f5-aa503f9c82c2",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -16670,6 +17309,94 @@ local tbl =
 				timerEndOffset = 7,
 				timerStartOffset = -1,
 				uuid = "1c7a2a02-cbbc-bde7-994f-579e35ffafab",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s then s={};data.ucobDiveLanes=s end\ns[#s+1]={x=eventArgs.x,y=eventArgs.y,z=eventArgs.z,len=eventArgs.aoeLength,w=eventArgs.aoeWidth,h=eventArgs.heading,expires=Now()+(eventArgs.duration or 3.7)*1000}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"9ebf91bb-8792-65ad-ab3c-dc173e2d8e10",
+									true,
+								},
+							},
+							name = "Store dive lane",
+							uuid = "90d6b2d9-0a2f-5488-b83e-9ec6fde27fac",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID == 9906 or eventArgs.aoeID == 9923 or eventArgs.aoeID == 9953",
+							dequeueIfLuaFalse = true,
+							name = "Dive AOE",
+							uuid = "9ebf91bb-8792-65ad-ab3c-dc173e2d8e10",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 827.6,
+				name = "P3 Dive lanes 827 - Capture AOE",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "932a82e5-e3a2-de59-8c0a-a7239e02d6de",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobDiveLanes\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else d:addRect(c.x,c.y,c.z,c.len,c.w,c.h,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw dive lanes",
+							uuid = "642a0106-5f52-1288-bf90-044d97e15f60",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 827.6,
+				name = "P3 Dive lanes 827 - Draw lanes",
+				timeRange = true,
+				timelineIndex = 165,
+				timerEndOffset = 10,
+				timerStartOffset = -3,
+				uuid = "db1ef4ed-d412-8ecd-8d35-548bca953ec3",
 				version = 2,
 			},
 		},
@@ -16919,17 +17646,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "ab5288b9-8d5f-5905-6b83-d31f494fb529",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "Find Target",
 				uuid = "84180838-c2b8-ace1-8b97-3b33b961e807",
 				version = 2,
@@ -17118,17 +17834,6 @@ local tbl =
 	},
 	[171] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "0915319b-085f-1d77-6e1e-4fc10fa8158b",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -17559,17 +18264,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "60b479f5-43a7-8141-32d5-ebf75832a7a5",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "fcaf4a57-e0d8-55ed-b590-4663ca96c886",
 			},
@@ -17788,17 +18482,6 @@ local tbl =
 	},
 	[174] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "3eab76dc-059c-95e0-ca54-4392d8944a0c",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -18243,17 +18926,6 @@ local tbl =
 	},
 	[181] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "3bd43024-2089-fe68-7e4d-e2b6598a6614",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -18847,17 +19519,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "ad32b6e3-f4ac-181f-72a1-890deab7d553",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "9457149c-9567-4b7a-a93f-6a6a6a60fda6",
 			},
@@ -19190,33 +19851,8 @@ local tbl =
 			},
 		},
 	},
-	[189] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "9d11622c-4a1d-ef50-b390-e25edab0abdc",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[193] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "1cede35f-59fe-6f43-a7db-df9d68c1bbcf",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -19318,17 +19954,6 @@ local tbl =
 	},
 	[194] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "20077f9a-8ce5-8b86-be7f-71045334d2ca",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -20249,17 +20874,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "9f76bd9e-537c-8892-f8d8-e660eb961c0e",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Personal Guidance",
 				uuid = "8efcc061-900e-30e1-9f76-48a007dc6d53",
 			},
@@ -20415,33 +21029,8 @@ local tbl =
 			},
 		},
 	},
-	[199] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "a4ccfe31-721e-22a5-6930-cd8b73a748e1",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[200] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "6056a126-6395-806a-1dd4-fd541a604756",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -20765,33 +21354,8 @@ local tbl =
 			},
 		},
 	},
-	[202] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "89144f24-0f36-a778-339b-ac16ab7f5894",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[203] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "19fca5cf-dc1c-6483-6248-0189f31fcebf",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -21265,33 +21829,8 @@ local tbl =
 			},
 		},
 	},
-	[205] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "2ffc713d-3180-40f9-6899-dc9355aae0ad",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
-	},
 	[206] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\ucob\\universal",
-				uuid = "06d65dd8-1047-6e44-78d1-85ba0d7e6c08",
-			},
-			inheritanceRoot = "store\\anyone\\ucob\\universal",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -21454,7 +21993,6 @@ local tbl =
 	},
 	inheritedProfiles = 
 	{
-		"store\\anyone\\ucob\\universal",
 	},
 	timelineName = "ucob",
 	version = "1.0.3",
