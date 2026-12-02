@@ -3769,7 +3769,7 @@ local tbl =
 				mechanicTime = 124,
 				name = "[Raid Call][Garuda] Mesohigh",
 				timelineIndex = 26,
-				timerOffset = -1,
+				timerOffset = -3,
 				uuid = "2bc7ce40-829a-1e5d-8791-50992f76d1e7",
 				version = 2,
 			},
@@ -10823,6 +10823,40 @@ local tbl =
 				timerEndOffset = 80,
 				timerStartOffset = -2,
 				uuid = "bae36f89-91f5-af6e-a60b-a1d69d3e32a8",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local m=Player.marker\nif not m or m<1 or m>3 then return end\nlocal C=100\nlocal titan\nlocal lanes={}\nfor id,ent in pairs(TensorCore.entityList(\"contentid=1801\") or {}) do\n if ent.pos then\n  local ci=ent.castinginfo\n  local cid=ci and ((ci.castingid or 0)~=0 and ci.castingid or ci.channelingid)\n  if cid==11119 or cid==11120 or cid==11121 then lanes[#lanes+1]=ent.pos.h end\n  if Argus.isEntityVisible(id) then\n   local d=math.sqrt((ent.pos.x-C)^2+(ent.pos.z-C)^2)\n   if math.abs(d-14)<1.5 then titan=ent end\n  end\n end\nend\nif not titan or #lanes==0 then return end\nlocal dx,dz=titan.pos.x-C,titan.pos.z-C\nlocal len=math.sqrt(dx*dx+dz*dz)\nlocal ux,uz=dx/len,dz/len\nlocal K=(m==1 and 6.7) or (m==2 and 0) or -6.7\nlocal sx0,sz0=C+ux*K,C+uz*K\nlocal function hit(px,pz)\n for _,h in ipairs(lanes) do\n  local sx,sz=math.sin(h),math.cos(h)\n  local rx,rz=px-titan.pos.x,pz-titan.pos.z\n  if rx*sx+rz*sz>-1 and math.abs(rx*sz-rz*sx)<3.7 then return true end\n end\n return false\nend\nlocal p=Player.pos\nlocal bx,bz,best=nil,nil,1e9\nfor a=-3,3,0.5 do for l=-5,5,0.5 do\n local x,z=sx0+ux*a-uz*l,sz0+uz*a+ux*l\n if not hit(x,z) then\n  local d=(x-p.x)^2+(z-p.z)^2\n  if d<best then best=d;bx=x;bz=z end\n end\nend end\nif not data.uwuGapLogged then\n data.uwuGapLogged=true\n local hs={}\n for _,h in ipairs(lanes) do hs[#hs+1]=string.format('%.3f',h) end\n TensorCore.timelineLogToFile(string.format('[LPDU Gap] marker=%d titan=%.2f,%.2f lanes=%d(%s) spot=%.2f,%.2f gap=%s me=%.2f,%.2f\\n',m,titan.pos.x,titan.pos.z,#lanes,table.concat(hs,','),sx0,sz0,bx and string.format('%.2f,%.2f',bx,bz) or 'none',p.x,p.z))\nend\nif not bx then return end\nlocal drawer=TensorCore.getStaticDrawer(1342242598)\ndrawer.colorOutline=4294967295\ndrawer:addTimedCircle(300,bx,p.y,bz,1.2,nil,true)\nlocal dist=math.sqrt(best)\nif dist>1.5 then\n local heading=TensorCore.getHeadingToTarget(p,{x=bx,y=p.y,z=bz})\n local tip=math.min(2.5,dist*0.35)\n drawer:addTimedArrow(300,p.x,p.y,p.z,heading,math.max(0.1,dist-tip),1.4,tip,2.8,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
+							name = "Draw safe gap spot",
+							uuid = "5c1f0a9e-3b7d-4e8a-9a41-6d2e7f8b1c30",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				loop = true,
+				mechanicTime = 639,
+				name = "draw| Landslide gap for jailed",
+				throttleTime = 100,
+				timeRange = true,
+				timelineIndex = 85,
+				timerEndOffset = 5,
+				timerStartOffset = 2,
+				uuid = "8e2d4b6a-1f3c-4a7e-b5d9-0c9a2e7f4d18",
 				version = 2,
 			},
 		},

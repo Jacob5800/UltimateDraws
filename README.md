@@ -60,6 +60,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: while the Titan gaols are going out, a player with a 1-3 sign now sees a circle and arrow on the nearest spot inside their own strip that is clear of the Landslide lanes, until the Landslides resolve. (02-12-2026)
+
+- LPDU draws: the Garuda call for the caster to take the west tether now comes 2 seconds earlier. (02-12-2026)
+
 - LPDU draws: during Ultima's Suppression gaols, the jailed player now gets an arrow and circle to waymark 3, starting when Titan throws the rock. (02-12-2026)
 
 - LPDU draws: the 1-3 signs are now cleared 9 seconds after the last Granite Gaol is gone (was 4), for both the Titan and the Suppression gaols. (02-12-2026)
@@ -75,10 +79,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - LPDU draws: the 1-3 signs are now cleared a few seconds after the Granite Gaols are gone, and after a wipe too. The three signs are now removed one at a time, so all of them clear. (30-11-2026)
 
 - LPDU draws: Black Mage's Aetherial Manipulation for Wicked Wheel now fires earlier and interrupts a cast only while you are still inside the circle. (30-11-2026)
-
-- LPDU draws: clearing the 1-3 signs off players after a wipe is now retried for about 12 seconds instead of tried once. (29-11-2026)
-
-- AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Garuda at 0.5s. (29-11-2026)
 
 ### UCOB
 
