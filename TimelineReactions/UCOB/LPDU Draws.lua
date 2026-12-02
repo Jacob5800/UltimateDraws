@@ -726,6 +726,78 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Draws",
+				uuid = "e57ea1b6-f6f6-bc54-b91d-ad9767e2725d",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.pos then return end\nlocal store=AnyoneCore.Data\nif not store then self.used=true return end\nif store.ucobLetterUuids then for _,u in ipairs(store.ucobLetterUuids) do AnyoneCore.removeTimedWorldText(u) end end\nlocal ids={}\nlocal y=p.pos.y\nlocal r=24\nlocal L={{'N',0,-r},{'E',r,0},{'S',0,r},{'W',-r,0}}\nfor _,v in ipairs(L) do\n local u=AnyoneCore.addTimedWorldText(1500000,v[1],{x=v[2],y=y,z=v[3]},0xFFFFFFFF,false,3)\n if u then ids[#ids+1]=u end\nend\nstore.ucobLetterUuids=ids\nself.used=true",
+							name = "Cardinal letters",
+							uuid = "39447ee7-e6b5-8d19-a2b7-b888febe6926",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				mechanicTime = 7,
+				name = "[LPDU Draw] N E S W arena letters",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 60,
+				timerStartOffset = -7,
+				uuid = "f3ad0a81-1f58-1d1b-9b9e-6046886332b7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local store=AnyoneCore.Data\nif store and store.ucobLetterUuids then\n for _,u in ipairs(store.ucobLetterUuids) do AnyoneCore.removeTimedWorldText(u) end\n store.ucobLetterUuids=nil\nend\nself.used=true",
+							name = "Remove letters",
+							uuid = "b1e955bb-ac15-c7b2-8652-8dbbcd7702fb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				eventType = 9,
+				mechanicTime = 7,
+				name = "[LPDU Draw] N E S W arena letters - Remove on wipe",
+				timelineIndex = 2,
+				uuid = "30deee9b-6d0a-76d6-aac0-052cbffb75bd",
+				version = 2,
+			},
+		},
 	},
 	[3] = 
 	{
@@ -824,6 +896,40 @@ local tbl =
 				timerEndOffset = 187,
 				timerStartOffset = -13.10000038147,
 				uuid = "dffcc928-6672-446f-8f15-1b7c0ed97075",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobTwisterAll\nif not s or s.called then return end\nif Now()>=s.endAt-2000 then\n s.called=true\n AnyoneCore.Shotcall('Move for Twister',true,3,false)\nend",
+							name = "Move for Twister callout",
+							uuid = "ee3a4b32-dd6f-26fa-91fb-1f1dc20e6be8",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[LPDU] P1 Opening Twister - Move callout",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 10,
+				timerStartOffset = -1,
+				uuid = "6caae931-7934-70d3-a1bd-0fa9d062ef7c",
 				version = 2,
 			},
 		},
@@ -1029,6 +1135,104 @@ local tbl =
 				timerEndOffset = 6,
 				timerStartOffset = -2,
 				uuid = "2f7e0a1d-09a4-9fa1-82ec-bbe97f1bdd7f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Draws",
+				uuid = "0f5c3127-e565-f5a3-85dd-8b3146bebac6",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local ms=math.max(500,math.floor((eventArgs.channelTimeMax or 3)*1000))\ndata.ucobTwisterAll={endAt=Now()+ms,pos={}}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"c8b9e328-2d5c-37d4-870f-9b414b6fa005",
+									true,
+								},
+							},
+							name = "Start Twister draw",
+							uuid = "2110443c-5126-eeac-8a6b-ca4040c3c475",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9898",
+							dequeueIfLuaFalse = true,
+							name = "Twister channel",
+							uuid = "c8b9e328-2d5c-37d4-870f-9b414b6fa005",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Draws",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[LPDU Draw] Twister - Capture cast (all windows)",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1100,
+				timerStartOffset = -13,
+				uuid = "04a6f8f3-81c0-5401-ad7a-80b6d52ba54f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobTwisterAll\nif not s then return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal now=Now()\nif now<s.endAt then\n local d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.alive and e.pos then\n   s.pos[slot]={x=e.pos.x,y=e.pos.y,z=e.pos.z}\n   d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n  end\n end\n return\nend\ns.dropAt=s.dropAt or now\nif now>=s.dropAt+4500 then data.ucobTwisterAll=nil return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.15,.15,.55),2)\nfor _,p in pairs(s.pos) do\n d:addCircle(p.x,p.y,p.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend",
+							name = "Draw Twister circles",
+							uuid = "988f113f-4d02-e97f-bfce-69b9dd1b978f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 13.1,
+				name = "[LPDU Draw] Twister - Pre-draw and dropped location",
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 1100,
+				timerStartOffset = -13,
+				uuid = "a94d8274-8c85-d23c-bf54-64cacb1f6174",
 				version = 2,
 			},
 		},
@@ -2926,6 +3130,50 @@ local tbl =
 				timerEndOffset = 14,
 				timerStartOffset = -20,
 				uuid = "528003ad-6876-91af-a5d9-39225f884e74",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Draws",
+				uuid = "30c0405e-1244-9ea9-8c2f-21c8d5036e3b",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobSingleHatch15\nlocal i=data.ucobSecondIntercept\nif (not s or s.ready) and (not i or i.ready) then return end\nlocal st=data.ucobHatch15Gen\nif not st or Now()-st.created>30000 then st={created=Now()};data.ucobHatch15Gen=st end\nfor _,e in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=1482}) or {}) do\n local ci=e.castinginfo\n local id=ci and ((ci.channelingid~=0 and ci.channelingid) or ci.castingid) or 0\n if id==9902 then st.casting=true elseif st.casting and not st.doneAt then st.doneAt=Now() end\n if id==9898 then st.twister=true end\nend\nif st.doneAt and not st.twister and Now()-st.doneAt>=1600 then\n if s then s.ready=true end\n if i then i.ready=true end\nend",
+							name = "Release entry if no Twister",
+							uuid = "75e94bd1-4dcf-d7bd-bab7-6efe5e853a34",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 77.6,
+				name = "[LPDU] P1 Second Hatch - Go in without Twister",
+				timeRange = true,
+				timelineIndex = 15,
+				timerEndOffset = 12,
+				timerStartOffset = -8,
+				uuid = "fefa52eb-ff6a-f289-9aab-f0c397eb59eb",
 				version = 2,
 			},
 		},
@@ -8310,8 +8558,8 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobFavorFireball\nif not s then self.used=true return end\nif Now()>=s.expires then data.ucobFavorFireball=nil self.used=true return end\nlocal t=TensorCore.mGetEntity(s.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif not s.called then\n s.called=true\n local p=TensorCore.mGetPlayer()\n if p and p.id~=s.target then AnyoneCore.Shotcall('Stack',true,3,false) end\nend\nself.used=true",
-							name = "Green stack circle and Stack call",
+							actionLua = "local s=data.ucobFavorFireball\nif not s then self.used=true return end\nif Now()>=s.expires then data.ucobFavorFireball=nil self.used=true return end\nlocal t=TensorCore.mGetEntity(s.target)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.45),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Green stack circle",
 							uuid = "56f5d544-7a44-a2af-8b36-8be4eca57daa",
 							version = 2.1,
 						},
@@ -8324,7 +8572,7 @@ local tbl =
 				eventType = 12,
 				loop = true,
 				mechanicTime = 241.1,
-				name = "P2 Bahamut's Favor Fireball - Stack circle and callout",
+				name = "P2 Bahamut's Favor Fireball - Stack circle",
 				timeRange = true,
 				timelineIndex = 51,
 				timerEndOffset = 66,
@@ -12428,6 +12676,73 @@ local tbl =
 				timerEndOffset = 8,
 				timerStartOffset = -4,
 				uuid = "595fb5f6-cb72-7654-abfc-1ecf5d280136",
+				version = 2,
+			},
+		},
+	},
+	[105] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Draws",
+				uuid = "53972898-c784-4b93-b638-817d896691e6",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local bahamut = eventArgs and TensorCore.mGetEntity(eventArgs.entityID)\nif not bahamut or not bahamut.pos then self.used = true return end\nlocal ms = math.max(500, math.floor((eventArgs.channelTimeMax or 3.7) * 1000))\nlocal d = TensorCore.getCachedDrawer(0x140000FF, 0x280000FF, 0x550000FF, 0x880000FF, 1.5)\nd:addTimedRect(ms, bahamut.pos.x, bahamut.pos.y, bahamut.pos.z, 50, 12, bahamut.pos.h, 0, nil, true)\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"444f4cc2-586f-c258-8ad3-a92a37642455",
+									true,
+								},
+							},
+							name = "12y line ahead of Bahamut",
+							uuid = "7a6aefac-48ee-5480-9315-084d0eae6193",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9953",
+							dequeueIfLuaFalse = true,
+							name = "Megaflare Dive cast",
+							uuid = "444f4cc2-586f-c258-8ad3-a92a37642455",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Draws",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 580,
+				name = "[LPDU Draw] Bahamut Megaflare Dive line",
+				timeRange = true,
+				timelineIndex = 105,
+				timerEndOffset = 260,
+				timerStartOffset = -20,
+				uuid = "3b34020b-bad2-9a7b-ade2-75f695f168e6",
 				version = 2,
 			},
 		},
