@@ -324,25 +324,14 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Added The Striking Tree (Hard) with Thunderstorm, Thunderspark and Thunderbolt hazard draws, boss targeting, an AutoSim kill-time estimate and a Bard DoT blacklist for the Grey Arbiter adds. (25-11-2026)
 
 ### Normal raids
-
+- Wicked Thunder: hide the Wrath of Zeus AoE, highlight safe floor for each Threefold and Fourfold Blast hit, and preview Stampeding Thunder earlier. (02-12-2026)
 - Added Abyssos: The Eighth Circle (P8N): Moogle telegraphs hidden for Genesis of Flame, Gorgoneion and Ektothermos, automatic turning away from the Gorgons' petrifying gaze, a "kill the gorgons" alert, attack draws (Scorching Fang, Sun's Pinion, Torch Flame, Chthonic Vent, Gorgospit), automatic Surecast or Arm's Length for the Blazing Footfalls knockbacks, boss targeting, helper setup, an AutoSim kill-time estimate and a Gorgon DoT blacklist for BRD, BLM, SAM and RPR. (02-12-2026)
-
 - Added Alexander - The Fist of the Father: Photon Spaser line and Resin Bomb circle draws, boss targeting, helper setup and an AutoSim kill-time estimate. (30-11-2026)
-
 - Added Alexander - The Burden of the Son: automatic Arm's Length for Brute Justice's Transform knockback (physical jobs), hazard draws, boss targeting, helper setup, an AutoSim estimate and a Steam Regulator DoT blacklist for BRD, BLM, SAM and RPR. (30-11-2026)
-
 - Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)
-
 - Eden's Verse: Refulgence: added Axe Kick, Scythe Kick, Driving Frost and Biting Frost (including reflected) draws, now disables Prepull Helper, and updated the AutoSim estimate for the last phase. (29-11-2026)
-
 - Added Alexander - The Fist of the Son: bird and monkey pool labels, a guide to the purple pool before Gobswing, and a Smartbomb DoT blacklist for BRD, BLM and SAM. (27-11-2026)
-
 - Added Alexander - The Cuff of the Father: Blitzstrahl circle draws, combat helper setup and an AutoSim kill-time estimate. (27-11-2026)
-
 - M9N targeting and blacklist-restore reactions no longer queue in other duties. (27-11-2026)
-
 - O12N targeting now runs only when needed, and the E6N and Eden's Promise: Umbra forecasts no longer keep running after a late join. (27-11-2026)
 
-- Some normal raid reactions that do not currently apply no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
-
-- The Bard Fatal Flail DoT blacklist in M9N now applies once and is also restored when you change job inside the duty. (27-11-2026)

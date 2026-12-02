@@ -7582,6 +7582,309 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nMoogleTelegraphs.Settings.aoeIDUserBlacklist[37575] = {label=\"Wrath of Zeus\", source=\"Normal Raids Reactions\"}",
+						conditions = 
+						{
+							
+							{
+								"9c08be9f-84bf-0c2a-803a-b976341d9f42",
+								true,
+							},
+						},
+						name = "M4N Wrath of Zeus AoE blacklist",
+						uuid = "6e60bb7d-1833-c2e9-b05c-e9b8f1043a3f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1231 and not not (MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist and not MoogleTelegraphs.Settings.aoeIDUserBlacklist[37575])",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "9c08be9f-84bf-0c2a-803a-b976341d9f42",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			name = "M4N Wrath of Zeus AoE blacklist",
+			throttleTime = 5000,
+			timeout = 1,
+			uuid = "93a7689f-2fe7-3d8e-8df1-b14f7089d454",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nif e and e.pos and (math.abs(e.pos.x - 85) < 1 or math.abs(e.pos.x - 115) < 1) then\n    local id = eventArgs.spellID\n    local steps = (id == 37549 or id == 37552) and {9500,8300,7700} or {12000,10900,10200,9500}\n    data.m4nBlast = {x=e.pos.x < 100 and 85 or 115, y=e.pos.y, boss=eventArgs.entityID,\n        steps=steps, queued={}, captured=0, hit=0, expires=Now()+18000}\nend",
+						conditions = 
+						{
+							
+							{
+								"e76cd07b-8313-c44a-9f02-76529341ebca",
+								true,
+							},
+						},
+						name = "M4N blast sequence start",
+						uuid = "ec68a52b-6915-4518-9066-d0760f575757",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1231 and (eventArgs.spellID == 37549 or eventArgs.spellID == 37552 or eventArgs.spellID == 39759 or eventArgs.spellID == 39765)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e76cd07b-8313-c44a-9f02-76529341ebca",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 3,
+			name = "M4N blast sequence start",
+			timeout = 1,
+			uuid = "016b3433-7cd3-d037-9c34-bc9d66d20c0f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal s = data.m4nBlast\nif s and Now() < s.expires and s.captured < #s.steps then\n    s.captured = s.captured + 1\n    s.queued[s.captured] = {north=eventArgs.vfxName == \"m0888_stlp05_c0t1\", deadline=Now()+s.steps[s.captured]+500}\nend",
+						conditions = 
+						{
+							
+							{
+								"a9f4119a-1755-96f9-9b25-eff7ddae6dd2",
+								true,
+							},
+						},
+						name = "M4N blast side capture",
+						uuid = "161d6b0b-489f-25c2-b87a-f5d263eb8f16",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1231 and not not (data.m4nBlast and eventArgs.primaryEntityID == data.m4nBlast.boss and (eventArgs.vfxName == \"m0888_stlp05_c0t1\" or eventArgs.vfxName == \"m0888_stlp06_c0t1\"))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a9f4119a-1755-96f9-9b25-eff7ddae6dd2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 27,
+			name = "M4N blast side capture",
+			timeout = 1,
+			uuid = "bca71abe-a260-ad19-ae2b-f977ca110f4a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal id = eventArgs.spellID\nif id == 37547 or id == 37548 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    drawer:addTimedRect(2180, id == 37547 and 95 or 105, 0, 80, 40, 30, 0, 0, false, true)\nelse\n    local s = data.m4nBlast\n    if s and Now() < s.expires then\n        s.hit = s.hit + 1\n        if s.hit >= #s.steps then data.m4nBlast = nil end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"884e31a0-de84-3d54-a082-28907ca1936f",
+								true,
+							},
+						},
+						name = "M4N blast resolution and Stampeding Thunder preview",
+						uuid = "c1390d66-d0af-159e-bff7-3a5f2a8d273f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1231 and eventArgs.entityContentID == 13057 and (eventArgs.spellID == 37547 or eventArgs.spellID == 37548 or eventArgs.spellID == 20032 or eventArgs.spellID == 37550 or eventArgs.spellID == 37551 or eventArgs.spellID == 39852 or eventArgs.spellID == 39870)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "884e31a0-de84-3d54-a082-28907ca1936f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 2,
+			name = "M4N blast resolution and Stampeding Thunder preview",
+			timeout = 1,
+			uuid = "93c8a229-d89b-7581-9f34-c16027aac339",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal s = data.m4nBlast\nlocal now = Now()\nif not s or now >= s.expires or not Argus2 then return end\nlocal hit = s.queued[s.hit + 1]\nif not hit or now >= hit.deadline then return end\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == nil then return end\nlocal f = Argus2.RenderFlags\nlocal terrain = f.FLAG_WARP_TERRAIN\nlocal color = 0x5500FF00\nArgus.addRectFilled(s.x,s.y,80,40,10,0,color,nil,nil,nil,nil,nil,nil,false,terrain+f.FLAG_OCCLUSION_BASE,channel)\nArgus.addRectFilled(s.x,s.y,100,40,10,hit.north and math.pi or 0,0,nil,nil,nil,nil,nil,nil,false,terrain+f.FLAG_OCCLUDE,channel)",
+						conditions = 
+						{
+							
+							{
+								"60c6a332-2c65-001c-adf8-2e13947f4f88",
+								true,
+							},
+						},
+						name = "M4N blast subtractive safe floor",
+						uuid = "37d7bb04-be9f-7382-b05a-9e82d17c9f53",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1231 and not not data.m4nBlast",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "60c6a332-2c65-001c-adf8-2e13947f4f88",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 12,
+			name = "M4N blast subtractive safe floor",
+			timeout = 1,
+			uuid = "d2513faa-06d1-39d8-bbd2-e5a4e3d35028",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\ndata.m4nBlast = nil",
+						name = "M4N blast reset on wipe",
+						uuid = "aa88982f-1b73-a78c-8461-ae783ef1fe6f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 9,
+			name = "M4N blast reset on wipe",
+			timeout = 1,
+			uuid = "10b93ee5-980c-1a72-9311-c80522bb20e3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\ndata.m4nBlast = nil",
+						name = "M4N blast reset on map change",
+						uuid = "009ad894-db4f-1f36-93ff-8f2e6fbee8f1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
+			eventType = 11,
+			name = "M4N blast reset on map change",
+			timeout = 1,
+			uuid = "0e0af518-19a3-db8f-852c-22e323b4083d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder",
 			name = "AutoSim",
 			uuid = "9500ad32-897f-4e64-a78a-3f131b2fe9b9",
