@@ -134,6 +134,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
+- highleveldungeons: added The Tam-Tara Deepcroft (Hard): hazard draws for the enemy ground attacks, AutoSim boss targeting and kill-time forecast for Liavinne, Spare Body and Avere Bravearm, a Moogle telegraph blacklist for Tantrum, and a Bard, Black Mage, Samurai and Reaper DoT blacklist for the short-lived adds. (02-12-2026)
+
 - dungeon lol: the Meso Terminal Hellmaker DoT blacklist now also covers Samurai and Reaper. (29-11-2026)
 
 - Added DoT blacklists for short-lived adds in ten older dungeons in levelling dungeons and highleveldungeons, for Bard, Black Mage, Samurai and Reaper. (29-11-2026)

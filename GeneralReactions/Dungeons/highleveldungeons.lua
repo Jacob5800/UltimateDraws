@@ -3808,7 +3808,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [189] = {[3259] = 'Ruins Wamoura', [3263] = 'Ruins Wamouracampa'},\n    [510] = {[4558] = '8th Order Alchemist', [4566] = 'Pharos Wall', [4565] = 'Time Grenade', [4580] = 'Lava Bomb', [4568] = 'Corruption'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = HighLevelShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    HighLevelShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    HighLevelShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [189] = {[3259] = 'Ruins Wamoura', [3263] = 'Ruins Wamouracampa'},\n    [510] = {[4558] = '8th Order Alchemist', [4566] = 'Pharos Wall', [4565] = 'Time Grenade', [4580] = 'Lava Bomb', [4568] = 'Corruption'},\n    [373] = {[2857] = 'Groom-to-be', [2854] = 'Nameless Spirit', [2970] = 'Bridesmaid'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = HighLevelShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    HighLevelShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    HighLevelShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -3830,7 +3830,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = HighLevelShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 189 or m == 510) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = HighLevelShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 189 or m == 510 or m == 373) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
 						name = "Listed duty or owned cleanup",
 						uuid = "7b56a3f9-c15a-2f93-8cbb-a98a267f074b",
@@ -8169,6 +8169,342 @@ local tbl =
 			name = "[Keeper of the Lake] Hazard draws",
 			timeout = 1,
 			uuid = "3d701c77-c682-a8b3-b902-e7e60792ce77",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Tam-Tara Deepcroft (Hard)",
+			uuid = "ff275895-ac00-4d94-af52-82dff66509a9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nblacklist[2393]={label='Tantrum',source='High Level Dungeons Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"8dd91b82-994f-a67a-be91-79bd7f2e3817",
+								true,
+							},
+							
+							{
+								"43cd58bb-a119-0029-8db6-d997387be4f5",
+								true,
+							},
+						},
+						name = "Apply Tam-Tara Hard blacklist",
+						uuid = "43519771-2361-87a0-be53-3132a74b18c8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 373,
+						name = "Tam-Tara Hard map",
+						uuid = "8dd91b82-994f-a67a-be91-79bd7f2e3817",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal e=MoogleTelegraphs.Settings.aoeIDUserBlacklist[2393]\nreturn type(e)~='table' or e.label~='Tantrum' or e.source~='High Level Dungeons Reactions'",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "43cd58bb-a119-0029-8db6-d997387be4f5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Tam-Tara Deepcroft (Hard)",
+			name = "[Utility] Tam-Tara Deepcroft (Hard) - Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "6da7b610-a448-faab-b00e-4efbabb2447d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Tam-Tara Deepcroft (Hard)",
+			name = "AutoSim",
+			uuid = "d9eb31b6-0b6c-9c9b-9be5-6f8bf2ee0d0c",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.tamtaraHardSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"05000ad3-15d0-a1f5-ab38-e36ad5c52526",
+								true,
+							},
+							
+							{
+								"ee1be563-3067-c08d-889c-83d7e2c98d7c",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "a107c94c-66d3-fddb-a647-ffa717bffaaf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "05000ad3-15d0-a1f5-ab38-e36ad5c52526",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==373 and not data.tamtaraHardSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Duty setup due",
+						uuid = "ee1be563-3067-c08d-889c-83d7e2c98d7c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Tam-Tara Deepcroft (Hard)/AutoSim",
+			name = "[Tam-Tara Hard] Disable combat helpers",
+			throttleTime = 1000,
+			uuid = "f8b99db2-2d7e-7077-88c4-ae7b6dc2f082",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal plan=data.tamtaraHardPlan\nif not plan then self.used=true return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(plan.kill)\napi.addAutoSimUncertainty(0,20)\ndata.tamtaraHardForecast=data.tamtaraHardForecast or {}\ndata.tamtaraHardForecast[plan.cid]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ba5a6aa5-1fb9-307e-8935-561576e97cc1",
+								true,
+							},
+							
+							{
+								"c7336ddf-18b3-aa8d-8f91-4f28772cbcbd",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "b64cd162-d92a-67d3-8c99-189a0236eab4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ba5a6aa5-1fb9-307e-8935-561576e97cc1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=373 or not p.incombat then return false end\nlocal t=TensorCore.mGetTarget()\nlocal kill={[2852]=52,[2855]=58,[2860]=113}\nif not t or not kill[t.contentid] or (data.tamtaraHardForecast and data.tamtaraHardForecast[t.contentid]) then return false end\nlocal s=TensorCore.API.TensorACR.getAutoSimTime()\nif type(s)~=\"number\" or s<0 or s>60 then return false end\ndata.tamtaraHardPlan={cid=t.contentid,kill=kill[t.contentid]}\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "New boss engaged",
+						uuid = "c7336ddf-18b3-aa8d-8f91-4f28772cbcbd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Tam-Tara Deepcroft (Hard)/AutoSim",
+			name = "[Tam-Tara Hard] Set boss forecast",
+			throttleTime = 500,
+			uuid = "20c64053-9d5a-7439-98a8-32c6972eb60a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nPlayer:SetTarget(data.tamtaraHardPick)\ndata.tamtaraHardTargets=data.tamtaraHardTargets or {}\ndata.tamtaraHardTargets[data.tamtaraHardPick]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2066582e-f0ed-8850-994e-476d5801f09c",
+								true,
+							},
+							
+							{
+								"d306bafb-ce61-770b-b222-fe4bd8b7a395",
+								true,
+							},
+						},
+						name = "Select boss",
+						uuid = "b0e0144a-651f-2b93-8b5b-525583710c4a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2066582e-f0ed-8850-994e-476d5801f09c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=373 or not p.alive or p.incombat or not p.pos or ActionList:IsCasting() then return false end\nlocal current=TensorCore.mGetTarget()\nif current and current.alive and current.targetable and current.attackable then return false end\nfor _,cid in ipairs({2852,2855,2860}) do\n    for _,boss in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=cid}) or {}) do\n        if boss.alive and boss.attackable and boss.targetable and boss.pos and not (data.tamtaraHardTargets and data.tamtaraHardTargets[boss.id]) then\n            local dx,dy,dz=boss.pos.x-p.pos.x,boss.pos.y-p.pos.y,boss.pos.z-p.pos.z\n            if dx*dx+dy*dy+dz*dz<=35*35 then data.tamtaraHardPick=boss.id return true end\n        end\n    end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Unselected boss nearby",
+						uuid = "d306bafb-ce61-770b-b222-fe4bd8b7a395",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Tam-Tara Deepcroft (Hard)/AutoSim",
+			name = "[Tam-Tara Hard] Target boss before pull",
+			throttleTime = 750,
+			uuid = "83604681-08d7-3c23-bb17-f40ce588e482",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Tam-Tara Deepcroft (Hard)",
+			name = "Draws",
+			uuid = "6bb9605e-7452-8ccf-8774-014b808c4dbd",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cones: full angle in degrees (unverified); rects use the attack width; the rest are circles\nlocal cones={[912]=90,[1875]=90,[356]=90}\nlocal rects={[2406]=true,[649]=true,[701]=true}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if cones[e.aoeID] then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID]),e.heading,0,false,true)\n    elseif rects[e.aoeID] then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"687846de-fb5f-e255-8a95-b20287b63269",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "30980d83-9e39-6a61-a7cb-254fb9e10bb1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=373 then return false end\nlocal ids={[585]=true,[2406]=true,[649]=true,[912]=true,[2397]=true,[740]=true,[2450]=true,[1875]=true,[356]=true,[2619]=true,[1914]=true,[701]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "687846de-fb5f-e255-8a95-b20287b63269",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Tam-Tara Deepcroft (Hard)/Draws",
+			eventType = 18,
+			name = "[Tam-Tara Hard] Hazard draws",
+			uuid = "e2d5cde0-d1c5-9957-99c0-0c5ee6d72fa0",
 			version = 2,
 		},
 	}, 
