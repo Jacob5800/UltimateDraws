@@ -5,6 +5,865 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
+			name = "A Realm Reborn",
+			uuid = "0c7f35fb-a1fe-cfe1-a0ea-3b6e2e994034",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
+			name = "The Bowl of Embers",
+			uuid = "422f204f-58d3-d012-b5d7-b0b50901e851",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Bowl of Embers",
+			name = "AutoSim",
+			uuid = "2455eadb-ccb3-b744-bd9c-489a23fa761d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"480e86f2-fc78-4b3c-83f9-8292036a890a",
+								true,
+							},
+							
+							{
+								"cbc4bf1f-ee8d-9aa4-8629-b2e014602a75",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Configure The Bowl of Embers",
+						uuid = "89a0173a-7984-5548-aa34-e52cc9df479d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (true))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "cbc4bf1f-ee8d-9aa4-8629-b2e014602a75",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "480e86f2-fc78-4b3c-83f9-8292036a890a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/AutoSim",
+			eventType = 11,
+			name = "Configure The Bowl of Embers",
+			timeout = 30,
+			uuid = "5daf8691-25b0-1704-bb29-912f5afb82f0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 1045 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1185}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget1045 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=1045 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+								true,
+							},
+							
+							{
+								"c65477bf-91b5-1401-b83b-1b29c0a48bd5",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Target The Bowl of Embers boss",
+						uuid = "f8265184-a72a-6dd3-b65b-92696d317d25",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (not p.incombat and not data.localBossTarget1045))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c65477bf-91b5-1401-b83b-1b29c0a48bd5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/AutoSim",
+			name = "Target The Bowl of Embers boss",
+			throttleTime = 500,
+			uuid = "d6383817-b8d1-8e0b-bbb5-1f8f4e39a2b7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal A = TensorCore.API.TensorACR\nlocal t = A.getAutoSimTime()\nif type(t) ~= \"number\" or t < 0 or t > 8 then self.used = true; return end\ndata.localForecast1045 = true\nA.clearAutoSimUncertainty()\nA.clearAutoSimPhases(\"FullDowntime\")\nA.setAutoSimKillTime(83)\nA.addAutoSimUncertainty(0, 15)\nA.addAutoSimPhase(\"FullDowntime\",65.1,67.1,1)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"eee0d058-2ac9-4437-b35b-94201f0a2041",
+								true,
+							},
+							
+							{
+								"a901b126-8cf8-e41f-a50c-37ada76058f6",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Forecast The Bowl of Embers",
+						uuid = "777666a6-a8a2-023e-ae93-c1755ed22f26",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1045 then return false end\nif p.incombat~=true or data.localForecast1045 then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=8)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a901b126-8cf8-e41f-a50c-37ada76058f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "eee0d058-2ac9-4437-b35b-94201f0a2041",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/AutoSim",
+			name = "Forecast The Bowl of Embers",
+			throttleTime = 250,
+			uuid = "4507f422-ae40-631e-9108-9ca4fa3012a3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Bowl of Embers",
+			name = "Draws",
+			uuid = "25e887d3-7345-03df-baef-784d5ad90322",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal shapes = {[733]={\"circle\",8,0}}\nlocal shape = shapes[e.aoeID]\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shape[1] == \"circle\" then\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,shape[2],0,false,true)\n    elseif shape[1] == \"cone\" then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,shape[2],math.rad(shape[3]),e.heading,0,false,true)\n    elseif shape[1] == \"donut\" then\n        drawer:addTimedDonut(ms,e.x,e.y,e.z,shape[2],shape[3],0,false,true)\n    else\n        drawer:addTimedRect(ms,e.x,e.y,e.z,shape[2],shape[3],e.heading,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"f9395f6e-3af5-50ea-8b91-773155b41fa8",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Bowl of Embers hazard draws",
+						uuid = "30c14a0e-519a-e15a-9a1c-e76b176f9c77",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.aoeID == 733))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "f9395f6e-3af5-50ea-8b91-773155b41fa8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/Draws",
+			eventType = 18,
+			name = "The Bowl of Embers hazard draws",
+			timeout = 1,
+			uuid = "b080f39f-29bb-c36e-98fe-fb6fd0952ebd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local cues = {[458]=\"Hellfire\",[455]=\"Dodge Eruption\"}\nAnyoneCore.Shotcall(cues[eventArgs.spellID],true,3,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Bowl of Embers mechanic cues",
+						uuid = "462626c3-c466-546c-b370-05469e5ad3b7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.spellID == 458 or eventArgs.spellID == 455))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/Draws",
+			eventType = 3,
+			name = "The Bowl of Embers mechanic cues",
+			timeout = 1,
+			uuid = "0252d23d-25a9-3cc9-8df5-c3da2d336bd9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "AnyoneCore.Shotcall(\"Attack the nail\",true,4,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"577be2cb-953b-df47-9ae0-09df1ba9f177",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Attack the nail",
+						uuid = "031ec346-faf5-9644-ba6c-59f885265588",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and p.incombat and eventArgs.entityContentID == 1186 and eventArgs.isTargetable)",
+						dequeueIfLuaFalse = true,
+						name = "Infernal Nail appeared",
+						uuid = "577be2cb-953b-df47-9ae0-09df1ba9f177",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Bowl of Embers/Draws",
+			eventType = 26,
+			name = "Infernal Nail - Attack the nail",
+			timeout = 1,
+			uuid = "b70d521a-b099-749f-b7c7-ac8dadd14bcc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
+			name = "The Navel (Hard)",
+			uuid = "f8262000-c507-13ad-8676-21452f0e7644",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Navel (Hard)",
+			name = "Draws",
+			uuid = "50868795-b50d-951c-acde-a384545d93da",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if e.aoeID == 1364 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6e003151-3320-cff7-8ffd-8061dc861eac",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Navel (Hard) hazard draws",
+						uuid = "ba0c9122-b12f-807b-99bb-25a9edbaeca0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn not not (p and p.localmapid == 293 and (id == 1364 or id == 1363 or id == 1052))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6e003151-3320-cff7-8ffd-8061dc861eac",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/Draws",
+			eventType = 18,
+			name = "The Navel (Hard) hazard draws",
+			timeout = 1,
+			uuid = "f7092d45-ff85-9d3b-9d53-ef9399548f2c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "AnyoneCore.Shotcall(\"Geocrush\",true,3,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "The Navel (Hard) mechanic cues",
+						uuid = "6875b0d9-fa90-109d-b4da-0e289b2afe63",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and eventArgs.spellID == 1365)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/Draws",
+			eventType = 3,
+			name = "The Navel (Hard) mechanic cues",
+			timeout = 1,
+			uuid = "ff8f9b4a-059b-be82-9026-fd219c20c14e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local text = eventArgs.entityContentID == 1802 and \"Attack the heart\" or \"Break the gaol\"\nAnyoneCore.Shotcall(text,true,4,false)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Attack callout",
+						uuid = "51ee6adb-c1e5-de0b-b8bf-9220e448dc4f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.entityContentID\nreturn not not (p and p.localmapid == 293 and p.incombat and (id == 1802 or id == 1804) and eventArgs.isTargetable)",
+						dequeueIfLuaFalse = true,
+						name = "Heart or gaol appeared",
+						uuid = "52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/Draws",
+			eventType = 26,
+			name = "Titan's Heart and Granite Gaol - attack callout",
+			timeout = 1,
+			uuid = "2a2deee3-6b03-d2cb-b129-90a74628ed33",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Navel (Hard)",
+			name = "AutoSim",
+			uuid = "a2358a79-9e8d-5c44-89ec-36025dbbd7fc",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
+								true,
+							},
+							
+							{
+								"8e07d87e-e959-264f-b028-6be28a889f14",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Configure The Navel (Hard)",
+						uuid = "cd80564e-ba08-03ee-8e56-63740d05c073",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "8e07d87e-e959-264f-b028-6be28a889f14",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/AutoSim",
+			eventType = 11,
+			name = "Configure The Navel (Hard)",
+			timeout = 30,
+			uuid = "9486b4d7-5316-e6c3-8166-1df3d27af946",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 293 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1801}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget293 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=293 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
+								true,
+							},
+							
+							{
+								"4af7db20-60bf-75f9-b5eb-52abf27d7efc",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Target The Navel (Hard) boss",
+						uuid = "79620c62-57c1-57d4-922f-19abdc286620",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and not p.incombat and not data.localBossTarget293)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "4af7db20-60bf-75f9-b5eb-52abf27d7efc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/AutoSim",
+			name = "Target The Navel (Hard) boss",
+			throttleTime = 500,
+			uuid = "35911f2f-d892-f899-bc35-4caab726b11b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nif not ok or type(t) ~= \"number\" or t < 0 or t > 8 then self.used = true; return end\nlocal A = TensorCore.API.TensorACR\ndata.localForecast293 = true\nA.clearAutoSimUncertainty()\nA.clearAutoSimPhases(\"FullDowntime\")\nA.setAutoSimKillTime(157)\nA.addAutoSimUncertainty(0, 15)\nA.addAutoSimPhase(\"FullDowntime\",12.7,19.2,1)\nA.addAutoSimPhase(\"FullDowntime\",29.7,36.3,1)\nA.addAutoSimPhase(\"FullDowntime\",73.8,80.4,1)\nA.addAutoSimPhase(\"FullDowntime\",98.5,105.0,1)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"8b92dd73-25f5-433a-baf2-7c6f6c79896d",
+								true,
+							},
+							
+							{
+								"a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Forecast The Navel (Hard)",
+						uuid = "653397db-d838-bbe2-ab31-08cfd23a5a62",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 293 or p.incombat ~= true or data.localForecast293 then return false end\n-- a late join can never load this forecast\nlocal ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nreturn not not (ok and type(t) == \"number\" and t >= 0 and t <= 8)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "8b92dd73-25f5-433a-baf2-7c6f6c79896d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/AutoSim",
+			name = "Forecast The Navel (Hard)",
+			throttleTime = 250,
+			uuid = "edbb6655-596d-3e1a-879e-238d712d7c5d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1804\nlocal label = \"[The Navel (Hard)] Granite Gaol\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelGaolDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelGaolDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded first so an unsupported ACR is not retried every update\n    state = { job = j }\n    TrialsNavelGaolDoT = state\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            state.entry = entry\n            state.created = not exists\n            state.enabled = entry.enabled\n            state.allowIfTarget = entry.allowIfTarget\n            state.allowSmartDoT = entry.allowSmartDoT\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"634bb839-7c12-77f9-92d5-603f61d20445",
+								true,
+							},
+						},
+						name = "Apply or restore Granite Gaol blacklist",
+						uuid = "dafef801-ec53-7fb1-8f61-d065ef20d4fb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelGaolDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs applying or restoring",
+						uuid = "634bb839-7c12-77f9-92d5-603f61d20445",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)/AutoSim",
+			name = "Granite Gaol DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "875a9e6f-7a48-6187-8e0e-24033817a816",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1803\nlocal label = \"[Navel] Bomb Boulder\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelBoulderDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelBoulderDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    TrialsNavelBoulderDoT = {job = j}\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNavelBoulderDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"fe05a406-c978-d152-880f-a7a96dc397b6",
+								true,
+							},
+						},
+						name = "Apply or restore Bomb Boulder blacklist",
+						uuid = "cf81ffb6-1216-3865-a909-8938dd33f28e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelBoulderDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Navel job or owned cleanup",
+						uuid = "fe05a406-c978-d152-880f-a7a96dc397b6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Navel (Hard)",
+			name = "Bomb Boulder DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "afdc90ef-abb2-7ee6-81bd-dacabd74a5d1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
 			name = "A Relic Reborn: The Chimera",
 			uuid = "e3e66af7-70e4-5f76-b2ba-f5e69b101bea",
 		},
@@ -14,7 +873,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Chimera",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera",
 			name = "Chimera",
 			uuid = "9a539814-005f-3ae0-8655-b65d0fc50f8d",
 		},
@@ -24,7 +883,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Chimera/Chimera",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera",
 			name = "Draws",
 			uuid = "a5f5400e-75ec-c376-b027-62e138da63ec",
 		},
@@ -71,7 +930,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Chimera/Chimera/Draws",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera/Draws",
 			eventType = 18,
 			name = "Chimera hazard draws",
 			uuid = "1bdd8830-082d-c3f6-b1bf-9821f2adca26",
@@ -82,7 +941,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Chimera/Chimera",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera",
 			name = "AutoSim",
 			uuid = "9d26afc5-aefa-2fe4-bc77-e8705836493d",
 		},
@@ -145,7 +1004,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Chimera/Chimera/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera/AutoSim",
 			eventType = 11,
 			name = "Chimera helper setup",
 			timeout = 30,
@@ -210,7 +1069,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Chimera/Chimera/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera/AutoSim",
 			name = "Chimera select boss at encounter start",
 			throttleTime = 500,
 			uuid = "7cc940e0-3221-b60c-be66-e2db607e7972",
@@ -274,7 +1133,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Chimera/Chimera/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Chimera/Chimera/AutoSim",
 			eventType = 3,
 			name = "Chimera AutoSim baseline",
 			uuid = "e9c8f8da-7ebc-8bab-9769-0fd1a9b5177d",
@@ -285,7 +1144,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "",
+			displayPath = "A Realm Reborn",
 			name = "A Relic Reborn: The Hydra",
 			uuid = "ff2c0c01-a002-6c6b-a214-846cf3153d69",
 		},
@@ -295,7 +1154,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Hydra",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra",
 			name = "Hydra",
 			uuid = "0aa98e77-9dc4-c596-9ba5-16fb052eee46",
 		},
@@ -305,7 +1164,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Hydra/Hydra",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra",
 			name = "Draws",
 			uuid = "997878dc-d80b-4aa2-8369-897857b1b331",
 		},
@@ -352,7 +1211,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/Draws",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/Draws",
 			eventType = 18,
 			name = "Hydra hazard draws",
 			uuid = "7d3b2502-3916-889e-b94b-f51b16c9f49c",
@@ -400,7 +1259,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/Draws",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/Draws",
 			eventType = 3,
 			name = "Hydra Fear Itself - track cast",
 			timeout = 2,
@@ -449,7 +1308,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/Draws",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/Draws",
 			name = "Hydra Fear Itself - move under boss",
 			throttleTime = 250,
 			timeout = 2,
@@ -461,7 +1320,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "A Relic Reborn: The Hydra/Hydra",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra",
 			name = "AutoSim",
 			uuid = "356a9117-3995-9491-b8b3-6ac06b7865fa",
 		},
@@ -524,7 +1383,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/AutoSim",
 			eventType = 11,
 			name = "Hydra helper setup",
 			timeout = 30,
@@ -589,7 +1448,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/AutoSim",
 			name = "Hydra select boss at encounter start",
 			throttleTime = 500,
 			uuid = "956bffbc-d6bb-c9e7-abe5-b7fd77763d81",
@@ -653,7 +1512,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/AutoSim",
 			eventType = 3,
 			name = "Hydra AutoSim baseline",
 			uuid = "808c1a1f-04bd-5b7f-a226-730103ec13e9",
@@ -701,7 +1560,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "A Relic Reborn: The Hydra/Hydra/AutoSim",
+			displayPath = "A Realm Reborn/A Relic Reborn: The Hydra/Hydra/AutoSim",
 			name = "Hydra BLM synced ability guard",
 			throttleTime = 750,
 			timeout = 2,
@@ -713,9 +1572,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "",
-			name = "Containment Bay Z1T9",
-			uuid = "63a4fd6c-5e80-98e8-a11f-e0788c26b5c7",
+			displayPath = "A Realm Reborn",
+			name = "Thornmarch (Hard)",
+			uuid = "09e902dc-c600-4cea-b849-3cd0166c2d91",
 		},
 		objectType = "folder",
 	},
@@ -723,77 +1582,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Containment Bay Z1T9",
-			name = "Zurvan",
-			uuid = "ee8e2004-c7b6-8843-92b8-518408210cd4",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Containment Bay Z1T9/Zurvan",
-			name = "Draws",
-			uuid = "6170c10b-2ae0-a262-a555-cb332fa10a0b",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[7741]=\"rect\",[7732]=\"circle\",[7725]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"26847791-e9ea-f911-838e-e1a5bb3c9a27",
-								true,
-							},
-						},
-						name = "Zurvan hazard draws",
-						uuid = "ddfe17bb-c8e7-1ed2-ba5d-2cf1f9032515",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (eventArgs.aoeID == 7741 or eventArgs.aoeID == 7732 or eventArgs.aoeID == 7725)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "26847791-e9ea-f911-838e-e1a5bb3c9a27",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay Z1T9/Zurvan/Draws",
-			eventType = 18,
-			name = "Zurvan hazard draws",
-			uuid = "c405db47-c450-c3ea-9689-8f24f7e6f8d9",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Containment Bay Z1T9/Zurvan",
+			displayPath = "A Realm Reborn/Thornmarch (Hard)",
 			name = "AutoSim",
-			uuid = "badb770e-3cae-f305-a1df-6e90b9300052",
+			uuid = "4e2828c6-8b67-cb27-87bd-52a7f15e297b",
 		},
 		objectType = "folder",
 	},
@@ -808,22 +1599,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.thornSetup=true\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"2f769289-01d4-4a63-a695-20bc00696d9a",
+								"f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
 								true,
 							},
 							
 							{
-								"799f4eeb-311f-7dd7-ac06-7dd1ec23bd4d",
+								"37943254-5217-0ccb-83b5-c1d7f86f29fd",
 								true,
 							},
 						},
-						name = "Zurvan helper setup",
-						uuid = "7f2b6a16-8c66-b2f7-8647-5f3e8cb25a85",
+						name = "Disable combat helpers",
+						uuid = "11285da0-91ed-810f-88fe-95583e11c086",
 						version = 2.1,
 					},
 				},
@@ -835,10 +1626,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (true)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and not data.thornSetup)",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "799f4eeb-311f-7dd7-ac06-7dd1ec23bd4d",
+						name = "Duty setup due",
+						uuid = "37943254-5217-0ccb-83b5-c1d7f86f29fd",
 						version = 3,
 					},
 				},
@@ -849,2940 +1640,16 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "2f769289-01d4-4a63-a695-20bc00696d9a",
+						uuid = "f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Containment Bay Z1T9/Zurvan/AutoSim",
-			eventType = 11,
-			name = "Zurvan helper setup",
-			timeout = 30,
-			uuid = "fbf15a96-13ad-aaf2-94d4-721a5c1e05c4",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 637 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"637_5567\"] or {}\nstates[\"637_5567\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zurvan\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5567}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
-								true,
-							},
-							
-							{
-								"91c11600-33b3-6549-aa01-0743c75a40f2",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "44eaf51a-fa14-155a-8d15-a81e224920fe",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 637 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"637_5567\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "91c11600-33b3-6549-aa01-0743c75a40f2",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay Z1T9/Zurvan/AutoSim",
-			name = "Zurvan select boss at encounter start",
-			throttleTime = 500,
-			uuid = "c9f47e72-dc3b-fd49-88d3-31a099c3e47e",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(308)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{48.2,57.2},{76.8,93.1},{117.9,134.1},{154.9,175.3},{221.2,249.3}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
-								true,
-							},
-							
-							{
-								"df3ce1a9-55a7-5af4-acb3-3be6082ce439",
-								true,
-							},
-						},
-						name = "Zurvan AutoSim baseline",
-						uuid = "622695a4-0456-3b18-9b9a-0f8839414737",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (eventArgs.spellID == 7710 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "df3ce1a9-55a7-5af4-acb3-3be6082ce439",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay Z1T9/Zurvan/AutoSim",
-			eventType = 3,
-			name = "Zurvan AutoSim baseline",
-			uuid = "1fa28e4a-339d-6c57-af0a-67a7d5b72dcd",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Pool of Tribute",
-			uuid = "b79f7a4c-6e07-ed94-837a-12832c4d9689",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Pool of Tribute",
-			name = "Susano",
-			uuid = "ec9e92ac-7a7c-2e90-a47c-666738674745",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Pool of Tribute/Susano",
-			name = "Draws",
-			uuid = "0e3f9725-d4d1-4d41-aa96-b61e96208216",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[9631]=\"rect\",[8227]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"9253793a-27e6-2ee2-b141-81ab718a8a1d",
-								true,
-							},
-						},
-						name = "Susano hazard draws",
-						uuid = "4f9bcbcb-7ea1-1913-b974-6b5f646f6468",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (eventArgs.aoeID == 9631 or eventArgs.aoeID == 8227)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "9253793a-27e6-2ee2-b141-81ab718a8a1d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Pool of Tribute/Susano/Draws",
-			eventType = 18,
-			name = "Susano hazard draws",
-			uuid = "70a6d460-15ad-f349-af19-f849bde2d611",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Pool of Tribute/Susano",
-			name = "AutoSim",
-			uuid = "38bc0803-8449-54b5-9b10-539eb136ea4d",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"868aab54-7675-42d2-b7e9-781013ad4835",
-								true,
-							},
-							
-							{
-								"ba4b5ff9-3146-6086-a40f-2e37a5062c73",
-								true,
-							},
-						},
-						name = "Susano helper setup",
-						uuid = "ee5c6591-dde3-8896-b74c-fc6d3ae508f5",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "ba4b5ff9-3146-6086-a40f-2e37a5062c73",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "868aab54-7675-42d2-b7e9-781013ad4835",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Pool of Tribute/Susano/AutoSim",
-			eventType = 11,
-			name = "Susano helper setup",
-			timeout = 30,
-			uuid = "0a8fa907-d40e-3b99-879f-03c88b7dfbff",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 674 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"674_6221\"] or {}\nstates[\"674_6221\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Susano\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=6221}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
-								true,
-							},
-							
-							{
-								"c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "e4ebc62f-5a15-1a4e-ac7a-f15be3d12489",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 674 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"674_6221\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Pool of Tribute/Susano/AutoSim",
-			name = "Susano select boss at encounter start",
-			throttleTime = 500,
-			uuid = "eb52863c-fb10-1854-9677-0806dcb67597",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(331)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{150.5,175.6},{185.0,197.2},{207.4,223.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
-								true,
-							},
-							
-							{
-								"fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
-								true,
-							},
-						},
-						name = "Susano AutoSim baseline",
-						uuid = "470b0c1d-0719-ddcc-951b-fae1397a2237",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (eventArgs.spellID == 8221 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Pool of Tribute/Susano/AutoSim",
-			eventType = 3,
-			name = "Susano AutoSim baseline",
-			uuid = "cb2d6081-e117-78aa-96f1-3286dc9bb3af",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Jade Stoa",
-			uuid = "4d7e9ec0-31cf-3597-a363-5cf9a5b28d4e",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Jade Stoa",
-			name = "Byakko",
-			uuid = "bc85bb2b-8801-256e-a6fc-ab8e9cdac428",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Jade Stoa/Byakko",
-			name = "Draws",
-			uuid = "599dfe26-59be-2ffe-a6f9-a8d8cffa5713",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[10793]=\"circle\",[10796]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
-								true,
-							},
-						},
-						name = "Byakko hazard draws",
-						uuid = "e9b337bf-881e-b8be-8112-449516e9ab74",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (eventArgs.aoeID == 10793 or eventArgs.aoeID == 10796)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Jade Stoa/Byakko/Draws",
-			eventType = 18,
-			name = "Byakko hazard draws",
-			uuid = "2c6cb9f9-ed17-6459-a509-0d7bba78e50a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Jade Stoa/Byakko",
-			name = "AutoSim",
-			uuid = "21919cb3-f040-e2d5-a201-28a7065322e7",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"382dee37-344a-4825-b8cf-145b04e4d9ca",
-								true,
-							},
-							
-							{
-								"9f4753c9-29ad-5c08-ae06-1238ee9dc4cc",
-								true,
-							},
-						},
-						name = "Byakko helper setup",
-						uuid = "48f72f97-22c2-fadb-89bd-67c0a4c574aa",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "9f4753c9-29ad-5c08-ae06-1238ee9dc4cc",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "382dee37-344a-4825-b8cf-145b04e4d9ca",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Jade Stoa/Byakko/AutoSim",
-			eventType = 11,
-			name = "Byakko helper setup",
-			timeout = 30,
-			uuid = "c19a0938-7ac3-f2a3-ba47-57d61e764d39",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 746 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"746_7092\"] or {}\nstates[\"746_7092\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Byakko\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7092}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
-								true,
-							},
-							
-							{
-								"36381d6b-d4df-6787-baaa-b31ba74efc4e",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "b78fe773-d89a-303a-b88c-54d8b67f3fcc",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 746 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"746_7092\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "36381d6b-d4df-6787-baaa-b31ba74efc4e",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Jade Stoa/Byakko/AutoSim",
-			name = "Byakko select boss at encounter start",
-			throttleTime = 500,
-			uuid = "730d320f-c70c-4905-84ea-6343ccb8e232",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(382)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{124.7,132.5},{167.5,273.5}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"5bbeff6a-d297-490e-84ee-5a67648ab841",
-								true,
-							},
-							
-							{
-								"17286af9-84e5-0c6d-9a6f-57d45ab089d3",
-								true,
-							},
-						},
-						name = "Byakko AutoSim baseline",
-						uuid = "f0d7f956-4fcc-1de9-ada8-996737c56e6c",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (eventArgs.spellID == 10799 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "17286af9-84e5-0c6d-9a6f-57d45ab089d3",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "5bbeff6a-d297-490e-84ee-5a67648ab841",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Jade Stoa/Byakko/AutoSim",
-			eventType = 3,
-			name = "Byakko AutoSim baseline",
-			uuid = "ac06e946-d2ae-fccd-ac41-3bbb9c5378b3",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Final Day",
-			uuid = "6422a08e-cba7-cfe1-aa25-19b796540f81",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Final Day",
-			name = "Endsinger",
-			uuid = "4d1a8430-62cc-3ca0-a27a-252fe0e816f5",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Final Day/Endsinger",
-			name = "Draws",
-			uuid = "25193f44-754b-3ae5-96bf-f10c82d03a07",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[26158]=\"circle\",[26171]=\"circle\",[26174]=\"rect\",[26179]=\"rect\",[26180]=\"rect\",[26188]=\"circle\",[26182]=\"circle\",[26619]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"0162789a-331f-dfbe-946c-9e520128ea45",
-								true,
-							},
-						},
-						name = "Endsinger hazard draws",
-						uuid = "efc27816-b88c-5ded-86a4-c1d7c03364b1",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (eventArgs.aoeID == 26158 or eventArgs.aoeID == 26171 or eventArgs.aoeID == 26174 or eventArgs.aoeID == 26179 or eventArgs.aoeID == 26180 or eventArgs.aoeID == 26188 or eventArgs.aoeID == 26182 or eventArgs.aoeID == 26619)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "0162789a-331f-dfbe-946c-9e520128ea45",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Final Day/Endsinger/Draws",
-			eventType = 18,
-			name = "Endsinger hazard draws",
-			uuid = "86de063d-e9d4-1446-9837-87c06914fc34",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Final Day/Endsinger",
-			name = "AutoSim",
-			uuid = "829673de-7ca0-9338-a5aa-9ab9511734df",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
-								true,
-							},
-							
-							{
-								"28f59896-9db8-98c9-8e29-4f05f65e4d3a",
-								true,
-							},
-						},
-						name = "Endsinger helper setup",
-						uuid = "46889ed7-62e3-e8b1-8d61-9ed7d4c7e91a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "28f59896-9db8-98c9-8e29-4f05f65e4d3a",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Final Day/Endsinger/AutoSim",
-			eventType = 11,
-			name = "Endsinger helper setup",
-			timeout = 30,
-			uuid = "cd7e60dc-6e5f-7e42-8bcf-e2dcab100703",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 997 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"997_10448\"] or {}\nstates[\"997_10448\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Endsinger\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10448}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"7cb2f26d-2d25-40b3-b040-552e78c0454c",
-								true,
-							},
-							
-							{
-								"9a4e87c8-261c-e329-bfdf-3da929918956",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "aa20fddc-84ce-f543-900f-810c5c4abb22",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 997 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"997_10448\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "9a4e87c8-261c-e329-bfdf-3da929918956",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "7cb2f26d-2d25-40b3-b040-552e78c0454c",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Final Day/Endsinger/AutoSim",
-			name = "Endsinger select boss at encounter start",
-			throttleTime = 500,
-			uuid = "856172b3-4e54-d381-9152-b6d690b66824",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(632)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 45)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{264.5,281.9},{356.4,370.6},{415.4,438.3},{489.5,527.4}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"6e899718-d338-4564-884c-7b4d1e7a5061",
-								true,
-							},
-							
-							{
-								"a00a9c69-08a9-77db-889d-86d62af46014",
-								true,
-							},
-						},
-						name = "Endsinger AutoSim baseline",
-						uuid = "c2e6471c-1de3-ce41-9a64-ad69b29cfea6",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (eventArgs.spellID == 26156 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a00a9c69-08a9-77db-889d-86d62af46014",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "6e899718-d338-4564-884c-7b4d1e7a5061",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Final Day/Endsinger/AutoSim",
-			eventType = 3,
-			name = "Endsinger AutoSim baseline",
-			uuid = "920ff00c-988c-3acd-ae13-c9b27ae4fd43",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Dark Inside",
-			uuid = "cb7f6b19-67ed-caea-acda-8f0ca138bb0d",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Dark Inside",
-			name = "Zodiark",
-			uuid = "e2834eb4-19a6-76a5-8ec9-9b00f954021b",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Dark Inside/Zodiark",
-			name = "Draws",
-			uuid = "2e56de55-ea5a-4296-9421-e32e79512c2f",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[26571]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"94b3fdc0-883b-fe0e-8056-5f586ad0b151",
-								true,
-							},
-						},
-						name = "Zodiark hazard draws",
-						uuid = "83f4fab6-7ff4-85bf-9774-6698d4e52ac6",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 992 and (eventArgs.aoeID == 26571)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "94b3fdc0-883b-fe0e-8056-5f586ad0b151",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Dark Inside/Zodiark/Draws",
-			eventType = 18,
-			name = "Zodiark hazard draws",
-			uuid = "ae862980-b026-c895-9e94-b93a7cfd7f44",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Dark Inside/Zodiark",
-			name = "AutoSim",
-			uuid = "2156952a-bb0b-fd10-a900-3736aa041923",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local h = AnyoneCore and AnyoneCore.Settings and AnyoneCore.Settings.DutyHelper\nif h then h.enabled = false end\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"5337074b-0b2a-4df8-a706-7b7969a70019",
-								true,
-							},
-							
-							{
-								"ed3e327b-8f66-83dc-baa0-99a101d40459",
-								true,
-							},
-						},
-						name = "Zodiark disable Duty Helper",
-						uuid = "dcf8395d-2a6a-10a4-bf3f-7ee8445d6d02",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 992 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "ed3e327b-8f66-83dc-baa0-99a101d40459",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "5337074b-0b2a-4df8-a706-7b7969a70019",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Dark Inside/Zodiark/AutoSim",
-			eventType = 11,
-			name = "Zodiark disable Duty Helper",
-			timeout = 30,
-			uuid = "14fd4d1e-259b-0bad-87d7-71bad0d49a56",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 992 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"992_10456\"] or {}\nstates[\"992_10456\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zodiark\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10456}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"99af59bb-3021-4660-bf52-a8d5b483fed0",
-								true,
-							},
-							
-							{
-								"ecc656e9-fe24-2736-814f-10d014e2f8fe",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "67bb8a50-b114-5ca6-bc82-c0c03ea934c8",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 992 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"992_10456\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "ecc656e9-fe24-2736-814f-10d014e2f8fe",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "99af59bb-3021-4660-bf52-a8d5b483fed0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Dark Inside/Zodiark/AutoSim",
-			name = "Zodiark select boss at encounter start",
-			throttleTime = 500,
-			uuid = "58b9440d-8304-8fd6-8f8e-5654d882f929",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Worqor Lar Dor",
-			uuid = "b90341bc-753c-ce8e-9cf9-40b149285a4d",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Worqor Lar Dor",
-			name = "Valigarmanda",
-			uuid = "7478cddc-2845-33ca-ba85-36c03505326e",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Worqor Lar Dor/Valigarmanda",
-			name = "Draws",
-			uuid = "6bb15256-6dcb-5664-9c08-4ecc996df638",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[36169]=\"rect\",[36168]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
-								true,
-							},
-						},
-						name = "Valigarmanda hazard draws",
-						uuid = "9fb77021-2c82-58f5-9eae-ba57a37a95f7",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (eventArgs.aoeID == 36169 or eventArgs.aoeID == 36168)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Worqor Lar Dor/Valigarmanda/Draws",
-			eventType = 18,
-			name = "Valigarmanda hazard draws",
-			uuid = "0a3f9eb0-217a-9b27-abd5-5dcd481a2299",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Worqor Lar Dor/Valigarmanda",
-			name = "AutoSim",
-			uuid = "f390d7c2-a409-f7fe-b0ff-2a433e40f067",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"2af37073-fa09-4d5d-b298-c75578f31ae1",
-								true,
-							},
-							
-							{
-								"2537f954-1261-202e-9afa-0dc95afbc723",
-								true,
-							},
-						},
-						name = "Valigarmanda helper setup",
-						uuid = "949ba0cb-331c-7f8c-b328-2a3f0eca5e66",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "2537f954-1261-202e-9afa-0dc95afbc723",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "2af37073-fa09-4d5d-b298-c75578f31ae1",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Worqor Lar Dor/Valigarmanda/AutoSim",
-			eventType = 11,
-			name = "Valigarmanda helper setup",
-			timeout = 30,
-			uuid = "5cf5d7cc-7ee8-aed6-a343-26c12deaf1d2",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1195 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1195_12854\"] or {}\nstates[\"1195_12854\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Valigarmanda\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12854}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
-								true,
-							},
-							
-							{
-								"4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "081f9a98-38c6-0edd-a270-2b0806d6013e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1195 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1195_12854\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Worqor Lar Dor/Valigarmanda/AutoSim",
-			name = "Valigarmanda select boss at encounter start",
-			throttleTime = 500,
-			uuid = "95ebf8fe-c124-2fd8-8925-2d4f74e38a45",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(406)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 18)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"033749bf-b36e-4454-bbc5-820e475a02a0",
-								true,
-							},
-							
-							{
-								"a86ae267-686d-5011-bfb9-5651056bd136",
-								true,
-							},
-						},
-						name = "Valigarmanda AutoSim baseline",
-						uuid = "afc26c36-a6e7-2a6b-a160-e9f39b274529",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (eventArgs.spellID == 36159 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a86ae267-686d-5011-bfb9-5651056bd136",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "033749bf-b36e-4454-bbc5-820e475a02a0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Worqor Lar Dor/Valigarmanda/AutoSim",
-			eventType = 3,
-			name = "Valigarmanda AutoSim baseline",
-			uuid = "436f8938-92ec-182e-b1c4-3731b5417115",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Interphos",
-			uuid = "2956e46c-2d99-5638-ac36-69357f5632ca",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Interphos",
-			name = "Queen Eternal",
-			uuid = "3d40aad1-0e86-5cd2-b055-dc6f26690eac",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Interphos/Queen Eternal",
-			name = "Draws",
-			uuid = "1be2e56b-7762-53ab-b128-ffe29e9587c0",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[36632]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"de0c5ca1-8195-1c22-8510-de34ce9c2507",
-								true,
-							},
-						},
-						name = "Queen Eternal hazard draws",
-						uuid = "be5d627f-5e55-479f-942c-7a065d3a262a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (eventArgs.aoeID == 36632)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "de0c5ca1-8195-1c22-8510-de34ce9c2507",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Interphos/Queen Eternal/Draws",
-			eventType = 18,
-			name = "Queen Eternal hazard draws",
-			uuid = "ddb07888-a7d3-8508-a737-d6818929fa9c",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Interphos/Queen Eternal",
-			name = "AutoSim",
-			uuid = "e3af8fd7-a769-9519-a9a9-6de767553893",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"1829b4b6-a3db-4865-beda-8b357aff6a54",
-								true,
-							},
-							
-							{
-								"70fda531-3a5e-557f-9288-8091f88e476d",
-								true,
-							},
-						},
-						name = "Queen Eternal helper setup",
-						uuid = "0902db93-0e55-ceda-b9c0-e8a883461ea3",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "70fda531-3a5e-557f-9288-8091f88e476d",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "1829b4b6-a3db-4865-beda-8b357aff6a54",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Interphos/Queen Eternal/AutoSim",
-			eventType = 11,
-			name = "Queen Eternal helper setup",
-			timeout = 30,
-			uuid = "7e7f66ac-8c84-ba37-b64f-0eadc9ec1fd8",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1202 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1202_13029\"] or {}\nstates[\"1202_13029\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Queen Eternal\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13029}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
-								true,
-							},
-							
-							{
-								"ece071af-40eb-f124-9b26-9634f00953c0",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "4e2a01b4-8227-2f26-83c6-b1f38216d508",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1202 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1202_13029\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "ece071af-40eb-f124-9b26-9634f00953c0",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Interphos/Queen Eternal/AutoSim",
-			name = "Queen Eternal select boss at encounter start",
-			throttleTime = 500,
-			uuid = "251c63c1-fc37-4e09-ac90-f24811b2cf8a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(643)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 55)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{479,561}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
-								true,
-							},
-							
-							{
-								"530306ea-4708-4275-9ef9-92a8baa1becb",
-								true,
-							},
-						},
-						name = "Queen Eternal AutoSim baseline",
-						uuid = "c7e5b9c8-fef7-d732-abc3-3a6bcab9f9e9",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (eventArgs.spellID == 36604 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "530306ea-4708-4275-9ef9-92a8baa1becb",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Interphos/Queen Eternal/AutoSim",
-			eventType = 3,
-			name = "Queen Eternal AutoSim baseline",
-			uuid = "7f118283-50bc-9cab-9bc1-eb4acec32098",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Everkeep",
-			uuid = "1dbe9b6b-ac95-48bb-a9ba-a6830bad0ef6",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Everkeep",
-			name = "Zoraal Ja",
-			uuid = "d5753e2e-ff7c-ae9b-995b-f7c9be4d0add",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Everkeep/Zoraal Ja",
-			name = "Draws",
-			uuid = "fb86c800-b55a-d6c4-9887-67e68ef834d3",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[38184]=\"rect\",[37712]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
-								true,
-							},
-						},
-						name = "Zoraal Ja hazard draws",
-						uuid = "ea35f8b0-4202-e8d7-82ad-95f9ddd58663",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (eventArgs.aoeID == 38184 or eventArgs.aoeID == 37712)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Everkeep/Zoraal Ja/Draws",
-			eventType = 18,
-			name = "Zoraal Ja hazard draws",
-			uuid = "284d683e-3afd-3897-9fdc-5cbe16f93ecf",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Everkeep/Zoraal Ja",
-			name = "AutoSim",
-			uuid = "fbe616e6-f973-96a0-92cc-8eadadf4350b",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
-								true,
-							},
-							
-							{
-								"5d325bb3-3f7c-3f2b-a926-b1631e97439d",
-								true,
-							},
-						},
-						name = "Zoraal Ja helper setup",
-						uuid = "feca72fd-4cc7-2b1f-919d-cb69703bda1f",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "5d325bb3-3f7c-3f2b-a926-b1631e97439d",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Everkeep/Zoraal Ja/AutoSim",
-			eventType = 11,
-			name = "Zoraal Ja helper setup",
-			timeout = 30,
-			uuid = "fb1b1dc2-ec04-b0a0-9b93-1df6f324d867",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1200 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1200_12881\"] or {}\nstates[\"1200_12881\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zoraal Ja\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12881}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"3bd1bdd9-532c-4029-9abb-874c2803cfc7",
-								true,
-							},
-							
-							{
-								"57a38242-9e85-d645-b69b-5870920645f3",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "dd68b18c-d0ba-fc4d-915a-b9c77c4256c1",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1200 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1200_12881\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "57a38242-9e85-d645-b69b-5870920645f3",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "3bd1bdd9-532c-4029-9abb-874c2803cfc7",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Everkeep/Zoraal Ja/AutoSim",
-			name = "Zoraal Ja select boss at encounter start",
-			throttleTime = 500,
-			uuid = "e64ce88f-7e7a-1013-9724-bcc690cabd16",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(556)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{151,233}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
-								true,
-							},
-							
-							{
-								"ec456fc9-72e2-38ea-ad30-fba887712021",
-								true,
-							},
-						},
-						name = "Zoraal Ja AutoSim baseline",
-						uuid = "2c644ad7-49de-4633-ae3d-7240a84969cd",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (eventArgs.spellID == 37707 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "ec456fc9-72e2-38ea-ad30-fba887712021",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Everkeep/Zoraal Ja/AutoSim",
-			eventType = 3,
-			name = "Zoraal Ja AutoSim baseline",
-			uuid = "1d81bcf3-5cf0-da52-bc82-6b69ec2d0626",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Recollection",
-			uuid = "1398b5e6-fde5-7f77-bec9-949aa8dedb76",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Recollection",
-			name = "Zelenia",
-			uuid = "153866b7-5b58-9078-8eb6-ee215ca1b854",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Recollection/Zelenia",
-			name = "Draws",
-			uuid = "e6a6f087-9a72-30fc-9baa-9dc680e11bec",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[43112]=\"rect\",[43074]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"78bcba3d-1b5e-d042-907b-486b802d7282",
-								true,
-							},
-						},
-						name = "Zelenia hazard draws",
-						uuid = "88912cac-b52e-c3cc-8ac2-c00c9ad41a61",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (eventArgs.aoeID == 43112 or eventArgs.aoeID == 43074)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "78bcba3d-1b5e-d042-907b-486b802d7282",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 18,
-			name = "Zelenia hazard draws",
-			uuid = "de809ee2-4f2b-b86f-8eab-b40954e9851a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local function run()\nlocal e=eventArgs\nlocal id=e.aoeID\nlocal cone=id==43126 and 120 or id==43129 and 45 or id==43083 and 60\nlocal radius=(id==43092 or id==43102 or id==43439) and 4\nlocal thunder=id==43084 or id==43085 or id==43446 or id==43447\nif not cone and not radius and not thunder and id~=43113 and id~=43479 then return end\nif e.friendly or e.duration<=0 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal ms=e.startTime+e.duration*1000-Now()\nif ms<=0 then return end\nif thunder then\n data.recollectionThunder=data.recollectionThunder or {}\n data.recollectionThunder[e.entityID]={x=e.x,y=e.y,z=e.z,at=Now()+ms,donut=id==43085 or id==43447}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif cone then\n red:addTimedCone(ms,e.x,e.y,e.z,id==43129 and 50 or 24,math.rad(cone),e.heading,0,false,true)\nelseif radius then\n if id==43102 or id==43439 then\n  data.recollectionStrikes=data.recollectionStrikes or {}\n  data.recollectionStrikes[e.entityID]={x=e.x-100,z=e.z-100,finish=Now()+ms}\n end\n red:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\nelseif id==43113 then\n red:addTimedRect(ms,e.x,e.y,e.z,24,64,e.heading,0,false,true)\nelse\n local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n green:addTimedCircle(ms,e.x,e.y,e.z,6,0,false,true)\nend\nend\nrun()\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"514830f5-4a56-480b-8652-d67c3765c316",
-								true,
-							},
-						},
-						name = "Zelenia - cast telegraphs and Bloom knockback setup",
-						uuid = "4c543cdc-d96e-4cb1-9be5-0ba98194741a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn true",
-						dequeueIfLuaFalse = true,
-						name = "Zelenia duty",
-						uuid = "514830f5-4a56-480b-8652-d67c3765c316",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 18,
-			execute = "local e=eventArgs\nlocal id=e.aoeID\nlocal cone=id==43126 and 120 or id==43129 and 45 or id==43083 and 60\nlocal radius=(id==43092 or id==43102 or id==43439) and 4\nlocal thunder=id==43084 or id==43085 or id==43446 or id==43447\nif not cone and not radius and not thunder and id~=43113 and id~=43479 then return end\nif e.friendly or e.duration<=0 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal ms=e.startTime+e.duration*1000-Now()\nif ms<=0 then return end\nif thunder then\n data.recollectionThunder=data.recollectionThunder or {}\n data.recollectionThunder[e.entityID]={x=e.x,y=e.y,z=e.z,at=Now()+ms,donut=id==43085 or id==43447}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif cone then\n red:addTimedCone(ms,e.x,e.y,e.z,id==43129 and 50 or 24,math.rad(cone),e.heading,0,false,true)\nelseif radius then\n if id==43102 or id==43439 then\n  data.recollectionStrikes=data.recollectionStrikes or {}\n  data.recollectionStrikes[e.entityID]={x=e.x-100,z=e.z-100,finish=Now()+ms}\n end\n red:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\nelseif id==43113 then\n red:addTimedRect(ms,e.x,e.y,e.z,24,64,e.heading,0,false,true)\nelse\n local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n green:addTimedCircle(ms,e.x,e.y,e.z,6,0,false,true)\nend",
-			name = "Zelenia - cast telegraphs and Bloom knockback setup",
-			uuid = "fac68a58-3cfd-67aa-b882-4723fd5f3563",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-			},
-			conditions = 
-			{
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 12,
-			execute = "local q=data.recollectionThunder\nif not q then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif not p.incombat or not p.alive then data.recollectionThunder=nil;return end\nlocal now=Now()\nlocal earliest=math.huge\nfor id,a in pairs(q) do\n if now>=a.at then q[id]=nil else earliest=math.min(earliest,a.at) end\nend\nif earliest==math.huge then data.recollectionThunder=nil;return end\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_UI\nfor _,a in pairs(q) do\n if a.at<=earliest+1000 then\n  if a.donut then red:addDonut(a.x,a.y,a.z,8,24,false,flags)\n  else red:addCircle(a.x,a.y,a.z,8,false,flags) end\n end\nend",
-			executeType = 2,
-			name = "Alexandrian Thunder IV - show the active wave",
-			uuid = "c2e5ab2e-ab6f-2d70-9e30-6b282a7badc6",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local function run()\nlocal id=eventArgs.markerID\nif id~=581 and id~=590 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==581 and eventArgs.entityID~=p.id then return end\nif id==590 then\n data.recollectionStack={id=eventArgs.entityID,finish=Now()+14000}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nred:addTimedCircleOnEnt(8000,eventArgs.entityID,4,0,false,true)\nend\nrun()\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"4642c59f-97c3-47bc-8969-75e97aedbcf3",
-								true,
-							},
-						},
-						name = "Shock spreads and Stock Break stack",
-						uuid = "f80c158e-f927-4563-b648-4468c33f5dab",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn eventArgs.markerID==581 or eventArgs.markerID==590",
-						dequeueIfLuaFalse = true,
-						name = "Zelenia marker",
-						uuid = "4642c59f-97c3-47bc-8969-75e97aedbcf3",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 4,
-			execute = "local id=eventArgs.markerID\nif id~=581 and id~=590 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==581 and eventArgs.entityID~=p.id then return end\nif id==590 then\n data.recollectionStack={id=eventArgs.entityID,finish=Now()+14000}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nred:addTimedCircleOnEnt(8000,eventArgs.entityID,4,0,false,true)",
-			name = "Shock spreads and Stock Break stack",
-			uuid = "ed974d73-15ca-dc50-b75f-88a2b912fe81",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local function run()\nlocal e=eventArgs\nlocal tile=e.a1-4\nif tile<0 or tile>5 then return end\nlocal lit=(e.a2==256 and e.a3==64) or (e.a2==64 and e.a3==128)\nlocal clear=e.a2==32 and e.a3==4\nif not lit and not clear then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=lit or nil\nend\nrun()\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"42502bd4-0eb7-49f7-9074-0a162c34417f",
-								true,
-							},
-						},
-						name = "Rose tiles - track confirmed map effects",
-						uuid = "4934f4d2-3699-479a-a3ad-f5ba4028d25f",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn true",
-						dequeueIfLuaFalse = true,
-						name = "Zelenia duty",
-						uuid = "42502bd4-0eb7-49f7-9074-0a162c34417f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 14,
-			execute = "local e=eventArgs\nlocal tile=e.a1-4\nif tile<0 or tile>5 then return end\nlocal lit=(e.a2==256 and e.a3==64) or (e.a2==64 and e.a3==128)\nlocal clear=e.a2==32 and e.a3==4\nif not lit and not clear then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=lit or nil",
-			name = "Rose tiles - track confirmed map effects",
-			uuid = "86d0df68-3659-aece-9975-fb192315dd5b",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local function run()\nif eventArgs.newTetherID~=197 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal drop=TensorCore.mGetEntity(eventArgs.newTargetID)\nif not drop or not drop.pos or not drop.pos.h then return end\nlocal q=drop.pos\nlocal dx=q.x+29*math.sin(q.h)-100\nlocal dz=q.z+29*math.cos(q.h)-100\nif dx*dx+dz*dz<1 then return end\nlocal direction=math.atan2(dx,dz)\nlocal tile=math.floor((180-math.deg(direction))/60+.5)%6\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=true\nend\nrun()\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"1b865f9b-4c50-4e5a-b736-b0af27eb94de",
-								true,
-							},
-						},
-						name = "Roseblood Drop - track connected tile",
-						uuid = "1d044e7d-0e51-47c4-aada-28fba65db838",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn eventArgs.newTetherID==197",
-						dequeueIfLuaFalse = true,
-						name = "Roseblood tether",
-						uuid = "1b865f9b-4c50-4e5a-b736-b0af27eb94de",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 15,
-			execute = "if eventArgs.newTetherID~=197 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal drop=TensorCore.mGetEntity(eventArgs.newTargetID)\nif not drop or not drop.pos or not drop.pos.h then return end\nlocal q=drop.pos\nlocal dx=q.x+29*math.sin(q.h)-100\nlocal dz=q.z+29*math.cos(q.h)-100\nif dx*dx+dz*dz<1 then return end\nlocal direction=math.atan2(dx,dz)\nlocal tile=math.floor((180-math.deg(direction))/60+.5)%6\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=true",
-			name = "Roseblood Drop - track connected tile",
-			uuid = "457f51b9-d61a-c490-a3ef-2c415994cf93",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local function run()\nlocal e=eventArgs\nlocal id=e.spellID\nif id~=43057 and id~=43063 and id~=43090 and id~=43102 and id~=43439 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==43090 then data.recollectionStack=nil;return end\nif id==43102 or id==43439 then\n if data.recollectionStrikes then data.recollectionStrikes[e.entityID]=nil end\n return\nend\nlocal actor=TensorCore.mGetEntity(e.entityID)\nif not actor or not actor.pos then return end\nlocal q=actor.pos\nlocal puddles=data.recollectionShock\nif id==43057 then\n if not puddles then puddles={};data.recollectionShock=puddles end\n puddles[e.entityID]={x=q.x,y=q.y,z=q.z,cycles=0,expires=Now()+22000}\nelseif puddles then\n local key=puddles[e.entityID] and e.entityID\n if not key then\n  local best=1\n  for k,a in pairs(puddles) do\n   local d=(q.x-a.x)^2+(q.z-a.z)^2\n   if d<best then key,best=k,d end\n  end\n end\n if key then\n  local a=puddles[key]\n  a.cycles=a.cycles+1\n  if a.cycles>=2 then puddles[key]=nil end\n end\nend\nend\nrun()\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"68556221-2a24-4169-af67-84e56b4cf5e9",
-								true,
-							},
-						},
-						name = "Shock and Stock Break - track resolution",
-						uuid = "59ea920f-0e6e-4e4d-885b-d38fe941f598",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nlocal ids={[43057]=true,[43063]=true,[43090]=true,[43102]=true,[43439]=true}\nreturn ids[eventArgs.spellID]==true",
-						dequeueIfLuaFalse = true,
-						name = "Shock or Stock cast",
-						uuid = "68556221-2a24-4169-af67-84e56b4cf5e9",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 2,
-			execute = "local e=eventArgs\nlocal id=e.spellID\nif id~=43057 and id~=43063 and id~=43090 and id~=43102 and id~=43439 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==43090 then data.recollectionStack=nil;return end\nif id==43102 or id==43439 then\n if data.recollectionStrikes then data.recollectionStrikes[e.entityID]=nil end\n return\nend\nlocal actor=TensorCore.mGetEntity(e.entityID)\nif not actor or not actor.pos then return end\nlocal q=actor.pos\nlocal puddles=data.recollectionShock\nif id==43057 then\n if not puddles then puddles={};data.recollectionShock=puddles end\n puddles[e.entityID]={x=q.x,y=q.y,z=q.z,cycles=0,expires=Now()+22000}\nelseif puddles then\n local key=puddles[e.entityID] and e.entityID\n if not key then\n  local best=1\n  for k,a in pairs(puddles) do\n   local d=(q.x-a.x)^2+(q.z-a.z)^2\n   if d<best then key,best=k,d end\n  end\n end\n if key then\n  local a=puddles[key]\n  a.cycles=a.cycles+1\n  if a.cycles>=2 then puddles[key]=nil end\n end\nend",
-			name = "Shock and Stock Break - track resolution",
-			uuid = "c749d704-04ee-c7d4-9789-1a9a574ce780",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-			},
-			conditions = 
-			{
-			},
-			displayPath = "Recollection/Zelenia/Draws",
-			eventType = 12,
-			execute = "local tiles,strikes,puddles,stack=data.recollectionTiles,data.recollectionStrikes,data.recollectionShock,data.recollectionStack\nif not strikes and not puddles and not stack then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif not p.incombat then\n data.recollectionTiles=nil;data.recollectionStrikes=nil;data.recollectionShock=nil;data.recollectionStack=nil\n return\nend\nlocal now=Now()\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_UI\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif strikes then\n local active={}\n for id,s in pairs(strikes) do\n  if now>s.finish then strikes[id]=nil\n  elseif tiles then\n   local length=math.sqrt(s.x*s.x+s.z*s.z)\n   if length<=20 then\n    local h=math.atan2(s.x,s.z)\n    local reach=math.rad(30)+math.asin(math.min(1,4/math.max(length,4)))\n    for tile=0,5 do\n     local bearing=math.rad(180-60*tile)\n     if tiles[tile] and math.cos(bearing-h)>=math.cos(reach) then\n      active[tile]=true\n      for _,step in ipairs({-1,1}) do\n       for offset=1,5 do\n        local nextTile=(tile+step*offset)%6\n        if not tiles[nextTile] then break end\n        active[nextTile]=true\n       end\n      end\n     end\n    end\n   end\n  end\n end\n for tile in pairs(active) do red:addCone(100,0,100,16,math.rad(60),math.rad(180-60*tile),false,flags) end\n if not next(strikes) then data.recollectionStrikes=nil end\nend\nif puddles then\n for id,a in pairs(puddles) do\n  if now>=a.expires then puddles[id]=nil\n  else red:addCircle(a.x,a.y,a.z,4,false,flags) end\n end\n if not next(puddles) then data.recollectionShock=nil end\nend\nif stack then\n if now>=stack.finish then data.recollectionStack=nil\n else\n  local target=TensorCore.mGetEntity(stack.id)\n  if target and target.pos then\n   local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n   green:addCircle(target.pos.x,target.pos.y,target.pos.z,6,false,flags)\n  end\n end\nend",
-			executeType = 2,
-			name = "Draw connected rose tiles, Shock puddles and the stack",
-			uuid = "fb703f73-ca16-dbd3-b7c7-88e7265b4e44",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Recollection/Zelenia",
-			name = "AutoSim",
-			uuid = "833c22e6-f76d-faba-8894-fcb273dfb0a7",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"2d374dcd-036d-4992-8754-4075242a04bc",
-								true,
-							},
-							
-							{
-								"ac4a2fe4-7b79-48d5-ab69-c3d84aaf1347",
-								true,
-							},
-						},
-						name = "Zelenia helper setup",
-						uuid = "4b5b046b-527a-450a-a8ca-6f600759f002",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "ac4a2fe4-7b79-48d5-ab69-c3d84aaf1347",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "2d374dcd-036d-4992-8754-4075242a04bc",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/AutoSim",
-			eventType = 11,
-			name = "Zelenia helper setup",
-			timeout = 30,
-			uuid = "2e492e7f-cbf4-ea9a-a872-af752ebf7ed5",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1270 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1270_13861\"] or {}\nstates[\"1270_13861\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zelenia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13861}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"037a0443-7633-44db-89b3-e1b3d19b2421",
-								true,
-							},
-							
-							{
-								"4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "db9ee24f-1ce8-8787-8505-cf0ca7dd5285",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1270 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1270_13861\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "037a0443-7633-44db-89b3-e1b3d19b2421",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/AutoSim",
-			name = "Zelenia select boss at encounter start",
-			throttleTime = 500,
-			uuid = "dcd18b70-f9be-b5ee-b7bb-27e599435421",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(351)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 12)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{123.5,146.6}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    api.addAutoSimPhase(\"Stun\", 123.0, 146.75, 1)\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"e1cf6a07-103e-495f-af6e-712f836fd28f",
-								true,
-							},
-							
-							{
-								"9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
-								true,
-							},
-						},
-						name = "Zelenia AutoSim baseline",
-						uuid = "920bd6f8-33b0-a23f-babf-7ff961048870",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (eventArgs.spellID == 43480 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e1cf6a07-103e-495f-af6e-712f836fd28f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Recollection/Zelenia/AutoSim",
-			eventType = 3,
-			name = "Zelenia AutoSim baseline",
-			uuid = "2e4dc63e-c24e-bdde-8a92-6ddf20ca8152",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Ageless Necropolis",
-			uuid = "93b2afa0-f8bd-a8a0-ae6f-3a09dfd6c9e5",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Ageless Necropolis",
-			name = "Necron",
-			uuid = "19ac24e9-fc77-5bf8-ad4a-eea6032ef037",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Ageless Necropolis/Necron",
-			name = "Draws",
-			uuid = "f8be39d7-963f-de8f-bf93-6c4958652ca9",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[44523]=\"rect\",[44611]=\"rect\",[44526]=\"rect\",[44817]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
-								true,
-							},
-						},
-						name = "Necron hazard draws",
-						uuid = "c6eb9e4d-2f61-c7eb-9d63-f60e58acd533",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (eventArgs.aoeID == 44523 or eventArgs.aoeID == 44611 or eventArgs.aoeID == 44526 or eventArgs.aoeID == 44817)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Ageless Necropolis/Necron/Draws",
-			eventType = 18,
-			name = "Necron hazard draws",
-			uuid = "3a7771e5-6f9a-2b6b-aa75-9b9cf8dd653a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Ageless Necropolis/Necron",
-			name = "AutoSim",
-			uuid = "6e7e1352-2762-aaf0-b364-c4381ae20f49",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"85b56ed8-7247-4070-af88-e6d3483e6055",
-								true,
-							},
-							
-							{
-								"4a98cb22-4813-fb0a-a584-04441b074ee8",
-								true,
-							},
-						},
-						name = "Necron helper setup",
-						uuid = "222f6787-5faa-aa69-b29d-8c102cae146a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "4a98cb22-4813-fb0a-a584-04441b074ee8",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "85b56ed8-7247-4070-af88-e6d3483e6055",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Ageless Necropolis/Necron/AutoSim",
-			eventType = 11,
-			name = "Necron helper setup",
-			timeout = 30,
-			uuid = "7f738c52-aed3-6e89-a8b7-0801f3c3b2b4",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1295 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1295_14093\"] or {}\nstates[\"1295_14093\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Necron\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14093}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"2b29face-4c56-45f9-905a-c534dbd69aae",
-								true,
-							},
-							
-							{
-								"0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "110112db-9f70-6233-95e7-30e1e53d52b0",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1295 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1295_14093\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "2b29face-4c56-45f9-905a-c534dbd69aae",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Ageless Necropolis/Necron/AutoSim",
-			name = "Necron select boss at encounter start",
-			throttleTime = 500,
-			uuid = "b1782358-d0d6-6b1d-8b8c-bf2598a277fe",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(375)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 12)\n    -- Add-wave lengths vary, and Icy Hands remain attackable during parts of\n    -- Necron's absence. Leave target availability to the live ACR.\n    local player = TensorCore.mGetPlayer()\n    if player and player.job == 25 then\n        -- Short reposition on the second Memento Mori in two BLM samples.\n        api.addAutoSimPhase(\"CasterDowntime\", 108, 111, 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
-								true,
-							},
-							
-							{
-								"e6af52dd-5e66-93af-9a57-5079181bb2b2",
-								true,
-							},
-						},
-						name = "Necron AutoSim baseline",
-						uuid = "1d9b2e7c-4905-31e0-9542-2652a3a179a6",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (eventArgs.spellID == 44521 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "e6af52dd-5e66-93af-9a57-5079181bb2b2",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Ageless Necropolis/Necron/AutoSim",
-			eventType = 3,
-			name = "Necron AutoSim baseline",
-			uuid = "19b79fa8-2ee3-2156-a74b-062685371e8e",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 14094\nlocal label = \"[Trials] Icy Hands\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsNecronIcyHandsDoT\n\n-- Restore the previous entry on leaving Necron or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNecronIcyHandsDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNecronIcyHandsDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"5b71e2b4-6923-5c16-8a77-309f4007c613",
-								true,
-							},
-						},
-						name = "Block DoTs on Icy Hands",
-						uuid = "f10be5cd-dfbc-7cf9-8542-8a25fe6036bf",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNecronIcyHandsDoT\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
-						dequeueIfLuaFalse = true,
-						name = "Necron BRD or BLM / cleanup",
-						uuid = "5b71e2b4-6923-5c16-8a77-309f4007c613",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Ageless Necropolis/Necron/AutoSim",
-			name = "Icy Hands DoT blacklist (BRD / BLM / SAM / RPR)",
+			displayPath = "A Realm Reborn/Thornmarch (Hard)/AutoSim",
+			name = "[Thornmarch] Disable combat helpers",
 			throttleTime = 1000,
-			uuid = "437d63f6-d67a-e35d-ab2a-b3341cf519d8",
+			timeout = 1,
+			uuid = "592b20ba-caed-8d93-a1e0-cfce2058d978",
 			version = 2,
 		},
 	},
@@ -3790,29 +1657,74 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "",
-			name = "Hell on Rails",
-			uuid = "d44ddfae-4ce2-3d15-a917-c6799ac494ba",
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- one clear (25-11-2026): fight ended at about 226 s\nlocal api=TensorCore.API.TensorACR\nlocal ok,elapsed=pcall(api.getAutoSimTime)\nif ok and type(elapsed)==\"number\" and elapsed>=0 and elapsed<=60 then\n    api.setAutoSimKillTime(226)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0,25)\n    data.thornForecast=true\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
+								true,
+							},
+							
+							{
+								"8ddeebed-395d-9094-b76a-31b7194f8e46",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "669812e8-21ac-601a-8758-fe989a63362a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and eventArgs.spellID==29216 and not data.thornForecast)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and first cast",
+						uuid = "8ddeebed-395d-9094-b76a-31b7194f8e46",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Thornmarch (Hard)/AutoSim",
+			eventType = 3,
+			name = "Thornmarch AutoSim baseline",
+			timeout = 1,
+			uuid = "a1deeb8d-a08e-1a60-8122-70e2651f2f5a",
+			version = 2,
 		},
-		objectType = "folder",
 	},
 	
 	{
 		data = 
 		{
-			displayPath = "Hell on Rails",
-			name = "Doomtrain",
-			uuid = "610afcf3-5103-a390-bbc2-6ea99b4fe668",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Hell on Rails/Doomtrain",
+			displayPath = "A Realm Reborn/Thornmarch (Hard)",
 			name = "Draws",
-			uuid = "7261f1cd-5443-b7f6-9ad4-d4065df3f1a7",
+			uuid = "4e90b7f8-e80b-06cc-b987-8a016d04c2a6",
 		},
 		objectType = "folder",
 	},
@@ -3827,17 +1739,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[45659]=\"circle\",[45654]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						actionLua = "local e=eventArgs\n-- cones use their full angle in degrees, the rest are circles\nlocal cones={[29215]=90,[29213]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if cones[e.aoeID] then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID]),e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
+								"92821842-4c92-6fc5-b76a-89017119b74d",
 								true,
 							},
 						},
-						name = "Doomtrain hazard draws",
-						uuid = "e7030f92-d937-ba2b-b389-a50dcd6c390e",
+						name = "Draw attack",
+						uuid = "8b08308e-6923-0a90-8bca-022810702f75",
 						version = 2.1,
 					},
 				},
@@ -3849,18 +1761,19 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (eventArgs.aoeID == 45659 or eventArgs.aoeID == 45654)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=364 and p.localmapid~=1067) then return false end\nlocal ids={[29216]=true,[29207]=true,[29197]=true,[29196]=true,[29215]=true,[29213]=true}\nreturn ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
+						name = "Tracked moogle attack",
+						uuid = "92821842-4c92-6fc5-b76a-89017119b74d",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hell on Rails/Doomtrain/Draws",
+			displayPath = "A Realm Reborn/Thornmarch (Hard)/Draws",
 			eventType = 18,
-			name = "Doomtrain hazard draws",
-			uuid = "916af141-f75e-571d-a0af-a7f1655b7be3",
+			name = "Thornmarch hazard draws",
+			timeout = 1,
+			uuid = "78c95d74-0c68-9817-b7a0-6b6d88299c93",
 			version = 2,
 		},
 	},
@@ -3868,9 +1781,126 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Hell on Rails/Doomtrain",
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- marker to damage: 6.3 s; radius 6 from the attack data\nlocal drawer=TensorCore.getStaticDrawer(0x4033FF33,2)\ndrawer:addTimedCircleOnEnt(6300,eventArgs.entityID,6,0,false,true)\nAnyoneCore.Shotcall(\"Stack\",true,3,false)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
+								true,
+							},
+						},
+						name = "Draw stack",
+						uuid = "689049cc-d7d2-9c71-95b3-1b80e2728f0a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and eventArgs.markerID==93)",
+						dequeueIfLuaFalse = true,
+						name = "Stack marker",
+						uuid = "3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Thornmarch (Hard)/Draws",
+			eventType = 4,
+			name = "Thornmarch Mog Stone stack",
+			timeout = 1,
+			uuid = "0a3c7253-3f6b-8ecb-8ae1-3722849faa0a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
+			name = "The Striking Tree (Hard)",
+			uuid = "66ee2205-72e3-5669-8a0f-4588d087115a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)",
+			name = "Draws",
+			uuid = "d73e6519-59d7-95f3-a959-ed851505e8e5",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[2278]=\"circle\",[2277]=\"circle\",[2275]=\"circle\",[2282]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
+								true,
+							},
+						},
+						name = "Ramuh hazard draws",
+						uuid = "b6209ff4-1d7f-a59f-9c0f-d9328d8a019e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn p ~= nil and p.localmapid == 374 and (id == 2278 or id == 2277 or id == 2275 or id == 2282)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)/Draws",
+			eventType = 18,
+			name = "Ramuh hazard draws",
+			uuid = "a7271e87-c9b5-714b-a8e8-6ae3ddabeaf8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)",
 			name = "AutoSim",
-			uuid = "72f77d65-a3b5-0301-80df-327c556b8fa1",
+			uuid = "693ce8ed-1467-7877-8163-e58d22d67947",
 		},
 		objectType = "folder",
 	},
@@ -3890,17 +1920,17 @@ local tbl =
 						{
 							
 							{
-								"ba709533-28a3-40fa-8035-5d792ef6bacb",
+								"0f899eac-8ac7-4f88-af35-2f7bb953e75e",
 								true,
 							},
 							
 							{
-								"49f7c198-afbc-6941-ade4-7b4eed8a8170",
+								"bac4f9a4-2afb-1312-80a8-626fee74a1e7",
 								true,
 							},
 						},
-						name = "Doomtrain helper setup",
-						uuid = "c3c68e81-7318-d189-b8cc-2089ca55afee",
+						name = "Ramuh helper setup",
+						uuid = "4e0ef1ed-2c27-337b-b8d7-a9cc8fda8176",
 						version = 2.1,
 					},
 				},
@@ -3912,10 +1942,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (true)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 374 and (true)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "49f7c198-afbc-6941-ade4-7b4eed8a8170",
+						uuid = "bac4f9a4-2afb-1312-80a8-626fee74a1e7",
 						version = 3,
 					},
 				},
@@ -3926,16 +1956,16 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "ba709533-28a3-40fa-8035-5d792ef6bacb",
+						uuid = "0f899eac-8ac7-4f88-af35-2f7bb953e75e",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hell on Rails/Doomtrain/AutoSim",
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)/AutoSim",
 			eventType = 11,
-			name = "Doomtrain helper setup",
+			name = "Ramuh helper setup",
 			timeout = 30,
-			uuid = "33fef2b1-7962-0160-af21-63864401ee0a",
+			uuid = "2ed61d20-b2ba-20af-9c89-af2f569158f5",
 			version = 2,
 		},
 	},
@@ -3950,22 +1980,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1307 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1307_14284\"] or {}\nstates[\"1307_14284\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Doomtrain\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14284}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 374 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"374_2832\"] or {}\nstates[\"374_2832\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Ramuh\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=2832}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"6a8364c5-3336-4f18-bf26-7b923be6841c",
+								"c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
 								true,
 							},
 							
 							{
-								"a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
+								"2f1cb588-0b7c-66f9-8580-670c9695e9a3",
 								true,
 							},
 						},
 						name = "Select nearby boss once",
-						uuid = "7d84836e-f77a-8f8a-93d1-59df68e9d8df",
+						uuid = "7ad200a1-5688-6c4c-9ebb-e1e84b1eb449",
 						version = 2.1,
 					},
 				},
@@ -3977,10 +2007,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1307 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1307_14284\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 374 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"374_2832\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
-						uuid = "a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
+						uuid = "2f1cb588-0b7c-66f9-8580-670c9695e9a3",
 						version = 3,
 					},
 				},
@@ -3991,15 +2021,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "6a8364c5-3336-4f18-bf26-7b923be6841c",
+						uuid = "c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hell on Rails/Doomtrain/AutoSim",
-			name = "Doomtrain select boss at encounter start",
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)/AutoSim",
+			name = "Ramuh select boss at encounter start",
 			throttleTime = 500,
-			uuid = "4ada8c4c-bb4b-b04e-a759-3c5e7aec40a0",
+			uuid = "60a4b489-d849-a367-a64e-06eedf21b9d9",
 			version = 2,
 		},
 	},
@@ -4014,22 +2044,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(448)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 18)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{46.5,52.3},{115.9,121.7},{174.3,180.1},{193,200},{235.8,258.2}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(191)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 15)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+								"8e22e5db-18b4-4744-97a4-096fe250ac3f",
 								true,
 							},
 							
 							{
-								"c58001c5-ee24-69fd-b91c-8634aa70fa2b",
+								"e8e3a09d-4d17-3fca-b730-a327373ae08e",
 								true,
 							},
 						},
-						name = "Doomtrain AutoSim baseline",
-						uuid = "7999f785-2a99-886f-ace4-fe148cf90715",
+						name = "Ramuh AutoSim baseline",
+						uuid = "07510363-200e-7602-a895-0d8dd95ab139",
 						version = 2.1,
 					},
 				},
@@ -4041,10 +2071,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (eventArgs.spellID == 45660 and not data.normalRaidForecastSet)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 374 and (eventArgs.spellID == 2276 and not data.normalRaidForecastSet)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "c58001c5-ee24-69fd-b91c-8634aa70fa2b",
+						uuid = "e8e3a09d-4d17-3fca-b730-a327373ae08e",
 						version = 3,
 					},
 				},
@@ -4055,15 +2085,64 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+						uuid = "8e22e5db-18b4-4744-97a4-096fe250ac3f",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hell on Rails/Doomtrain/AutoSim",
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)/AutoSim",
 			eventType = 3,
-			name = "Doomtrain AutoSim baseline",
-			uuid = "ed84b109-2dfb-6103-b855-7452874fd7b4",
+			name = "Ramuh AutoSim baseline",
+			uuid = "89efc66a-ab2f-8b02-9b5e-71dea670cd72",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 2833\nlocal label = \"[Trials] Grey Arbiter\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 374 and player.job == 23\nlocal state = TrialsStrikingTreeGreyArbiterDoT\n\n-- Restore the previous entry on leaving The Striking Tree (Hard) or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsStrikingTreeGreyArbiterDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsStrikingTreeGreyArbiterDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e7d7d781-8790-982a-ba76-a23e8a4096d0",
+								true,
+							},
+						},
+						name = "Block short-lived add DoTs",
+						uuid = "b8989dec-b15e-98b7-90e0-15dae2746527",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsStrikingTreeGreyArbiterDoT\nlocal eligible = player.localmapid == 374 and player.job == 23\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						dequeueIfLuaFalse = true,
+						name = "Duty and job / owned cleanup",
+						uuid = "e7d7d781-8790-982a-ba76-a23e8a4096d0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/The Striking Tree (Hard)/AutoSim",
+			name = "Grey Arbiter DoT blacklist (BRD)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "87b1ade8-2075-3cab-a9b8-cd307cbba96e",
 			version = 2,
 		},
 	},
@@ -4072,8 +2151,8 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
-			name = "The Unmaking",
-			uuid = "eca51a5e-bcbd-94ee-a723-1fcade9409b8",
+			name = "Heavensward",
+			uuid = "b4fccf0b-ad58-df66-af2a-61aaa0e1baac",
 		},
 		objectType = "folder",
 	},
@@ -4081,9 +2160,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Unmaking",
-			name = "Enuo",
-			uuid = "fd8bfa26-e665-2edf-9fd4-c515b973180d",
+			displayPath = "Heavensward",
+			name = "The Limitless Blue (Hard)",
+			uuid = "c79e9848-ae74-9696-96ec-f715d0af8f95",
 		},
 		objectType = "folder",
 	},
@@ -4091,9 +2170,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Unmaking/Enuo",
+			displayPath = "Heavensward/The Limitless Blue (Hard)",
 			name = "Draws",
-			uuid = "9786bfb8-75ab-ce55-8ebd-07f7b741df01",
+			uuid = "24e8ddae-2689-9de3-a32b-ec15aa6b38fd",
 		},
 		objectType = "folder",
 	},
@@ -4108,17 +2187,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[49933]=\"circle\",[49949]=\"circle\",[49958]=\"rect\",[49934]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						actionLua = "local e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x803333FF,2)\n    if e.aoeID==4928 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,30,6,e.heading,0,false,true)\n    else\n        local radius=e.aoeID==4936 and 4 or 5\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"5d5147ba-b276-82b1-8534-d2315d398b62",
+								"c1dd3f0d-aefc-4775-91f4-575d6cf1441b",
+								true,
+							},
+							
+							{
+								"05062fe7-0764-fa9d-8abd-3fbeaed28892",
 								true,
 							},
 						},
-						name = "Enuo hazard draws",
-						uuid = "a2d818d6-1911-78ae-80c5-0895c1bf622c",
+						name = "Bismarck - cast hazards",
+						uuid = "cc418541-0387-d5c4-ab14-59051cb87444",
 						version = 2.1,
 					},
 				},
@@ -4130,18 +2214,29 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (eventArgs.aoeID == 49933 or eventArgs.aoeID == 49949 or eventArgs.aoeID == 49958 or eventArgs.aoeID == 49934)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nlocal id=eventArgs.aoeID\nreturn id==4928 or id==4929 or id==4932 or id==4935 or id==4936",
+						name = "Limitless Blue and hazards",
+						uuid = "05062fe7-0764-fa9d-8abd-3fbeaed28892",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "5d5147ba-b276-82b1-8534-d2315d398b62",
+						name = "Duty map",
+						uuid = "c1dd3f0d-aefc-4775-91f4-575d6cf1441b",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Unmaking/Enuo/Draws",
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
 			eventType = 18,
-			name = "Enuo hazard draws",
-			uuid = "00e6a073-e1d5-e20d-b237-ce225411fe57",
+			name = "Bismarck - cast hazards",
+			uuid = "1d2f38ae-f863-8833-9ac2-e882097a847b",
 			version = 2,
 		},
 	},
@@ -4149,9 +2244,295 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Unmaking/Enuo",
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.bismarckClouds=data.bismarckClouds or {}\ndata.bismarckClouds[eventArgs.entityID]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f7231332-1fbb-40e9-886b-7fb447d8c9a7",
+								true,
+							},
+							
+							{
+								"50b1760e-6845-02a6-81d5-e471625295cd",
+								true,
+							},
+						},
+						name = "Bismarck - track Funnel Clouds",
+						uuid = "ef19a4ab-cb25-7222-b92d-4267db97a1f9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn eventArgs.entityContentID==3658",
+						name = "Limitless Blue and cloud spawn",
+						uuid = "50b1760e-6845-02a6-81d5-e471625295cd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
+						dequeueIfLuaFalse = true,
+						name = "Duty map",
+						uuid = "f7231332-1fbb-40e9-886b-7fb447d8c9a7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
+			eventType = 5,
+			name = "Bismarck - track Funnel Clouds",
+			uuid = "68d7266d-97b6-9c41-b3b7-83e5b498e07e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local clouds=data.bismarckClouds\nif clouds then clouds[eventArgs.entityID]=nil end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"79f0aec6-ee2b-4474-99bf-d4c8ab152695",
+								true,
+							},
+							
+							{
+								"78603b2b-a2f5-753b-adb3-c5afa8a8ea0c",
+								true,
+							},
+						},
+						name = "Bismarck - remove departed Funnel Clouds",
+						uuid = "50e040d7-4446-a13a-8a93-977a25371db8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckClouds~=nil and data.bismarckClouds[eventArgs.entityID]==true",
+						name = "Limitless Blue and cloud departure",
+						uuid = "78603b2b-a2f5-753b-adb3-c5afa8a8ea0c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
+						dequeueIfLuaFalse = true,
+						name = "Duty map",
+						uuid = "79f0aec6-ee2b-4474-99bf-d4c8ab152695",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
+			eventType = 6,
+			name = "Bismarck - remove departed Funnel Clouds",
+			uuid = "3cf5beb4-d303-dd10-8f1a-161294f8a5d1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local clouds=data.bismarckClouds\nif not clouds then return end\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2)\nfor id in pairs(clouds) do\n    local cloud=TensorCore.mGetEntity(id)\n    if cloud and cloud.pos then\n        drawer:addCircle(cloud.pos.x,cloud.pos.y,cloud.pos.z,4.5,false)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"0b9d1cfc-1173-0122-8ae2-5c956344cc75",
+								true,
+							},
+						},
+						name = "Bismarck - moving Funnel Cloud circles",
+						uuid = "2affd0ec-df4d-e26d-b358-ceeda6bd19ec",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckClouds~=nil and next(data.bismarckClouds)~=nil",
+						name = "Limitless Blue and cloud circles",
+						uuid = "0b9d1cfc-1173-0122-8ae2-5c956344cc75",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
+			eventType = 12,
+			name = "Bismarck - moving Funnel Cloud circles",
+			uuid = "051d4036-7d43-ce1b-9ead-702fbb69ce88",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nif e.isTargetable then\n    data.bismarckBoarding=e.entityID\nelseif data.bismarckBoarding==e.entityID then\n    data.bismarckBoarding=nil\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d2201162-2b87-4ed9-9ad9-72b105722679",
+								true,
+							},
+							
+							{
+								"b7da2d2f-16fe-6173-a9c1-eeed3181cb49",
+								true,
+							},
+						},
+						name = "Bismarck - track boarding windows",
+						uuid = "3923433d-853e-38dd-9f5c-001db0df3a4b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nlocal id=eventArgs.entityContentID\nreturn id==3656 or id==3657",
+						name = "Limitless Blue and boarding capture",
+						uuid = "b7da2d2f-16fe-6173-a9c1-eeed3181cb49",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
+						dequeueIfLuaFalse = true,
+						name = "Duty map",
+						uuid = "d2201162-2b87-4ed9-9ad9-72b105722679",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
+			eventType = 26,
+			name = "Bismarck - track boarding windows",
+			uuid = "e240b796-5eb4-52f6-8d23-72e2093b9a76",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local id=data.bismarckBoarding\nif not id then return end\nlocal shell=TensorCore.mGetEntity(id)\nif shell and shell.targetable then\n    local drawer=TensorCore.getStaticDrawer(0x8040FF40,2)\n    drawer:addCircle(5,0.07,-4.5,2,false)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
+								true,
+							},
+						},
+						name = "Bismarck - boarding destination",
+						uuid = "45e4ec83-c7bc-08b1-91bc-c075e7cd4fb2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckBoarding~=nil and not TensorCore.hasBuff(p,719)",
+						name = "Limitless Blue and boarding circle",
+						uuid = "39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
+			eventType = 12,
+			name = "Bismarck - boarding destination",
+			uuid = "f48c451a-66ff-6baa-860e-36d59627fbdf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/The Limitless Blue (Hard)",
 			name = "AutoSim",
-			uuid = "3682a206-a0bc-9d4a-96d5-42c4300b24ca",
+			uuid = "c3e1bbf2-30d1-1763-aa37-a2f64e27e934",
 		},
 		objectType = "folder",
 	},
@@ -4166,22 +2547,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal t=api.getAutoSimTime()\nif type(t)~=\"number\" or t<0 or t>20 then return end\napi.setAutoSimKillTime(273)\napi.addAutoSimUncertainty(0,40)\n-- One synced pull. Only forecast gaps with no primary attackable target.\nfor _,window in ipairs({{0,13.4},{33.5,60.7},{81.1,87.5},{166.4,188.6},{215.9,254}}) do\n    local start,finish=window[1],window[2]\n    if finish>math.max(t,start) then\n        api.addAutoSimPhase(\"FullDowntime\",math.max(t,start),finish,1)\n    end\nend\ndata.bismarckForecast=true\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"af97b3d8-2143-4955-8b12-499306deaa46",
+								"970960c5-9c7b-448f-b243-478715624770",
 								true,
 							},
 							
 							{
-								"eab12d17-0486-3e20-8b3c-1b0ee2892599",
+								"a69a50bb-b350-bea2-a083-7590de82383c",
 								true,
 							},
 						},
-						name = "Enuo helper setup",
-						uuid = "d623ccc5-a728-b5e8-9237-fe6863cb41de",
+						name = "Bismarck - AutoSim forecast",
+						uuid = "5f820bc3-a7a1-12d0-bc9d-202b77175383",
 						version = 2.1,
 					},
 				},
@@ -4193,10 +2574,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (true)",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nif p.incombat~=true or data.bismarckForecast==true then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=20)",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "eab12d17-0486-3e20-8b3c-1b0ee2892599",
+						name = "Limitless Blue and forecast",
+						uuid = "a69a50bb-b350-bea2-a083-7590de82383c",
 						version = 3,
 					},
 				},
@@ -4207,80 +2588,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "af97b3d8-2143-4955-8b12-499306deaa46",
+						uuid = "970960c5-9c7b-448f-b243-478715624770",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Unmaking/Enuo/AutoSim",
-			eventType = 11,
-			name = "Enuo helper setup",
-			timeout = 30,
-			uuid = "714e5b50-cb93-fd84-9a01-7b264f7bfb3d",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1361 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1361_14749\"] or {}\nstates[\"1361_14749\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Enuo\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14749}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"0cba4b50-5993-4745-967f-8531cca6683f",
-								true,
-							},
-							
-							{
-								"d1c29ebc-c214-55c1-befa-eb823357d594",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "1342c620-5e2b-9b94-a52b-9a2f524874ac",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1361 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1361_14749\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "d1c29ebc-c214-55c1-befa-eb823357d594",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "0cba4b50-5993-4745-967f-8531cca6683f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Unmaking/Enuo/AutoSim",
-			name = "Enuo select boss at encounter start",
+			displayPath = "Heavensward/The Limitless Blue (Hard)/AutoSim",
+			name = "Bismarck - AutoSim forecast",
 			throttleTime = 500,
-			uuid = "d0d068f6-86b9-da27-9d75-57798cf9ba98",
+			uuid = "cb61a99f-b473-22ea-a1ba-0bdfe3b46372",
 			version = 2,
 		},
 	},
@@ -4295,22 +2611,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(459)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 51)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{156.9,179.1},{205.9,300.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "local settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ngStartCombat=false\ndata.bismarckSetup=true\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"637db659-1c21-4a67-8ea5-46ea26bf28e6",
+								"bd488b58-0729-43cd-9b2c-6a94a5e1154d",
 								true,
 							},
 							
 							{
-								"a9ba9c4a-7edd-9105-a409-af212ae13182",
+								"85a0042e-dfc4-755a-ada9-1a430aeac946",
 								true,
 							},
 						},
-						name = "Enuo AutoSim baseline",
-						uuid = "61d9b1e6-ab56-df73-978e-c7ee7a93b18e",
+						name = "Bismarck - disable helpers and Start Combat",
+						uuid = "a3d01e08-9bb0-8796-8d2e-c385da9b863f",
 						version = 2.1,
 					},
 				},
@@ -4322,10 +2638,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (eventArgs.spellID == 49971 and not data.normalRaidForecastSet)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckSetup~=true",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a9ba9c4a-7edd-9105-a409-af212ae13182",
+						name = "Limitless Blue and setup",
+						uuid = "85a0042e-dfc4-755a-ada9-1a430aeac946",
 						version = 3,
 					},
 				},
@@ -4336,232 +2652,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "637db659-1c21-4a67-8ea5-46ea26bf28e6",
+						uuid = "bd488b58-0729-43cd-9b2c-6a94a5e1154d",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Unmaking/Enuo/AutoSim",
-			eventType = 3,
-			name = "Enuo AutoSim baseline",
-			uuid = "988b2a10-ccf5-370c-8e70-2566ab1c6821",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Containment Bay P1T6",
-			uuid = "597edba9-8d95-2f88-8633-eb22d5fdb41b",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Containment Bay P1T6",
-			name = "Sophia",
-			uuid = "027fa5fd-cacd-4c79-96a6-6258dfd053c0",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Containment Bay P1T6/Sophia",
-			name = "Draws",
-			uuid = "83799656-7039-a0ac-97f8-ff335ccc7762",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[6515]=\"circle\",[6524]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"c088c15d-e131-0562-84ce-2a3cc44fbce4",
-								true,
-							},
-						},
-						name = "Sophia hazard draws",
-						uuid = "b8379734-8c03-07c1-b2c8-5318a44ef658",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (eventArgs.aoeID == 6515 or eventArgs.aoeID == 6524)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "c088c15d-e131-0562-84ce-2a3cc44fbce4",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay P1T6/Sophia/Draws",
-			eventType = 18,
-			name = "Sophia hazard draws",
-			uuid = "65799dba-f769-7687-bb15-4527afd258f4",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Containment Bay P1T6/Sophia",
-			name = "AutoSim",
-			uuid = "65c82737-955d-e963-936d-da10866ed3de",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"b429a032-75da-413b-bfc6-76c36b7c4e92",
-								true,
-							},
-							
-							{
-								"6b9aec6f-117b-0152-9764-953ed3d8f2ea",
-								true,
-							},
-						},
-						name = "Sophia helper setup",
-						uuid = "62490227-b9c9-d01a-8d54-651049019aae",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "6b9aec6f-117b-0152-9764-953ed3d8f2ea",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "b429a032-75da-413b-bfc6-76c36b7c4e92",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay P1T6/Sophia/AutoSim",
-			eventType = 11,
-			name = "Sophia helper setup",
-			timeout = 30,
-			uuid = "412c4f5b-f6c1-acc7-a4a8-4b10d37d8d03",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 576 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"576_5199\"] or {}\nstates[\"576_5199\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Sophia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5199}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"b2322629-c5f2-4a30-b808-d570da696e32",
-								true,
-							},
-							
-							{
-								"93e0f240-8680-b958-8386-c331776f621a",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "a8496887-b6be-a593-8d23-de120ee9f60a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 576 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"576_5199\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "93e0f240-8680-b958-8386-c331776f621a",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "b2322629-c5f2-4a30-b808-d570da696e32",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Containment Bay P1T6/Sophia/AutoSim",
-			name = "Sophia select boss at encounter start",
+			displayPath = "Heavensward/The Limitless Blue (Hard)/AutoSim",
+			name = "Bismarck - disable helpers and Start Combat",
 			throttleTime = 500,
-			uuid = "8850f091-6711-fa44-aa6a-8ebdd0e2664f",
+			uuid = "dc33186c-b142-ef62-b922-e082931c1f6a",
 			version = 2,
 		},
 	},
@@ -4576,22 +2675,27 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(246)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{45.6,56.1},{97.9,123.3},{218,228.5}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "data.bismarckOpeningSeen=true\ngStartCombat=false\nlocal current=TensorCore.mGetTarget()\nlocal target=TensorCore.mGetEntity(eventArgs.entityID)\nif target and target.alive and target.attackable and target.targetable\n    and not (current and current.alive and current.attackable and current.targetable)\n    and not ActionList:IsCasting() then\n    Player:SetTarget(target.id)\nend\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"9e5cf351-74f2-47fc-acaa-87c71881a129",
+								"e56c520e-405b-4279-94ad-fbe019487e7e",
 								true,
 							},
 							
 							{
-								"823eacfb-441c-2b69-aaa1-3cf9238df26c",
+								"3d09313e-a893-4ab3-83f6-b4b6de94f18a",
+								true,
+							},
+							
+							{
+								"376be8f3-0191-c8e0-b2eb-273177b83d24",
 								true,
 							},
 						},
-						name = "Sophia AutoSim baseline",
-						uuid = "8f68fa05-4e2a-40d9-ba49-5217b54e38d9",
+						name = "Bismarck - target first Vundu",
+						uuid = "978a0f39-90bb-350c-b470-3bc399fdac29",
 						version = 2.1,
 					},
 				},
@@ -4603,10 +2707,21 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (eventArgs.spellID == 6515 and not data.normalRaidForecastSet)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn eventArgs.entityContentID==3652 and eventArgs.isTargetable==true and data.bismarckOpeningSeen~=true",
+						name = "Limitless Blue and opening target",
+						uuid = "376be8f3-0191-c8e0-b2eb-273177b83d24",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "823eacfb-441c-2b69-aaa1-3cf9238df26c",
+						name = "Duty map",
+						uuid = "3d09313e-a893-4ab3-83f6-b4b6de94f18a",
 						version = 3,
 					},
 				},
@@ -4617,168 +2732,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "9e5cf351-74f2-47fc-acaa-87c71881a129",
+						uuid = "e56c520e-405b-4279-94ad-fbe019487e7e",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Containment Bay P1T6/Sophia/AutoSim",
-			eventType = 3,
-			name = "Sophia AutoSim baseline",
-			uuid = "d164dd63-19c3-51f4-a5cd-397862662ba9",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Royal Menagerie",
-			uuid = "317e746a-09fc-4124-9f83-648faf880f48",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Royal Menagerie",
-			name = "Shinryu",
-			uuid = "b765b218-1224-e2e2-addb-d7a852d57a81",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Royal Menagerie/Shinryu",
-			name = "Draws",
-			uuid = "de67f3da-adfc-e4c9-8a84-f6cb67bdbd60",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[8732]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"40fb1358-7094-1905-8f82-bbd7757f365f",
-								true,
-							},
-						},
-						name = "Shinryu hazard draws",
-						uuid = "61f46c32-59cc-0a15-9bb2-d205f8368bad",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (eventArgs.aoeID == 8732)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "40fb1358-7094-1905-8f82-bbd7757f365f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Royal Menagerie/Shinryu/Draws",
-			eventType = 18,
-			name = "Shinryu hazard draws",
-			uuid = "e65f26b0-6baf-bbb3-95e8-b830eec08fe6",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Royal Menagerie/Shinryu",
-			name = "AutoSim",
-			uuid = "6fce570e-d0d1-bf95-823b-922d4a9af900",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"e8611e68-7796-4fb6-be3e-e6946d3b6159",
-								true,
-							},
-							
-							{
-								"8e19d172-faa4-89ac-ac27-c7e7434afdef",
-								true,
-							},
-						},
-						name = "Shinryu helper setup",
-						uuid = "70b9760c-4d4e-1d31-bdfc-721edc91f140",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "8e19d172-faa4-89ac-ac27-c7e7434afdef",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e8611e68-7796-4fb6-be3e-e6946d3b6159",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Royal Menagerie/Shinryu/AutoSim",
-			eventType = 11,
-			name = "Shinryu helper setup",
-			timeout = 30,
-			uuid = "922f4c44-0fb8-2b39-bd78-6f98d8c9d676",
+			displayPath = "Heavensward/The Limitless Blue (Hard)/AutoSim",
+			eventType = 26,
+			name = "Bismarck - target first Vundu",
+			uuid = "ec2ef419-7043-69c2-a314-78ac8bfac2ed",
 			version = 2,
 		},
 	},
@@ -4793,22 +2755,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 679 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"679_5640\"] or {}\nstates[\"679_5640\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Shinryu\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5640}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3650\nlocal label = \"[Trials] Vapor Bubble\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsBismarckVaporBubbleDoT\n\n-- Restore the previous entry on leaving The Limitless Blue or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsBismarckVaporBubbleDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsBismarckVaporBubbleDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"85f91001-1626-4a74-922f-6c1b4961968f",
-								true,
-							},
-							
-							{
-								"1f8bf4f1-9834-6314-8885-69a6f73a3568",
+								"1ccb97c6-ad74-d4a7-99ae-75293265da4c",
 								true,
 							},
 						},
-						name = "Select nearby boss once",
-						uuid = "2877fc4c-14e1-91f9-9dd1-74b1273687d3",
+						name = "Bismarck - Vapor Bubble DoT blacklist",
+						uuid = "00c7c261-092f-979c-ae14-75e8619f7809",
 						version = 2.1,
 					},
 				},
@@ -4820,29 +2777,18 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 679 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"679_5640\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsBismarckVaporBubbleDoT\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
 						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "1f8bf4f1-9834-6314-8885-69a6f73a3568",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "85f91001-1626-4a74-922f-6c1b4961968f",
+						name = "Vapor Bubble blacklist setup or cleanup",
+						uuid = "1ccb97c6-ad74-d4a7-99ae-75293265da4c",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Royal Menagerie/Shinryu/AutoSim",
-			name = "Shinryu select boss at encounter start",
-			throttleTime = 500,
-			uuid = "cbf7c094-012a-90de-b22f-14534c45858b",
+			displayPath = "Heavensward/The Limitless Blue (Hard)/AutoSim",
+			name = "Bismarck - Vapor Bubble DoT blacklist",
+			throttleTime = 1000,
+			uuid = "11561984-b0c6-1269-9ca9-d7b0eb024cec",
 			version = 2,
 		},
 	},
@@ -4850,352 +2796,7 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(337)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{89.9,102.7},{112.5,120.2},{134.2,141.4},{149.8,209.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"b79ed46b-0951-4ae0-9c11-411742581d23",
-								true,
-							},
-							
-							{
-								"3e0be813-e198-9577-8141-0f61b77c3f71",
-								true,
-							},
-						},
-						name = "Shinryu AutoSim baseline",
-						uuid = "180f4fb2-ede8-182f-b8cc-50c300b7cb94",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (eventArgs.spellID == 8106 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "3e0be813-e198-9577-8141-0f61b77c3f71",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "b79ed46b-0951-4ae0-9c11-411742581d23",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Royal Menagerie/Shinryu/AutoSim",
-			eventType = 3,
-			name = "Shinryu AutoSim baseline",
-			uuid = "38c21556-3fae-f752-b2c2-428de5aaa01a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Crown of the Immaculate",
-			uuid = "7d420cdb-94de-d0f9-8d6e-6f857c6175ac",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Crown of the Immaculate",
-			name = "Innocence",
-			uuid = "ab14f639-cf25-bbb7-a7ed-9be22a439bef",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Crown of the Immaculate/Innocence",
-			name = "Draws",
-			uuid = "cc6cc16e-1a8e-a56f-ab83-3b9463bd94bf",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[16029]=\"circle\",[16051]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"a890027a-83a6-3d50-8aa7-7c770158b7bd",
-								true,
-							},
-						},
-						name = "Innocence hazard draws",
-						uuid = "482eec6b-50b8-8d45-b51b-e6dd109b193e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (eventArgs.aoeID == 16029 or eventArgs.aoeID == 16051)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a890027a-83a6-3d50-8aa7-7c770158b7bd",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Crown of the Immaculate/Innocence/Draws",
-			eventType = 18,
-			name = "Innocence hazard draws",
-			uuid = "cb037b99-5954-0868-9e66-a7dc3855613c",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Crown of the Immaculate/Innocence",
-			name = "AutoSim",
-			uuid = "3d6b9da1-bc61-c3c5-8438-277f7a70aff4",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"e768c5e7-b91c-42a4-8f5a-28ab3109a470",
-								true,
-							},
-							
-							{
-								"de874ed3-5e82-b2f1-b927-253ceeae472b",
-								true,
-							},
-						},
-						name = "Innocence helper setup",
-						uuid = "b431f4f5-b98d-f8ab-bcc5-6312e5a8ac57",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (true)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "de874ed3-5e82-b2f1-b927-253ceeae472b",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e768c5e7-b91c-42a4-8f5a-28ab3109a470",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Crown of the Immaculate/Innocence/AutoSim",
-			eventType = 11,
-			name = "Innocence helper setup",
-			timeout = 30,
-			uuid = "82dd50bb-9c3a-29b3-8819-4294a3528fb3",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 846 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"846_8353\"] or {}\nstates[\"846_8353\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Innocence\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=8353}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"fe904ecf-b09f-4729-8582-7d8afa0b0486",
-								true,
-							},
-							
-							{
-								"a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
-								true,
-							},
-						},
-						name = "Select nearby boss once",
-						uuid = "fa80735a-917a-583e-a793-dddaf951567c",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 846 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"846_8353\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and initial target",
-						uuid = "a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "fe904ecf-b09f-4729-8582-7d8afa0b0486",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Crown of the Immaculate/Innocence/AutoSim",
-			name = "Innocence select boss at encounter start",
-			throttleTime = 500,
-			uuid = "ab9325ec-7816-e6fd-8eb0-f2883093af6a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(422)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{133.4,171},{276.1,278},{318.5,338.8},{403.6,406.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
-								true,
-							},
-							
-							{
-								"c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
-								true,
-							},
-						},
-						name = "Innocence AutoSim baseline",
-						uuid = "cc666a0f-ae7b-1eed-820d-a235cf04f411",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (eventArgs.spellID == 16026 and not data.normalRaidForecastSet)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Crown of the Immaculate/Innocence/AutoSim",
-			eventType = 3,
-			name = "Innocence AutoSim baseline",
-			uuid = "24241302-6601-f2a5-bc2e-6ca200941884",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
+			displayPath = "Heavensward",
 			name = "The Singularity Reactor",
 			uuid = "a3ac6486-ede9-ad15-8fa7-7b733338354f",
 		},
@@ -5205,7 +2806,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Singularity Reactor",
+			displayPath = "Heavensward/The Singularity Reactor",
 			name = "King Thordan",
 			uuid = "15f5b109-4462-f5db-a85f-c36b94e20e97",
 		},
@@ -5215,7 +2816,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Singularity Reactor/King Thordan",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan",
 			name = "Mechanics",
 			uuid = "0065ff79-771a-862e-9fa7-7d2e24628060",
 		},
@@ -5262,7 +2863,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Mechanics",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mechanics",
 			eventType = 3,
 			name = "Dragon’s Gaze - look away alert",
 			timeout = 3,
@@ -5311,7 +2912,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Mechanics",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mechanics",
 			name = "Dragon’s Gaze - temporary Lock Face",
 			throttleTime = 100,
 			timeout = 3,
@@ -5360,7 +2961,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Mechanics",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mechanics",
 			eventType = 2,
 			name = "Dragon’s Gaze - release Lock Face",
 			timeout = 3,
@@ -5372,7 +2973,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Singularity Reactor/King Thordan",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan",
 			name = "Mitigations",
 			uuid = "3670ae69-f951-11cc-81b1-e69ed883cb9e",
 		},
@@ -5419,7 +3020,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Mitigations",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mitigations",
 			eventType = 2,
 			name = "Light of Ascalon - Arm's Length",
 			throttleTime = 15000,
@@ -5486,7 +3087,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Mitigations",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mitigations",
 			eventType = 2,
 			name = "Light of Ascalon - Surecast",
 			throttleTime = 15000,
@@ -5499,7 +3100,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Singularity Reactor/King Thordan",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan",
 			name = "Draws",
 			uuid = "ecfdf8d5-8f4a-92ce-ac12-194d9a748fb9",
 		},
@@ -5546,7 +3147,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/Draws",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Draws",
 			eventType = 18,
 			name = "King Thordan - ground and charge telegraphs",
 			timeout = 3,
@@ -5558,7 +3159,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Singularity Reactor/King Thordan",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan",
 			name = "AutoSim",
 			uuid = "66709a6f-ca02-ffbe-af83-eb888d64b7dc",
 		},
@@ -5621,7 +3222,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			eventType = 11,
 			name = "Thordan helper setup",
 			timeout = 30,
@@ -5686,7 +3287,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Thordan select boss at encounter start",
 			throttleTime = 500,
 			uuid = "298368f2-5880-195d-a1d5-83534c85ca57",
@@ -5750,7 +3351,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			eventType = 3,
 			name = "Thordan AutoSim baseline",
 			uuid = "decb6df3-675f-f299-afeb-546f21031515",
@@ -5798,7 +3399,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Meteor Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 			throttleTime = 500,
 			uuid = "ef53df14-ddf5-f4ab-b100-60ba11a1d63d",
@@ -5846,7 +3447,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Comet Circle DoT blacklist (BRD / BLM / SAM / RPR)",
 			throttleTime = 500,
 			uuid = "85fd58fd-02ea-e05c-9ff0-d5d9137ad9e5",
@@ -5894,7 +3495,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Ser Adelphel DoT blacklist (BRD / BLM)",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -5943,7 +3544,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Ser Janlenoux DoT blacklist (BRD / BLM)",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -5992,7 +3593,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Singularity Reactor/King Thordan/AutoSim",
+			displayPath = "Heavensward/The Singularity Reactor/King Thordan/AutoSim",
 			name = "Ser Zephirin DoT blacklist (BRD only)",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -6004,7 +3605,2874 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Heavensward",
+			name = "Containment Bay P1T6",
+			uuid = "597edba9-8d95-2f88-8633-eb22d5fdb41b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay P1T6",
+			name = "Sophia",
+			uuid = "027fa5fd-cacd-4c79-96a6-6258dfd053c0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia",
+			name = "Draws",
+			uuid = "83799656-7039-a0ac-97f8-ff335ccc7762",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[6515]=\"circle\",[6524]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"c088c15d-e131-0562-84ce-2a3cc44fbce4",
+								true,
+							},
+						},
+						name = "Sophia hazard draws",
+						uuid = "b8379734-8c03-07c1-b2c8-5318a44ef658",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (eventArgs.aoeID == 6515 or eventArgs.aoeID == 6524)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c088c15d-e131-0562-84ce-2a3cc44fbce4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia/Draws",
+			eventType = 18,
+			name = "Sophia hazard draws",
+			uuid = "65799dba-f769-7687-bb15-4527afd258f4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia",
+			name = "AutoSim",
+			uuid = "65c82737-955d-e963-936d-da10866ed3de",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b429a032-75da-413b-bfc6-76c36b7c4e92",
+								true,
+							},
+							
+							{
+								"6b9aec6f-117b-0152-9764-953ed3d8f2ea",
+								true,
+							},
+						},
+						name = "Sophia helper setup",
+						uuid = "62490227-b9c9-d01a-8d54-651049019aae",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6b9aec6f-117b-0152-9764-953ed3d8f2ea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b429a032-75da-413b-bfc6-76c36b7c4e92",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia/AutoSim",
+			eventType = 11,
+			name = "Sophia helper setup",
+			timeout = 30,
+			uuid = "412c4f5b-f6c1-acc7-a4a8-4b10d37d8d03",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 576 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"576_5199\"] or {}\nstates[\"576_5199\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Sophia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5199}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b2322629-c5f2-4a30-b808-d570da696e32",
+								true,
+							},
+							
+							{
+								"93e0f240-8680-b958-8386-c331776f621a",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "a8496887-b6be-a593-8d23-de120ee9f60a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 576 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"576_5199\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "93e0f240-8680-b958-8386-c331776f621a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b2322629-c5f2-4a30-b808-d570da696e32",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia/AutoSim",
+			name = "Sophia select boss at encounter start",
+			throttleTime = 500,
+			uuid = "8850f091-6711-fa44-aa6a-8ebdd0e2664f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(246)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{45.6,56.1},{97.9,123.3},{218,228.5}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"9e5cf351-74f2-47fc-acaa-87c71881a129",
+								true,
+							},
+							
+							{
+								"823eacfb-441c-2b69-aaa1-3cf9238df26c",
+								true,
+							},
+						},
+						name = "Sophia AutoSim baseline",
+						uuid = "8f68fa05-4e2a-40d9-ba49-5217b54e38d9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (eventArgs.spellID == 6515 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "823eacfb-441c-2b69-aaa1-3cf9238df26c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9e5cf351-74f2-47fc-acaa-87c71881a129",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay P1T6/Sophia/AutoSim",
+			eventType = 3,
+			name = "Sophia AutoSim baseline",
+			uuid = "d164dd63-19c3-51f4-a5cd-397862662ba9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward",
+			name = "Containment Bay Z1T9",
+			uuid = "63a4fd6c-5e80-98e8-a11f-e0788c26b5c7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay Z1T9",
+			name = "Zurvan",
+			uuid = "ee8e2004-c7b6-8843-92b8-518408210cd4",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan",
+			name = "Draws",
+			uuid = "6170c10b-2ae0-a262-a555-cb332fa10a0b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[7741]=\"rect\",[7732]=\"circle\",[7725]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"26847791-e9ea-f911-838e-e1a5bb3c9a27",
+								true,
+							},
+						},
+						name = "Zurvan hazard draws",
+						uuid = "ddfe17bb-c8e7-1ed2-ba5d-2cf1f9032515",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (eventArgs.aoeID == 7741 or eventArgs.aoeID == 7732 or eventArgs.aoeID == 7725)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "26847791-e9ea-f911-838e-e1a5bb3c9a27",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan/Draws",
+			eventType = 18,
+			name = "Zurvan hazard draws",
+			uuid = "c405db47-c450-c3ea-9689-8f24f7e6f8d9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan",
+			name = "AutoSim",
+			uuid = "badb770e-3cae-f305-a1df-6e90b9300052",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2f769289-01d4-4a63-a695-20bc00696d9a",
+								true,
+							},
+							
+							{
+								"799f4eeb-311f-7dd7-ac06-7dd1ec23bd4d",
+								true,
+							},
+						},
+						name = "Zurvan helper setup",
+						uuid = "7f2b6a16-8c66-b2f7-8647-5f3e8cb25a85",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "799f4eeb-311f-7dd7-ac06-7dd1ec23bd4d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2f769289-01d4-4a63-a695-20bc00696d9a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan/AutoSim",
+			eventType = 11,
+			name = "Zurvan helper setup",
+			timeout = 30,
+			uuid = "fbf15a96-13ad-aaf2-94d4-721a5c1e05c4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 637 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"637_5567\"] or {}\nstates[\"637_5567\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zurvan\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5567}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
+								true,
+							},
+							
+							{
+								"91c11600-33b3-6549-aa01-0743c75a40f2",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "44eaf51a-fa14-155a-8d15-a81e224920fe",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 637 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"637_5567\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "91c11600-33b3-6549-aa01-0743c75a40f2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dedd4f4b-0ff0-4f94-b9b0-0391d963eefc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan/AutoSim",
+			name = "Zurvan select boss at encounter start",
+			throttleTime = 500,
+			uuid = "c9f47e72-dc3b-fd49-88d3-31a099c3e47e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(308)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{48.2,57.2},{76.8,93.1},{117.9,134.1},{154.9,175.3},{221.2,249.3}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
+								true,
+							},
+							
+							{
+								"df3ce1a9-55a7-5af4-acb3-3be6082ce439",
+								true,
+							},
+						},
+						name = "Zurvan AutoSim baseline",
+						uuid = "622695a4-0456-3b18-9b9a-0f8839414737",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (eventArgs.spellID == 7710 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "df3ce1a9-55a7-5af4-acb3-3be6082ce439",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/Containment Bay Z1T9/Zurvan/AutoSim",
+			eventType = 3,
+			name = "Zurvan AutoSim baseline",
+			uuid = "1fa28e4a-339d-6c57-af0a-67a7d5b72dcd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
+			name = "Stormblood",
+			uuid = "9f68cded-2c49-0ed8-89c3-6f9d5f2706e8",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood",
+			name = "The Pool of Tribute",
+			uuid = "b79f7a4c-6e07-ed94-837a-12832c4d9689",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Pool of Tribute",
+			name = "Susano",
+			uuid = "ec9e92ac-7a7c-2e90-a47c-666738674745",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Pool of Tribute/Susano",
+			name = "Draws",
+			uuid = "0e3f9725-d4d1-4d41-aa96-b61e96208216",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[9631]=\"rect\",[8227]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"9253793a-27e6-2ee2-b141-81ab718a8a1d",
+								true,
+							},
+						},
+						name = "Susano hazard draws",
+						uuid = "4f9bcbcb-7ea1-1913-b974-6b5f646f6468",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (eventArgs.aoeID == 9631 or eventArgs.aoeID == 8227)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "9253793a-27e6-2ee2-b141-81ab718a8a1d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Pool of Tribute/Susano/Draws",
+			eventType = 18,
+			name = "Susano hazard draws",
+			uuid = "70a6d460-15ad-f349-af19-f849bde2d611",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Pool of Tribute/Susano",
+			name = "AutoSim",
+			uuid = "38bc0803-8449-54b5-9b10-539eb136ea4d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"868aab54-7675-42d2-b7e9-781013ad4835",
+								true,
+							},
+							
+							{
+								"ba4b5ff9-3146-6086-a40f-2e37a5062c73",
+								true,
+							},
+						},
+						name = "Susano helper setup",
+						uuid = "ee5c6591-dde3-8896-b74c-fc6d3ae508f5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "ba4b5ff9-3146-6086-a40f-2e37a5062c73",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "868aab54-7675-42d2-b7e9-781013ad4835",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Pool of Tribute/Susano/AutoSim",
+			eventType = 11,
+			name = "Susano helper setup",
+			timeout = 30,
+			uuid = "0a8fa907-d40e-3b99-879f-03c88b7dfbff",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 674 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"674_6221\"] or {}\nstates[\"674_6221\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Susano\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=6221}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
+								true,
+							},
+							
+							{
+								"c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "e4ebc62f-5a15-1a4e-ac7a-f15be3d12489",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 674 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"674_6221\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "c5aa5aa3-cb81-c18b-b3dc-6e718cb459e6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c8ecfcc5-91b6-4d9f-97b7-6bf320a07b2e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Pool of Tribute/Susano/AutoSim",
+			name = "Susano select boss at encounter start",
+			throttleTime = 500,
+			uuid = "eb52863c-fb10-1854-9677-0806dcb67597",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(331)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{150.5,175.6},{185.0,197.2},{207.4,223.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
+								true,
+							},
+							
+							{
+								"fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
+								true,
+							},
+						},
+						name = "Susano AutoSim baseline",
+						uuid = "470b0c1d-0719-ddcc-951b-fae1397a2237",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (eventArgs.spellID == 8221 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "fa7429d0-6fc4-5834-ac8f-8dd6195845ee",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Pool of Tribute/Susano/AutoSim",
+			eventType = 3,
+			name = "Susano AutoSim baseline",
+			uuid = "cb2d6081-e117-78aa-96f1-3286dc9bb3af",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood",
+			name = "The Royal Menagerie",
+			uuid = "317e746a-09fc-4124-9f83-648faf880f48",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Royal Menagerie",
+			name = "Shinryu",
+			uuid = "b765b218-1224-e2e2-addb-d7a852d57a81",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu",
+			name = "Draws",
+			uuid = "de67f3da-adfc-e4c9-8a84-f6cb67bdbd60",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[8732]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"40fb1358-7094-1905-8f82-bbd7757f365f",
+								true,
+							},
+						},
+						name = "Shinryu hazard draws",
+						uuid = "61f46c32-59cc-0a15-9bb2-d205f8368bad",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (eventArgs.aoeID == 8732)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "40fb1358-7094-1905-8f82-bbd7757f365f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu/Draws",
+			eventType = 18,
+			name = "Shinryu hazard draws",
+			uuid = "e65f26b0-6baf-bbb3-95e8-b830eec08fe6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu",
+			name = "AutoSim",
+			uuid = "6fce570e-d0d1-bf95-823b-922d4a9af900",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e8611e68-7796-4fb6-be3e-e6946d3b6159",
+								true,
+							},
+							
+							{
+								"8e19d172-faa4-89ac-ac27-c7e7434afdef",
+								true,
+							},
+						},
+						name = "Shinryu helper setup",
+						uuid = "70b9760c-4d4e-1d31-bdfc-721edc91f140",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "8e19d172-faa4-89ac-ac27-c7e7434afdef",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e8611e68-7796-4fb6-be3e-e6946d3b6159",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu/AutoSim",
+			eventType = 11,
+			name = "Shinryu helper setup",
+			timeout = 30,
+			uuid = "922f4c44-0fb8-2b39-bd78-6f98d8c9d676",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 679 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"679_5640\"] or {}\nstates[\"679_5640\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Shinryu\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=5640}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"85f91001-1626-4a74-922f-6c1b4961968f",
+								true,
+							},
+							
+							{
+								"1f8bf4f1-9834-6314-8885-69a6f73a3568",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "2877fc4c-14e1-91f9-9dd1-74b1273687d3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 679 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"679_5640\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "1f8bf4f1-9834-6314-8885-69a6f73a3568",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "85f91001-1626-4a74-922f-6c1b4961968f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu/AutoSim",
+			name = "Shinryu select boss at encounter start",
+			throttleTime = 500,
+			uuid = "cbf7c094-012a-90de-b22f-14534c45858b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(337)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{89.9,102.7},{112.5,120.2},{134.2,141.4},{149.8,209.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"b79ed46b-0951-4ae0-9c11-411742581d23",
+								true,
+							},
+							
+							{
+								"3e0be813-e198-9577-8141-0f61b77c3f71",
+								true,
+							},
+						},
+						name = "Shinryu AutoSim baseline",
+						uuid = "180f4fb2-ede8-182f-b8cc-50c300b7cb94",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (eventArgs.spellID == 8106 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "3e0be813-e198-9577-8141-0f61b77c3f71",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b79ed46b-0951-4ae0-9c11-411742581d23",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Royal Menagerie/Shinryu/AutoSim",
+			eventType = 3,
+			name = "Shinryu AutoSim baseline",
+			uuid = "38c21556-3fae-f752-b2c2-428de5aaa01a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood",
+			name = "The Jade Stoa",
+			uuid = "4d7e9ec0-31cf-3597-a363-5cf9a5b28d4e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Jade Stoa",
+			name = "Byakko",
+			uuid = "bc85bb2b-8801-256e-a6fc-ab8e9cdac428",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Jade Stoa/Byakko",
+			name = "Draws",
+			uuid = "599dfe26-59be-2ffe-a6f9-a8d8cffa5713",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[10793]=\"circle\",[10796]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
+								true,
+							},
+						},
+						name = "Byakko hazard draws",
+						uuid = "e9b337bf-881e-b8be-8112-449516e9ab74",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (eventArgs.aoeID == 10793 or eventArgs.aoeID == 10796)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Jade Stoa/Byakko/Draws",
+			eventType = 18,
+			name = "Byakko hazard draws",
+			uuid = "2c6cb9f9-ed17-6459-a509-0d7bba78e50a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/The Jade Stoa/Byakko",
+			name = "AutoSim",
+			uuid = "21919cb3-f040-e2d5-a201-28a7065322e7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"382dee37-344a-4825-b8cf-145b04e4d9ca",
+								true,
+							},
+							
+							{
+								"9f4753c9-29ad-5c08-ae06-1238ee9dc4cc",
+								true,
+							},
+						},
+						name = "Byakko helper setup",
+						uuid = "48f72f97-22c2-fadb-89bd-67c0a4c574aa",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "9f4753c9-29ad-5c08-ae06-1238ee9dc4cc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "382dee37-344a-4825-b8cf-145b04e4d9ca",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Jade Stoa/Byakko/AutoSim",
+			eventType = 11,
+			name = "Byakko helper setup",
+			timeout = 30,
+			uuid = "c19a0938-7ac3-f2a3-ba47-57d61e764d39",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 746 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"746_7092\"] or {}\nstates[\"746_7092\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Byakko\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7092}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
+								true,
+							},
+							
+							{
+								"36381d6b-d4df-6787-baaa-b31ba74efc4e",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "b78fe773-d89a-303a-b88c-54d8b67f3fcc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 746 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"746_7092\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "36381d6b-d4df-6787-baaa-b31ba74efc4e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ad3ce7ee-d3d7-4574-8221-c3a6ccc75fa8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Jade Stoa/Byakko/AutoSim",
+			name = "Byakko select boss at encounter start",
+			throttleTime = 500,
+			uuid = "730d320f-c70c-4905-84ea-6343ccb8e232",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(382)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{124.7,132.5},{167.5,273.5}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"5bbeff6a-d297-490e-84ee-5a67648ab841",
+								true,
+							},
+							
+							{
+								"17286af9-84e5-0c6d-9a6f-57d45ab089d3",
+								true,
+							},
+						},
+						name = "Byakko AutoSim baseline",
+						uuid = "f0d7f956-4fcc-1de9-ada8-996737c56e6c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (eventArgs.spellID == 10799 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "17286af9-84e5-0c6d-9a6f-57d45ab089d3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5bbeff6a-d297-490e-84ee-5a67648ab841",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/The Jade Stoa/Byakko/AutoSim",
+			eventType = 3,
+			name = "Byakko AutoSim baseline",
+			uuid = "ac06e946-d2ae-fccd-ac41-3bbb9c5378b3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood",
+			name = "Castrum Fluminis",
+			uuid = "4a3d4da6-e535-7ce0-b17f-2e2332c63b30",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Castrum Fluminis",
+			name = "Tsukuyomi",
+			uuid = "56e2402b-2a93-4858-ba35-a988071a6f4e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi",
+			name = "Draws",
+			uuid = "861e4918-8b86-13af-8b9a-556d46c7e909",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal id = e.aoeID\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local hazard = TensorCore.getStaticDrawer(0x803333FF, 2)\n    local stack = TensorCore.getStaticDrawer(0x8033FF33, 2)\n    -- total cone angles in degrees: Steel 90, Dark/Bright Blade 210, Unmoving Troika 75\n    local cones = {[11239]=90,[11257]=210,[11258]=210,[11436]=75,[11437]=75}\n    local target = e.targetAttach\n    local countdown = false\n    if id == 11245 then\n        hazard:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif id == 11379 then\n        -- Lunar Halo: inner radius is not in the AoE data; players up to 4.4 from a Moonlight were unhit\n        hazard:addTimedDonut(ms, e.x, e.y, e.z, 4.5, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif cones[id] then\n        hazard:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(cones[id]), e.heading, 0, false, true)\n        countdown = true\n    elseif target and target ~= 0 then\n        if id == 11235 then\n            -- Torment unto Death: tankbuster cone that follows its target\n            hazard:addTimedConeOnEnt(ms, e.entityID, e.aoeLength, math.rad(90), target, 0, false, true)\n        elseif id == 11238 then\n            -- Lead of the Underworld: line stack towards the marked player\n            stack:addTimedRectOnEnt(ms, e.entityID, e.aoeLength, e.aoeWidth, target, 0, true, false, true)\n        elseif id == 11259 then\n            -- Lunacy: the stack keeps hitting after the cast (2 repeats first time, 3 afterwards)\n            local repeats = data.tsukuyomiLunacySeen and 4700 or 3600\n            data.tsukuyomiLunacySeen = true\n            stack:addTimedCircleOnEnt(ms + repeats, target, e.aoeLength, 0, false, true)\n        end\n    end\n    if countdown then\n        AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
+								true,
+							},
+						},
+						name = "Tsukuyomi hazard draws",
+						uuid = "9fe53eaa-b515-e8b5-9f8c-503de371331e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif p == nil or p.localmapid ~= 778 then return false end\nlocal ids = {[11235]=true,[11238]=true,[11239]=true,[11245]=true,[11257]=true,[11258]=true,[11259]=true,[11379]=true,[11436]=true,[11437]=true}\nreturn ids[eventArgs.aoeID] == true",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi/Draws",
+			eventType = 18,
+			name = "Tsukuyomi hazard draws",
+			uuid = "3c48c561-7d48-d695-b2ac-d4e29f6f2ce1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi",
+			name = "AutoSim",
+			uuid = "1564dc5b-2122-7d46-a1bd-cee566993b05",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"37e5ea6d-7a67-4487-8bb6-13b658244e08",
+								true,
+							},
+							
+							{
+								"71738c4d-f71f-1240-bb67-eb849857644f",
+								true,
+							},
+						},
+						name = "Tsukuyomi helper setup",
+						uuid = "a3944001-70c0-aa54-bd8c-1038a2818d3d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "71738c4d-f71f-1240-bb67-eb849857644f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "37e5ea6d-7a67-4487-8bb6-13b658244e08",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi/AutoSim",
+			eventType = 11,
+			name = "Tsukuyomi helper setup",
+			timeout = 30,
+			uuid = "b9ca38e0-afe1-f276-90d4-a6d056ff0171",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"778_7225\"] or {}\nstates[\"778_7225\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Tsukuyomi\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7225}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b061e611-9119-4269-a2f6-98addd2559b4",
+								true,
+							},
+							
+							{
+								"9ae1a779-d520-e846-9f7d-71ca06af4e06",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "5e832239-74e7-cb52-8504-91e16efac3b6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"778_7225\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "9ae1a779-d520-e846-9f7d-71ca06af4e06",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b061e611-9119-4269-a2f6-98addd2559b4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi/AutoSim",
+			name = "Tsukuyomi select boss at encounter start",
+			throttleTime = 500,
+			uuid = "c1b2362f-409d-d04b-ba77-6783af2dec21",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(380)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{97.8,118.4},{165,185},{198.8,222}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b97c3ded-876d-40a0-a047-ab028729618f",
+								true,
+							},
+							
+							{
+								"b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+								true,
+							},
+						},
+						name = "Tsukuyomi AutoSim baseline",
+						uuid = "964d9299-d2c5-107b-8b81-a7554aa1ad89",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778 and (eventArgs.spellID == 11235 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b97c3ded-876d-40a0-a047-ab028729618f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Castrum Fluminis/Tsukuyomi/AutoSim",
+			eventType = 3,
+			name = "Tsukuyomi AutoSim baseline",
+			uuid = "85b14c61-469a-ee95-967d-cb0465dbec83",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood",
+			name = "Hells' Kier",
+			uuid = "cebdff0d-3cd0-caca-be0f-2085dc87b61e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Hells' Kier",
+			name = "AutoSim",
+			uuid = "521f28f4-319f-0983-a985-c6d7a537ff6b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.kierSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
+								true,
+							},
+							
+							{
+								"96294072-0df7-758e-90b6-3f6bad1d6f58",
+								true,
+							},
+						},
+						name = "Disable Duty, Prepull and Start Combat",
+						uuid = "48a39270-acbe-6217-b4c3-ebd7493aee9b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and not data.kierSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Helpers not yet disabled",
+						uuid = "96294072-0df7-758e-90b6-3f6bad1d6f58",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/AutoSim",
+			name = "[Hells' Kier] Disable combat helpers",
+			throttleTime = 500,
+			uuid = "3bc0b977-7c9a-8e2a-90f4-a4666ff5a565",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 810 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"810_7702\"] or {}\nstates[\"810_7702\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Suzaku\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) .. \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7702}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then boss, nearest = candidate, distance end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" .. tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\ngStartCombat = false\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
+								true,
+							},
+							
+							{
+								"b4ce23cd-4aa6-49cf-803a-2ec559224132",
+								true,
+							},
+						},
+						name = "Select Suzaku without pulling",
+						uuid = "6cc2147b-465b-85d5-8824-1e09deada662",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 810 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"810_7702\"]\nreturn not not ((state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done)))",
+						dequeueIfLuaFalse = true,
+						name = "Boss not yet selected",
+						uuid = "b4ce23cd-4aa6-49cf-803a-2ec559224132",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/AutoSim",
+			name = "Suzaku select boss at encounter start",
+			throttleTime = 500,
+			uuid = "e9f01668-9ba0-713f-b07b-f4e875b8816f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- One clear (25-11-2026): kill 452 s, Suzaku untargetable 102.4 to 187.9 s.\nlocal api=TensorCore.API.TensorACR\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(452)\napi.addAutoSimUncertainty(0,40)\napi.addAutoSimPhase(\"FullDowntime\",102.4,187.9,1)\ndata.kierForecast={}\nTensorCore.timelineLogToFile(\"[Hells' Kier AutoSim] forecast loaded: kill 452, downtime 102.4-187.9\\n\")\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5352e685-9ae2-4dac-a8ad-ef15906889c1",
+								true,
+							},
+							
+							{
+								"a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
+								true,
+							},
+						},
+						name = "Load kill time and intermission",
+						uuid = "e616c023-7e28-c379-8f3b-4472ccc3107b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 then return false end\nif p.incombat~=true or data.kierForecast then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=20)",
+						dequeueIfLuaFalse = true,
+						name = "Pull start without forecast",
+						uuid = "a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5352e685-9ae2-4dac-a8ad-ef15906889c1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/AutoSim",
+			name = "Suzaku AutoSim forecast",
+			throttleTime = 250,
+			uuid = "d75c1bc7-435b-5235-a4bd-7f344ccf59f6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal t=api.getAutoSimTime()\nlocal s=data.kierForecast\napi.clearAutoSimPhases(\"FullDowntime\")\nif eventArgs.isTargetable==false then\n    s.left=t\n    api.addAutoSimPhase(\"FullDowntime\",t,t+85.5,1)\n    api.setAutoSimKillTime(452+(t-102.4))\nelse\n    s.back=t\n    api.setAutoSimKillTime(452+(t-187.9))\nend\nTensorCore.timelineLogToFile(\"[Hells' Kier AutoSim] resync t=\"..tostring(t)..\" targetable=\"..tostring(eventArgs.isTargetable)..\"\\n\")\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
+								true,
+							},
+							
+							{
+								"30d1bb54-b4a7-c256-b094-de798d17185b",
+								true,
+							},
+						},
+						name = "Move downtime to the observed time",
+						uuid = "e33e4dff-04ef-af04-8d53-4f68f60b0699",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or not data.kierForecast then return false end\nif eventArgs.entityContentID~=7702 then return false end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" then return false end\nlocal s=data.kierForecast\n-- the short disappearance near 95 s is ignored\nif eventArgs.isTargetable==false then return not s.left and t>=98 and t<=150 end\nreturn not not (s.left and not s.back and t>=150)",
+						dequeueIfLuaFalse = true,
+						name = "Suzaku leaves or returns",
+						uuid = "30d1bb54-b4a7-c256-b094-de798d17185b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/AutoSim",
+			eventType = 26,
+			name = "Suzaku AutoSim intermission resync",
+			uuid = "65475e76-9878-6c9f-b541-74203b859ebf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7725\nlocal label = \"[Hells' Kier] Scarlet Lady\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsKierScarletLadyDoT\n\n-- Restore the previous entry on leaving Hells' Kier or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsKierScarletLadyDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsKierScarletLadyDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6a9edda6-9e0f-a4e0-bc45-37e690921a08",
+								true,
+							},
+						},
+						name = "Apply or restore Scarlet Lady blacklist",
+						uuid = "c3e7969f-fdbf-a503-8688-432dc390ada6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsKierScarletLadyDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs applying or restoring",
+						uuid = "6a9edda6-9e0f-a4e0-bc45-37e690921a08",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/AutoSim",
+			name = "Scarlet Lady DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "047290ee-e47f-603d-b9f6-fa1828760304",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Hells' Kier",
+			name = "Draws",
+			uuid = "15533a60-a3aa-c939-8a8a-3a4bc2167a26",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- shape, length or radius, cone degrees or rectangle full width\nlocal shapes={[12835]={\"cone\",40,90},[12837]={\"circle\",9},[12851]={\"cone\",41,180},[12854]={\"rect\",41,20},[12856]={\"cone\",21,90},[12859]={\"rect\",55,6}}\nlocal shape=shapes[e.aoeID]\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\n-- Hotspot resolves about 0.25 s after its short marker\nif e.aoeID==12856 then ms=ms+300 end\nif ms<=0 then self.used=true;return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal uuid\nif shape[1]==\"circle\" then\n    uuid=drawer:addTimedCircle(ms,e.x,e.y,e.z,shape[2],0,false,true)\nelseif shape[1]==\"cone\" then\n    uuid=drawer:addTimedCone(ms,e.x,e.y,e.z,shape[2],math.rad(shape[3]),e.heading,0,false,true)\nelse\n    uuid=drawer:addTimedRect(ms,e.x,e.y,e.z,shape[2],shape[3],e.heading,0,false,true)\nend\nif e.aoeID==12837 then\n    -- a plume killed early never explodes: remember its circle\n    data.kierPlumes=data.kierPlumes or {}\n    data.kierPlumes[e.entityID]=uuid\nelseif e.aoeID~=12856 then\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"8e8be34d-8306-3a45-bf41-7c95600318ec",
+								true,
+							},
+						},
+						name = "Draw attack area",
+						uuid = "be3b0e64-0c08-7961-a99f-9bef796c41b3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 then return false end\nlocal ids={[12835]=true,[12837]=true,[12851]=true,[12854]=true,[12856]=true,[12859]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Tracked Suzaku attack",
+						uuid = "8e8be34d-8306-3a45-bf41-7c95600318ec",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 18,
+			name = "Suzaku hazard draws",
+			timeout = 1,
+			uuid = "27f5fffb-7f1a-04b8-9a87-9e56d4ab4177",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "Argus.deleteTimedShape(data.kierPlumes[eventArgs.entityID])\ndata.kierPlumes[eventArgs.entityID]=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
+								true,
+							},
+						},
+						name = "Delete plume circle",
+						uuid = "504b3a09-c181-a97b-b9e4-a879b2efdfbc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (data.kierPlumes and eventArgs.isTargetable==false and data.kierPlumes[eventArgs.entityID])",
+						dequeueIfLuaFalse = true,
+						name = "Drawn plume left",
+						uuid = "8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 26,
+			name = "Scarlet Plume remove killed circle",
+			timeout = 1,
+			uuid = "ad6bbf93-22fa-f287-9f33-e9e8b35f3ecc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nlocal id=eventArgs.spellID\nlocal text\nif id==12848 then\n    text=\"Knockback\"\nelseif eventArgs.targetID==p.id then\n    text=id==12849 and \"Tankbuster on you, then half-room cleave\" or \"Tankbuster on you\"\nelse\n    text=\"Tankbuster\"\nend\nAnyoneCore.Shotcall(text,true,3,false)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"33f152e3-ffd2-889e-b1c4-891f36ae867a",
+								true,
+							},
+						},
+						name = "Call knockback or tankbuster",
+						uuid = "2f6147a5-ba3e-0e57-9171-4779f0409091",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or eventArgs.entityContentID~=7702 then return false end\nlocal id=eventArgs.spellID\nif id==12848 then return true end\nif id~=12832 and id~=12849 then return false end\nreturn not not (eventArgs.targetID==p.id or TensorCore.isHealer(p))",
+						dequeueIfLuaFalse = true,
+						name = "Called Suzaku cast",
+						uuid = "33f152e3-ffd2-889e-b1c4-891f36ae867a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 3,
+			name = "Suzaku mechanic cues",
+			timeout = 1,
+			uuid = "9a970d21-2fd2-8fcb-913b-fe4e92cc00d6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Marker to damage: 5.1 s. The 5 yalm radius is an estimate from one clear.\nlocal drawer=TensorCore.getStaticDrawer(0x40FF33CC,2)\ndrawer:addTimedCircleOnEnt(5100,eventArgs.entityID,5,0,false,true)\nlocal p=TensorCore.mGetPlayer()\nif eventArgs.entityID==p.id then AnyoneCore.Shotcall(\"Spread\",true,3,false) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ae360c53-c05c-7e84-9aab-2988ac79ce09",
+								true,
+							},
+						},
+						name = "Draw spread circle",
+						uuid = "77d4bc15-d3b5-7f68-98fe-5e8fd05b36f1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.markerID==139)",
+						dequeueIfLuaFalse = true,
+						name = "Rekindle marker",
+						uuid = "ae360c53-c05c-7e84-9aab-2988ac79ce09",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 4,
+			name = "Suzaku Rekindle spread circles",
+			timeout = 1,
+			uuid = "56f21dc8-535f-b10f-9ba2-195dc7d5e07c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Towers resolve about 10 s after appearing; marker size is for visibility only.\nlocal drawer=TensorCore.getStaticDrawer(0x6033FF33,2)\ndrawer:addTimedCircle(10000,eventArgs.x,eventArgs.y,eventArgs.z,2,0,false,true)\nAnyoneCore.addWorldTextCountdown(10000,{x=eventArgs.x,y=eventArgs.y+1,z=eventArgs.z},0xFFFFFFFF,true,1.1)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
+								true,
+							},
+						},
+						name = "Mark tower",
+						uuid = "78263fe0-81af-297a-bb57-bd5609498d4b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.entityContentID==2009599)",
+						dequeueIfLuaFalse = true,
+						name = "Tower appeared",
+						uuid = "c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 29,
+			name = "Suzaku Incandescent Interlude towers",
+			timeout = 1,
+			uuid = "c591e443-1eca-4649-9ff2-6ef860ce2232",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "AnyoneCore.Shotcall(\"Lady tether on you\",true,3,false)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"476c04ab-4d94-66ca-b037-afc88fb07ab5",
+								true,
+							},
+						},
+						name = "Call tether",
+						uuid = "00253867-76aa-b42a-974d-1b340e53a510",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.sourceEntityContentID==7725 and eventArgs.newTetherID==17 and eventArgs.newTargetID==p.id)",
+						dequeueIfLuaFalse = true,
+						name = "Lady tethered to self",
+						uuid = "476c04ab-4d94-66ca-b037-afc88fb07ab5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 15,
+			name = "Scarlet Lady tether on you",
+			timeout = 1,
+			uuid = "13c4bcd8-dd98-dc06-9caf-889396c356c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then d(\"[Hells' Kier] arrow object not found\") return end\n-- eight spots, 0 = south, counted towards east\nlocal spot=math.floor((math.atan2(e.pos.x-100,e.pos.z-100)+math.pi/8)/(math.pi/4))%8\ndata.kierArrows=data.kierArrows or {}\nif eventArgs.a2==1 then data.kierArrows[spot]=nil return end\n-- the arrow is a compass direction\nlocal headings={[64]=0,[8]=math.pi,[512]=math.pi/2,[4096]=-math.pi/2}\nlocal q=data.kierArrows[spot] or {}\ndata.kierArrows[spot]=q\nq[#q+1]={h=headings[eventArgs.a2],at=Now()}",
+						conditions = 
+						{
+							
+							{
+								"1dc26fe1-376e-dfe5-b058-38faf69c05bd",
+								true,
+							},
+						},
+						name = "Queue arrow",
+						uuid = "e29f5a96-850f-6367-afc0-8684f62c12a7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal a=eventArgs.a2\nreturn not not (p and p.localmapid==810 and eventArgs.entityContentID==2007457 and (a==1 or a==8 or a==64 or a==512 or a==4096))",
+						dequeueIfLuaFalse = true,
+						name = "Arrow floor object",
+						uuid = "1dc26fe1-376e-dfe5-b058-38faf69c05bd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 19,
+			name = "Suzaku arrow record",
+			timeout = 1,
+			uuid = "5e0d0085-9a68-dcbc-9ca9-efed0c359aa1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal spot=math.floor((math.atan2(e.pos.x-100,e.pos.z-100)+math.pi/8)/(math.pi/4))%8\nlocal now=Now()\n-- keep facing until the buff lands, about 0.8 s after the cast\nfor _,a in ipairs(data.kierArrows[spot] or {}) do\n    if not a.done then a.done=now+1100 break end\nend",
+						conditions = 
+						{
+							
+							{
+								"63b6201e-7991-8948-8663-bd855d801885",
+								true,
+							},
+						},
+						name = "Finish arrow",
+						uuid = "1703c15c-3f48-aeb6-954e-02ed3322dc3d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn not not (data.kierArrows and eventArgs.entityContentID==7705 and (id==12840 or id==12841))",
+						dequeueIfLuaFalse = true,
+						name = "Echo reached a spot",
+						uuid = "63b6201e-7991-8948-8663-bd855d801885",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			eventType = 2,
+			name = "Suzaku arrow hit",
+			timeout = 1,
+			uuid = "8db1a68a-cd29-2767-8bc7-7a8b64f1777a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nlocal want=data.kierArrowWant\n-- record first, so a missing lock face API cannot make this run every update\nlocal owned=TrialsKierArrowLock~=nil\nTrialsKierArrowLock=want\nif not A or not A.setLockFaceHeading then return end\nif want then\n    A.setLockFaceHeading(want)\n    A.setHardLockFace(true)\n    A.toggleLockFace(true)\nelseif owned then\n    A.toggleLockFace(false)\n    A.setHardLockFace(false)\nend",
+						conditions = 
+						{
+							
+							{
+								"9a465f2e-6551-9776-a8a4-3b2a5c57cb50",
+								true,
+							},
+						},
+						name = "Set or release lockface",
+						uuid = "01c7eae6-b799-fdfc-9889-1164dceeb9c1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data.kierArrows and TrialsKierArrowLock==nil then return false end\nlocal want\nlocal p=TensorCore.mGetPlayer()\nif data.kierArrows and p and p.alive and p.localmapid==810 then\n    local dx,dz=p.pos.x-100,p.pos.z-100\n    local r=dx*dx+dz*dz\n    if r>16 and r<144 then\n        local spot=math.floor((math.atan2(dx,dz)+math.pi/8)/(math.pi/4))%8\n        local now=Now()\n        for _,a in ipairs(data.kierArrows[spot] or {}) do\n            if now-a.at<15000 and not (a.done and now>=a.done) then want=a.h break end\n        end\n    end\nend\ndata.kierArrowWant=want\nreturn want~=TrialsKierArrowLock",
+						dequeueIfLuaFalse = true,
+						name = "Lockface change",
+						uuid = "9a465f2e-6551-9776-a8a4-3b2a5c57cb50",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Draws",
+			name = "Suzaku arrow auto lockface",
+			timeout = 1,
+			uuid = "0492547e-4fce-aa85-9767-4c2df4db6ecd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Hells' Kier",
+			name = "Mitigations",
+			uuid = "677189e6-d862-2827-819a-2f95efb09951",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Log: 3.7 s channel, cast resolves about 0.33 s later. Immunity lasts 6 s.\ndata.kierRefrain=Now()+eventArgs.channelTimeMax*1000+330\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f919a51d-d944-22ea-b0e9-b7aed2f08eed",
+								true,
+							},
+						},
+						name = "Record knockback time",
+						uuid = "2154c25b-5404-f5ce-b677-3e22f12c144d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.spellID==12848 and eventArgs.entityContentID==7702)",
+						dequeueIfLuaFalse = true,
+						name = "Ruthless Refrain channel",
+						uuid = "f919a51d-d944-22ea-b0e9-b7aed2f08eed",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Mitigations",
+			eventType = 3,
+			name = "Ruthless Refrain schedule immunity",
+			uuid = "0baa6091-e6d2-9d7f-b950-0eef2cb4a442",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local impact=data.kierRefrain\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nif not impact or not p or p.localmapid~=810 or not p.alive or now>impact+450 then\n    if KierImmunityVar then _G[KierImmunityVar]=false;KierImmunityVar=nil end\n    data.kierRefrain=nil\n    self.used=true\n    return\nend\nlocal magic=TensorCore.isCaster(p) or TensorCore.isHealer(p)\nlocal actionID=magic and 7559 or 7548\nlocal action=ActionList:Get(1,actionID)\nif action and not action.isoncd and not TensorCore.hasBuff(p.id,1209) and not TensorCore.hasBuff(p.id,160) then\n    for _,option in ipairs(TensorCore.API.TensorACR.getHotbarToggles() or {}) do\n        if option.id==actionID and option.enabled~=false and type(option.var)=='string' then\n            if _G[option.var]~=true then _G[option.var]=true;KierImmunityVar=option.var end\n            data.kierImmunityAt=impact\n            TensorCore.timelineLogToFile(\"[Hells' Kier] knockback immunity requested action=\"..actionID..\"\\n\")\n            break\n        end\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2c0fe8e5-add9-b567-8c12-ce0158974708",
+								true,
+							},
+						},
+						name = "Request or release immunity hotbar",
+						uuid = "e9e6adc4-b1a1-81f4-a12f-f03c28d863a1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local impact=data.kierRefrain\nif not impact then return KierImmunityVar~=nil end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or not p.alive or now>impact+450 then return true end\n-- request between 2.3 and 0.45 s before the knockback, once\nreturn data.kierImmunityAt~=impact and impact-now<=2300 and impact-now>=450",
+						dequeueIfLuaFalse = true,
+						name = "Request due or owned request to release",
+						uuid = "2c0fe8e5-add9-b567-8c12-ce0158974708",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Hells' Kier/Mitigations",
+			name = "Ruthless Refrain Arm's Length or Surecast",
+			throttleTime = 100,
+			uuid = "d46c3113-0265-3ced-a69c-b30989ca0812",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Shadowbringers",
+			uuid = "ef98e4f8-92e7-77b5-89c3-49aa3b29e3fc",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers",
+			name = "The Crown of the Immaculate",
+			uuid = "7d420cdb-94de-d0f9-8d6e-6f857c6175ac",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Crown of the Immaculate",
+			name = "Innocence",
+			uuid = "ab14f639-cf25-bbb7-a7ed-9be22a439bef",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			name = "Draws",
+			uuid = "cc6cc16e-1a8e-a56f-ab83-3b9463bd94bf",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[16029]=\"circle\",[16051]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"a890027a-83a6-3d50-8aa7-7c770158b7bd",
+								true,
+							},
+						},
+						name = "Innocence hazard draws",
+						uuid = "482eec6b-50b8-8d45-b51b-e6dd109b193e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (eventArgs.aoeID == 16029 or eventArgs.aoeID == 16051)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a890027a-83a6-3d50-8aa7-7c770158b7bd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/Draws",
+			eventType = 18,
+			name = "Innocence hazard draws",
+			uuid = "cb037b99-5954-0868-9e66-a7dc3855613c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			name = "AutoSim",
+			uuid = "3d6b9da1-bc61-c3c5-8438-277f7a70aff4",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e768c5e7-b91c-42a4-8f5a-28ab3109a470",
+								true,
+							},
+							
+							{
+								"de874ed3-5e82-b2f1-b927-253ceeae472b",
+								true,
+							},
+						},
+						name = "Innocence helper setup",
+						uuid = "b431f4f5-b98d-f8ab-bcc5-6312e5a8ac57",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "de874ed3-5e82-b2f1-b927-253ceeae472b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e768c5e7-b91c-42a4-8f5a-28ab3109a470",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/AutoSim",
+			eventType = 11,
+			name = "Innocence helper setup",
+			timeout = 30,
+			uuid = "82dd50bb-9c3a-29b3-8819-4294a3528fb3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 846 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"846_8353\"] or {}\nstates[\"846_8353\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Innocence\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=8353}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"fe904ecf-b09f-4729-8582-7d8afa0b0486",
+								true,
+							},
+							
+							{
+								"a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "fa80735a-917a-583e-a793-dddaf951567c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 846 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"846_8353\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "a82b9b56-cf75-4e94-8cfd-0118c1e5756d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fe904ecf-b09f-4729-8582-7d8afa0b0486",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/AutoSim",
+			name = "Innocence select boss at encounter start",
+			throttleTime = 500,
+			uuid = "ab9325ec-7816-e6fd-8eb0-f2883093af6a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(422)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{133.4,171},{276.1,278},{318.5,338.8},{403.6,406.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
+								true,
+							},
+							
+							{
+								"c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
+								true,
+							},
+						},
+						name = "Innocence AutoSim baseline",
+						uuid = "cc666a0f-ae7b-1eed-820d-a235cf04f411",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (eventArgs.spellID == 16026 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c4c0f7c2-bf9d-fb80-9d99-27c1c32a0cbb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/AutoSim",
+			eventType = 3,
+			name = "Innocence AutoSim baseline",
+			uuid = "24241302-6601-f2a5-bc2e-6ca200941884",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers",
 			name = "Cinder Drift",
 			uuid = "eeef8111-6e26-a8a8-afc5-46aca82addc9",
 		},
@@ -6014,7 +6482,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Cinder Drift",
+			displayPath = "Shadowbringers/Cinder Drift",
 			name = "AutoSim",
 			uuid = "b1a9e7ae-4ee8-47c4-992b-4e7f516ecf35",
 		},
@@ -6078,7 +6546,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Initialize settings and helpers",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -6160,7 +6628,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 3,
 			name = "[Cinder Drift] Identify native phase casts",
 			timeout = 2,
@@ -6243,7 +6711,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Build two-phase forecast",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -6326,7 +6794,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 2,
 			name = "[Cinder Drift] Resync transition Stun",
 			timeout = 2,
@@ -6409,7 +6877,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 26,
 			name = "[Cinder Drift] Resync phase two start",
 			timeout = 2,
@@ -6492,7 +6960,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Extend late phase-one estimate",
 			throttleTime = 2000,
 			timeout = 0.5,
@@ -6574,7 +7042,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Select initial boss without pulling",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -6656,7 +7124,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Confirm initial targeting",
 			throttleTime = 250,
 			timeout = 0.5,
@@ -6721,7 +7189,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 13,
 			name = "[Cinder Drift] Settings",
 			timeout = 2,
@@ -6770,7 +7238,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			name = "[Cinder Drift] Owned DoT exclusions and restoration",
 			throttleTime = 500,
 			timeout = 0.5,
@@ -6819,7 +7287,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 9,
 			name = "[Cinder Drift] Reset owned forecast on Wipe",
 			timeout = 2,
@@ -6868,7 +7336,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 11,
 			name = "[Cinder Drift] Reset owned forecast on MapChange",
 			timeout = 2,
@@ -6950,7 +7418,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/AutoSim",
+			displayPath = "Shadowbringers/Cinder Drift/AutoSim",
 			eventType = 26,
 			name = "[Cinder Drift] Resync Ravensflight downtime",
 			timeout = 2,
@@ -6962,7 +7430,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Cinder Drift",
+			displayPath = "Shadowbringers/Cinder Drift",
 			name = "Draws",
 			uuid = "3eb28bc4-f2d8-ba62-8aec-1cbedd2f6a43",
 		},
@@ -7027,7 +7495,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/Draws",
+			displayPath = "Shadowbringers/Cinder Drift/Draws",
 			eventType = 18,
 			name = "[Cinder Drift] Native hazard draws and countdowns",
 			timeout = 2,
@@ -7094,7 +7562,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "Cinder Drift/Draws",
+			displayPath = "Shadowbringers/Cinder Drift/Draws",
 			eventType = 3,
 			name = "[Cinder Drift] Comet burst warning",
 			timeout = 2,
@@ -7106,643 +7574,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "",
-			name = "The Limitless Blue (Hard)",
-			uuid = "c79e9848-ae74-9696-96ec-f715d0af8f95",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Limitless Blue (Hard)",
-			name = "Draws",
-			uuid = "24e8ddae-2689-9de3-a32b-ec15aa6b38fd",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x803333FF,2)\n    if e.aoeID==4928 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,30,6,e.heading,0,false,true)\n    else\n        local radius=e.aoeID==4936 and 4 or 5\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"c1dd3f0d-aefc-4775-91f4-575d6cf1441b",
-								true,
-							},
-							
-							{
-								"05062fe7-0764-fa9d-8abd-3fbeaed28892",
-								true,
-							},
-						},
-						name = "Bismarck - cast hazards",
-						uuid = "cc418541-0387-d5c4-ab14-59051cb87444",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nlocal id=eventArgs.aoeID\nreturn id==4928 or id==4929 or id==4932 or id==4935 or id==4936",
-						name = "Limitless Blue and hazards",
-						uuid = "05062fe7-0764-fa9d-8abd-3fbeaed28892",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
-						dequeueIfLuaFalse = true,
-						name = "Duty map",
-						uuid = "c1dd3f0d-aefc-4775-91f4-575d6cf1441b",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 18,
-			name = "Bismarck - cast hazards",
-			uuid = "1d2f38ae-f863-8833-9ac2-e882097a847b",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "data.bismarckClouds=data.bismarckClouds or {}\ndata.bismarckClouds[eventArgs.entityID]=true\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"f7231332-1fbb-40e9-886b-7fb447d8c9a7",
-								true,
-							},
-							
-							{
-								"50b1760e-6845-02a6-81d5-e471625295cd",
-								true,
-							},
-						},
-						name = "Bismarck - track Funnel Clouds",
-						uuid = "ef19a4ab-cb25-7222-b92d-4267db97a1f9",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn eventArgs.entityContentID==3658",
-						name = "Limitless Blue and cloud spawn",
-						uuid = "50b1760e-6845-02a6-81d5-e471625295cd",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
-						dequeueIfLuaFalse = true,
-						name = "Duty map",
-						uuid = "f7231332-1fbb-40e9-886b-7fb447d8c9a7",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 5,
-			name = "Bismarck - track Funnel Clouds",
-			uuid = "68d7266d-97b6-9c41-b3b7-83e5b498e07e",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local clouds=data.bismarckClouds\nif clouds then clouds[eventArgs.entityID]=nil end\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"79f0aec6-ee2b-4474-99bf-d4c8ab152695",
-								true,
-							},
-							
-							{
-								"78603b2b-a2f5-753b-adb3-c5afa8a8ea0c",
-								true,
-							},
-						},
-						name = "Bismarck - remove departed Funnel Clouds",
-						uuid = "50e040d7-4446-a13a-8a93-977a25371db8",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckClouds~=nil and data.bismarckClouds[eventArgs.entityID]==true",
-						name = "Limitless Blue and cloud departure",
-						uuid = "78603b2b-a2f5-753b-adb3-c5afa8a8ea0c",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
-						dequeueIfLuaFalse = true,
-						name = "Duty map",
-						uuid = "79f0aec6-ee2b-4474-99bf-d4c8ab152695",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 6,
-			name = "Bismarck - remove departed Funnel Clouds",
-			uuid = "3cf5beb4-d303-dd10-8f1a-161294f8a5d1",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local clouds=data.bismarckClouds\nif not clouds then return end\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2)\nfor id in pairs(clouds) do\n    local cloud=TensorCore.mGetEntity(id)\n    if cloud and cloud.pos then\n        drawer:addCircle(cloud.pos.x,cloud.pos.y,cloud.pos.z,4.5,false)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"0b9d1cfc-1173-0122-8ae2-5c956344cc75",
-								true,
-							},
-						},
-						name = "Bismarck - moving Funnel Cloud circles",
-						uuid = "2affd0ec-df4d-e26d-b358-ceeda6bd19ec",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckClouds~=nil and next(data.bismarckClouds)~=nil",
-						name = "Limitless Blue and cloud circles",
-						uuid = "0b9d1cfc-1173-0122-8ae2-5c956344cc75",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 12,
-			name = "Bismarck - moving Funnel Cloud circles",
-			uuid = "051d4036-7d43-ce1b-9ead-702fbb69ce88",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nif e.isTargetable then\n    data.bismarckBoarding=e.entityID\nelseif data.bismarckBoarding==e.entityID then\n    data.bismarckBoarding=nil\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"d2201162-2b87-4ed9-9ad9-72b105722679",
-								true,
-							},
-							
-							{
-								"b7da2d2f-16fe-6173-a9c1-eeed3181cb49",
-								true,
-							},
-						},
-						name = "Bismarck - track boarding windows",
-						uuid = "3923433d-853e-38dd-9f5c-001db0df3a4b",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nlocal id=eventArgs.entityContentID\nreturn id==3656 or id==3657",
-						name = "Limitless Blue and boarding capture",
-						uuid = "b7da2d2f-16fe-6173-a9c1-eeed3181cb49",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
-						dequeueIfLuaFalse = true,
-						name = "Duty map",
-						uuid = "d2201162-2b87-4ed9-9ad9-72b105722679",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 26,
-			name = "Bismarck - track boarding windows",
-			uuid = "e240b796-5eb4-52f6-8d23-72e2093b9a76",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local id=data.bismarckBoarding\nif not id then return end\nlocal shell=TensorCore.mGetEntity(id)\nif shell and shell.targetable then\n    local drawer=TensorCore.getStaticDrawer(0x8040FF40,2)\n    drawer:addCircle(5,0.07,-4.5,2,false)\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
-								true,
-							},
-						},
-						name = "Bismarck - boarding destination",
-						uuid = "45e4ec83-c7bc-08b1-91bc-c075e7cd4fb2",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckBoarding~=nil and not TensorCore.hasBuff(p,719)",
-						name = "Limitless Blue and boarding circle",
-						uuid = "39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/Draws",
-			eventType = 12,
-			name = "Bismarck - boarding destination",
-			uuid = "f48c451a-66ff-6baa-860e-36d59627fbdf",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Limitless Blue (Hard)",
-			name = "AutoSim",
-			uuid = "c3e1bbf2-30d1-1763-aa37-a2f64e27e934",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal t=api.getAutoSimTime()\nif type(t)~=\"number\" or t<0 or t>20 then return end\napi.setAutoSimKillTime(273)\napi.addAutoSimUncertainty(0,40)\n-- One synced pull. Only forecast gaps with no primary attackable target.\nfor _,window in ipairs({{0,13.4},{33.5,60.7},{81.1,87.5},{166.4,188.6},{215.9,254}}) do\n    local start,finish=window[1],window[2]\n    if finish>math.max(t,start) then\n        api.addAutoSimPhase(\"FullDowntime\",math.max(t,start),finish,1)\n    end\nend\ndata.bismarckForecast=true\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"970960c5-9c7b-448f-b243-478715624770",
-								true,
-							},
-							
-							{
-								"a69a50bb-b350-bea2-a083-7590de82383c",
-								true,
-							},
-						},
-						name = "Bismarck - AutoSim forecast",
-						uuid = "5f820bc3-a7a1-12d0-bc9d-202b77175383",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nif p.incombat~=true or data.bismarckForecast==true then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=20)",
-						dequeueIfLuaFalse = true,
-						name = "Limitless Blue and forecast",
-						uuid = "a69a50bb-b350-bea2-a083-7590de82383c",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "970960c5-9c7b-448f-b243-478715624770",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/AutoSim",
-			name = "Bismarck - AutoSim forecast",
-			throttleTime = 500,
-			uuid = "cb61a99f-b473-22ea-a1ba-0bdfe3b46372",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ngStartCombat=false\ndata.bismarckSetup=true\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"bd488b58-0729-43cd-9b2c-6a94a5e1154d",
-								true,
-							},
-							
-							{
-								"85a0042e-dfc4-755a-ada9-1a430aeac946",
-								true,
-							},
-						},
-						name = "Bismarck - disable helpers and Start Combat",
-						uuid = "a3d01e08-9bb0-8796-8d2e-c385da9b863f",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckSetup~=true",
-						dequeueIfLuaFalse = true,
-						name = "Limitless Blue and setup",
-						uuid = "85a0042e-dfc4-755a-ada9-1a430aeac946",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "bd488b58-0729-43cd-9b2c-6a94a5e1154d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/AutoSim",
-			name = "Bismarck - disable helpers and Start Combat",
-			throttleTime = 500,
-			uuid = "dc33186c-b142-ef62-b922-e082931c1f6a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "data.bismarckOpeningSeen=true\ngStartCombat=false\nlocal current=TensorCore.mGetTarget()\nlocal target=TensorCore.mGetEntity(eventArgs.entityID)\nif target and target.alive and target.attackable and target.targetable\n    and not (current and current.alive and current.attackable and current.targetable)\n    and not ActionList:IsCasting() then\n    Player:SetTarget(target.id)\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"e56c520e-405b-4279-94ad-fbe019487e7e",
-								true,
-							},
-							
-							{
-								"3d09313e-a893-4ab3-83f6-b4b6de94f18a",
-								true,
-							},
-							
-							{
-								"376be8f3-0191-c8e0-b2eb-273177b83d24",
-								true,
-							},
-						},
-						name = "Bismarck - target first Vundu",
-						uuid = "978a0f39-90bb-350c-b470-3bc399fdac29",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn eventArgs.entityContentID==3652 and eventArgs.isTargetable==true and data.bismarckOpeningSeen~=true",
-						name = "Limitless Blue and opening target",
-						uuid = "376be8f3-0191-c8e0-b2eb-273177b83d24",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal maps={[436]=true}\nreturn not not (p and maps[p.localmapid])",
-						dequeueIfLuaFalse = true,
-						name = "Duty map",
-						uuid = "3d09313e-a893-4ab3-83f6-b4b6de94f18a",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e56c520e-405b-4279-94ad-fbe019487e7e",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/AutoSim",
-			eventType = 26,
-			name = "Bismarck - target first Vundu",
-			uuid = "ec2ef419-7043-69c2-a314-78ac8bfac2ed",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 3650\nlocal label = \"[Trials] Vapor Bubble\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsBismarckVaporBubbleDoT\n\n-- Restore the previous entry on leaving The Limitless Blue or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsBismarckVaporBubbleDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsBismarckVaporBubbleDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"1ccb97c6-ad74-d4a7-99ae-75293265da4c",
-								true,
-							},
-						},
-						name = "Bismarck - Vapor Bubble DoT blacklist",
-						uuid = "00c7c261-092f-979c-ae14-75e8619f7809",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsBismarckVaporBubbleDoT\nlocal eligible = player.localmapid == 436 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
-						dequeueIfLuaFalse = true,
-						name = "Vapor Bubble blacklist setup or cleanup",
-						uuid = "1ccb97c6-ad74-d4a7-99ae-75293265da4c",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Limitless Blue (Hard)/AutoSim",
-			name = "Bismarck - Vapor Bubble DoT blacklist",
-			throttleTime = 1000,
-			uuid = "11561984-b0c6-1269-9ca9-d7b0eb024cec",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
+			displayPath = "Shadowbringers",
 			name = "The Seat of Sacrifice",
 			uuid = "c7bc1aac-e00f-4a92-967a-ae5f6521cc5f",
 		},
@@ -7752,7 +7584,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Seat of Sacrifice",
+			displayPath = "Shadowbringers/The Seat of Sacrifice",
 			name = "AutoSim",
 			uuid = "9cbfa5f5-7f49-c470-8cfb-9f980d50e18d",
 		},
@@ -7815,7 +7647,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/AutoSim",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			name = "[Seat] Initial target and helper setup",
 			throttleTime = 750,
 			uuid = "a5e509cc-7b4d-a4c6-8f15-4f1d9ed5ca40",
@@ -7879,7 +7711,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/AutoSim",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			name = "[Seat] AutoSim forecast and cutscene stun",
 			throttleTime = 500,
 			uuid = "1cf92a20-1a1f-448c-83bd-2a7363512e7a",
@@ -7959,7 +7791,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/AutoSim",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 2,
 			name = "[Seat] Sync intermission to Absolute Teleport",
 			uuid = "058a1f7f-f049-31e5-9405-0a6f7fda866e",
@@ -8039,7 +7871,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/AutoSim",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 26,
 			name = "[Seat] Sync phase two return",
 			uuid = "829c3bd7-5b30-fa5d-8b79-80f126a46918",
@@ -8103,7 +7935,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/AutoSim",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 26,
 			name = "[Seat] Sync intermission to boss leaving",
 			uuid = "98dd491d-f4c9-0900-a2cc-2eaca49c2315",
@@ -8114,7 +7946,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Seat of Sacrifice",
+			displayPath = "Shadowbringers/The Seat of Sacrifice",
 			name = "Motion",
 			uuid = "a1ff3ee9-9c2d-3fed-81ef-ac98f7d22fde",
 		},
@@ -8177,7 +8009,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			eventType = 3,
 			name = "[Seat] Prepare stop and move cues",
 			uuid = "3f775e8d-781b-24eb-a05a-5f1c9491077b",
@@ -8245,7 +8077,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			name = "[Seat] Absolute Fire: stop movement and actions",
 			throttleTime = 100,
 			uuid = "bc2b4a9b-6c74-c4b7-8b80-e91f78b48b00",
@@ -8312,7 +8144,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			name = "[Seat] Absolute Fire: release owned stop",
 			throttleTime = 100,
 			uuid = "3860d825-3091-f24c-b398-a14ec0f11df1",
@@ -8379,7 +8211,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			eventType = 10,
 			name = "[Seat] Absolute Fire: release on OnDeath",
 			uuid = "e62efa5c-e99b-3a07-88bf-93d17cb856a3",
@@ -8446,7 +8278,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			eventType = 9,
 			name = "[Seat] Absolute Fire: release on OnWipe",
 			uuid = "b981a415-278e-2695-8e48-e7c6a7c34317",
@@ -8513,7 +8345,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			eventType = 11,
 			name = "[Seat] Absolute Fire: release on OnMapChange",
 			uuid = "35aa7aca-851e-3a36-a3be-26f36a8485fc",
@@ -8561,7 +8393,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			name = "[Seat] Absolute Blizzard: one jump near resolution",
 			throttleTime = 80,
 			uuid = "5344c4ea-54f5-a8d4-b61b-a1406fddd032",
@@ -8625,7 +8457,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Motion",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Motion",
 			eventType = 2,
 			name = "[Seat] Clear resolved Fire or Blizzard cue",
 			uuid = "208bfe9d-14c2-9411-a897-eddfb755e0f2",
@@ -8636,7 +8468,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Seat of Sacrifice",
+			displayPath = "Shadowbringers/The Seat of Sacrifice",
 			name = "Mitigations",
 			uuid = "61837165-4ce2-c1e3-a486-7f948ef9a366",
 		},
@@ -8703,7 +8535,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Mitigations",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Mitigations",
 			name = "[Seat] Suiton: San Arm’s Length",
 			throttleTime = 100,
 			uuid = "6696ce57-dea2-d39e-ba70-d22e0ba6dcfa",
@@ -8751,7 +8583,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Mitigations",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Mitigations",
 			eventType = 3,
 			name = "[Seat] Suiton: San schedule Arm’s Length",
 			uuid = "767bb0e7-980d-d0b3-b32c-536688ea065f",
@@ -8816,7 +8648,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Mitigations",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Mitigations",
 			name = "[Seat] Suiton: San Surecast",
 			throttleTime = 100,
 			uuid = "fa5f1e21-bb8d-949e-a331-654502bb367f",
@@ -8827,7 +8659,7 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Seat of Sacrifice",
+			displayPath = "Shadowbringers/The Seat of Sacrifice",
 			name = "Draws",
 			uuid = "d4c15bbb-2271-60fb-ae61-60f94aba02bd",
 		},
@@ -8890,7 +8722,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 18,
 			name = "[Seat] Boss and Spectral hazard telegraphs",
 			uuid = "001cd65e-244b-37d7-bd0c-2246e3868056",
@@ -8954,7 +8786,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 4,
 			name = "[Seat] Absolute Holy stack and Deluge bait",
 			uuid = "005f60bc-94ce-c00e-9e63-6553e7d817b0",
@@ -9018,7 +8850,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 3,
 			name = "[Seat] The Bitter End tankbuster",
 			uuid = "64a204ec-d5fc-03fb-9053-298fcfd900e7",
@@ -9082,7 +8914,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 3,
 			name = "[Seat] Ultimate Crossover tank LB cue",
 			uuid = "09e3c020-cd9f-ae4d-814b-9496f9c3009e",
@@ -9130,7 +8962,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 14,
 			name = "[Seat] Twincast towers",
 			uuid = "78c7df06-2809-10ba-ae3c-98ab22888596",
@@ -9178,7 +9010,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 14,
 			name = "[Seat] Sword of Light cones",
 			uuid = "5ee973df-fade-66ac-b53c-2dc963fa8bc8",
@@ -9226,7 +9058,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 4,
 			name = "[Seat] Radiant Braver bait cones",
 			uuid = "f85f45ba-f971-e2a3-8f0c-a3cab3653f68",
@@ -9274,7 +9106,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 2,
 			name = "[Seat] Radiant Desperado bait lines",
 			uuid = "5c261a17-bb42-2cb7-8deb-a0b70ac1f1cf",
@@ -9322,7 +9154,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 15,
 			name = "[Seat] Flare Breath tether cone",
 			uuid = "9dbea46d-0345-f714-831d-4d4cbc459bfa",
@@ -9370,7 +9202,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 18,
 			name = "[Seat] Brimstone Earth growth",
 			uuid = "e6aace66-0f77-b6dc-adae-dfcf967e8602",
@@ -9417,7 +9249,7 @@ local tbl =
 					},
 				},
 			},
-			displayPath = "The Seat of Sacrifice/Draws",
+			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 12,
 			name = "[Seat] Draw live bait cones, lines and puddle growth",
 			uuid = "d48bd360-d471-1497-904d-ba1f35d13234",
@@ -9429,8 +9261,8 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
-			name = "The Bowl of Embers",
-			uuid = "422f204f-58d3-d012-b5d7-b0b50901e851",
+			name = "Endwalker",
+			uuid = "32e3e08c-62ee-4323-ae8c-6c20b857154b",
 		},
 		objectType = "folder",
 	},
@@ -9438,9 +9270,29 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "The Bowl of Embers",
-			name = "AutoSim",
-			uuid = "2455eadb-ccb3-b744-bd9c-489a23fa761d",
+			displayPath = "Endwalker",
+			name = "The Dark Inside",
+			uuid = "cb7f6b19-67ed-caea-acda-8f0ca138bb0d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Dark Inside",
+			name = "Zodiark",
+			uuid = "e2834eb4-19a6-76a5-8ec9-9b00f954021b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Dark Inside/Zodiark",
+			name = "Draws",
+			uuid = "2e56de55-ea5a-4296-9421-e32e79512c2f",
 		},
 		objectType = "folder",
 	},
@@ -9455,23 +9307,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[26571]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"480e86f2-fc78-4b3c-83f9-8292036a890a",
-								true,
-							},
-							
-							{
-								"cbc4bf1f-ee8d-9aa4-8629-b2e014602a75",
+								"94b3fdc0-883b-fe0e-8056-5f586ad0b151",
 								true,
 							},
 						},
-						endIfUsed = true,
-						name = "Configure The Bowl of Embers",
-						uuid = "89a0173a-7984-5548-aa34-e52cc9df479d",
+						name = "Zodiark hazard draws",
+						uuid = "83f4fab6-7ff4-85bf-9774-6698d4e52ac6",
 						version = 2.1,
 					},
 				},
@@ -9483,10 +9329,73 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (true))",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 992 and (eventArgs.aoeID == 26571)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "cbc4bf1f-ee8d-9aa4-8629-b2e014602a75",
+						uuid = "94b3fdc0-883b-fe0e-8056-5f586ad0b151",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Dark Inside/Zodiark/Draws",
+			eventType = 18,
+			name = "Zodiark hazard draws",
+			uuid = "ae862980-b026-c895-9e94-b93a7cfd7f44",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Dark Inside/Zodiark",
+			name = "AutoSim",
+			uuid = "2156952a-bb0b-fd10-a900-3736aa041923",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local h = AnyoneCore and AnyoneCore.Settings and AnyoneCore.Settings.DutyHelper\nif h then h.enabled = false end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"5337074b-0b2a-4df8-a706-7b7969a70019",
+								true,
+							},
+							
+							{
+								"ed3e327b-8f66-83dc-baa0-99a101d40459",
+								true,
+							},
+						},
+						name = "Zodiark disable Duty Helper",
+						uuid = "dcf8395d-2a6a-10a4-bf3f-7ee8445d6d02",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 992 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "ed3e327b-8f66-83dc-baa0-99a101d40459",
 						version = 3,
 					},
 				},
@@ -9497,16 +9406,16 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "480e86f2-fc78-4b3c-83f9-8292036a890a",
+						uuid = "5337074b-0b2a-4df8-a706-7b7969a70019",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Bowl of Embers/AutoSim",
+			displayPath = "Endwalker/The Dark Inside/Zodiark/AutoSim",
 			eventType = 11,
-			name = "Configure The Bowl of Embers",
+			name = "Zodiark disable Duty Helper",
 			timeout = 30,
-			uuid = "5daf8691-25b0-1704-bb29-912f5afb82f0",
+			uuid = "14fd4d1e-259b-0bad-87d7-71bad0d49a56",
 			version = 2,
 		},
 	},
@@ -9521,23 +9430,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 1045 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1185}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget1045 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=1045 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 992 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"992_10456\"] or {}\nstates[\"992_10456\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zodiark\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10456}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+								"99af59bb-3021-4660-bf52-a8d5b483fed0",
 								true,
 							},
 							
 							{
-								"c65477bf-91b5-1401-b83b-1b29c0a48bd5",
+								"ecc656e9-fe24-2736-814f-10d014e2f8fe",
 								true,
 							},
 						},
-						endIfUsed = true,
-						name = "Target The Bowl of Embers boss",
-						uuid = "f8265184-a72a-6dd3-b65b-92696d317d25",
+						name = "Select nearby boss once",
+						uuid = "67bb8a50-b114-5ca6-bc82-c0c03ea934c8",
 						version = 2.1,
 					},
 				},
@@ -9549,10 +9457,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (not p.incombat and not data.localBossTarget1045))",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 992 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"992_10456\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "c65477bf-91b5-1401-b83b-1b29c0a48bd5",
+						name = "Duty and initial target",
+						uuid = "ecc656e9-fe24-2736-814f-10d014e2f8fe",
 						version = 3,
 					},
 				},
@@ -9563,15 +9471,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "a61a54fc-a7ca-465e-bc58-3d3653b35f06",
+						uuid = "99af59bb-3021-4660-bf52-a8d5b483fed0",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Bowl of Embers/AutoSim",
-			name = "Target The Bowl of Embers boss",
+			displayPath = "Endwalker/The Dark Inside/Zodiark/AutoSim",
+			name = "Zodiark select boss at encounter start",
 			throttleTime = 500,
-			uuid = "d6383817-b8d1-8e0b-bbb5-1f8f4e39a2b7",
+			uuid = "58b9440d-8304-8fd6-8f8e-5654d882f929",
 			version = 2,
 		},
 	},
@@ -9579,74 +9487,29 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal A = TensorCore.API.TensorACR\nlocal t = A.getAutoSimTime()\nif type(t) ~= \"number\" or t < 0 or t > 8 then self.used = true; return end\ndata.localForecast1045 = true\nA.clearAutoSimUncertainty()\nA.clearAutoSimPhases(\"FullDowntime\")\nA.setAutoSimKillTime(83)\nA.addAutoSimUncertainty(0, 15)\nA.addAutoSimPhase(\"FullDowntime\",65.1,67.1,1)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"eee0d058-2ac9-4437-b35b-94201f0a2041",
-								true,
-							},
-							
-							{
-								"a901b126-8cf8-e41f-a50c-37ada76058f6",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Forecast The Bowl of Embers",
-						uuid = "777666a6-a8a2-023e-ae93-c1755ed22f26",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1045 then return false end\nif p.incombat~=true or data.localForecast1045 then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=8)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a901b126-8cf8-e41f-a50c-37ada76058f6",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "eee0d058-2ac9-4437-b35b-94201f0a2041",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Bowl of Embers/AutoSim",
-			name = "Forecast The Bowl of Embers",
-			throttleTime = 250,
-			uuid = "4507f422-ae40-631e-9108-9ca4fa3012a3",
-			version = 2,
+			displayPath = "Endwalker",
+			name = "The Final Day",
+			uuid = "6422a08e-cba7-cfe1-aa25-19b796540f81",
 		},
+		objectType = "folder",
 	},
 	
 	{
 		data = 
 		{
-			displayPath = "The Bowl of Embers",
+			displayPath = "Endwalker/The Final Day",
+			name = "Endsinger",
+			uuid = "4d1a8430-62cc-3ca0-a27a-252fe0e816f5",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Final Day/Endsinger",
 			name = "Draws",
-			uuid = "25e887d3-7345-03df-baef-784d5ad90322",
+			uuid = "25193f44-754b-3ae5-96bf-f10c82d03a07",
 		},
 		objectType = "folder",
 	},
@@ -9661,18 +9524,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e = eventArgs\nlocal shapes = {[733]={\"circle\",8,0}}\nlocal shape = shapes[e.aoeID]\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shape[1] == \"circle\" then\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,shape[2],0,false,true)\n    elseif shape[1] == \"cone\" then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,shape[2],math.rad(shape[3]),e.heading,0,false,true)\n    elseif shape[1] == \"donut\" then\n        drawer:addTimedDonut(ms,e.x,e.y,e.z,shape[2],shape[3],0,false,true)\n    else\n        drawer:addTimedRect(ms,e.x,e.y,e.z,shape[2],shape[3],e.heading,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used = true",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[26158]=\"circle\",[26171]=\"circle\",[26174]=\"rect\",[26179]=\"rect\",[26180]=\"rect\",[26188]=\"circle\",[26182]=\"circle\",[26619]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"f9395f6e-3af5-50ea-8b91-773155b41fa8",
+								"0162789a-331f-dfbe-946c-9e520128ea45",
 								true,
 							},
 						},
-						endIfUsed = true,
-						name = "The Bowl of Embers hazard draws",
-						uuid = "30c14a0e-519a-e15a-9a1c-e76b176f9c77",
+						name = "Endsinger hazard draws",
+						uuid = "efc27816-b88c-5ded-86a4-c1d7c03364b1",
 						version = 2.1,
 					},
 				},
@@ -9684,19 +9546,18 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.aoeID == 733))",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (eventArgs.aoeID == 26158 or eventArgs.aoeID == 26171 or eventArgs.aoeID == 26174 or eventArgs.aoeID == 26179 or eventArgs.aoeID == 26180 or eventArgs.aoeID == 26188 or eventArgs.aoeID == 26182 or eventArgs.aoeID == 26619)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "f9395f6e-3af5-50ea-8b91-773155b41fa8",
+						uuid = "0162789a-331f-dfbe-946c-9e520128ea45",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Bowl of Embers/Draws",
+			displayPath = "Endwalker/The Final Day/Endsinger/Draws",
 			eventType = 18,
-			name = "The Bowl of Embers hazard draws",
-			timeout = 1,
-			uuid = "b080f39f-29bb-c36e-98fe-fb6fd0952ebd",
+			name = "Endsinger hazard draws",
+			uuid = "86de063d-e9d4-1446-9837-87c06914fc34",
 			version = 2,
 		},
 	},
@@ -9704,177 +9565,9 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local cues = {[458]=\"Hellfire\",[455]=\"Dodge Eruption\"}\nAnyoneCore.Shotcall(cues[eventArgs.spellID],true,3,false)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "The Bowl of Embers mechanic cues",
-						uuid = "462626c3-c466-546c-b370-05469e5ad3b7",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.spellID == 458 or eventArgs.spellID == 455))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Bowl of Embers/Draws",
-			eventType = 3,
-			name = "The Bowl of Embers mechanic cues",
-			timeout = 1,
-			uuid = "0252d23d-25a9-3cc9-8df5-c3da2d336bd9",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "AnyoneCore.Shotcall(\"Attack the nail\",true,4,false)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"577be2cb-953b-df47-9ae0-09df1ba9f177",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Attack the nail",
-						uuid = "031ec346-faf5-9644-ba6c-59f885265588",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and p.incombat and eventArgs.entityContentID == 1186 and eventArgs.isTargetable)",
-						dequeueIfLuaFalse = true,
-						name = "Infernal Nail appeared",
-						uuid = "577be2cb-953b-df47-9ae0-09df1ba9f177",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Bowl of Embers/Draws",
-			eventType = 26,
-			name = "Infernal Nail - Attack the nail",
-			timeout = 1,
-			uuid = "b70d521a-b099-749f-b7c7-ac8dadd14bcc",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Striking Tree (Hard)",
-			uuid = "66ee2205-72e3-5669-8a0f-4588d087115a",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Striking Tree (Hard)",
-			name = "Draws",
-			uuid = "d73e6519-59d7-95f3-a959-ed851505e8e5",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[2278]=\"circle\",[2277]=\"circle\",[2275]=\"circle\",[2282]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
-						conditions = 
-						{
-							
-							{
-								"6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
-								true,
-							},
-						},
-						name = "Ramuh hazard draws",
-						uuid = "b6209ff4-1d7f-a59f-9c0f-d9328d8a019e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn p ~= nil and p.localmapid == 374 and (id == 2278 or id == 2277 or id == 2275 or id == 2282)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Striking Tree (Hard)/Draws",
-			eventType = 18,
-			name = "Ramuh hazard draws",
-			uuid = "a7271e87-c9b5-714b-a8e8-6ae3ddabeaf8",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Striking Tree (Hard)",
+			displayPath = "Endwalker/The Final Day/Endsinger",
 			name = "AutoSim",
-			uuid = "693ce8ed-1467-7877-8163-e58d22d67947",
+			uuid = "829673de-7ca0-9338-a5aa-9ab9511734df",
 		},
 		objectType = "folder",
 	},
@@ -9894,17 +9587,17 @@ local tbl =
 						{
 							
 							{
-								"0f899eac-8ac7-4f88-af35-2f7bb953e75e",
+								"dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
 								true,
 							},
 							
 							{
-								"bac4f9a4-2afb-1312-80a8-626fee74a1e7",
+								"28f59896-9db8-98c9-8e29-4f05f65e4d3a",
 								true,
 							},
 						},
-						name = "Ramuh helper setup",
-						uuid = "4e0ef1ed-2c27-337b-b8d7-a9cc8fda8176",
+						name = "Endsinger helper setup",
+						uuid = "46889ed7-62e3-e8b1-8d61-9ed7d4c7e91a",
 						version = 2.1,
 					},
 				},
@@ -9916,10 +9609,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 374 and (true)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (true)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "bac4f9a4-2afb-1312-80a8-626fee74a1e7",
+						uuid = "28f59896-9db8-98c9-8e29-4f05f65e4d3a",
 						version = 3,
 					},
 				},
@@ -9930,16 +9623,16 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "0f899eac-8ac7-4f88-af35-2f7bb953e75e",
+						uuid = "dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Striking Tree (Hard)/AutoSim",
+			displayPath = "Endwalker/The Final Day/Endsinger/AutoSim",
 			eventType = 11,
-			name = "Ramuh helper setup",
+			name = "Endsinger helper setup",
 			timeout = 30,
-			uuid = "2ed61d20-b2ba-20af-9c89-af2f569158f5",
+			uuid = "cd7e60dc-6e5f-7e42-8bcf-e2dcab100703",
 			version = 2,
 		},
 	},
@@ -9954,22 +9647,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 374 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"374_2832\"] or {}\nstates[\"374_2832\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Ramuh\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=2832}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 997 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"997_10448\"] or {}\nstates[\"997_10448\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Endsinger\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=10448}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
+								"7cb2f26d-2d25-40b3-b040-552e78c0454c",
 								true,
 							},
 							
 							{
-								"2f1cb588-0b7c-66f9-8580-670c9695e9a3",
+								"9a4e87c8-261c-e329-bfdf-3da929918956",
 								true,
 							},
 						},
 						name = "Select nearby boss once",
-						uuid = "7ad200a1-5688-6c4c-9ebb-e1e84b1eb449",
+						uuid = "aa20fddc-84ce-f543-900f-810c5c4abb22",
 						version = 2.1,
 					},
 				},
@@ -9981,10 +9674,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 374 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"374_2832\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 997 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"997_10448\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
-						uuid = "2f1cb588-0b7c-66f9-8580-670c9695e9a3",
+						uuid = "9a4e87c8-261c-e329-bfdf-3da929918956",
 						version = 3,
 					},
 				},
@@ -9995,15 +9688,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "c3f69d0c-426d-4566-96d4-a79ebb2afe0f",
+						uuid = "7cb2f26d-2d25-40b3-b040-552e78c0454c",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Striking Tree (Hard)/AutoSim",
-			name = "Ramuh select boss at encounter start",
+			displayPath = "Endwalker/The Final Day/Endsinger/AutoSim",
+			name = "Endsinger select boss at encounter start",
 			throttleTime = 500,
-			uuid = "60a4b489-d849-a367-a64e-06eedf21b9d9",
+			uuid = "856172b3-4e54-d381-9152-b6d690b66824",
 			version = 2,
 		},
 	},
@@ -10018,22 +9711,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(191)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 15)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(632)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 45)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{264.5,281.9},{356.4,370.6},{415.4,438.3},{489.5,527.4}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"8e22e5db-18b4-4744-97a4-096fe250ac3f",
+								"6e899718-d338-4564-884c-7b4d1e7a5061",
 								true,
 							},
 							
 							{
-								"e8e3a09d-4d17-3fca-b730-a327373ae08e",
+								"a00a9c69-08a9-77db-889d-86d62af46014",
 								true,
 							},
 						},
-						name = "Ramuh AutoSim baseline",
-						uuid = "07510363-200e-7602-a895-0d8dd95ab139",
+						name = "Endsinger AutoSim baseline",
+						uuid = "c2e6471c-1de3-ce41-9a64-ad69b29cfea6",
 						version = 2.1,
 					},
 				},
@@ -10045,10 +9738,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 374 and (eventArgs.spellID == 2276 and not data.normalRaidForecastSet)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (eventArgs.spellID == 26156 and not data.normalRaidForecastSet)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "e8e3a09d-4d17-3fca-b730-a327373ae08e",
+						uuid = "a00a9c69-08a9-77db-889d-86d62af46014",
 						version = 3,
 					},
 				},
@@ -10059,64 +9752,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "8e22e5db-18b4-4744-97a4-096fe250ac3f",
+						uuid = "6e899718-d338-4564-884c-7b4d1e7a5061",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "The Striking Tree (Hard)/AutoSim",
+			displayPath = "Endwalker/The Final Day/Endsinger/AutoSim",
 			eventType = 3,
-			name = "Ramuh AutoSim baseline",
-			uuid = "89efc66a-ab2f-8b02-9b5e-71dea670cd72",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 2833\nlocal label = \"[Trials] Grey Arbiter\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 374 and player.job == 23\nlocal state = TrialsStrikingTreeGreyArbiterDoT\n\n-- Restore the previous entry on leaving The Striking Tree (Hard) or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsStrikingTreeGreyArbiterDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsStrikingTreeGreyArbiterDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"e7d7d781-8790-982a-ba76-a23e8a4096d0",
-								true,
-							},
-						},
-						name = "Block short-lived add DoTs",
-						uuid = "b8989dec-b15e-98b7-90e0-15dae2746527",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsStrikingTreeGreyArbiterDoT\nlocal eligible = player.localmapid == 374 and player.job == 23\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
-						dequeueIfLuaFalse = true,
-						name = "Duty and job / owned cleanup",
-						uuid = "e7d7d781-8790-982a-ba76-a23e8a4096d0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Striking Tree (Hard)/AutoSim",
-			name = "Grey Arbiter DoT blacklist (BRD)",
-			throttleTime = 500,
-			timeout = 0.5,
-			uuid = "87b1ade8-2075-3cab-a9b8-cd307cbba96e",
+			name = "Endsinger AutoSim baseline",
+			uuid = "920ff00c-988c-3acd-ae13-c9b27ae4fd43",
 			version = 2,
 		},
 	},
@@ -10125,8 +9769,8 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
-			name = "Hells' Kier",
-			uuid = "cebdff0d-3cd0-caca-be0f-2085dc87b61e",
+			name = "Dawntrail",
+			uuid = "2e997ae0-5b6d-4d9a-a23e-490582d49fce",
 		},
 		objectType = "folder",
 	},
@@ -10134,9 +9778,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Hells' Kier",
-			name = "AutoSim",
-			uuid = "521f28f4-319f-0983-a985-c6d7a537ff6b",
+			displayPath = "Dawntrail",
+			name = "Worqor Lar Dor",
+			uuid = "b90341bc-753c-ce8e-9cf9-40b149285a4d",
 		},
 		objectType = "folder",
 	},
@@ -10144,313 +9788,19 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.kierSetup=true\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
-								true,
-							},
-							
-							{
-								"96294072-0df7-758e-90b6-3f6bad1d6f58",
-								true,
-							},
-						},
-						name = "Disable Duty, Prepull and Start Combat",
-						uuid = "48a39270-acbe-6217-b4c3-ebd7493aee9b",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and not data.kierSetup)",
-						dequeueIfLuaFalse = true,
-						name = "Helpers not yet disabled",
-						uuid = "96294072-0df7-758e-90b6-3f6bad1d6f58",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "45b4753f-bfbc-4d24-b5bb-fa32adfbd8e2",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/AutoSim",
-			name = "[Hells' Kier] Disable combat helpers",
-			throttleTime = 500,
-			uuid = "3bc0b977-7c9a-8e2a-90f4-a4666ff5a565",
-			version = 2,
+			displayPath = "Dawntrail/Worqor Lar Dor",
+			name = "Valigarmanda",
+			uuid = "7478cddc-2845-33ca-ba85-36c03505326e",
 		},
+		objectType = "folder",
 	},
 	
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 810 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"810_7702\"] or {}\nstates[\"810_7702\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Suzaku\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) .. \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7702}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then boss, nearest = candidate, distance end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" .. tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\ngStartCombat = false\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) .. \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
-								true,
-							},
-							
-							{
-								"b4ce23cd-4aa6-49cf-803a-2ec559224132",
-								true,
-							},
-						},
-						name = "Select Suzaku without pulling",
-						uuid = "6cc2147b-465b-85d5-8824-1e09deada662",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 810 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"810_7702\"]\nreturn not not ((state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done)))",
-						dequeueIfLuaFalse = true,
-						name = "Boss not yet selected",
-						uuid = "b4ce23cd-4aa6-49cf-803a-2ec559224132",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "73b45f94-f17a-49a8-8ee8-9c81b6920f8f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/AutoSim",
-			name = "Suzaku select boss at encounter start",
-			throttleTime = 500,
-			uuid = "e9f01668-9ba0-713f-b07b-f4e875b8816f",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- One clear (25-11-2026): kill 452 s, Suzaku untargetable 102.4 to 187.9 s.\nlocal api=TensorCore.API.TensorACR\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(452)\napi.addAutoSimUncertainty(0,40)\napi.addAutoSimPhase(\"FullDowntime\",102.4,187.9,1)\ndata.kierForecast={}\nTensorCore.timelineLogToFile(\"[Hells' Kier AutoSim] forecast loaded: kill 452, downtime 102.4-187.9\\n\")\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"5352e685-9ae2-4dac-a8ad-ef15906889c1",
-								true,
-							},
-							
-							{
-								"a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
-								true,
-							},
-						},
-						name = "Load kill time and intermission",
-						uuid = "e616c023-7e28-c379-8f3b-4472ccc3107b",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 then return false end\nif p.incombat~=true or data.kierForecast then return false end\n-- a late join can never load this forecast\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn not not (ok and type(t)==\"number\" and t>=0 and t<=20)",
-						dequeueIfLuaFalse = true,
-						name = "Pull start without forecast",
-						uuid = "a07a4bea-ccb7-1914-bb8b-0f3f732b61d9",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "5352e685-9ae2-4dac-a8ad-ef15906889c1",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/AutoSim",
-			name = "Suzaku AutoSim forecast",
-			throttleTime = 250,
-			uuid = "d75c1bc7-435b-5235-a4bd-7f344ccf59f6",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal t=api.getAutoSimTime()\nlocal s=data.kierForecast\napi.clearAutoSimPhases(\"FullDowntime\")\nif eventArgs.isTargetable==false then\n    s.left=t\n    api.addAutoSimPhase(\"FullDowntime\",t,t+85.5,1)\n    api.setAutoSimKillTime(452+(t-102.4))\nelse\n    s.back=t\n    api.setAutoSimKillTime(452+(t-187.9))\nend\nTensorCore.timelineLogToFile(\"[Hells' Kier AutoSim] resync t=\"..tostring(t)..\" targetable=\"..tostring(eventArgs.isTargetable)..\"\\n\")\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
-								true,
-							},
-							
-							{
-								"30d1bb54-b4a7-c256-b094-de798d17185b",
-								true,
-							},
-						},
-						name = "Move downtime to the observed time",
-						uuid = "e33e4dff-04ef-af04-8d53-4f68f60b0699",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or not data.kierForecast then return false end\nif eventArgs.entityContentID~=7702 then return false end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" then return false end\nlocal s=data.kierForecast\n-- the short disappearance near 95 s is ignored\nif eventArgs.isTargetable==false then return not s.left and t>=98 and t<=150 end\nreturn not not (s.left and not s.back and t>=150)",
-						dequeueIfLuaFalse = true,
-						name = "Suzaku leaves or returns",
-						uuid = "30d1bb54-b4a7-c256-b094-de798d17185b",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/AutoSim",
-			eventType = 26,
-			name = "Suzaku AutoSim intermission resync",
-			uuid = "65475e76-9878-6c9f-b541-74203b859ebf",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 7725\nlocal label = \"[Hells' Kier] Scarlet Lady\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsKierScarletLadyDoT\n\n-- Restore the previous entry on leaving Hells' Kier or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsKierScarletLadyDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsKierScarletLadyDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"6a9edda6-9e0f-a4e0-bc45-37e690921a08",
-								true,
-							},
-						},
-						name = "Apply or restore Scarlet Lady blacklist",
-						uuid = "c3e7969f-fdbf-a503-8688-432dc390ada6",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsKierScarletLadyDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 810 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
-						dequeueIfLuaFalse = true,
-						name = "Blacklist needs applying or restoring",
-						uuid = "6a9edda6-9e0f-a4e0-bc45-37e690921a08",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/AutoSim",
-			name = "Scarlet Lady DoT blacklist (BRD/BLM/SAM/RPR)",
-			throttleTime = 500,
-			uuid = "047290ee-e47f-603d-b9f6-fa1828760304",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Hells' Kier",
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda",
 			name = "Draws",
-			uuid = "15533a60-a3aa-c939-8a8a-3a4bc2167a26",
+			uuid = "6bb15256-6dcb-5664-9c08-4ecc996df638",
 		},
 		objectType = "folder",
 	},
@@ -10465,17 +9815,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- shape, length or radius, cone degrees or rectangle full width\nlocal shapes={[12835]={\"cone\",40,90},[12837]={\"circle\",9},[12851]={\"cone\",41,180},[12854]={\"rect\",41,20},[12856]={\"cone\",21,90},[12859]={\"rect\",55,6}}\nlocal shape=shapes[e.aoeID]\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\n-- Hotspot resolves about 0.25 s after its short marker\nif e.aoeID==12856 then ms=ms+300 end\nif ms<=0 then self.used=true;return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal uuid\nif shape[1]==\"circle\" then\n    uuid=drawer:addTimedCircle(ms,e.x,e.y,e.z,shape[2],0,false,true)\nelseif shape[1]==\"cone\" then\n    uuid=drawer:addTimedCone(ms,e.x,e.y,e.z,shape[2],math.rad(shape[3]),e.heading,0,false,true)\nelse\n    uuid=drawer:addTimedRect(ms,e.x,e.y,e.z,shape[2],shape[3],e.heading,0,false,true)\nend\nif e.aoeID==12837 then\n    -- a plume killed early never explodes: remember its circle\n    data.kierPlumes=data.kierPlumes or {}\n    data.kierPlumes[e.entityID]=uuid\nelseif e.aoeID~=12856 then\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used=true",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[36169]=\"rect\",[36168]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"8e8be34d-8306-3a45-bf41-7c95600318ec",
+								"fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
 								true,
 							},
 						},
-						name = "Draw attack area",
-						uuid = "be3b0e64-0c08-7961-a99f-9bef796c41b3",
+						name = "Valigarmanda hazard draws",
+						uuid = "9fb77021-2c82-58f5-9eae-ba57a37a95f7",
 						version = 2.1,
 					},
 				},
@@ -10487,19 +9837,93 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 then return false end\nlocal ids={[12835]=true,[12837]=true,[12851]=true,[12854]=true,[12856]=true,[12859]=true}\nreturn ids[eventArgs.aoeID]==true",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (eventArgs.aoeID == 36169 or eventArgs.aoeID == 36168)",
 						dequeueIfLuaFalse = true,
-						name = "Tracked Suzaku attack",
-						uuid = "8e8be34d-8306-3a45-bf41-7c95600318ec",
+						name = "Duty and mechanic",
+						uuid = "fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda/Draws",
 			eventType = 18,
-			name = "Suzaku hazard draws",
-			timeout = 1,
-			uuid = "27f5fffb-7f1a-04b8-9a87-9e56d4ab4177",
+			name = "Valigarmanda hazard draws",
+			uuid = "0a3f9eb0-217a-9b27-abd5-5dcd481a2299",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda",
+			name = "AutoSim",
+			uuid = "f390d7c2-a409-f7fe-b0ff-2a433e40f067",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2af37073-fa09-4d5d-b298-c75578f31ae1",
+								true,
+							},
+							
+							{
+								"2537f954-1261-202e-9afa-0dc95afbc723",
+								true,
+							},
+						},
+						name = "Valigarmanda helper setup",
+						uuid = "949ba0cb-331c-7f8c-b328-2a3f0eca5e66",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "2537f954-1261-202e-9afa-0dc95afbc723",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2af37073-fa09-4d5d-b298-c75578f31ae1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda/AutoSim",
+			eventType = 11,
+			name = "Valigarmanda helper setup",
+			timeout = 30,
+			uuid = "5cf5d7cc-7ee8-aed6-a343-26c12deaf1d2",
 			version = 2,
 		},
 	},
@@ -10514,17 +9938,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "Argus.deleteTimedShape(data.kierPlumes[eventArgs.entityID])\ndata.kierPlumes[eventArgs.entityID]=nil\nself.used=true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1195 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1195_12854\"] or {}\nstates[\"1195_12854\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Valigarmanda\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12854}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
+								"50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
+								true,
+							},
+							
+							{
+								"4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
 								true,
 							},
 						},
-						name = "Delete plume circle",
-						uuid = "504b3a09-c181-a97b-b9e4-a879b2efdfbc",
+						name = "Select nearby boss once",
+						uuid = "081f9a98-38c6-0edd-a270-2b0806d6013e",
 						version = 2.1,
 					},
 				},
@@ -10536,19 +9965,29 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return not not (data.kierPlumes and eventArgs.isTargetable==false and data.kierPlumes[eventArgs.entityID])",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1195 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1195_12854\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
-						name = "Drawn plume left",
-						uuid = "8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
+						name = "Duty and initial target",
+						uuid = "4668cef2-c0ae-f6ee-ac9d-7336f2231a1e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "50f9fc65-da5d-4802-ac6a-816e0f4c8bf8",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
-			eventType = 26,
-			name = "Scarlet Plume remove killed circle",
-			timeout = 1,
-			uuid = "ad6bbf93-22fa-f287-9f33-e9e8b35f3ecc",
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda/AutoSim",
+			name = "Valigarmanda select boss at encounter start",
+			throttleTime = 500,
+			uuid = "95ebf8fe-c124-2fd8-8925-2d4f74e38a45",
 			version = 2,
 		},
 	},
@@ -10563,17 +10002,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nlocal id=eventArgs.spellID\nlocal text\nif id==12848 then\n    text=\"Knockback\"\nelseif eventArgs.targetID==p.id then\n    text=id==12849 and \"Tankbuster on you, then half-room cleave\" or \"Tankbuster on you\"\nelse\n    text=\"Tankbuster\"\nend\nAnyoneCore.Shotcall(text,true,3,false)\nself.used=true",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(406)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 18)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"33f152e3-ffd2-889e-b1c4-891f36ae867a",
+								"033749bf-b36e-4454-bbc5-820e475a02a0",
+								true,
+							},
+							
+							{
+								"a86ae267-686d-5011-bfb9-5651056bd136",
 								true,
 							},
 						},
-						name = "Call knockback or tankbuster",
-						uuid = "2f6147a5-ba3e-0e57-9171-4779f0409091",
+						name = "Valigarmanda AutoSim baseline",
+						uuid = "afc26c36-a6e7-2a6b-a160-e9f39b274529",
 						version = 2.1,
 					},
 				},
@@ -10585,19 +10029,182 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or eventArgs.entityContentID~=7702 then return false end\nlocal id=eventArgs.spellID\nif id==12848 then return true end\nif id~=12832 and id~=12849 then return false end\nreturn not not (eventArgs.targetID==p.id or TensorCore.isHealer(p))",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (eventArgs.spellID == 36159 and not data.normalRaidForecastSet)",
 						dequeueIfLuaFalse = true,
-						name = "Called Suzaku cast",
-						uuid = "33f152e3-ffd2-889e-b1c4-891f36ae867a",
+						name = "Duty and mechanic",
+						uuid = "a86ae267-686d-5011-bfb9-5651056bd136",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "033749bf-b36e-4454-bbc5-820e475a02a0",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
+			displayPath = "Dawntrail/Worqor Lar Dor/Valigarmanda/AutoSim",
 			eventType = 3,
-			name = "Suzaku mechanic cues",
-			timeout = 1,
-			uuid = "9a970d21-2fd2-8fcb-913b-fe4e92cc00d6",
+			name = "Valigarmanda AutoSim baseline",
+			uuid = "436f8938-92ec-182e-b1c4-3731b5417115",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "Everkeep",
+			uuid = "1dbe9b6b-ac95-48bb-a9ba-a6830bad0ef6",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Everkeep",
+			name = "Zoraal Ja",
+			uuid = "d5753e2e-ff7c-ae9b-995b-f7c9be4d0add",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja",
+			name = "Draws",
+			uuid = "fb86c800-b55a-d6c4-9887-67e68ef834d3",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[38184]=\"rect\",[37712]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
+								true,
+							},
+						},
+						name = "Zoraal Ja hazard draws",
+						uuid = "ea35f8b0-4202-e8d7-82ad-95f9ddd58663",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (eventArgs.aoeID == 38184 or eventArgs.aoeID == 37712)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja/Draws",
+			eventType = 18,
+			name = "Zoraal Ja hazard draws",
+			uuid = "284d683e-3afd-3897-9fdc-5cbe16f93ecf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja",
+			name = "AutoSim",
+			uuid = "fbe616e6-f973-96a0-92cc-8eadadf4350b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
+								true,
+							},
+							
+							{
+								"5d325bb3-3f7c-3f2b-a926-b1631e97439d",
+								true,
+							},
+						},
+						name = "Zoraal Ja helper setup",
+						uuid = "feca72fd-4cc7-2b1f-919d-cb69703bda1f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "5d325bb3-3f7c-3f2b-a926-b1631e97439d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja/AutoSim",
+			eventType = 11,
+			name = "Zoraal Ja helper setup",
+			timeout = 30,
+			uuid = "fb1b1dc2-ec04-b0a0-9b93-1df6f324d867",
 			version = 2,
 		},
 	},
@@ -10612,17 +10219,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Marker to damage: 5.1 s. The 5 yalm radius is an estimate from one clear.\nlocal drawer=TensorCore.getStaticDrawer(0x40FF33CC,2)\ndrawer:addTimedCircleOnEnt(5100,eventArgs.entityID,5,0,false,true)\nlocal p=TensorCore.mGetPlayer()\nif eventArgs.entityID==p.id then AnyoneCore.Shotcall(\"Spread\",true,3,false) end\nself.used=true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1200 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1200_12881\"] or {}\nstates[\"1200_12881\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zoraal Ja\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=12881}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"ae360c53-c05c-7e84-9aab-2988ac79ce09",
+								"3bd1bdd9-532c-4029-9abb-874c2803cfc7",
+								true,
+							},
+							
+							{
+								"57a38242-9e85-d645-b69b-5870920645f3",
 								true,
 							},
 						},
-						name = "Draw spread circle",
-						uuid = "77d4bc15-d3b5-7f68-98fe-5e8fd05b36f1",
+						name = "Select nearby boss once",
+						uuid = "dd68b18c-d0ba-fc4d-915a-b9c77c4256c1",
 						version = 2.1,
 					},
 				},
@@ -10634,19 +10246,569 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.markerID==139)",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1200 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1200_12881\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
-						name = "Rekindle marker",
-						uuid = "ae360c53-c05c-7e84-9aab-2988ac79ce09",
+						name = "Duty and initial target",
+						uuid = "57a38242-9e85-d645-b69b-5870920645f3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3bd1bdd9-532c-4029-9abb-874c2803cfc7",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja/AutoSim",
+			name = "Zoraal Ja select boss at encounter start",
+			throttleTime = 500,
+			uuid = "e64ce88f-7e7a-1013-9724-bcc690cabd16",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(556)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{151,233}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
+								true,
+							},
+							
+							{
+								"ec456fc9-72e2-38ea-ad30-fba887712021",
+								true,
+							},
+						},
+						name = "Zoraal Ja AutoSim baseline",
+						uuid = "2c644ad7-49de-4633-ae3d-7240a84969cd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (eventArgs.spellID == 37707 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "ec456fc9-72e2-38ea-ad30-fba887712021",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Everkeep/Zoraal Ja/AutoSim",
+			eventType = 3,
+			name = "Zoraal Ja AutoSim baseline",
+			uuid = "1d81bcf3-5cf0-da52-bc82-6b69ec2d0626",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "The Interphos",
+			uuid = "2956e46c-2d99-5638-ac36-69357f5632ca",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Interphos",
+			name = "Queen Eternal",
+			uuid = "3d40aad1-0e86-5cd2-b055-dc6f26690eac",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Interphos/Queen Eternal",
+			name = "Draws",
+			uuid = "1be2e56b-7762-53ab-b128-ffe29e9587c0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[36632]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"de0c5ca1-8195-1c22-8510-de34ce9c2507",
+								true,
+							},
+						},
+						name = "Queen Eternal hazard draws",
+						uuid = "be5d627f-5e55-479f-942c-7a065d3a262a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (eventArgs.aoeID == 36632)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "de0c5ca1-8195-1c22-8510-de34ce9c2507",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Interphos/Queen Eternal/Draws",
+			eventType = 18,
+			name = "Queen Eternal hazard draws",
+			uuid = "ddb07888-a7d3-8508-a737-d6818929fa9c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Interphos/Queen Eternal",
+			name = "AutoSim",
+			uuid = "e3af8fd7-a769-9519-a9a9-6de767553893",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"1829b4b6-a3db-4865-beda-8b357aff6a54",
+								true,
+							},
+							
+							{
+								"70fda531-3a5e-557f-9288-8091f88e476d",
+								true,
+							},
+						},
+						name = "Queen Eternal helper setup",
+						uuid = "0902db93-0e55-ceda-b9c0-e8a883461ea3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "70fda531-3a5e-557f-9288-8091f88e476d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1829b4b6-a3db-4865-beda-8b357aff6a54",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Interphos/Queen Eternal/AutoSim",
+			eventType = 11,
+			name = "Queen Eternal helper setup",
+			timeout = 30,
+			uuid = "7e7f66ac-8c84-ba37-b64f-0eadc9ec1fd8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1202 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1202_13029\"] or {}\nstates[\"1202_13029\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Queen Eternal\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13029}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
+								true,
+							},
+							
+							{
+								"ece071af-40eb-f124-9b26-9634f00953c0",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "4e2a01b4-8227-2f26-83c6-b1f38216d508",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1202 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1202_13029\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "ece071af-40eb-f124-9b26-9634f00953c0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "cfa509aa-67df-4b5f-8cb5-517b199cd6e2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Interphos/Queen Eternal/AutoSim",
+			name = "Queen Eternal select boss at encounter start",
+			throttleTime = 500,
+			uuid = "251c63c1-fc37-4e09-ac90-f24811b2cf8a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(643)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 55)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{479,561}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
+								true,
+							},
+							
+							{
+								"530306ea-4708-4275-9ef9-92a8baa1becb",
+								true,
+							},
+						},
+						name = "Queen Eternal AutoSim baseline",
+						uuid = "c7e5b9c8-fef7-d732-abc3-3a6bcab9f9e9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (eventArgs.spellID == 36604 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "530306ea-4708-4275-9ef9-92a8baa1becb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Interphos/Queen Eternal/AutoSim",
+			eventType = 3,
+			name = "Queen Eternal AutoSim baseline",
+			uuid = "7f118283-50bc-9cab-9bc1-eb4acec32098",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "Recollection",
+			uuid = "1398b5e6-fde5-7f77-bec9-949aa8dedb76",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Recollection",
+			name = "Zelenia",
+			uuid = "153866b7-5b58-9078-8eb6-ee215ca1b854",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Recollection/Zelenia",
+			name = "Draws",
+			uuid = "e6a6f087-9a72-30fc-9baa-9dc680e11bec",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[43112]=\"rect\",[43074]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"78bcba3d-1b5e-d042-907b-486b802d7282",
+								true,
+							},
+						},
+						name = "Zelenia hazard draws",
+						uuid = "88912cac-b52e-c3cc-8ac2-c00c9ad41a61",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (eventArgs.aoeID == 43112 or eventArgs.aoeID == 43074)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "78bcba3d-1b5e-d042-907b-486b802d7282",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
+			eventType = 18,
+			name = "Zelenia hazard draws",
+			uuid = "de809ee2-4f2b-b86f-8eab-b40954e9851a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local function run()\nlocal e=eventArgs\nlocal id=e.aoeID\nlocal cone=id==43126 and 120 or id==43129 and 45 or id==43083 and 60\nlocal radius=(id==43092 or id==43102 or id==43439) and 4\nlocal thunder=id==43084 or id==43085 or id==43446 or id==43447\nif not cone and not radius and not thunder and id~=43113 and id~=43479 then return end\nif e.friendly or e.duration<=0 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal ms=e.startTime+e.duration*1000-Now()\nif ms<=0 then return end\nif thunder then\n data.recollectionThunder=data.recollectionThunder or {}\n data.recollectionThunder[e.entityID]={x=e.x,y=e.y,z=e.z,at=Now()+ms,donut=id==43085 or id==43447}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif cone then\n red:addTimedCone(ms,e.x,e.y,e.z,id==43129 and 50 or 24,math.rad(cone),e.heading,0,false,true)\nelseif radius then\n if id==43102 or id==43439 then\n  data.recollectionStrikes=data.recollectionStrikes or {}\n  data.recollectionStrikes[e.entityID]={x=e.x-100,z=e.z-100,finish=Now()+ms}\n end\n red:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\nelseif id==43113 then\n red:addTimedRect(ms,e.x,e.y,e.z,24,64,e.heading,0,false,true)\nelse\n local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n green:addTimedCircle(ms,e.x,e.y,e.z,6,0,false,true)\nend\nend\nrun()\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"514830f5-4a56-480b-8652-d67c3765c316",
+								true,
+							},
+						},
+						name = "Zelenia - cast telegraphs and Bloom knockback setup",
+						uuid = "4c543cdc-d96e-4cb1-9be5-0ba98194741a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Zelenia duty",
+						uuid = "514830f5-4a56-480b-8652-d67c3765c316",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
+			eventType = 18,
+			execute = "local e=eventArgs\nlocal id=e.aoeID\nlocal cone=id==43126 and 120 or id==43129 and 45 or id==43083 and 60\nlocal radius=(id==43092 or id==43102 or id==43439) and 4\nlocal thunder=id==43084 or id==43085 or id==43446 or id==43447\nif not cone and not radius and not thunder and id~=43113 and id~=43479 then return end\nif e.friendly or e.duration<=0 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal ms=e.startTime+e.duration*1000-Now()\nif ms<=0 then return end\nif thunder then\n data.recollectionThunder=data.recollectionThunder or {}\n data.recollectionThunder[e.entityID]={x=e.x,y=e.y,z=e.z,at=Now()+ms,donut=id==43085 or id==43447}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif cone then\n red:addTimedCone(ms,e.x,e.y,e.z,id==43129 and 50 or 24,math.rad(cone),e.heading,0,false,true)\nelseif radius then\n if id==43102 or id==43439 then\n  data.recollectionStrikes=data.recollectionStrikes or {}\n  data.recollectionStrikes[e.entityID]={x=e.x-100,z=e.z-100,finish=Now()+ms}\n end\n red:addTimedCircle(ms,e.x,e.y,e.z,radius,0,false,true)\nelseif id==43113 then\n red:addTimedRect(ms,e.x,e.y,e.z,24,64,e.heading,0,false,true)\nelse\n local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n green:addTimedCircle(ms,e.x,e.y,e.z,6,0,false,true)\nend",
+			name = "Zelenia - cast telegraphs and Bloom knockback setup",
+			uuid = "fac68a58-3cfd-67aa-b882-4723fd5f3563",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
+			eventType = 12,
+			execute = "local q=data.recollectionThunder\nif not q then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif not p.incombat or not p.alive then data.recollectionThunder=nil;return end\nlocal now=Now()\nlocal earliest=math.huge\nfor id,a in pairs(q) do\n if now>=a.at then q[id]=nil else earliest=math.min(earliest,a.at) end\nend\nif earliest==math.huge then data.recollectionThunder=nil;return end\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_UI\nfor _,a in pairs(q) do\n if a.at<=earliest+1000 then\n  if a.donut then red:addDonut(a.x,a.y,a.z,8,24,false,flags)\n  else red:addCircle(a.x,a.y,a.z,8,false,flags) end\n end\nend",
+			executeType = 2,
+			name = "Alexandrian Thunder IV - show the active wave",
+			uuid = "c2e5ab2e-ab6f-2d70-9e30-6b282a7badc6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local function run()\nlocal id=eventArgs.markerID\nif id~=581 and id~=590 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==581 and eventArgs.entityID~=p.id then return end\nif id==590 then\n data.recollectionStack={id=eventArgs.entityID,finish=Now()+14000}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nred:addTimedCircleOnEnt(8000,eventArgs.entityID,4,0,false,true)\nend\nrun()\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4642c59f-97c3-47bc-8969-75e97aedbcf3",
+								true,
+							},
+						},
+						name = "Shock spreads and Stock Break stack",
+						uuid = "f80c158e-f927-4563-b648-4468c33f5dab",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn eventArgs.markerID==581 or eventArgs.markerID==590",
+						dequeueIfLuaFalse = true,
+						name = "Zelenia marker",
+						uuid = "4642c59f-97c3-47bc-8969-75e97aedbcf3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
 			eventType = 4,
-			name = "Suzaku Rekindle spread circles",
-			timeout = 1,
-			uuid = "56f21dc8-535f-b10f-9ba2-195dc7d5e07c",
+			execute = "local id=eventArgs.markerID\nif id~=581 and id~=590 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==581 and eventArgs.entityID~=p.id then return end\nif id==590 then\n data.recollectionStack={id=eventArgs.entityID,finish=Now()+14000}\n return\nend\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nred:addTimedCircleOnEnt(8000,eventArgs.entityID,4,0,false,true)",
+			name = "Shock spreads and Stock Break stack",
+			uuid = "ed974d73-15ca-dc50-b75f-88a2b912fe81",
 			version = 2,
 		},
 	},
@@ -10661,17 +10823,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Towers resolve about 10 s after appearing; marker size is for visibility only.\nlocal drawer=TensorCore.getStaticDrawer(0x6033FF33,2)\ndrawer:addTimedCircle(10000,eventArgs.x,eventArgs.y,eventArgs.z,2,0,false,true)\nAnyoneCore.addWorldTextCountdown(10000,{x=eventArgs.x,y=eventArgs.y+1,z=eventArgs.z},0xFFFFFFFF,true,1.1)\nself.used=true",
+						actionLua = "local function run()\nlocal e=eventArgs\nlocal tile=e.a1-4\nif tile<0 or tile>5 then return end\nlocal lit=(e.a2==256 and e.a3==64) or (e.a2==64 and e.a3==128)\nlocal clear=e.a2==32 and e.a3==4\nif not lit and not clear then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=lit or nil\nend\nrun()\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
+								"42502bd4-0eb7-49f7-9074-0a162c34417f",
 								true,
 							},
 						},
-						name = "Mark tower",
-						uuid = "78263fe0-81af-297a-bb57-bd5609498d4b",
+						name = "Rose tiles - track confirmed map effects",
+						uuid = "4934f4d2-3699-479a-a3ad-f5ba4028d25f",
 						version = 2.1,
 					},
 				},
@@ -10683,19 +10845,19 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.entityContentID==2009599)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Tower appeared",
-						uuid = "c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
+						name = "Zelenia duty",
+						uuid = "42502bd4-0eb7-49f7-9074-0a162c34417f",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
-			eventType = 29,
-			name = "Suzaku Incandescent Interlude towers",
-			timeout = 1,
-			uuid = "c591e443-1eca-4649-9ff2-6ef860ce2232",
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
+			eventType = 14,
+			execute = "local e=eventArgs\nlocal tile=e.a1-4\nif tile<0 or tile>5 then return end\nlocal lit=(e.a2==256 and e.a3==64) or (e.a2==64 and e.a3==128)\nlocal clear=e.a2==32 and e.a3==4\nif not lit and not clear then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=lit or nil",
+			name = "Rose tiles - track confirmed map effects",
+			uuid = "86d0df68-3659-aece-9975-fb192315dd5b",
 			version = 2,
 		},
 	},
@@ -10710,17 +10872,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "AnyoneCore.Shotcall(\"Lady tether on you\",true,3,false)\nself.used=true",
+						actionLua = "local function run()\nif eventArgs.newTetherID~=197 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal drop=TensorCore.mGetEntity(eventArgs.newTargetID)\nif not drop or not drop.pos or not drop.pos.h then return end\nlocal q=drop.pos\nlocal dx=q.x+29*math.sin(q.h)-100\nlocal dz=q.z+29*math.cos(q.h)-100\nif dx*dx+dz*dz<1 then return end\nlocal direction=math.atan2(dx,dz)\nlocal tile=math.floor((180-math.deg(direction))/60+.5)%6\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=true\nend\nrun()\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"476c04ab-4d94-66ca-b037-afc88fb07ab5",
+								"1b865f9b-4c50-4e5a-b736-b0af27eb94de",
 								true,
 							},
 						},
-						name = "Call tether",
-						uuid = "00253867-76aa-b42a-974d-1b340e53a510",
+						name = "Roseblood Drop - track connected tile",
+						uuid = "1d044e7d-0e51-47c4-aada-28fba65db838",
 						version = 2.1,
 					},
 				},
@@ -10732,19 +10894,19 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.sourceEntityContentID==7725 and eventArgs.newTetherID==17 and eventArgs.newTargetID==p.id)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nreturn eventArgs.newTetherID==197",
 						dequeueIfLuaFalse = true,
-						name = "Lady tethered to self",
-						uuid = "476c04ab-4d94-66ca-b037-afc88fb07ab5",
+						name = "Roseblood tether",
+						uuid = "1b865f9b-4c50-4e5a-b736-b0af27eb94de",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
 			eventType = 15,
-			name = "Scarlet Lady tether on you",
-			timeout = 1,
-			uuid = "13c4bcd8-dd98-dc06-9caf-889396c356c6",
+			execute = "if eventArgs.newTetherID~=197 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nlocal drop=TensorCore.mGetEntity(eventArgs.newTargetID)\nif not drop or not drop.pos or not drop.pos.h then return end\nlocal q=drop.pos\nlocal dx=q.x+29*math.sin(q.h)-100\nlocal dz=q.z+29*math.cos(q.h)-100\nif dx*dx+dz*dz<1 then return end\nlocal direction=math.atan2(dx,dz)\nlocal tile=math.floor((180-math.deg(direction))/60+.5)%6\ndata.recollectionTiles=data.recollectionTiles or {}\ndata.recollectionTiles[tile]=true",
+			name = "Roseblood Drop - track connected tile",
+			uuid = "457f51b9-d61a-c490-a3ef-2c415994cf93",
 			version = 2,
 		},
 	},
@@ -10759,17 +10921,17 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then d(\"[Hells' Kier] arrow object not found\") return end\n-- eight spots, 0 = south, counted towards east\nlocal spot=math.floor((math.atan2(e.pos.x-100,e.pos.z-100)+math.pi/8)/(math.pi/4))%8\ndata.kierArrows=data.kierArrows or {}\nif eventArgs.a2==1 then data.kierArrows[spot]=nil return end\n-- the arrow is a compass direction\nlocal headings={[64]=0,[8]=math.pi,[512]=math.pi/2,[4096]=-math.pi/2}\nlocal q=data.kierArrows[spot] or {}\ndata.kierArrows[spot]=q\nq[#q+1]={h=headings[eventArgs.a2],at=Now()}",
+						actionLua = "local function run()\nlocal e=eventArgs\nlocal id=e.spellID\nif id~=43057 and id~=43063 and id~=43090 and id~=43102 and id~=43439 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==43090 then data.recollectionStack=nil;return end\nif id==43102 or id==43439 then\n if data.recollectionStrikes then data.recollectionStrikes[e.entityID]=nil end\n return\nend\nlocal actor=TensorCore.mGetEntity(e.entityID)\nif not actor or not actor.pos then return end\nlocal q=actor.pos\nlocal puddles=data.recollectionShock\nif id==43057 then\n if not puddles then puddles={};data.recollectionShock=puddles end\n puddles[e.entityID]={x=q.x,y=q.y,z=q.z,cycles=0,expires=Now()+22000}\nelseif puddles then\n local key=puddles[e.entityID] and e.entityID\n if not key then\n  local best=1\n  for k,a in pairs(puddles) do\n   local d=(q.x-a.x)^2+(q.z-a.z)^2\n   if d<best then key,best=k,d end\n  end\n end\n if key then\n  local a=puddles[key]\n  a.cycles=a.cycles+1\n  if a.cycles>=2 then puddles[key]=nil end\n end\nend\nend\nrun()\nself.used=true",
 						conditions = 
 						{
 							
 							{
-								"1dc26fe1-376e-dfe5-b058-38faf69c05bd",
+								"68556221-2a24-4169-af67-84e56b4cf5e9",
 								true,
 							},
 						},
-						name = "Queue arrow",
-						uuid = "e29f5a96-850f-6367-afc0-8684f62c12a7",
+						name = "Shock and Stock Break - track resolution",
+						uuid = "59ea920f-0e6e-4e4d-885b-d38fe941f598",
 						version = 2.1,
 					},
 				},
@@ -10781,68 +10943,19 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal a=eventArgs.a2\nreturn not not (p and p.localmapid==810 and eventArgs.entityContentID==2007457 and (a==1 or a==8 or a==64 or a==512 or a==4096))",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return false end\nlocal ids={[43057]=true,[43063]=true,[43090]=true,[43102]=true,[43439]=true}\nreturn ids[eventArgs.spellID]==true",
 						dequeueIfLuaFalse = true,
-						name = "Arrow floor object",
-						uuid = "1dc26fe1-376e-dfe5-b058-38faf69c05bd",
+						name = "Shock or Stock cast",
+						uuid = "68556221-2a24-4169-af67-84e56b4cf5e9",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Hells' Kier/Draws",
-			eventType = 19,
-			name = "Suzaku arrow record",
-			timeout = 1,
-			uuid = "5e0d0085-9a68-dcbc-9ca9-efed0c359aa1",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal spot=math.floor((math.atan2(e.pos.x-100,e.pos.z-100)+math.pi/8)/(math.pi/4))%8\nlocal now=Now()\n-- keep facing until the buff lands, about 0.8 s after the cast\nfor _,a in ipairs(data.kierArrows[spot] or {}) do\n    if not a.done then a.done=now+1100 break end\nend",
-						conditions = 
-						{
-							
-							{
-								"63b6201e-7991-8948-8663-bd855d801885",
-								true,
-							},
-						},
-						name = "Finish arrow",
-						uuid = "1703c15c-3f48-aeb6-954e-02ed3322dc3d",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local id=eventArgs.spellID\nreturn not not (data.kierArrows and eventArgs.entityContentID==7705 and (id==12840 or id==12841))",
-						dequeueIfLuaFalse = true,
-						name = "Echo reached a spot",
-						uuid = "63b6201e-7991-8948-8663-bd855d801885",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/Draws",
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
 			eventType = 2,
-			name = "Suzaku arrow hit",
-			timeout = 1,
-			uuid = "8db1a68a-cd29-2767-8bc7-7a8b64f1777a",
+			execute = "local e=eventArgs\nlocal id=e.spellID\nif id~=43057 and id~=43063 and id~=43090 and id~=43102 and id~=43439 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif id==43090 then data.recollectionStack=nil;return end\nif id==43102 or id==43439 then\n if data.recollectionStrikes then data.recollectionStrikes[e.entityID]=nil end\n return\nend\nlocal actor=TensorCore.mGetEntity(e.entityID)\nif not actor or not actor.pos then return end\nlocal q=actor.pos\nlocal puddles=data.recollectionShock\nif id==43057 then\n if not puddles then puddles={};data.recollectionShock=puddles end\n puddles[e.entityID]={x=q.x,y=q.y,z=q.z,cycles=0,expires=Now()+22000}\nelseif puddles then\n local key=puddles[e.entityID] and e.entityID\n if not key then\n  local best=1\n  for k,a in pairs(puddles) do\n   local d=(q.x-a.x)^2+(q.z-a.z)^2\n   if d<best then key,best=k,d end\n  end\n end\n if key then\n  local a=puddles[key]\n  a.cycles=a.cycles+1\n  if a.cycles>=2 then puddles[key]=nil end\n end\nend",
+			name = "Shock and Stock Break - track resolution",
+			uuid = "c749d704-04ee-c7d4-9789-1a9a574ce780",
 			version = 2,
 		},
 	},
@@ -10852,45 +10965,16 @@ local tbl =
 		{
 			actions = 
 			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nlocal want=data.kierArrowWant\n-- record first, so a missing lock face API cannot make this run every update\nlocal owned=TrialsKierArrowLock~=nil\nTrialsKierArrowLock=want\nif not A or not A.setLockFaceHeading then return end\nif want then\n    A.setLockFaceHeading(want)\n    A.setHardLockFace(true)\n    A.toggleLockFace(true)\nelseif owned then\n    A.toggleLockFace(false)\n    A.setHardLockFace(false)\nend",
-						conditions = 
-						{
-							
-							{
-								"9a465f2e-6551-9776-a8a4-3b2a5c57cb50",
-								true,
-							},
-						},
-						name = "Set or release lockface",
-						uuid = "01c7eae6-b799-fdfc-9889-1164dceeb9c1",
-						version = 2.1,
-					},
-				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not data.kierArrows and TrialsKierArrowLock==nil then return false end\nlocal want\nlocal p=TensorCore.mGetPlayer()\nif data.kierArrows and p and p.alive and p.localmapid==810 then\n    local dx,dz=p.pos.x-100,p.pos.z-100\n    local r=dx*dx+dz*dz\n    if r>16 and r<144 then\n        local spot=math.floor((math.atan2(dx,dz)+math.pi/8)/(math.pi/4))%8\n        local now=Now()\n        for _,a in ipairs(data.kierArrows[spot] or {}) do\n            if now-a.at<15000 and not (a.done and now>=a.done) then want=a.h break end\n        end\n    end\nend\ndata.kierArrowWant=want\nreturn want~=TrialsKierArrowLock",
-						dequeueIfLuaFalse = true,
-						name = "Lockface change",
-						uuid = "9a465f2e-6551-9776-a8a4-3b2a5c57cb50",
-						version = 3,
-					},
-				},
 			},
-			displayPath = "Hells' Kier/Draws",
-			name = "Suzaku arrow auto lockface",
-			timeout = 1,
-			uuid = "0492547e-4fce-aa85-9767-4c2df4db6ecd",
+			displayPath = "Dawntrail/Recollection/Zelenia/Draws",
+			eventType = 12,
+			execute = "local tiles,strikes,puddles,stack=data.recollectionTiles,data.recollectionStrikes,data.recollectionShock,data.recollectionStack\nif not strikes and not puddles and not stack then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1270 then return end\nif not p.incombat then\n data.recollectionTiles=nil;data.recollectionStrikes=nil;data.recollectionShock=nil;data.recollectionStack=nil\n return\nend\nlocal now=Now()\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_UI\nlocal red=TensorCore.getStaticDrawer(0x803333FF,2)\nif strikes then\n local active={}\n for id,s in pairs(strikes) do\n  if now>s.finish then strikes[id]=nil\n  elseif tiles then\n   local length=math.sqrt(s.x*s.x+s.z*s.z)\n   if length<=20 then\n    local h=math.atan2(s.x,s.z)\n    local reach=math.rad(30)+math.asin(math.min(1,4/math.max(length,4)))\n    for tile=0,5 do\n     local bearing=math.rad(180-60*tile)\n     if tiles[tile] and math.cos(bearing-h)>=math.cos(reach) then\n      active[tile]=true\n      for _,step in ipairs({-1,1}) do\n       for offset=1,5 do\n        local nextTile=(tile+step*offset)%6\n        if not tiles[nextTile] then break end\n        active[nextTile]=true\n       end\n      end\n     end\n    end\n   end\n  end\n end\n for tile in pairs(active) do red:addCone(100,0,100,16,math.rad(60),math.rad(180-60*tile),false,flags) end\n if not next(strikes) then data.recollectionStrikes=nil end\nend\nif puddles then\n for id,a in pairs(puddles) do\n  if now>=a.expires then puddles[id]=nil\n  else red:addCircle(a.x,a.y,a.z,4,false,flags) end\n end\n if not next(puddles) then data.recollectionShock=nil end\nend\nif stack then\n if now>=stack.finish then data.recollectionStack=nil\n else\n  local target=TensorCore.mGetEntity(stack.id)\n  if target and target.pos then\n   local green=TensorCore.getStaticDrawer(0x6033FF33,2)\n   green:addCircle(target.pos.x,target.pos.y,target.pos.z,6,false,flags)\n  end\n end\nend",
+			executeType = 2,
+			name = "Draw connected rose tiles, Shock puddles and the stack",
+			uuid = "fb703f73-ca16-dbd3-b7c7-88e7265b4e44",
 			version = 2,
 		},
 	},
@@ -10898,924 +10982,9 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Hells' Kier",
-			name = "Mitigations",
-			uuid = "677189e6-d862-2827-819a-2f95efb09951",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "-- Log: 3.7 s channel, cast resolves about 0.33 s later. Immunity lasts 6 s.\ndata.kierRefrain=Now()+eventArgs.channelTimeMax*1000+330\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"f919a51d-d944-22ea-b0e9-b7aed2f08eed",
-								true,
-							},
-						},
-						name = "Record knockback time",
-						uuid = "2154c25b-5404-f5ce-b677-3e22f12c144d",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.spellID==12848 and eventArgs.entityContentID==7702)",
-						dequeueIfLuaFalse = true,
-						name = "Ruthless Refrain channel",
-						uuid = "f919a51d-d944-22ea-b0e9-b7aed2f08eed",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/Mitigations",
-			eventType = 3,
-			name = "Ruthless Refrain schedule immunity",
-			uuid = "0baa6091-e6d2-9d7f-b950-0eef2cb4a442",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local impact=data.kierRefrain\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nif not impact or not p or p.localmapid~=810 or not p.alive or now>impact+450 then\n    if KierImmunityVar then _G[KierImmunityVar]=false;KierImmunityVar=nil end\n    data.kierRefrain=nil\n    self.used=true\n    return\nend\nlocal magic=TensorCore.isCaster(p) or TensorCore.isHealer(p)\nlocal actionID=magic and 7559 or 7548\nlocal action=ActionList:Get(1,actionID)\nif action and not action.isoncd and not TensorCore.hasBuff(p.id,1209) and not TensorCore.hasBuff(p.id,160) then\n    for _,option in ipairs(TensorCore.API.TensorACR.getHotbarToggles() or {}) do\n        if option.id==actionID and option.enabled~=false and type(option.var)=='string' then\n            if _G[option.var]~=true then _G[option.var]=true;KierImmunityVar=option.var end\n            data.kierImmunityAt=impact\n            TensorCore.timelineLogToFile(\"[Hells' Kier] knockback immunity requested action=\"..actionID..\"\\n\")\n            break\n        end\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"2c0fe8e5-add9-b567-8c12-ce0158974708",
-								true,
-							},
-						},
-						name = "Request or release immunity hotbar",
-						uuid = "e9e6adc4-b1a1-81f4-a12f-f03c28d863a1",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local impact=data.kierRefrain\nif not impact then return KierImmunityVar~=nil end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=810 or not p.alive or now>impact+450 then return true end\n-- request between 2.3 and 0.45 s before the knockback, once\nreturn data.kierImmunityAt~=impact and impact-now<=2300 and impact-now>=450",
-						dequeueIfLuaFalse = true,
-						name = "Request due or owned request to release",
-						uuid = "2c0fe8e5-add9-b567-8c12-ce0158974708",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Hells' Kier/Mitigations",
-			name = "Ruthless Refrain Arm's Length or Surecast",
-			throttleTime = 100,
-			uuid = "d46c3113-0265-3ced-a69c-b30989ca0812",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Thornmarch (Hard)",
-			uuid = "09e902dc-c600-4cea-b849-3cd0166c2d91",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Thornmarch (Hard)",
+			displayPath = "Dawntrail/Recollection/Zelenia",
 			name = "AutoSim",
-			uuid = "4e2828c6-8b67-cb27-87bd-52a7f15e297b",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.thornSetup=true\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
-								true,
-							},
-							
-							{
-								"37943254-5217-0ccb-83b5-c1d7f86f29fd",
-								true,
-							},
-						},
-						name = "Disable combat helpers",
-						uuid = "11285da0-91ed-810f-88fe-95583e11c086",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and not data.thornSetup)",
-						dequeueIfLuaFalse = true,
-						name = "Duty setup due",
-						uuid = "37943254-5217-0ccb-83b5-c1d7f86f29fd",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "f0e4a74c-0676-4a0f-893d-c1b6b5789f85",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Thornmarch (Hard)/AutoSim",
-			name = "[Thornmarch] Disable combat helpers",
-			throttleTime = 1000,
-			timeout = 1,
-			uuid = "592b20ba-caed-8d93-a1e0-cfce2058d978",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "-- one clear (25-11-2026): fight ended at about 226 s\nlocal api=TensorCore.API.TensorACR\nlocal ok,elapsed=pcall(api.getAutoSimTime)\nif ok and type(elapsed)==\"number\" and elapsed>=0 and elapsed<=60 then\n    api.setAutoSimKillTime(226)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0,25)\n    data.thornForecast=true\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
-								true,
-							},
-							
-							{
-								"8ddeebed-395d-9094-b76a-31b7194f8e46",
-								true,
-							},
-						},
-						name = "Set kill time",
-						uuid = "669812e8-21ac-601a-8758-fe989a63362a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and eventArgs.spellID==29216 and not data.thornForecast)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and first cast",
-						uuid = "8ddeebed-395d-9094-b76a-31b7194f8e46",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Thornmarch (Hard)/AutoSim",
-			eventType = 3,
-			name = "Thornmarch AutoSim baseline",
-			timeout = 1,
-			uuid = "a1deeb8d-a08e-1a60-8122-70e2651f2f5a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Thornmarch (Hard)",
-			name = "Draws",
-			uuid = "4e90b7f8-e80b-06cc-b987-8a016d04c2a6",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cones use their full angle in degrees, the rest are circles\nlocal cones={[29215]=90,[29213]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if cones[e.aoeID] then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID]),e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"92821842-4c92-6fc5-b76a-89017119b74d",
-								true,
-							},
-						},
-						name = "Draw attack",
-						uuid = "8b08308e-6923-0a90-8bca-022810702f75",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or (p.localmapid~=364 and p.localmapid~=1067) then return false end\nlocal ids={[29216]=true,[29207]=true,[29197]=true,[29196]=true,[29215]=true,[29213]=true}\nreturn ids[eventArgs.aoeID]==true",
-						dequeueIfLuaFalse = true,
-						name = "Tracked moogle attack",
-						uuid = "92821842-4c92-6fc5-b76a-89017119b74d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Thornmarch (Hard)/Draws",
-			eventType = 18,
-			name = "Thornmarch hazard draws",
-			timeout = 1,
-			uuid = "78c95d74-0c68-9817-b7a0-6b6d88299c93",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "-- marker to damage: 6.3 s; radius 6 from the attack data\nlocal drawer=TensorCore.getStaticDrawer(0x4033FF33,2)\ndrawer:addTimedCircleOnEnt(6300,eventArgs.entityID,6,0,false,true)\nAnyoneCore.Shotcall(\"Stack\",true,3,false)\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
-								true,
-							},
-						},
-						name = "Draw stack",
-						uuid = "689049cc-d7d2-9c71-95b3-1b80e2728f0a",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (p.localmapid==364 or p.localmapid==1067) and eventArgs.markerID==93)",
-						dequeueIfLuaFalse = true,
-						name = "Stack marker",
-						uuid = "3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Thornmarch (Hard)/Draws",
-			eventType = 4,
-			name = "Thornmarch Mog Stone stack",
-			timeout = 1,
-			uuid = "0a3c7253-3f6b-8ecb-8ae1-3722849faa0a",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "The Navel (Hard)",
-			uuid = "f8262000-c507-13ad-8676-21452f0e7644",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Navel (Hard)",
-			name = "Draws",
-			uuid = "50868795-b50d-951c-acde-a384545d93da",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e = eventArgs\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if e.aoeID == 1364 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms,{x=e.x,y=e.y+1,z=e.z},0xFFFFFFFF,true,1.1)\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"6e003151-3320-cff7-8ffd-8061dc861eac",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "The Navel (Hard) hazard draws",
-						uuid = "ba0c9122-b12f-807b-99bb-25a9edbaeca0",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn not not (p and p.localmapid == 293 and (id == 1364 or id == 1363 or id == 1052))",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "6e003151-3320-cff7-8ffd-8061dc861eac",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/Draws",
-			eventType = 18,
-			name = "The Navel (Hard) hazard draws",
-			timeout = 1,
-			uuid = "f7092d45-ff85-9d3b-9d53-ef9399548f2c",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "AnyoneCore.Shotcall(\"Geocrush\",true,3,false)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "The Navel (Hard) mechanic cues",
-						uuid = "6875b0d9-fa90-109d-b4da-0e289b2afe63",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and eventArgs.spellID == 1365)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/Draws",
-			eventType = 3,
-			name = "The Navel (Hard) mechanic cues",
-			timeout = 1,
-			uuid = "ff8f9b4a-059b-be82-9026-fd219c20c14e",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local text = eventArgs.entityContentID == 1802 and \"Attack the heart\" or \"Break the gaol\"\nAnyoneCore.Shotcall(text,true,4,false)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Attack callout",
-						uuid = "51ee6adb-c1e5-de0b-b8bf-9220e448dc4f",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.entityContentID\nreturn not not (p and p.localmapid == 293 and p.incombat and (id == 1802 or id == 1804) and eventArgs.isTargetable)",
-						dequeueIfLuaFalse = true,
-						name = "Heart or gaol appeared",
-						uuid = "52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/Draws",
-			eventType = 26,
-			name = "Titan's Heart and Granite Gaol - attack callout",
-			timeout = 1,
-			uuid = "2a2deee3-6b03-d2cb-b129-90a74628ed33",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "The Navel (Hard)",
-			name = "AutoSim",
-			uuid = "a2358a79-9e8d-5c44-89ec-36025dbbd7fc",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
-								true,
-							},
-							
-							{
-								"8e07d87e-e959-264f-b028-6be28a889f14",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Configure The Navel (Hard)",
-						uuid = "cd80564e-ba08-03ee-8e56-63740d05c073",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "8e07d87e-e959-264f-b028-6be28a889f14",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/AutoSim",
-			eventType = 11,
-			name = "Configure The Navel (Hard)",
-			timeout = 30,
-			uuid = "9486b4d7-5316-e6c3-8166-1df3d27af946",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.incombat or p.localmapid ~= 293 then self.used = true; return end\nfor _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=1801}) or {}) do\n    if boss.targetable and boss.attackable and boss.pos and TensorCore.getDistance2d(p.pos,boss.pos) <= 30 then\n        data.localBossTarget293 = true\n        gStartCombat = false\n        if p.targetid ~= boss.id then\n            local accepted = Player:SetTarget(boss.id)\n            TensorCore.timelineLogToFile(string.format(\"[Duty opener] map=293 intended=%s current=%s request=%s\\n\", boss.id, p.targetid, tostring(accepted)))\n        end\n        break\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
-								true,
-							},
-							
-							{
-								"4af7db20-60bf-75f9-b5eb-52abf27d7efc",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Target The Navel (Hard) boss",
-						uuid = "79620c62-57c1-57d4-922f-19abdc286620",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and not p.incombat and not data.localBossTarget293)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "4af7db20-60bf-75f9-b5eb-52abf27d7efc",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "0d76197d-538a-4e21-a2f8-ee6d95fd12a0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/AutoSim",
-			name = "Target The Navel (Hard) boss",
-			throttleTime = 500,
-			uuid = "35911f2f-d892-f899-bc35-4caab726b11b",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nif not ok or type(t) ~= \"number\" or t < 0 or t > 8 then self.used = true; return end\nlocal A = TensorCore.API.TensorACR\ndata.localForecast293 = true\nA.clearAutoSimUncertainty()\nA.clearAutoSimPhases(\"FullDowntime\")\nA.setAutoSimKillTime(157)\nA.addAutoSimUncertainty(0, 15)\nA.addAutoSimPhase(\"FullDowntime\",12.7,19.2,1)\nA.addAutoSimPhase(\"FullDowntime\",29.7,36.3,1)\nA.addAutoSimPhase(\"FullDowntime\",73.8,80.4,1)\nA.addAutoSimPhase(\"FullDowntime\",98.5,105.0,1)\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"8b92dd73-25f5-433a-baf2-7c6f6c79896d",
-								true,
-							},
-							
-							{
-								"a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Forecast The Navel (Hard)",
-						uuid = "653397db-d838-bbe2-ab31-08cfd23a5a62",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 293 or p.incombat ~= true or data.localForecast293 then return false end\n-- a late join can never load this forecast\nlocal ok, t = pcall(function() return TensorCore.API.TensorACR.getAutoSimTime() end)\nreturn not not (ok and type(t) == \"number\" and t >= 0 and t <= 8)",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "a1eca4eb-b7ff-2051-96a3-1a4a9b052551",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "8b92dd73-25f5-433a-baf2-7c6f6c79896d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/AutoSim",
-			name = "Forecast The Navel (Hard)",
-			throttleTime = 250,
-			uuid = "edbb6655-596d-3e1a-879e-238d712d7c5d",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1804\nlocal label = \"[The Navel (Hard)] Granite Gaol\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelGaolDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelGaolDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded first so an unsupported ACR is not retried every update\n    state = { job = j }\n    TrialsNavelGaolDoT = state\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            state.entry = entry\n            state.created = not exists\n            state.enabled = entry.enabled\n            state.allowIfTarget = entry.allowIfTarget\n            state.allowSmartDoT = entry.allowSmartDoT\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"634bb839-7c12-77f9-92d5-603f61d20445",
-								true,
-							},
-						},
-						name = "Apply or restore Granite Gaol blacklist",
-						uuid = "dafef801-ec53-7fb1-8f61-d065ef20d4fb",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelGaolDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
-						dequeueIfLuaFalse = true,
-						name = "Blacklist needs applying or restoring",
-						uuid = "634bb839-7c12-77f9-92d5-603f61d20445",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)/AutoSim",
-			name = "Granite Gaol DoT blacklist (BRD/BLM/SAM/RPR)",
-			throttleTime = 500,
-			uuid = "875a9e6f-7a48-6187-8e0e-24033817a816",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 1803\nlocal label = \"[Navel] Bomb Boulder\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = TrialsNavelBoulderDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNavelBoulderDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    TrialsNavelBoulderDoT = {job = j}\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNavelBoulderDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"fe05a406-c978-d152-880f-a7a96dc397b6",
-								true,
-							},
-						},
-						name = "Apply or restore Bomb Boulder blacklist",
-						uuid = "cf81ffb6-1216-3865-a909-8938dd33f28e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNavelBoulderDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 293 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
-						dequeueIfLuaFalse = true,
-						name = "Navel job or owned cleanup",
-						uuid = "fe05a406-c978-d152-880f-a7a96dc397b6",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "The Navel (Hard)",
-			name = "Bomb Boulder DoT blacklist (BRD/BLM/SAM/RPR)",
-			throttleTime = 500,
-			timeout = 0.5,
-			uuid = "afdc90ef-abb2-7ee6-81bd-dacabd74a5d1",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "",
-			name = "Castrum Fluminis",
-			uuid = "4a3d4da6-e535-7ce0-b17f-2e2332c63b30",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Castrum Fluminis",
-			name = "Tsukuyomi",
-			uuid = "56e2402b-2a93-4858-ba35-a988071a6f4e",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Castrum Fluminis/Tsukuyomi",
-			name = "Draws",
-			uuid = "861e4918-8b86-13af-8b9a-556d46c7e909",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e = eventArgs\nlocal id = e.aoeID\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local hazard = TensorCore.getStaticDrawer(0x803333FF, 2)\n    local stack = TensorCore.getStaticDrawer(0x8033FF33, 2)\n    -- total cone angles in degrees: Steel 90, Dark/Bright Blade 210, Unmoving Troika 75\n    local cones = {[11239]=90,[11257]=210,[11258]=210,[11436]=75,[11437]=75}\n    local target = e.targetAttach\n    local countdown = false\n    if id == 11245 then\n        hazard:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif id == 11379 then\n        -- Lunar Halo: inner radius is not in the AoE data; players up to 4.4 from a Moonlight were unhit\n        hazard:addTimedDonut(ms, e.x, e.y, e.z, 4.5, e.aoeLength, 0, false, true)\n        countdown = true\n    elseif cones[id] then\n        hazard:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(cones[id]), e.heading, 0, false, true)\n        countdown = true\n    elseif target and target ~= 0 then\n        if id == 11235 then\n            -- Torment unto Death: tankbuster cone that follows its target\n            hazard:addTimedConeOnEnt(ms, e.entityID, e.aoeLength, math.rad(90), target, 0, false, true)\n        elseif id == 11238 then\n            -- Lead of the Underworld: line stack towards the marked player\n            stack:addTimedRectOnEnt(ms, e.entityID, e.aoeLength, e.aoeWidth, target, 0, true, false, true)\n        elseif id == 11259 then\n            -- Lunacy: the stack keeps hitting after the cast (2 repeats first time, 3 afterwards)\n            local repeats = data.tsukuyomiLunacySeen and 4700 or 3600\n            data.tsukuyomiLunacySeen = true\n            stack:addTimedCircleOnEnt(ms + repeats, target, e.aoeLength, 0, false, true)\n        end\n    end\n    if countdown then\n        AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\n    end\nend\nself.used = true",
-						conditions = 
-						{
-							
-							{
-								"e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
-								true,
-							},
-						},
-						name = "Tsukuyomi hazard draws",
-						uuid = "9fe53eaa-b515-e8b5-9f8c-503de371331e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nif p == nil or p.localmapid ~= 778 then return false end\nlocal ids = {[11235]=true,[11238]=true,[11239]=true,[11245]=true,[11257]=true,[11258]=true,[11259]=true,[11379]=true,[11436]=true,[11437]=true}\nreturn ids[eventArgs.aoeID] == true",
-						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
-						uuid = "e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Castrum Fluminis/Tsukuyomi/Draws",
-			eventType = 18,
-			name = "Tsukuyomi hazard draws",
-			uuid = "3c48c561-7d48-d695-b2ac-d4e29f6f2ce1",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			displayPath = "Castrum Fluminis/Tsukuyomi",
-			name = "AutoSim",
-			uuid = "1564dc5b-2122-7d46-a1bd-cee566993b05",
+			uuid = "833c22e6-f76d-faba-8894-fcb273dfb0a7",
 		},
 		objectType = "folder",
 	},
@@ -11835,17 +11004,17 @@ local tbl =
 						{
 							
 							{
-								"37e5ea6d-7a67-4487-8bb6-13b658244e08",
+								"2d374dcd-036d-4992-8754-4075242a04bc",
 								true,
 							},
 							
 							{
-								"71738c4d-f71f-1240-bb67-eb849857644f",
+								"ac4a2fe4-7b79-48d5-ab69-c3d84aaf1347",
 								true,
 							},
 						},
-						name = "Tsukuyomi helper setup",
-						uuid = "a3944001-70c0-aa54-bd8c-1038a2818d3d",
+						name = "Zelenia helper setup",
+						uuid = "4b5b046b-527a-450a-a8ca-6f600759f002",
 						version = 2.1,
 					},
 				},
@@ -11857,10 +11026,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (true)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "71738c4d-f71f-1240-bb67-eb849857644f",
+						uuid = "ac4a2fe4-7b79-48d5-ab69-c3d84aaf1347",
 						version = 3,
 					},
 				},
@@ -11871,16 +11040,16 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "37e5ea6d-7a67-4487-8bb6-13b658244e08",
+						uuid = "2d374dcd-036d-4992-8754-4075242a04bc",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
+			displayPath = "Dawntrail/Recollection/Zelenia/AutoSim",
 			eventType = 11,
-			name = "Tsukuyomi helper setup",
+			name = "Zelenia helper setup",
 			timeout = 30,
-			uuid = "b9ca38e0-afe1-f276-90d4-a6d056ff0171",
+			uuid = "2e492e7f-cbf4-ea9a-a872-af752ebf7ed5",
 			version = 2,
 		},
 	},
@@ -11895,22 +11064,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"778_7225\"] or {}\nstates[\"778_7225\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Tsukuyomi\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=7225}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1270 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1270_13861\"] or {}\nstates[\"1270_13861\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Zelenia\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=13861}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
 							{
-								"b061e611-9119-4269-a2f6-98addd2559b4",
+								"037a0443-7633-44db-89b3-e1b3d19b2421",
 								true,
 							},
 							
 							{
-								"9ae1a779-d520-e846-9f7d-71ca06af4e06",
+								"4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
 								true,
 							},
 						},
 						name = "Select nearby boss once",
-						uuid = "5e832239-74e7-cb52-8504-91e16efac3b6",
+						uuid = "db9ee24f-1ce8-8787-8505-cf0ca7dd5285",
 						version = 2.1,
 					},
 				},
@@ -11922,10 +11091,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 778 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"778_7225\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1270 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1270_13861\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
 						dequeueIfLuaFalse = true,
 						name = "Duty and initial target",
-						uuid = "9ae1a779-d520-e846-9f7d-71ca06af4e06",
+						uuid = "4ea4a3e4-a138-5579-9f7e-9105a1e4350c",
 						version = 3,
 					},
 				},
@@ -11936,15 +11105,15 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "b061e611-9119-4269-a2f6-98addd2559b4",
+						uuid = "037a0443-7633-44db-89b3-e1b3d19b2421",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
-			name = "Tsukuyomi select boss at encounter start",
+			displayPath = "Dawntrail/Recollection/Zelenia/AutoSim",
+			name = "Zelenia select boss at encounter start",
 			throttleTime = 500,
-			uuid = "c1b2362f-409d-d04b-ba77-6783af2dec21",
+			uuid = "dcd18b70-f9be-b5ee-b7bb-27e599435421",
 			version = 2,
 		},
 	},
@@ -11959,22 +11128,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(380)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{97.8,118.4},{165,185},{198.8,222}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(351)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 12)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{123.5,146.6}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    api.addAutoSimPhase(\"Stun\", 123.0, 146.75, 1)\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"b97c3ded-876d-40a0-a047-ab028729618f",
+								"e1cf6a07-103e-495f-af6e-712f836fd28f",
 								true,
 							},
 							
 							{
-								"b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+								"9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
 								true,
 							},
 						},
-						name = "Tsukuyomi AutoSim baseline",
-						uuid = "964d9299-d2c5-107b-8b81-a7554aa1ad89",
+						name = "Zelenia AutoSim baseline",
+						uuid = "920bd6f8-33b0-a23f-babf-7ff961048870",
 						version = 2.1,
 					},
 				},
@@ -11986,10 +11155,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 778 and (eventArgs.spellID == 11235 and not data.normalRaidForecastSet)",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (eventArgs.spellID == 43480 and not data.normalRaidForecastSet)",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
-						uuid = "b84f7edc-12c0-7913-9cd4-d93a9235bf67",
+						uuid = "9094d1d8-b0da-6c0c-b5dd-58086164cb3e",
 						version = 3,
 					},
 				},
@@ -12000,15 +11169,906 @@ local tbl =
 						category = "Lua",
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
-						uuid = "b97c3ded-876d-40a0-a047-ab028729618f",
+						uuid = "e1cf6a07-103e-495f-af6e-712f836fd28f",
 						version = 3,
 					},
 				},
 			},
-			displayPath = "Castrum Fluminis/Tsukuyomi/AutoSim",
+			displayPath = "Dawntrail/Recollection/Zelenia/AutoSim",
 			eventType = 3,
-			name = "Tsukuyomi AutoSim baseline",
-			uuid = "85b14c61-469a-ee95-967d-cb0465dbec83",
+			name = "Zelenia AutoSim baseline",
+			uuid = "2e4dc63e-c24e-bdde-8a92-6ddf20ca8152",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "The Ageless Necropolis",
+			uuid = "93b2afa0-f8bd-a8a0-ae6f-3a09dfd6c9e5",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Ageless Necropolis",
+			name = "Necron",
+			uuid = "19ac24e9-fc77-5bf8-ad4a-eea6032ef037",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron",
+			name = "Draws",
+			uuid = "f8be39d7-963f-de8f-bf93-6c4958652ca9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[44523]=\"rect\",[44611]=\"rect\",[44526]=\"rect\",[44817]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
+								true,
+							},
+						},
+						name = "Necron hazard draws",
+						uuid = "c6eb9e4d-2f61-c7eb-9d63-f60e58acd533",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (eventArgs.aoeID == 44523 or eventArgs.aoeID == 44611 or eventArgs.aoeID == 44526 or eventArgs.aoeID == 44817)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron/Draws",
+			eventType = 18,
+			name = "Necron hazard draws",
+			uuid = "3a7771e5-6f9a-2b6b-aa75-9b9cf8dd653a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron",
+			name = "AutoSim",
+			uuid = "6e7e1352-2762-aaf0-b364-c4381ae20f49",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"85b56ed8-7247-4070-af88-e6d3483e6055",
+								true,
+							},
+							
+							{
+								"4a98cb22-4813-fb0a-a584-04441b074ee8",
+								true,
+							},
+						},
+						name = "Necron helper setup",
+						uuid = "222f6787-5faa-aa69-b29d-8c102cae146a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "4a98cb22-4813-fb0a-a584-04441b074ee8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "85b56ed8-7247-4070-af88-e6d3483e6055",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron/AutoSim",
+			eventType = 11,
+			name = "Necron helper setup",
+			timeout = 30,
+			uuid = "7f738c52-aed3-6e89-a8b7-0801f3c3b2b4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1295 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1295_14093\"] or {}\nstates[\"1295_14093\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Necron\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14093}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2b29face-4c56-45f9-905a-c534dbd69aae",
+								true,
+							},
+							
+							{
+								"0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "110112db-9f70-6233-95e7-30e1e53d52b0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1295 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1295_14093\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "0511c8db-19c5-dc1c-8d4f-d9a8dceeefc3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2b29face-4c56-45f9-905a-c534dbd69aae",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron/AutoSim",
+			name = "Necron select boss at encounter start",
+			throttleTime = 500,
+			uuid = "b1782358-d0d6-6b1d-8b8c-bf2598a277fe",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(375)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 12)\n    -- Add-wave lengths vary, and Icy Hands remain attackable during parts of\n    -- Necron's absence. Leave target availability to the live ACR.\n    local player = TensorCore.mGetPlayer()\n    if player and player.job == 25 then\n        -- Short reposition on the second Memento Mori in two BLM samples.\n        api.addAutoSimPhase(\"CasterDowntime\", 108, 111, 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
+								true,
+							},
+							
+							{
+								"e6af52dd-5e66-93af-9a57-5079181bb2b2",
+								true,
+							},
+						},
+						name = "Necron AutoSim baseline",
+						uuid = "1d9b2e7c-4905-31e0-9542-2652a3a179a6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (eventArgs.spellID == 44521 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e6af52dd-5e66-93af-9a57-5079181bb2b2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron/AutoSim",
+			eventType = 3,
+			name = "Necron AutoSim baseline",
+			uuid = "19b79fa8-2ee3-2156-a74b-062685371e8e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 14094\nlocal label = \"[Trials] Icy Hands\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsNecronIcyHandsDoT\n\n-- Restore the previous entry on leaving Necron or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsNecronIcyHandsDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsNecronIcyHandsDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"5b71e2b4-6923-5c16-8a77-309f4007c613",
+								true,
+							},
+						},
+						name = "Block DoTs on Icy Hands",
+						uuid = "f10be5cd-dfbc-7cf9-8542-8a25fe6036bf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsNecronIcyHandsDoT\nlocal eligible = player.localmapid == 1295 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						dequeueIfLuaFalse = true,
+						name = "Necron BRD or BLM / cleanup",
+						uuid = "5b71e2b4-6923-5c16-8a77-309f4007c613",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Ageless Necropolis/Necron/AutoSim",
+			name = "Icy Hands DoT blacklist (BRD / BLM / SAM / RPR)",
+			throttleTime = 1000,
+			uuid = "437d63f6-d67a-e35d-ab2a-b3341cf519d8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "Hell on Rails",
+			uuid = "d44ddfae-4ce2-3d15-a917-c6799ac494ba",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Hell on Rails",
+			name = "Doomtrain",
+			uuid = "610afcf3-5103-a390-bbc2-6ea99b4fe668",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain",
+			name = "Draws",
+			uuid = "7261f1cd-5443-b7f6-9ad4-d4065df3f1a7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[45659]=\"circle\",[45654]=\"rect\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
+								true,
+							},
+						},
+						name = "Doomtrain hazard draws",
+						uuid = "e7030f92-d937-ba2b-b389-a50dcd6c390e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (eventArgs.aoeID == 45659 or eventArgs.aoeID == 45654)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain/Draws",
+			eventType = 18,
+			name = "Doomtrain hazard draws",
+			uuid = "916af141-f75e-571d-a0af-a7f1655b7be3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain",
+			name = "AutoSim",
+			uuid = "72f77d65-a3b5-0301-80df-327c556b8fa1",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ba709533-28a3-40fa-8035-5d792ef6bacb",
+								true,
+							},
+							
+							{
+								"49f7c198-afbc-6941-ade4-7b4eed8a8170",
+								true,
+							},
+						},
+						name = "Doomtrain helper setup",
+						uuid = "c3c68e81-7318-d189-b8cc-2089ca55afee",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "49f7c198-afbc-6941-ade4-7b4eed8a8170",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "ba709533-28a3-40fa-8035-5d792ef6bacb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain/AutoSim",
+			eventType = 11,
+			name = "Doomtrain helper setup",
+			timeout = 30,
+			uuid = "33fef2b1-7962-0160-af21-63864401ee0a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1307 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1307_14284\"] or {}\nstates[\"1307_14284\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Doomtrain\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14284}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6a8364c5-3336-4f18-bf26-7b923be6841c",
+								true,
+							},
+							
+							{
+								"a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "7d84836e-f77a-8f8a-93d1-59df68e9d8df",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1307 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1307_14284\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "a52204c9-b873-b2ad-abc6-74bd8e1a00f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6a8364c5-3336-4f18-bf26-7b923be6841c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain/AutoSim",
+			name = "Doomtrain select boss at encounter start",
+			throttleTime = 500,
+			uuid = "4ada8c4c-bb4b-b04e-a759-3c5e7aec40a0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(448)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 18)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{46.5,52.3},{115.9,121.7},{174.3,180.1},{193,200},{235.8,258.2}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+								true,
+							},
+							
+							{
+								"c58001c5-ee24-69fd-b91c-8634aa70fa2b",
+								true,
+							},
+						},
+						name = "Doomtrain AutoSim baseline",
+						uuid = "7999f785-2a99-886f-ace4-fe148cf90715",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (eventArgs.spellID == 45660 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c58001c5-ee24-69fd-b91c-8634aa70fa2b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/Hell on Rails/Doomtrain/AutoSim",
+			eventType = 3,
+			name = "Doomtrain AutoSim baseline",
+			uuid = "ed84b109-2dfb-6103-b855-7452874fd7b4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail",
+			name = "The Unmaking",
+			uuid = "eca51a5e-bcbd-94ee-a723-1fcade9409b8",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Unmaking",
+			name = "Enuo",
+			uuid = "fd8bfa26-e665-2edf-9fd4-c515b973180d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Unmaking/Enuo",
+			name = "Draws",
+			uuid = "9786bfb8-75ab-ce55-8ebd-07f7b741df01",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal e = eventArgs\nlocal shapes = {[49933]=\"circle\",[49949]=\"circle\",[49958]=\"rect\",[49934]=\"circle\"}\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if shapes[e.aoeID] == \"circle\" then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    else\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\n    AnyoneCore.addWorldTextCountdown(ms, {x=e.x,y=e.y+1,z=e.z}, 0xFFFFFFFF, true, 1.1)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"5d5147ba-b276-82b1-8534-d2315d398b62",
+								true,
+							},
+						},
+						name = "Enuo hazard draws",
+						uuid = "a2d818d6-1911-78ae-80c5-0895c1bf622c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (eventArgs.aoeID == 49933 or eventArgs.aoeID == 49949 or eventArgs.aoeID == 49958 or eventArgs.aoeID == 49934)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "5d5147ba-b276-82b1-8534-d2315d398b62",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Unmaking/Enuo/Draws",
+			eventType = 18,
+			name = "Enuo hazard draws",
+			uuid = "00e6a073-e1d5-e20d-b237-ce225411fe57",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/The Unmaking/Enuo",
+			name = "AutoSim",
+			uuid = "3682a206-a0bc-9d4a-96d5-42c4300b24ca",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"af97b3d8-2143-4955-8b12-499306deaa46",
+								true,
+							},
+							
+							{
+								"eab12d17-0486-3e20-8b3c-1b0ee2892599",
+								true,
+							},
+						},
+						name = "Enuo helper setup",
+						uuid = "d623ccc5-a728-b5e8-9237-fe6863cb41de",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (true)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "eab12d17-0486-3e20-8b3c-1b0ee2892599",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "af97b3d8-2143-4955-8b12-499306deaa46",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Unmaking/Enuo/AutoSim",
+			eventType = 11,
+			name = "Enuo helper setup",
+			timeout = 30,
+			uuid = "714e5b50-cb93-fd84-9a01-7b264f7bfb3d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1361 then self.used = true; return end\ndata.trialsInitialTargets = data.trialsInitialTargets or {}\nlocal states = data.trialsInitialTargets\nlocal state = states[\"1361_14749\"] or {}\nstates[\"1361_14749\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Trials targeting] Enuo\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14749}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"0cba4b50-5993-4745-967f-8531cca6683f",
+								true,
+							},
+							
+							{
+								"d1c29ebc-c214-55c1-befa-eb823357d594",
+								true,
+							},
+						},
+						name = "Select nearby boss once",
+						uuid = "1342c620-5e2b-9b94-a52b-9a2f524874ac",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1361 then return false end\nlocal states = data.trialsInitialTargets\nlocal state = states and states[\"1361_14749\"]\nreturn (state ~= nil and state.pending ~= nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and initial target",
+						uuid = "d1c29ebc-c214-55c1-befa-eb823357d594",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "0cba4b50-5993-4745-967f-8531cca6683f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Unmaking/Enuo/AutoSim",
+			name = "Enuo select boss at encounter start",
+			throttleTime = 500,
+			uuid = "d0d068f6-86b9-da27-9d75-57798cf9ba98",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(459)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 51)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{156.9,179.1},{205.9,300.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"637db659-1c21-4a67-8ea5-46ea26bf28e6",
+								true,
+							},
+							
+							{
+								"a9ba9c4a-7edd-9105-a409-af212ae13182",
+								true,
+							},
+						},
+						name = "Enuo AutoSim baseline",
+						uuid = "61d9b1e6-ab56-df73-978e-c7ee7a93b18e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (eventArgs.spellID == 49971 and not data.normalRaidForecastSet)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a9ba9c4a-7edd-9105-a409-af212ae13182",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "637db659-1c21-4a67-8ea5-46ea26bf28e6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Unmaking/Enuo/AutoSim",
+			eventType = 3,
+			name = "Enuo AutoSim baseline",
+			uuid = "988b2a10-ccf5-370c-8e70-2566ab1c6821",
 			version = 2,
 		},
 	}, 
