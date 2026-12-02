@@ -60,6 +60,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: the 1-3 signs are now cleared 9 seconds after the last Granite Gaol is gone (was 4), for both the Titan and the Suppression gaols. (02-12-2026)
+
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
@@ -77,8 +79,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Garuda at 0.5s. (29-11-2026)
 
 - AutoSim: at the Garuda opening, melee and tanks now switch to a Satin Plume only once it is in melee range. (29-11-2026)
-
-- Fixed UWU AutoSim failing to set up on melee jobs whose ACR has no DoT blacklist, which also stopped Satin Plume targeting. (29-11-2026)
 
 ### UCOB
 
