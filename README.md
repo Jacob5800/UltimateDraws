@@ -302,26 +302,16 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Prishe's green knockback landing line in Jeuno is now slightly thicker. (27-11-2026)
 
 ### Trials
-
+- The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
 - Added Castrum Fluminis (Tsukuyomi, normal mode): fan, blade, moonlight, cone, line stack and stack draws, boss targeting, combat helper setup and an AutoSim forecast. (30-11-2026)
-
 - The Icy Hands, Meteor and Comet Circle, Vapor Bubble, Scarlet Lady and Granite Gaol DoT blacklists now cover Bard, Black Mage, Samurai and Reaper, and The Navel (Hard) adds Bomb Boulders. (29-11-2026)
-
 - Added The Navel (Hard): Landslide, Weight of the Land and Bomb Boulder draws, Geocrush, Titan's Heart and Granite Gaol callouts, boss targeting, combat helper setup, an AutoSim forecast and a Granite Gaol DoT blacklist for Bard, Black Mage and Samurai. (29-11-2026)
-
 - Added Thornmarch (Hard): moogle circle and cone attack draws, the Mog Stone stack circle and callout, combat helper setup and an AutoSim kill-time estimate. (27-11-2026)
-
 - Added an auto lockface for the arrow sequence in Hells' Kier: while you stand on a spot, your character faces the direction its floor arrow shows until the orb arrives. (27-11-2026)
-
 - Zelenia reactions no longer queue in other duties. (27-11-2026)
-
 - Added Hells' Kier: Suzaku attack draws, spread circles and tower markers, knockback, tankbuster and tether callouts, automatic Arm's Length or Surecast for Ruthless Refrain, boss targeting, an AutoSim forecast and a Scarlet Lady DoT blacklist for Bard, Black Mage and Samurai. (27-11-2026)
-
 - The Bowl of Embers, Bismarck and Seat of Sacrifice AutoSim forecasts no longer keep running after joining a fight late. (27-11-2026)
-
 - Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
-
-- Added The Striking Tree (Hard) with Thunderstorm, Thunderspark and Thunderbolt hazard draws, boss targeting, an AutoSim kill-time estimate and a Bard DoT blacklist for the Grey Arbiter adds. (25-11-2026)
 
 ### Normal raids
 - Wicked Thunder: hide the Wrath of Zeus AoE, highlight safe floor for each Threefold and Fourfold Blast hit, and preview Stampeding Thunder earlier. (02-12-2026)

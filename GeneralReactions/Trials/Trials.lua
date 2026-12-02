@@ -6415,7 +6415,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(422)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{133.4,171},{276.1,278},{318.5,338.8},{403.6,406.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(422)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 20)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{133.187,170.875},{276.234,277.969},{319.172,339.578},{403.6,406.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    api.clearAutoSimPhases(\"Stun\")\n    api.addAutoSimPhase(\"Stun\", 133.187, 170.875, 1)\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -6465,6 +6465,251 @@ local tbl =
 			eventType = 3,
 			name = "Innocence AutoSim baseline",
 			uuid = "24241302-6601-f2a5-bc2e-6ca200941884",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 8268\nlocal label = \"[Trials] Forgiven Venery\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 846 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsInnocenceVeneryDoT\n\n-- Restore the previous entry on leaving Necron or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsInnocenceVeneryDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsInnocenceVeneryDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6e07fa48-52ce-67ba-aa55-32bb98cfde30",
+								true,
+							},
+						},
+						name = "Forgiven Venery DoT blacklist (BRD / BLM / SAM / RPR)",
+						uuid = "fb95724b-62d6-7e39-bc27-09b66bdd3410",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsInnocenceVeneryDoT\nlocal eligible = player.localmapid == 846 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6e07fa48-52ce-67ba-aa55-32bb98cfde30",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/AutoSim",
+			name = "Forgiven Venery DoT blacklist (BRD / BLM / SAM / RPR)",
+			throttleTime = 5000,
+			timeout = 2,
+			uuid = "2aae862c-aacf-1bf8-bec4-fa25a6ac12e1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\"}\nif b then for id,label in pairs(entries) do if b[id] == nil then b[id]={label=label,source=\"Trials Reactions\"} end end end",
+						conditions = 
+						{
+							
+							{
+								"50e26620-52bc-a8b2-b82f-270005875724",
+								true,
+							},
+						},
+						name = "Moogle AoE blacklist",
+						uuid = "cd14d66d-cbcf-6558-9361-d92cc5ab889c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\"}\nif not b then return false end\nlocal p = TensorCore.mGetPlayer()\nif not (p ~= nil and p.localmapid == 846) then return false end\nfor id in pairs(entries) do if b[id] == nil then return true end end\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "50e26620-52bc-a8b2-b82f-270005875724",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			name = "Moogle AoE blacklist",
+			throttleTime = 5000,
+			timeout = 2,
+			uuid = "44d74764-96c6-bef9-8de1-3868cbdb31d0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal now = Now()\nlocal duration = eventArgs.channelTimeMax * 1000\nTrialsInnocenceGaze = {caster=eventArgs.entityID,start=now+math.max(0,duration-650),expiry=now+duration+600}",
+						conditions = 
+						{
+							
+							{
+								"67f33296-533f-a0be-8920-ddeb186e4951",
+								true,
+							},
+						},
+						name = "Enthrall - track gaze",
+						uuid = "74bd19ed-d3d5-d7b6-a05c-20a57f5ad3d3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and eventArgs.spellID == 16025 and eventArgs.entityContentID == 8353",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "67f33296-533f-a0be-8920-ddeb186e4951",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			eventType = 3,
+			name = "Enthrall - track gaze",
+			timeout = 2,
+			uuid = "06023cd6-809e-78af-aaa0-423275781992",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal gaze = TrialsInnocenceGaze\nif not gaze then return end\nlocal p = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR\nif not p or p.localmapid ~= 846 or not p.alive or not p.incombat or Now() >= gaze.expiry then\n    if gaze.locked then\n        api.toggleLockFace(false)\n        api.setHardLockFace(false)\n    end\n    TrialsInnocenceGaze = nil\nelse\n    local caster = TensorCore.mGetEntity(gaze.caster)\n    if caster and caster.pos and p.pos then\n        api.setLockFaceHeading(TensorCore.getHeadingToTarget2(\n            caster.pos.x, caster.pos.y, caster.pos.z, p.pos.x, p.pos.y, p.pos.z))\n        if not gaze.locked then\n            api.setHardLockFace(true)\n            api.toggleLockFace(true)\n            gaze.locked = true\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"89a8a933-60f0-01a7-97ec-8b2ca9cd8323",
+								true,
+							},
+						},
+						name = "Enthrall - temporary Lock Face",
+						uuid = "5add82e5-8742-e3b1-96c9-539f209424ff",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (TrialsInnocenceGaze and Now() >= TrialsInnocenceGaze.start)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "89a8a933-60f0-01a7-97ec-8b2ca9cd8323",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			name = "Enthrall - temporary Lock Face",
+			throttleTime = 50,
+			timeout = 2,
+			uuid = "c870307a-d26a-5f24-a217-67dd504ad118",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal gaze = TrialsInnocenceGaze\nif gaze and gaze.locked then\n    local api = TensorCore.API.TensorACR\n    api.toggleLockFace(false)\n    api.setHardLockFace(false)\nend\nTrialsInnocenceGaze = nil\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6e6e32c7-9af4-1025-b8e7-946d9a9265ed",
+								true,
+							},
+						},
+						name = "Enthrall - release Lock Face",
+						uuid = "b6bb5210-9ec9-0ce8-81c0-4dd2ea1a3c3b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and eventArgs.spellID == 16025 and not not (TrialsInnocenceGaze and TrialsInnocenceGaze.caster == eventArgs.entityID)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6e6e32c7-9af4-1025-b8e7-946d9a9265ed",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			eventType = 2,
+			name = "Enthrall - release Lock Face",
+			timeout = 2,
+			uuid = "c80b5cd5-9b3e-0fda-b8ea-61a699408553",
 			version = 2,
 		},
 	},
@@ -12019,7 +12264,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(459)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 51)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{156.9,179.1},{205.9,300.8}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(459)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 51)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{158.609,179.828},{244,309.562}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    api.clearAutoSimPhases(\"Stun\")\n    api.addAutoSimPhase(\"Stun\", 244, 303.328, 1)\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -12069,6 +12314,55 @@ local tbl =
 			eventType = 3,
 			name = "Enuo AutoSim baseline",
 			uuid = "988b2a10-ccf5-370c-8e70-2566ab1c6821",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[49971]=\"Meteorain\",[49928]=\"Almagest\",[49950]=\"Gaze of the Void\"}\nif b then for id,label in pairs(entries) do if b[id] == nil then b[id]={label=label,source=\"Trials Reactions\"} end end end",
+						conditions = 
+						{
+							
+							{
+								"5f110ca0-9ce0-d5d9-aa24-45125b003449",
+								true,
+							},
+						},
+						name = "Moogle AoE blacklist",
+						uuid = "4068c3f4-466e-cb8f-a7eb-43bbd9552b03",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[49971]=\"Meteorain\",[49928]=\"Almagest\",[49950]=\"Gaze of the Void\"}\nif not b then return false end\nlocal p = TensorCore.mGetPlayer()\nif not (p ~= nil and p.localmapid == 1361) then return false end\nfor id in pairs(entries) do if b[id] == nil then return true end end\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "5f110ca0-9ce0-d5d9-aa24-45125b003449",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/The Unmaking/Enuo",
+			name = "Moogle AoE blacklist",
+			throttleTime = 5000,
+			timeout = 2,
+			uuid = "ac8679f8-9793-eb43-9e39-043022b8d44b",
 			version = 2,
 		},
 	}, 
