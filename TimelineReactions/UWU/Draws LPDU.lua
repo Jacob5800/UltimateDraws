@@ -19945,6 +19945,113 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.uwuSupJail = { untilT = Now() + 8000 }\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"31c17c72-8437-f4b9-9f9e-1ecf08cb2c21",
+									true,
+								},
+							},
+							name = "Mark me jailed",
+							uuid = "1171bfca-ad9b-6060-ba5a-ad9405ddd005",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and eventArgs and eventArgs.spellID == 11115 and eventArgs.entityContentID == 1801 and eventArgs.targetID == p.id)",
+							dequeueIfLuaFalse = true,
+							name = "Rock Throw targets me",
+							uuid = "31c17c72-8437-f4b9-9f9e-1ecf08cb2c21",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 1206,
+				name = "[LPDU] Suppression jail on me (Rock Throw)",
+				timeRange = true,
+				timelineIndex = 190,
+				timerEndOffset = 3,
+				timerStartOffset = -3,
+				uuid = "9657b4e2-1f77-a811-bdf6-2f8d4a3f4b3d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local p = TensorCore.mGetPlayer()\nlocal mx, my, mz, active = Argus.getWaymarkInfo(7)\nif not p or not p.pos or not active or not mx then return end\nlocal w = { x = mx, y = my, z = mz }\nlocal d = TensorCore.getDistance2d(p.pos, w)\nlocal col = 0xFF33FF66\nlocal drawer = TensorCore.getCachedDrawer(col, col, 0xFFFFFFFF, 0xFF000000, 4)\ndrawer:addTimedCircle(300, w.x, w.y, w.z, 1.5, 0, false, true, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nif d > 1.5 then\n    local heading = TensorCore.getHeadingToTarget(p.pos, w)\n    local tip = math.min(2.5, d * 0.35)\n    drawer:addTimedArrow(300, p.pos.x, p.pos.y, p.pos.z, heading, math.max(0.1, d - tip), 1.4, tip, 2.8, 0, false, Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"287f119f-762b-638e-888d-a85bbf163322",
+									true,
+								},
+							},
+							name = "Arrow and circle to waymark 3",
+							uuid = "0df0e870-0cc0-d6b0-bcd4-223fcd30f583",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j = data.uwuSupJail\nif not j then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn not not (p and Now() < j.untilT and not TensorCore.hasBuff(p, 292))",
+							name = "Jailed and not yet in gaol",
+							uuid = "287f119f-762b-638e-888d-a85bbf163322",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				loop = true,
+				mechanicTime = 1206,
+				name = "[LPDU] Suppression jail guide to waymark 3",
+				throttleTime = 100,
+				timeRange = true,
+				timelineIndex = 190,
+				timerEndOffset = 12,
+				timerStartOffset = -2,
+				uuid = "db4c508b-afdf-f3db-bc90-f5f819554788",
+				version = 2,
+			},
+		},
 	},
 	[191] = 
 	{
