@@ -1791,7 +1791,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "ACR_TensorRequiem4_SmartAOE = true\nFruBrdSmartAoeOff = nil\nself.used = true",
+							actionLua = "local before = tostring(ACR_TensorRequiem4_AOE) .. '/' .. tostring(ACR_TensorRequiem4_SmartAOE)\nACR_TensorRequiem4_AOE = true\nACR_TensorRequiem4_SmartAOE = true\nFruBrdSmartAoeOff = nil\nTensorCore.timelineLogToFile('[AutoSim AOE] P3 start on: AOE/Smart before ' .. before .. ' after ' .. tostring(ACR_TensorRequiem4_AOE) .. '/' .. tostring(ACR_TensorRequiem4_SmartAOE) .. '\\n')\nself.used = true",
 							conditions = 
 							{
 								
@@ -1800,7 +1800,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Smart AOE on",
+							name = "AOE and Smart AOE on",
 							uuid = "11784637-5b0b-b74d-b037-b5e81385fe80",
 							version = 2.1,
 						},
@@ -1828,6 +1828,58 @@ local tbl =
 				timerEndOffset = 30,
 				timerStartOffset = -5,
 				uuid = "20352f24-5599-2fbe-895e-7d5d74ea080c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Failsafe: P3 has started (10 s past the Oracle window start), so nothing intended to keep AoE off any longer.\nlocal before = tostring(ACR_TensorRequiem4_AOE) .. '/' .. tostring(ACR_TensorRequiem4_SmartAOE)\nACR_TensorRequiem4_AOE = true\nACR_TensorRequiem4_SmartAOE = true\nFruBrdSmartAoeOff = nil\nTensorCore.timelineLogToFile('[AutoSim AOE] failsafe on: AOE/Smart before ' .. before .. ' after ' .. tostring(ACR_TensorRequiem4_AOE) .. '/' .. tostring(ACR_TensorRequiem4_SmartAOE) .. '\\n')\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"81584951-6adf-cac2-b3d8-778107f5e4a7",
+									true,
+								},
+							},
+							name = "AOE and Smart AOE on",
+							uuid = "6aa8809f-e732-9ef4-baf6-61bc8ad9e26f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or p.job ~= 23 then return false end\nreturn FruBrdSmartAoeOff == true or ACR_TensorRequiem4_AOE == false or ACR_TensorRequiem4_SmartAOE == false",
+							dequeueIfLuaFalse = true,
+							name = "AOE still off",
+							uuid = "81584951-6adf-cac2-b3d8-778107f5e4a7",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				mechanicTime = 514,
+				name = "[BRD] AOE failsafe after intermission",
+				timeRange = true,
+				timelineIndex = 120,
+				timerEndOffset = 150,
+				timerStartOffset = 10,
+				uuid = "5b2fb4a4-3a90-3b58-ae47-762d16726a80",
 				version = 2,
 			},
 		},
