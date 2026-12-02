@@ -2305,6 +2305,56 @@ local tbl =
 				version = 2,
 			},
 		},
+
+		{
+			data =
+			{
+				actions =
+				{
+
+					{
+						data =
+						{
+							aType = "Alert",
+							alertPriority = 2,
+							alertTTS = true,
+							alertText = "Wait",
+							conditions =
+							{
+
+								{
+									"7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e01",
+									true,
+								},
+							},
+							uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e02",
+							version = 2.1,
+						},
+					},
+				},
+				conditions =
+				{
+
+					{
+						data =
+						{
+							category = "Lua",
+							conditionLua = "local Roster = AnyoneCore and AnyoneCore.Roster\nif Roster == nil or Roster.current() == nil then\n  return false\nend\n\nlocal slot = Roster.mySlot()\nreturn slot ~= nil and slot ~= \"M1\" and slot ~= \"M2\" and slot ~= \"T2\"",
+							dequeueIfLuaFalse = true,
+							name = "Roster: not M1/M2/OT",
+							uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e01",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 51,
+				name = "First Friction - Wait",
+				timelineIndex = 12,
+				timerOffset = -2.5,
+				uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e03",
+				version = 2,
+			},
+		},
 		
 		{
 			data = 
