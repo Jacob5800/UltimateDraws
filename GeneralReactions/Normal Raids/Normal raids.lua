@@ -9675,6 +9675,692 @@ local tbl =
 			uuid = "7afce82a-f78c-a1c7-a9ec-6c257122426e",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Abyssos: The Eighth Circle",
+			uuid = "e4528486-517c-49a0-99d9-a1e84a63c371",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Abyssos: The Eighth Circle",
+			name = "Hephaistos",
+			uuid = "b393c25c-3086-967d-83dd-2ee1968d739f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nbl[30981]={label='Genesis of Flame',source='Normal Raids Reactions'}\nbl[30973]={label='Gorgoneion',source='Normal Raids Reactions'}\nbl[30974]={label='Ektothermos',source='Normal Raids Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"43eb320d-7c72-c102-9a5e-994fd8b7afde",
+								true,
+							},
+							
+							{
+								"0702e163-307d-c0c5-9abd-6dcb553ff6ea",
+								true,
+							},
+						},
+						name = "Apply P8N blacklist",
+						uuid = "6f339103-f01c-37dc-a034-573fdb0c9f6b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1087,
+						name = "P8N map",
+						uuid = "43eb320d-7c72-c102-9a5e-994fd8b7afde",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal want={[30981]='Genesis of Flame',[30973]='Gorgoneion',[30974]='Ektothermos'}\nfor id,label in pairs(want) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "0702e163-307d-c0c5-9abd-6dcb553ff6ea",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos",
+			name = "[Utility] P8N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "3af83e7f-97fd-7416-8e64-684776121f0e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos",
+			name = "Draws",
+			uuid = "066550c0-1ed8-250a-992f-7bd7d6f3fd56",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.p8nGaze=data.p8nGaze or {}\ntable.insert(data.p8nGaze,{id=eventArgs.entityID,at=Now()+6100})\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2fb2ac06-cbdf-3976-9c43-a4d181b87102",
+								true,
+							},
+						},
+						name = "track gaze",
+						uuid = "b8f7ffba-f2ba-8e71-81ad-0cd939f6a30f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1087 and eventArgs.spellID==30972",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "2fb2ac06-cbdf-3976-9c43-a4d181b87102",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Draws",
+			eventType = 3,
+			name = "P8N capture Gorgon Petrifaction",
+			uuid = "3ff34d17-298c-57e7-b45d-2b7f568eaf41",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api=TensorCore.API.TensorACR\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal list=data.p8nGaze\nlocal angles={}\nif p and p.alive and p.localmapid==1087 and list then\n for i=#list,1,-1 do\n  local g=list[i]\n  if now>g.at+400 then\n   table.remove(list,i)\n  elseif now>=g.at-3500 then\n   local e=TensorCore.mGetEntity(g.id)\n   if e and e.alive and e.pos then angles[#angles+1]=TensorCore.getHeadingToTarget(p.pos,e.pos) end\n  end\n end\n if #list==0 then data.p8nGaze=nil end\nelse\n data.p8nGaze=nil\nend\nif #angles>0 then\n local best,bestMin=nil,-1\n for k=0,15 do\n  local c=k*math.pi/8-math.pi\n  local m=math.pi\n  for _,t in ipairs(angles) do\n   local d=math.abs(math.atan2(math.sin(c-t),math.cos(c-t)))\n   if d<m then m=d end\n  end\n  if m>bestMin then best,bestMin=c,m end\n end\n api.setLockFaceHeading(best)\n if not data.p8nLocked then\n  api.setHardLockFace(true)\n  api.toggleLockFace(true)\n  data.p8nLocked=true\n end\nelseif data.p8nLocked then\n api.toggleLockFace(false)\n api.setHardLockFace(false)\n data.p8nLocked=false\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"64d9e8b1-fc55-c45a-9ba3-41cfe6bb9382",
+								true,
+							},
+						},
+						name = "Lock Face away from gorgons",
+						uuid = "84ba91cb-42e7-90da-b8bc-fb5a3ab455f2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data~=nil and (data.p8nGaze~=nil or data.p8nLocked==true)",
+						dequeueIfLuaFalse = true,
+						name = "Gaze tracked or lock held",
+						uuid = "64d9e8b1-fc55-c45a-9ba3-41cfe6bb9382",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Draws",
+			name = "P8N face away from Gorgon gaze",
+			throttleTime = 50,
+			uuid = "c57d339f-4d44-469e-95a1-1a513d83a94c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertPriority = 2,
+						alertText = "Kill the gorgons!",
+						conditions = 
+						{
+							
+							{
+								"c7508508-c536-bc22-95d5-766d18c9626c",
+								true,
+							},
+						},
+						name = "Kill the gorgons",
+						uuid = "ff4c9221-5ca8-4a2f-8c34-eb6e8b5be7dc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1087 and eventArgs.spellID==30973",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c7508508-c536-bc22-95d5-766d18c9626c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Draws",
+			eventType = 3,
+			name = "P8N Gorgoneion - kill the gorgons",
+			uuid = "92d4596d-f165-b1cb-8b26-1458d1e21e3e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    elseif e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(90),e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e4eda105-4728-8326-bf7e-81e9f8d5e24f",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "7e9a33b5-3fcb-5462-99f0-555fbfe670ab",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1087 or eventArgs.friendly then return false end\nlocal ids={[30958]=true,[30959]=true,[30968]=true,[30965]=true,[30966]=true,[31053]=true,[30975]=true,[28631]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e4eda105-4728-8326-bf7e-81e9f8d5e24f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Draws",
+			eventType = 18,
+			name = "P8N boss AOE draws",
+			uuid = "1f7d1531-da9d-4eb5-816a-993ecfe48d3b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos",
+			name = "AutoSim",
+			uuid = "46532b3a-f763-3dfd-82ad-62061d24f9d6",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=1087 then self.used=true return end\ndata.normalRaidsInitialTargets=data.normalRaidsInitialTargets or {}\nlocal states=data.normalRaidsInitialTargets\nlocal state=states['1087_11399'] or {}\nstates['1087_11399']=state\nlocal current=TensorCore.mGetTarget()\nif state.pending then\n if (current and current.id==state.pending) or Now()-state.requestedAt>=1500 then state.pending=nil end\n self.used=true\n return\nend\nif player.incombat or state.done then self.used=true return end\nlocal boss,nearest=nil,35*35\nfor _,c in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=11399}) or {}) do\n if c.alive and c.targetable and c.attackable and c.pos then\n  local dx,dy,dz=c.pos.x-player.pos.x,c.pos.y-player.pos.y,c.pos.z-player.pos.z\n  local dist=dx*dx+dy*dy+dz*dz\n  if dist<=nearest then boss,nearest=c,dist end\n end\nend\nif not boss then self.used=true return end\nstate.done=true\nif not (current and current.alive and current.targetable and current.attackable) then\n state.pending=boss.id\n state.requestedAt=Now()\n Player:SetTarget(boss.id)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7edfee73-da9d-3733-8b34-7534e8f204c3",
+								true,
+							},
+							
+							{
+								"d4fa9009-aaa1-ad2f-809c-9794f07562a3",
+								true,
+							},
+						},
+						name = "select Hephaistos at encounter start",
+						uuid = "1d6e55f4-dde3-a31d-81ff-28ac21553f9a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=1087 then return false end\nlocal states=data.normalRaidsInitialTargets\nlocal state=states and states['1087_11399']\nreturn (state~=nil and state.pending~=nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "d4fa9009-aaa1-ad2f-809c-9794f07562a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "7edfee73-da9d-3733-8b34-7534e8f204c3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/AutoSim",
+			name = "P8N select Hephaistos at encounter start",
+			throttleTime = 500,
+			uuid = "7f68d8b9-32c3-cd48-aa4a-3b0b5dacf07f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2e3c1978-b661-f1a1-96ab-959a9207452c",
+								true,
+							},
+							
+							{
+								"e10eb644-d7e2-4059-ba59-7ba50c795f0e",
+								true,
+							},
+						},
+						name = "helper setup",
+						uuid = "61bcad73-0347-9b5b-84eb-a9166f441511",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1087",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "e10eb644-d7e2-4059-ba59-7ba50c795f0e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2e3c1978-b661-f1a1-96ab-959a9207452c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/AutoSim",
+			eventType = 11,
+			name = "P8N helper setup",
+			timeout = 30,
+			uuid = "1d7917ab-d196-7bf2-8e29-d43156991ddd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api=TensorCore.API.TensorACR\nlocal ok,elapsed=pcall(api.getAutoSimTime)\nif ok and type(elapsed)=='number' and elapsed>=0 and elapsed<=60 then\n api.setAutoSimKillTime(319)\n api.clearAutoSimUncertainty()\n api.addAutoSimUncertainty(0,30)\n api.clearAutoSimPhases('FullDowntime')\n api.addAutoSimPhase('FullDowntime',208.1,215.5,1)\n data.p8nForecastSet=true\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6b292cee-1849-d748-be4f-c6ea04854f64",
+								true,
+							},
+							
+							{
+								"b2f8e3d1-0b16-aec4-8edc-abbe7eff7dab",
+								true,
+							},
+						},
+						name = "AutoSim baseline",
+						uuid = "2bd2cf3d-ae6e-fead-995e-5ed6cf54c247",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1087 and eventArgs.entityContentID==11399 and eventArgs.spellID==30981 and not data.p8nForecastSet",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "b2f8e3d1-0b16-aec4-8edc-abbe7eff7dab",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6b292cee-1849-d748-be4f-c6ea04854f64",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/AutoSim",
+			eventType = 3,
+			name = "P8N AutoSim baseline",
+			uuid = "332ff68b-e04f-e18d-82f0-4b872ed3e30e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal contentID = 11517\nlocal label = \"[Normal raids] Gorgon\"\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 1087 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = NormalP8NGorgonDoT\n\n-- Restore the previous entry on leaving the raid or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if j == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    NormalP8NGorgonDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalP8NGorgonDoT = { job = j }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            NormalP8NGorgonDoT = {\n                job = j, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"9b05b2e5-1401-8774-8083-5b33a6e999f9",
+								true,
+							},
+						},
+						name = "Manage Gorgon blacklist",
+						uuid = "8875cd5e-bb09-d55e-8a87-16a7e1d1dfb7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = NormalP8NGorgonDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 1087 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then return not eligible or j ~= state.job end\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "P8N job or owned cleanup",
+						uuid = "9b05b2e5-1401-8774-8083-5b33a6e999f9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/AutoSim",
+			name = "P8N Gorgon - DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "8054c647-bde3-76df-8ffb-ddf245841ca4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos",
+			name = "Mitigations",
+			uuid = "091487d2-5a9e-88b8-98f1-1f76eefddcde",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"fdc3504f-be84-49e7-ad71-9c571941f61a",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						uuid = "c170ed2a-a02e-316c-8c6b-9c564ad13ba7",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"fdc3504f-be84-49e7-ad71-9c571941f61a",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Surecast (ignore weave rules)",
+						uuid = "ec07ef8e-1c6d-3f68-b2bd-0742301d158b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1087 and eventArgs.entityContentID == 11399 and eventArgs.spellID == 30976 and (p.job == 6 or p.job == 7 or p.job == 24 or p.job == 25 or p.job == 26 or p.job == 27 or p.job == 28 or p.job == 33 or p.job == 35 or p.job == 40 or p.job == 42)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "fdc3504f-be84-49e7-ad71-9c571941f61a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Mitigations",
+			eventType = 2,
+			name = "P8N Blazing Footfalls - Surecast (casters and healers)",
+			timeout = 1.5,
+			uuid = "59e6e485-2631-198c-9b01-cddf9b1168a6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"48048838-2e04-16b0-9ad3-1a2dae8fd0a7",
+								true,
+							},
+						},
+						gVar = "ACR_TensorRequiem4_Hotbar_ArmsLength",
+						uuid = "e41610a6-6e20-7f65-9152-bd18bdc8f0b4",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionID = 7548,
+						conditions = 
+						{
+							
+							{
+								"48048838-2e04-16b0-9ad3-1a2dae8fd0a7",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Arm's Length (ignore weave rules)",
+						uuid = "e36a6e19-daba-181e-88cc-b7b9a43aee95",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1087 and eventArgs.entityContentID == 11399 and eventArgs.spellID == 30976\n    and (p.job == 1 or p.job == 2 or p.job == 3 or p.job == 4 or p.job == 5\n        or p.job == 19 or p.job == 20 or p.job == 21 or p.job == 22 or p.job == 23\n        or p.job == 29 or p.job == 30 or p.job == 31 or p.job == 32 or p.job == 34\n        or p.job == 37 or p.job == 38 or p.job == 39 or p.job == 41)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "48048838-2e04-16b0-9ad3-1a2dae8fd0a7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Abyssos: The Eighth Circle/Hephaistos/Mitigations",
+			eventType = 2,
+			name = "P8N Blazing Footfalls - Arm's Length (physical jobs)",
+			timeout = 1.5,
+			uuid = "92cf52f9-6079-d9d4-b796-8e0e2e829b0b",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
