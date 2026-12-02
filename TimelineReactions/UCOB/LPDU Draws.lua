@@ -16343,6 +16343,148 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobMSParty\nif not s or Now()>s.expires then data.ucobMSParty={expires=Now()+14000,casts=0} end\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"abaf5d09-ad49-db27-abb8-fb3cfcb623ab",
+									true,
+								},
+							},
+							name = "Start Meteor Stream party spread",
+							uuid = "ea13b9b0-7ee9-0023-a724-dbe4ff5ae0b9",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID == 2628",
+							dequeueIfLuaFalse = true,
+							name = "Nael Geminus added",
+							uuid = "abaf5d09-ad49-db27-abb8-fb3cfcb623ab",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 5,
+				loop = true,
+				mechanicTime = 740.5,
+				name = "Tenstrike Meteor Stream - Start party spread",
+				timeRange = true,
+				timelineIndex = 142,
+				timerEndOffset = 4,
+				timerStartOffset = -4,
+				uuid = "f8d3cb17-c363-cba4-a696-be4f0eed8b4e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobMSParty\nif s then s.casts=s.casts+1 if s.casts>=4 then data.ucobMSParty=nil end end\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"94b8b3c0-1177-62e2-976b-d3b7e243d02f",
+									true,
+								},
+							},
+							name = "Count Meteor Stream casts",
+							uuid = "9b88c5f3-5f67-3a4b-be8e-de35a32d0c7e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9920",
+							dequeueIfLuaFalse = true,
+							name = "Meteor Stream cast",
+							uuid = "94b8b3c0-1177-62e2-976b-d3b7e243d02f",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 740.5,
+				name = "Tenstrike Meteor Stream - Count casts",
+				timeRange = true,
+				timelineIndex = 142,
+				timerEndOffset = 16,
+				timerStartOffset = -4,
+				uuid = "ff5fb0a5-d613-16d7-be62-d848b880e168",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobMSParty\nif not s then self.used=true return end\nif Now()>s.expires then data.ucobMSParty=nil self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.6,.4,1,.3),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,4,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw r4 around every player",
+							uuid = "51a9a773-db14-0618-886a-e06b52f53c03",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 740.5,
+				name = "Tenstrike Meteor Stream - Draw party spread",
+				timeRange = true,
+				timelineIndex = 142,
+				timerEndOffset = 16,
+				timerStartOffset = -4,
+				uuid = "57071e5b-b8d3-dcee-8eae-af7ba51e8fd6",
+				version = 2,
+			},
+		},
 	},
 	[146] = 
 	{
