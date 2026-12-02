@@ -1,0 +1,2065 @@
+local tbl = 
+{
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 22352,
+						conditions = 
+						{
+							
+							{
+								"a7350344-20bb-75a6-82c8-2056839c64a3",
+								true,
+							},
+							
+							{
+								"5b26806e-e8da-917b-b1fd-66ab3b8e152a",
+								true,
+							},
+							
+							{
+								"f39a741e-c0f5-6717-92e2-e728600a473c",
+								true,
+							},
+							
+							{
+								"1811f904-5452-6dd0-9611-692f1e04286a",
+								true,
+							},
+							
+							{
+								"73afeccd-c8f9-ee35-b077-b41ad44144a1",
+								true,
+							},
+						},
+						name = "Lost Flare Star",
+						uuid = "a28df6bd-9ebe-cc7a-9975-fefb9f00aa7e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "a7350344-20bb-75a6-82c8-2056839c64a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						comparator = 2,
+						conditionType = 6,
+						inRangeValue = 9,
+						name = "Target within 9y",
+						uuid = "73afeccd-c8f9-ee35-b077-b41ad44144a1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 3,
+						mpType = 2,
+						mpValue = 9000,
+						name = "MP >= 9000",
+						uuid = "5b26806e-e8da-917b-b1fd-66ab3b8e152a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						conditionType = 5,
+						name = "Target in combat",
+						uuid = "f39a741e-c0f5-6717-92e2-e728600a473c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						buffCheckType = 2,
+						buffID = 2440,
+						name = "Target missing Flare Star",
+						uuid = "1811f904-5452-6dd0-9611-692f1e04286a",
+						version = 3,
+					},
+				},
+			},
+			name = "[Zadnor] Lost Flare Star (9k MP, no DoT)",
+			throttleTime = 1000,
+			uuid = "7dfb85b0-1517-9676-8f2a-b60e631b3eca",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 20715,
+						conditions = 
+						{
+							
+							{
+								"97042ea0-72c2-d1b2-8884-9fe1c36d4563",
+								true,
+							},
+							
+							{
+								"0c704d54-fff8-65f0-9e9c-3914cd19b73b",
+								true,
+							},
+							
+							{
+								"f210336b-cc2f-f65b-949a-4fb642200fc7",
+								true,
+							},
+							
+							{
+								"f1aab346-f6a7-039d-ba64-4c8fa8091250",
+								true,
+							},
+							
+							{
+								"3b08f009-45a5-3727-9e1d-4f517fb91c54",
+								true,
+							},
+						},
+						name = "Lost Font of Magic",
+						uuid = "a08795ef-22b4-2432-8777-308ddf114e84",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "97042ea0-72c2-d1b2-8884-9fe1c36d4563",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							25,
+						},
+						name = "BLM",
+						uuid = "0c704d54-fff8-65f0-9e9c-3914cd19b73b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "f210336b-cc2f-f65b-949a-4fb642200fc7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 20715,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Font ready",
+						uuid = "f1aab346-f6a7-039d-ba64-4c8fa8091250",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local l = ActionList:Get(1, 3573)\nif not l then return false end\nif not l.isoncd then return true end\nlocal recast = l.recasttime or 120\nreturn (recast - (l.cd or 0)) <= 10",
+						name = "Ley Lines <= 10s",
+						uuid = "3b08f009-45a5-3727-9e1d-4f517fb91c54",
+						version = 3,
+					},
+				},
+			},
+			name = "[Zadnor] Lost Font of Magic (Ley Lines <= 10s)",
+			throttleTime = 1000,
+			uuid = "67d21508-8a99-d234-980a-b66a4195657a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Draws",
+			uuid = "195256f8-9fdc-84c1-9f76-bd9e70ad3f78",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Feeling the Burn",
+			uuid = "d9747096-3593-0799-8dd6-574270b1c1fd",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a4a6fff7-9d92-159c-876c-44f4bdb2e7dd",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "ad09b003-f69d-4303-8b6c-885873f4d004",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23606]=true,[23615]=true,[23619]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "a4a6fff7-9d92-159c-876c-44f4bdb2e7dd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Feeling the Burn",
+			eventType = 18,
+			name = "[Zadnor CE] Feeling the Burn - draws",
+			uuid = "3cf328f0-fea2-e58d-a698-3926787f87a8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "From Beyond the Grave",
+			uuid = "0d0e53d0-a109-bd22-aefe-d3cc5de139e0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[24103]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"58724f55-20e0-13bb-ad93-95ec8b4da3c1",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "fc26325a-8068-cc82-b9b7-c9abe769877f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24099]=true,[24103]=true,[24104]=true,[24106]=true,[24109]=true,[24111]=true,[24112]=true,[24969]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "58724f55-20e0-13bb-ad93-95ec8b4da3c1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/From Beyond the Grave",
+			eventType = 18,
+			name = "[Zadnor CE] From Beyond the Grave - draws",
+			uuid = "eb9c5b30-7088-8672-9c6b-f95d614989ee",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "With Diremite and Main",
+			uuid = "07370bf4-66a2-98cc-85ae-e70101e6d6f0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9d81a96b-aeb4-9e78-af18-2c7c6f4749b2",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "65bba3da-f1cf-8568-ac2d-b8aef4509177",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24072]=true,[24073]=true,[24074]=true,[24080]=true,[24082]=true,[24087]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "9d81a96b-aeb4-9e78-af18-2c7c6f4749b2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/With Diremite and Main",
+			eventType = 18,
+			name = "[Zadnor CE] With Diremite and Main - draws",
+			uuid = "b99864ed-5d81-901d-9b7a-80df301a752e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Here Comes the Cavalry",
+			uuid = "58b7bf86-6926-1145-82d3-3b6856713c6e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23931]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"1aa3e182-1bd1-cd7e-8dd2-f7be67492717",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "572429e4-e96a-c4bf-abb8-5acd26f89e41",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23931]=true,[23932]=true,[23936]=true,[23937]=true,[23943]=true,[23945]=true,[23951]=true,[23952]=true,[24872]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "1aa3e182-1bd1-cd7e-8dd2-f7be67492717",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Here Comes the Cavalry",
+			eventType = 18,
+			name = "[Zadnor CE] Here Comes the Cavalry - draws",
+			uuid = "47f012f8-20c0-5e59-b29f-b23ed4e2cfdf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "There Would Be Blood",
+			uuid = "e06f67b1-06c5-24c0-a22b-2fd560c782a0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23579]=90}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2f6d1e81-84a0-9237-ba2f-bede42138892",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "30c63564-ce78-da6a-a163-47fda68ef806",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[21475]=true,[23568]=true,[23570]=true,[23572]=true,[23579]=true,[24322]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "2f6d1e81-84a0-9237-ba2f-bede42138892",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/There Would Be Blood",
+			eventType = 18,
+			name = "[Zadnor CE] There Would Be Blood - draws",
+			uuid = "7517055a-f206-d7f1-bcaa-5480ebceadaf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Never Cry Wolf",
+			uuid = "0a9d8aef-ef15-ec8e-bbf7-6775a449b124",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23592]=20,[23593]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e687a8c8-a3c5-d0ae-bed6-8e5d117e5ddb",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "e98dab7b-04a9-9023-bba9-9171851a3ac2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23582]=true,[23583]=true,[23584]=true,[23589]=true,[23592]=true,[23593]=true,[23597]=true,[23601]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "e687a8c8-a3c5-d0ae-bed6-8e5d117e5ddb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Never Cry Wolf",
+			eventType = 18,
+			name = "[Zadnor CE] Never Cry Wolf - draws",
+			uuid = "1cd90e2f-7a3d-bbdd-8af7-3f2d3a2a0756",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Time to Burn",
+			uuid = "449c3dda-ec68-ecf9-b5dd-03ef657de939",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23958]=90}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a928173e-bce8-45ec-a45d-aff288a824e5",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "cb77d900-6079-9e7e-af83-4859abf5079d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23958]=true,[23959]=true,[23960]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "a928173e-bce8-45ec-a45d-aff288a824e5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Time to Burn",
+			eventType = 18,
+			name = "[Zadnor CE] Time to Burn - draws",
+			uuid = "d0c89d6d-4050-4243-9106-0282566a92c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Worn to a Shadow",
+			uuid = "6ad0fc2b-0952-6a48-9f72-5e9592f508fc",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[24131]=130,[24134]=130}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"b33b8cb1-65ad-5ac6-8ebd-e9c697b5eaed",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "e80138b4-3d02-de58-889f-0156a462d215",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24127]=true,[24131]=true,[24132]=true,[24134]=true,[24135]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "b33b8cb1-65ad-5ac6-8ebd-e9c697b5eaed",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Worn to a Shadow",
+			eventType = 18,
+			name = "[Zadnor CE] Worn to a Shadow - draws",
+			uuid = "203c8c41-cd80-ba60-901c-b0ee50e09461",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "A Familiar Face",
+			uuid = "199e9e29-c738-25e8-949c-f52df4dc41fb",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d0fee26b-d5ac-43dd-bba5-b8aa1b51fc76",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "166faf69-d11a-867d-b0a0-4e412213c0cd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23818]=true,[23819]=true,[23821]=true,[23822]=true,[23823]=true,[23826]=true,[23830]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "d0fee26b-d5ac-43dd-bba5-b8aa1b51fc76",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/A Familiar Face",
+			eventType = 18,
+			name = "[Zadnor CE] A Familiar Face - draws",
+			uuid = "90ad56be-e6e8-3e56-b6c6-59399dc072f1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Looks to Die For",
+			uuid = "9db7d917-b979-e46f-ae17-94201b43e552",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23977]=180,[23978]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2e5d4ae4-cb5b-38d9-a707-9f64aa83c113",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "4f9242cd-bad4-c90a-82f9-fc67cc0db6e5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23968]=true,[23970]=true,[23972]=true,[23976]=true,[23977]=true,[23978]=true,[23984]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "2e5d4ae4-cb5b-38d9-a707-9f64aa83c113",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Looks to Die For",
+			eventType = 18,
+			name = "[Zadnor CE] Looks to Die For - draws",
+			uuid = "7edac083-3422-6996-9f91-4924cf00eec7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "On Serpents' Wings (Zirnitra, not in BossMod)",
+			uuid = "203b0c14-623b-1564-81f0-150aad0ce418",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"50264f3e-bd50-1e9a-80ca-148b12a90cc4",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "f83dce6a-b13c-ea93-9728-047cfee6b98a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24151]=true,[24152]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "50264f3e-bd50-1e9a-80ca-148b12a90cc4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/On Serpents' Wings (Zirnitra, not in BossMod)",
+			eventType = 18,
+			name = "[Zadnor CE] On Serpents' Wings (Zirnitra, not in BossMod) - draws",
+			uuid = "de35e6f8-bcc0-9a6f-a6c8-55ca0b3b076a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Lean, Mean, Magitek Machines",
+			uuid = "6da07692-8df5-b34e-be15-f8e562e0185f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a4758618-35b6-49e3-b40c-557d50fcd5ea",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "8d7c541d-a9d1-2c57-9c55-42f5a8a648bb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[25100]=true,[25102]=true,[25103]=true,[25105]=true,[25184]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "a4758618-35b6-49e3-b40c-557d50fcd5ea",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Lean, Mean, Magitek Machines",
+			eventType = 18,
+			name = "[Zadnor CE] Lean, Mean, Magitek Machines (not in BossMod) - draws",
+			uuid = "9f4155a2-3316-30e8-9fac-8a647ce75892",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "4th-make Famfrit",
+			uuid = "fa898619-c398-e4a9-bffa-0b53007a5741",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9649cb9f-ba11-51eb-a159-6e6688164d2e",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "53753c02-1d0d-b87c-883e-fc8a9505538e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24830]=true,[24837]=true,[24985]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "9649cb9f-ba11-51eb-a159-6e6688164d2e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/4th-make Famfrit",
+			eventType = 18,
+			name = "[Zadnor CE] 4th-make Famfrit (not in BossMod) - draws",
+			uuid = "2d49cbb5-d09a-4be0-ab30-420b9307c5fc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Red Chocobo",
+			uuid = "c17608b2-76ca-7403-817f-19074704b7e1",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"8596f2c0-2b81-23d3-95c1-bc7c689e95ea",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "0ef050e1-909f-9919-b382-3e16d966cfe3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24768]=true,[24770]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "8596f2c0-2b81-23d3-95c1-bc7c689e95ea",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Red Chocobo",
+			eventType = 18,
+			name = "[Zadnor CE] Red Chocobo (not in BossMod) - draws",
+			uuid = "1a52c1d5-e244-313e-8c67-5a2f8d8dc267",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Dalriada D1 Beasts",
+			uuid = "fb33bc0c-9ca2-e6b7-97b0-bb09f02e1bab",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[24363]=130,[24366]=130}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "3c5a189f-5733-29c4-a161-b0fd0bfa77ed",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24337]=true,[24345]=true,[24327]=true,[24334]=true,[24363]=true,[24366]=true,[24364]=true,[24357]=true,[24359]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Dalriada D1 Beasts",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D1 Beasts - draws",
+			uuid = "01c9c2d2-3119-5c92-9015-fc56db7213fc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Dalriada D3 Cuchulainn",
+			uuid = "56963179-3657-e7e2-87b1-95981e003f51",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[23691]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f0077166-34fd-f930-952d-69c33fff7f2d",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "338d26aa-6b91-4cd2-bd7e-f647321f1246",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23685]=true,[23684]=true,[23687]=true,[23694]=true,[23692]=true,[23691]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "f0077166-34fd-f930-952d-69c33fff7f2d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Dalriada D3 Cuchulainn",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D3 Cuchulainn - draws",
+			uuid = "b349e7ae-25a4-0cdf-9f89-8504e3181894",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Dalriada D4 Saunion and Dawon",
+			uuid = "33654508-de05-6b96-bb6c-046d4249e93a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[24018]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ebafbea0-1837-25e3-88bf-480f75e6e33b",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "f082d439-1ab6-a019-b23d-c826b9e217f6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24004]=true,[24016]=true,[24018]=true,[24015]=true,[24014]=true,[23987]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "ebafbea0-1837-25e3-88bf-480f75e6e33b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Dalriada D4 Saunion and Dawon",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D4 Saunion and Dawon - draws",
+			uuid = "0884db83-eaa3-5339-8ce2-65f1bd0fb628",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Dalriada D5 Diablo Armament",
+			uuid = "8be45d64-15d9-fb3a-88ea-6cfe60e875c3",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[23737]=20,[23738]=20,[23739]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"564362e9-6a44-fdbe-ac0f-9873e25a2707",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "2f58e749-ab13-fb30-8d65-109b9e6b9034",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24721]=true,[23718]=true,[23719]=true,[23720]=true,[23721]=true,[24722]=true,[23722]=true,[23723]=true,[24723]=true,[24995]=true,[24908]=true,[24911]=true,[23726]=true,[23728]=true,[23730]=true,[23746]=true,[23737]=true,[23738]=true,[23739]=true,[23744]=true,[23745]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "564362e9-6a44-fdbe-ac0f-9873e25a2707",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Dalriada D5 Diablo Armament",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D5 Diablo Armament - draws",
+			uuid = "1d07713c-cb98-e7ec-a95e-b958357a3bbf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Duels",
+			uuid = "820d01f9-7f12-caa2-89f2-67d8273a9b7f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Duels",
+			name = "The Broken Blade",
+			uuid = "ab163782-7224-6f6b-9486-f2d7bd94a4bd",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[24253]=90,[24254]=90,[24267]=90}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"b9ba5e28-fa3a-9c1d-8329-41472af9bf57",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "e3e9e1d8-dd05-ebd2-a091-133d9a5617fd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24265]=true,[24266]=true,[24267]=true,[24269]=true,[24271]=true,[24253]=true,[24254]=true,[24258]=true,[24259]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "b9ba5e28-fa3a-9c1d-8329-41472af9bf57",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Duels/The Broken Blade",
+			eventType = 18,
+			name = "[Zadnor CE] The Broken Blade (Dabog) - draws",
+			uuid = "c9e32cef-395e-1567-bee7-901e9c0ee064",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4bb8ccde-b010-0697-8a13-b8cdce099eb1",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "2bd03344-ee8f-c483-bbd6-f84686526483",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24258 or eventArgs.aoeID==24259",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "4bb8ccde-b010-0697-8a13-b8cdce099eb1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Duels/The Broken Blade",
+			eventType = 18,
+			name = "[Zadnor CE] The Broken Blade - Comet knockback capture",
+			uuid = "cb696d55-2345-9808-845f-241777fb28de",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Duels",
+			name = "Head of the Snake",
+			uuid = "01aa38c6-ebae-6600-b5b0-8745297076dd",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9312d659-ec2b-0f25-a1a2-02a49278f345",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "806f98e3-ea64-e297-bb8a-33c2fb145738",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23873]=true,[23876]=true,[23877]=true,[23878]=true,[23879]=true,[23881]=true,[23882]=true,[23897]=true,[23898]=true,[23900]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "9312d659-ec2b-0f25-a1a2-02a49278f345",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Duels/Head of the Snake",
+			eventType = 18,
+			name = "[Zadnor CE] Head of the Snake (Menenius) - draws",
+			uuid = "34f124ec-ec99-4c7b-ab37-9d88b6617091",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Duels",
+			name = "Taking the Lyon's Share",
+			uuid = "45915d5a-74cb-4989-96f9-9a1af7c49a37",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[23843]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a71efbcb-5b41-4391-a0a5-52dd3159eecb",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "61aea769-b3e9-c99d-a68a-43b8fc3d6faf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23837]=true,[23843]=true,[23845]=true,[23848]=true,[23850]=true,[23861]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This CE attack",
+						uuid = "a71efbcb-5b41-4391-a0a5-52dd3159eecb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Duels/Taking the Lyon's Share",
+			eventType = 18,
+			name = "[Zadnor CE] Taking the Lyon's Share (Lyon) - draws",
+			uuid = "59f8f931-488b-2710-9adf-17e5f4f18084",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6f8a6d6f-a7c9-dae9-a25d-e84e8514d23f",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "96d7944c-b027-4f37-b7ea-d303d6c856d6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==23851",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "6f8a6d6f-a7c9-dae9-a25d-e84e8514d23f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Duels/Taking the Lyon's Share",
+			eventType = 18,
+			name = "[Zadnor CE] Taking the Lyon's Share - Winds' Peak knockback capture",
+			uuid = "3a25c19e-5d13-650b-9cf8-b54ea57f26fb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Knockbacks",
+			uuid = "c6403cde-8c13-3c14-a706-f742247acd58",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"157ef78f-6011-c3d0-9e37-716895339652",
+								true,
+							},
+							
+							{
+								"30b0037e-81b2-6117-9d55-d8f607d363f9",
+								true,
+							},
+						},
+						name = "Surecast",
+						uuid = "dd71f201-3d23-8733-bba4-701497bfe7fa",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7559,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Surecast ready",
+						uuid = "157ef78f-6011-c3d0-9e37-716895339652",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.zadnorKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.zadnorKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975 and p.alive and left>300 and left<=5000)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 5 s",
+						uuid = "30b0037e-81b2-6117-9d55-d8f607d363f9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks",
+			name = "[Zadnor] Auto Surecast before knockback",
+			throttleTime = 100,
+			uuid = "3d486831-2941-5179-828a-786ec923393b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "Looks to Die For",
+			uuid = "5110a043-f9dc-9eca-956f-a0c3dba694cb",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d80d5399-b3d9-c6ae-90e1-628975d93483",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "b6c725ba-1f03-7abb-99be-cb3c7a4c49c9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23970]=true,[23977]=true,[23978]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "d80d5399-b3d9-c6ae-90e1-628975d93483",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/Looks to Die For",
+			eventType = 18,
+			name = "[Zadnor CE] Looks to Die For - knockback capture",
+			uuid = "1f34ab96-1da6-d6c2-8475-700016518519",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "With Diremite and Main",
+			uuid = "5db9e6eb-38bb-ccf9-96be-2be87ff5fc3b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"bca0f412-6956-c1c1-9f0e-50912e1942e9",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "dd909cf5-a65f-bced-82be-18f222472a0d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24080",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "bca0f412-6956-c1c1-9f0e-50912e1942e9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/With Diremite and Main",
+			eventType = 18,
+			name = "[Zadnor CE] With Diremite and Main - knockback capture",
+			uuid = "b6b720ba-45bc-1d1c-8f13-829a9b5689fa",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "4th-make Famfrit",
+			uuid = "aad160b0-9f29-6c5a-9e1b-237e0ca6f941",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"cba424cf-aa63-2c7f-9ee1-f53c36204ba2",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "89ad231b-d073-b81f-b23e-7e8d6be99cd8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24779 or eventArgs.aoeID==24780",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "cba424cf-aa63-2c7f-9ee1-f53c36204ba2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/4th-make Famfrit",
+			eventType = 18,
+			name = "[Zadnor CE] 4th-make Famfrit - Tsunami knockback capture",
+			uuid = "9ac3bbd6-81c1-8bfd-9fd1-01c2e5dbcbdf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "On Serpents' Wings",
+			uuid = "c36ea538-71bc-d9f6-86ce-3b0513c9fac0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"3af1a93d-b860-b332-8051-541206fd3057",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "fe7f59e3-fe69-30ce-951d-030336f9179d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24148 or eventArgs.aoeID==24149",
+						dequeueIfLuaFalse = true,
+						name = "CE knockback",
+						uuid = "3af1a93d-b860-b332-8051-541206fd3057",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/On Serpents' Wings",
+			eventType = 18,
+			name = "[Zadnor CE] On Serpents' Wings - Turbine knockback capture",
+			uuid = "7452079f-457c-5155-856b-79415be37f06",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "Dalriada D1 Beasts",
+			uuid = "464eb23f-5c11-886a-a0ff-251c735a6804",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "2ec86cea-3ee3-90ab-b163-3831a740360d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24341",
+						dequeueIfLuaFalse = true,
+						name = "Boss knockback",
+						uuid = "7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/Dalriada D1 Beasts",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D1 Turbine - knockback capture",
+			uuid = "702356a6-9e2c-7d49-acf2-256d1b98bd33",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Knockbacks",
+			name = "Dalriada D5 Diablo Armament",
+			uuid = "f9d61ea4-c2b8-ef46-bff3-a8fbf185892f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "566bb12e-7d44-c885-96fb-a7790ae2482e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==23747",
+						dequeueIfLuaFalse = true,
+						name = "Boss knockback",
+						uuid = "ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks/Dalriada D5 Diablo Armament",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D5 Deadly Dealing - knockback capture",
+			uuid = "ecaf499a-25d1-9296-9cc5-a8cfb31674dc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7548,
+						conditions = 
+						{
+							
+							{
+								"b9875d3d-3eba-6d4c-ae8b-7e8857956d5f",
+								true,
+							},
+							
+							{
+								"c7f42040-5a19-d836-825c-12cf1dba1f09",
+								true,
+							},
+						},
+						name = "Arm's Length",
+						uuid = "d7805416-faea-ee85-b310-b32a502c7bdd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7548,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Arm's Length ready",
+						uuid = "b9875d3d-3eba-6d4c-ae8b-7e8857956d5f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.zadnorKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.zadnorKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975 and p.alive and left>300 and left<=5000)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 5 s",
+						uuid = "c7f42040-5a19-d836-825c-12cf1dba1f09",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Knockbacks",
+			name = "[Zadnor] Auto Arm's Length before knockback",
+			throttleTime = 100,
+			uuid = "4b4518d1-07c3-fc5c-9764-be93cd75f242",
+			version = 2,
+		},
+	}, 
+	inheritedProfiles = 
+	{
+	},
+}
+
+
+
+return tbl
