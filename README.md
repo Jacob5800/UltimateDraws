@@ -66,7 +66,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - LPDU draws: the Ifrit Eruption bait route preview now appears 3.5 seconds earlier. (03-12-2026)
 
-- LPDU draws: the first Garuda Friction now has a "Wait" call for everyone except M1, M2 and OT. (03-12-2026)
+- LPDU draws: the first Garuda Friction now has a "Wait" call for everyone except M1, M2 and OT, as soon as Garuda starts casting it. (03-12-2026)
 
 - LPDU draws: during Ultima's Suppression gaols, the jailed player now gets an arrow and circle to waymark 3, starting when Titan throws the rock. (02-12-2026)
 

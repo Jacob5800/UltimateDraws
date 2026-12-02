@@ -1999,7 +1999,7 @@ local tbl =
 				mechanicTime = 51,
 				name = "First Friction - Wait",
 				timelineIndex = 12,
-				timerOffset = -2.5,
+				timerOffset = -2,
 				uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e03",
 				version = 2,
 			},
