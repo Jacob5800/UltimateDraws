@@ -8391,6 +8391,14 @@ local tbl =
 					{
 						aType = "Lua",
 						actionLua = "self.used = true\ndata.m4nBlast = nil",
+						conditions = 
+						{
+							
+							{
+								"8fc3d198-e877-01dc-b4a6-8b2c65568fe2",
+								true,
+							},
+						},
 						name = "M4N blast reset on wipe",
 						uuid = "aa88982f-1b73-a78c-8461-ae783ef1fe6f",
 						version = 2.1,
@@ -8399,6 +8407,18 @@ local tbl =
 			},
 			conditions = 
 			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (data and data.m4nBlast)",
+						dequeueIfLuaFalse = true,
+						name = "M4N blast active",
+						uuid = "8fc3d198-e877-01dc-b4a6-8b2c65568fe2",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
 			eventType = 9,
@@ -8420,6 +8440,14 @@ local tbl =
 					{
 						aType = "Lua",
 						actionLua = "self.used = true\ndata.m4nBlast = nil",
+						conditions = 
+						{
+							
+							{
+								"9b018cb7-77b6-bd85-a66d-c8a6b1671329",
+								true,
+							},
+						},
 						name = "M4N blast reset on map change",
 						uuid = "009ad894-db4f-1f36-93ff-8f2e6fbee8f1",
 						version = 2.1,
@@ -8428,6 +8456,18 @@ local tbl =
 			},
 			conditions = 
 			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (data and data.m4nBlast)",
+						dequeueIfLuaFalse = true,
+						name = "M4N blast active",
+						uuid = "9b018cb7-77b6-bd85-a66d-c8a6b1671329",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Dawntrail/AAC Light-heavyweight M4/Wicked Thunder/Draws",
 			eventType = 11,

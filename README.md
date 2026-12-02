@@ -301,6 +301,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
 
 ### Normal raids
+- Wicked Thunder (M4N): the blast reset reactions no longer queue in other duties such as FRU; they now run only while an M4N blast is being tracked. (02-12-2026)
 - Added Eden's Verse: Refulgence (E8N) updates: Moogle telegraphs hidden for Absolute Zero and Diamond Frost, automatic turning away from Shining Armor's gaze, Holy meteor draws, automatic Arm's Length or Surecast for Heavenly Strike, automatic targeting of the Earthen, Aqueous and Electric Aethers (and back to Shiva afterwards), stun phases for the add-phase transition and the ending cutscene in the AutoSim forecast, and an Aether DoT blacklist for BRD, BLM, SAM and RPR. (02-12-2026)
 - Red Hot & Deep Blue (M10N): the boss is now auto-targeted at the start (Red Hot) and re-targeted whenever a boss comes back after jumping away, Moogle telegraphs are hidden for Diver's Dare and Firesnaking, and Arm's Length or Surecast is used automatically for the Sick Swell knockback. The profile folders are also grouped by expansion in release order. (02-12-2026)
 - Wicked Thunder: hide the Wrath of Zeus AoE, highlight safe floor for each Threefold and Fourfold Blast hit, and preview Stampeding Thunder earlier. (02-12-2026)
@@ -310,7 +311,4 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Reaper added to the A5N Smartbomb and M9N Fatal Flail DoT blacklists. (29-11-2026)
 - Eden's Verse: Refulgence: added Axe Kick, Scythe Kick, Driving Frost and Biting Frost (including reflected) draws, now disables Prepull Helper, and updated the AutoSim estimate for the last phase. (29-11-2026)
 - Added Alexander - The Fist of the Son: bird and monkey pool labels, a guide to the purple pool before Gobswing, and a Smartbomb DoT blacklist for BRD, BLM and SAM. (27-11-2026)
-- Added Alexander - The Cuff of the Father: Blitzstrahl circle draws, combat helper setup and an AutoSim kill-time estimate. (27-11-2026)
-- M9N targeting and blacklist-restore reactions no longer queue in other duties. (27-11-2026)
-- O12N targeting now runs only when needed, and the E6N and Eden's Promise: Umbra forecasts no longer keep running after a late join. (27-11-2026)
 
