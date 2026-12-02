@@ -279,6 +279,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
+
 - Rabanastre, Hashmal: AutoSim now knows when Black Mage and Samurai have to move (Jagged Edge puddles, Hammerfall, Falling Rock, Landwaster and the tower lanes), and Falling Rock spread circles follow each player until they drop. (01-12-2026)
 
 - Added the Royal City of Rabanastre. Mateus: red AOE, spread and Snowpierce charge draws, an approximate Ball of Ice spiral preview, green soak and air-bubble circles, callouts, countdown boss targeting and AutoSim. Hashmal: early red lanes where the Control Towers will fall, Hammerfall circles, attack draws, AutoSim, and Quake IV added to the Moogle Telegraphs blacklist. Ice Azer, Flume Toad, Blizzard III, Archaeodemons, Shades and Shards of Emptiness are on a DoT blacklist for Bard, Black Mage, Samurai and Reaper, and Jeuno's Darter blacklist now covers Reaper too. Rofocale: draws for its charges, cleaves, lines, circles, binding traps and Trample, green Dark Geas soak circles, charge and Trample callouts, and AutoSim. Argath: AOE draws and Judgment Blade squares, automatic handling of Divine Commandment (keeps you still, jumps, or faces you the right way for Mask of Truth and Mask of Lies, with callouts), and AutoSim. (30-11-2026)
@@ -296,10 +298,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Jeuno: new Burning Moat and Burning Keep draws, solid red from cast start for all Burning attacks, Implosion and Giga Slash, a green safe area during Giga Slash with a yellow next-safespot marker, automatic Ark Shield targeting, and an optional Black Mage dash out of Guillotine (off by default). (27-11-2026)
 
 - Big Jeuno update: new Ark Angels and Shadow Lord draws (including Rampage, Havoc Spiral, knockback landing lines, Giga Slash order, Implosion and Umbra Smash waves) that replace some Moogle telegraphs, a run-away callout when a clone chases you, green safe areas for Offensive Posture, an earlier Brittle Impact ring, a Samurai DoT blacklist for Darters, and an optional Black Mage dash out of Spike Flail (off by default, new Jeuno settings window). (27-11-2026)
-
-- Fafnir in Jeuno: fixed the Spike Flail cone pointing the wrong way, added green safe areas for Spike Flail and for the Hurricane Wing and Great Whirlwind sequence, and the unsafe ring during Offensive Posture now shows early. (27-11-2026)
-
-- Prishe's green knockback landing line in Jeuno is now slightly thicker. (27-11-2026)
 
 ### Trials
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
