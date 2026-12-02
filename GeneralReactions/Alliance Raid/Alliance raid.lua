@@ -2775,7 +2775,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Capture the verified native status immediately; some statuses expose no readable duration.\n-- A 32s fallback is an estimate from two native knockdown loops; recovery refines the end.\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2070]\nlocal t=A.getAutoSimTime()\nlocal buff=TensorCore.getBuff(eventArgs.entityID,1963)\nlocal duration=(buff and buff.duration and buff.duration>0) and buff.duration or 32\nfor _,p in ipairs(state.phases) do\n if p[1]==\"Stun\" then\n  p[2],p[3]=t,t+duration\n  p[5]=A.setAutoSimPhase(p[5],p[2],p[3],p[4])\n  state.ealdStunObserved=true\n  state.ealdStunStart=t\n  state.ealdStunDurationEstimated=not (buff and buff.duration and buff.duration>0)\n  self.used=true\n  return\n end\nend\nself.used=true\n",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Capture the verified native status immediately; some statuses expose no readable duration.\n-- Fallback 32.7s: logged pulls show the knockdown loop ending 32.3s and the first action 32.7s after the status starts; recovery refines the end.\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2070]\nlocal t=A.getAutoSimTime()\nlocal buff=TensorCore.getBuff(eventArgs.entityID,1963)\nlocal duration=(buff and buff.duration and buff.duration>0) and buff.duration or 32.7\nfor _,p in ipairs(state.phases) do\n if p[1]==\"Stun\" then\n  p[2],p[3]=t,t+duration\n  p[5]=A.setAutoSimPhase(p[5],p[2],p[3],p[4])\n  state.ealdStunObserved=true\n  state.ealdStunStart=t\n  state.ealdStunDurationEstimated=not (buff and buff.duration and buff.duration>0)\n  self.used=true\n  return\n end\nend\nself.used=true\n",
 						conditions = 
 						{
 							
@@ -2893,7 +2893,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2070]\nlocal t=A.getAutoSimTime()\nfor _,p in ipairs(state.phases) do\n if p[1]==\"Stun\" and t>p[2] then\n  p[3]=t\n  p[5]=A.setAutoSimPhase(p[5],p[2],p[3],p[4])\n  state.ealdStunFinished=true\n  break\n end\nend\nself.used=true\n",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2070]\n-- The knockdown loop ends ~0.4s before the first action is possible (log 20261202-0633: loop end 181.33/181.52, first casts from 181.74), so keep the stun until then.\nlocal t=A.getAutoSimTime()+0.4\nfor _,p in ipairs(state.phases) do\n if p[1]==\"Stun\" and t>p[2] then\n  p[3]=t\n  p[5]=A.setAutoSimPhase(p[5],p[2],p[3],p[4])\n  state.ealdStunFinished=true\n  break\n end\nend\nself.used=true\n",
 						conditions = 
 						{
 							
@@ -10934,7 +10934,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nif not caster then return end\nlocal p = caster.pos\nlocal x, z = math.floor(p.x + 0.5), math.floor(p.z + 0.5)\nlocal heading = p.h\nlocal dx = math.floor(math.sin(heading) * 4 + 0.5)\nlocal dz = math.floor(math.cos(heading) * 4 + 0.5)\nif math.abs(dx) + math.abs(dz) ~= 4 then return end\n\ndata.secondWalkGaea = data.secondWalkGaea or {}\nlocal draws = data.secondWalkGaea\nlocal now = Now()\nfor key, entry in pairs(draws) do\n    if entry.expires <= now then draws[key] = nil end\nend\n\nlocal function preview(px, pz, lifetime, color)\n    local key = (\"%d:%d:%d:%d\"):format(px, pz, dx, dz)\n    local previous = draws[key]\n    if previous then Argus.deleteTimedShape(previous.uuid) end\n    local uuid = Argus2.addTimedRectFilled(lifetime, px, p.y, pz, 4, 24, heading, color, color)\n    if uuid then draws[key] = { uuid = uuid, expires = now + lifetime } end\nend\n\nlocal lifetime = math.floor(eventArgs.channelTimeMax * 1000 + 500)\npreview(x, z, lifetime, 0x660000FF)\nlocal nextX, nextZ = x + dx, z + dz\nif math.abs(nextX - 800) <= 20 and math.abs(nextZ + 800) <= 20 then\n    preview(nextX, nextZ, lifetime + 2100, 0x440080FF)\nend\n",
+						actionLua = "\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nif not caster then return end\nlocal p = caster.pos\nlocal x, z = math.floor(p.x + 0.5), math.floor(p.z + 0.5)\nlocal heading = p.h\nlocal dx = math.floor(math.sin(heading) * 4 + 0.5)\nlocal dz = math.floor(math.cos(heading) * 4 + 0.5)\nif math.abs(dx) + math.abs(dz) ~= 4 then return end\n\ndata.secondWalkGaea = data.secondWalkGaea or {}\nlocal draws = data.secondWalkGaea\nlocal now = Now()\nfor key, entry in pairs(draws) do\n    if entry.expires <= now then draws[key] = nil end\nend\n\nlocal function preview(px, pz, lifetime, color)\n    local key = (\"%d:%d:%d:%d\"):format(px, pz, dx, dz)\n    local previous = draws[key]\n    if previous then Argus.deleteTimedShape(previous.uuid) end\n    -- the four lanes cross in the middle: flat rendering (renderFlags 0, terrain warp ignores y) and a unique tiny height per shape so coplanar translucent rects do not z-fight\n    local k = (data.secondWalkGaeaSeq or 0) % 16\n    data.secondWalkGaeaSeq = k + 1\n    local uuid = Argus2.addTimedRectFilled(lifetime, px, p.y + 0.05 + k * 0.03, pz, 4, 24, heading, color, color, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, false, false, 0, false, 0)\n    if uuid then draws[key] = { uuid = uuid, expires = now + lifetime } end\nend\n\nlocal lifetime = math.floor(eventArgs.channelTimeMax * 1000 + 500)\npreview(x, z, lifetime, 0x660000FF)\nlocal nextX, nextZ = x + dx, z + dz\nif math.abs(nextX - 800) <= 20 and math.abs(nextZ + 800) <= 20 then\n    preview(nextX, nextZ, lifetime + 2100, 0x440080FF)\nend\n",
 						conditions = 
 						{
 							
@@ -11018,7 +11018,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nif not caster then return end\nlocal p = caster.pos\nlocal x, z = math.floor(p.x + 0.5), math.floor(p.z + 0.5)\nlocal heading = p.h\nlocal dx = math.floor(math.sin(heading) * 4 + 0.5)\nlocal dz = math.floor(math.cos(heading) * 4 + 0.5)\nif math.abs(dx) + math.abs(dz) ~= 4 then return end\n\ndata.secondWalkGaea = data.secondWalkGaea or {}\nlocal draws = data.secondWalkGaea\nlocal now = Now()\nfor key, entry in pairs(draws) do\n    if entry.expires <= now then draws[key] = nil end\nend\n\nlocal function preview(px, pz, lifetime, color)\n    local key = (\"%d:%d:%d:%d\"):format(px, pz, dx, dz)\n    local previous = draws[key]\n    if previous then Argus.deleteTimedShape(previous.uuid) end\n    local uuid = Argus2.addTimedRectFilled(lifetime, px, p.y, pz, 4, 24, heading, color, color)\n    if uuid then draws[key] = { uuid = uuid, expires = now + lifetime } end\nend\n\nlocal lifetime = math.floor(eventArgs.channelTimeMax * 1000 + 500)\npreview(x, z, lifetime, 0x660000FF)\nlocal nextX, nextZ = x + dx, z + dz\nif math.abs(nextX - 800) <= 20 and math.abs(nextZ + 800) <= 20 then\n    preview(nextX, nextZ, lifetime + 2100, 0x440080FF)\nend\n",
+						actionLua = "\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nif not caster then return end\nlocal p = caster.pos\nlocal x, z = math.floor(p.x + 0.5), math.floor(p.z + 0.5)\nlocal heading = p.h\nlocal dx = math.floor(math.sin(heading) * 4 + 0.5)\nlocal dz = math.floor(math.cos(heading) * 4 + 0.5)\nif math.abs(dx) + math.abs(dz) ~= 4 then return end\n\ndata.secondWalkGaea = data.secondWalkGaea or {}\nlocal draws = data.secondWalkGaea\nlocal now = Now()\nfor key, entry in pairs(draws) do\n    if entry.expires <= now then draws[key] = nil end\nend\n\nlocal function preview(px, pz, lifetime, color)\n    local key = (\"%d:%d:%d:%d\"):format(px, pz, dx, dz)\n    local previous = draws[key]\n    if previous then Argus.deleteTimedShape(previous.uuid) end\n    -- the four lanes cross in the middle: flat rendering (renderFlags 0, terrain warp ignores y) and a unique tiny height per shape so coplanar translucent rects do not z-fight\n    local k = (data.secondWalkGaeaSeq or 0) % 16\n    data.secondWalkGaeaSeq = k + 1\n    local uuid = Argus2.addTimedRectFilled(lifetime, px, p.y + 0.05 + k * 0.03, pz, 4, 24, heading, color, color, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, false, false, 0, false, 0)\n    if uuid then draws[key] = { uuid = uuid, expires = now + lifetime } end\nend\n\nlocal lifetime = math.floor(eventArgs.channelTimeMax * 1000 + 500)\npreview(x, z, lifetime, 0x660000FF)\nlocal nextX, nextZ = x + dx, z + dz\nif math.abs(nextX - 800) <= 20 and math.abs(nextZ + 800) <= 20 then\n    preview(nextX, nextZ, lifetime + 2100, 0x440080FF)\nend\n",
 						conditions = 
 						{
 							
@@ -11256,6 +11256,586 @@ local tbl =
 			name = "Gaea Stream - Clear executed advancing lane",
 			timeout = 1,
 			uuid = "1cc5c7b4-040f-ca8b-9dea-d8c46f3babe2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal id = e.aoeID\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if id == 44365 then\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, 9, 0, false, true)\n    elseif id == 44366 then\n        drawer:addTimedDonut(ms, e.x, e.y, e.z, 6, 70)\n    else\n        -- side rect: range 70, full width 136 (BossMod half width 68)\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"9516b99b-44f0-effd-97f0-1b0150a7a2a3",
+								true,
+							},
+						},
+						name = "Draw Cronos Sling",
+						uuid = "058afe0c-2a24-296a-8e51-41782f1944a4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn p ~= nil and p.localmapid == 1304 and ((id >= 44365 and id <= 44368) or id == 44379)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "9516b99b-44f0-effd-97f0-1b0150a7a2a3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Ealdnarche",
+			eventType = 18,
+			name = "Ealdnarche - Cronos Sling and tile draws",
+			uuid = "af16381b-9086-75bd-bb86-fff97d66f2ff",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal e = eventArgs\nlocal b = TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos then return end\nif e.spellID == 44374 then\n    -- boss warp cast: remember its position, the helper standing on it is not a hazard (BossMod)\n    data.ealdWarpBoss = {x = b.pos.x, z = b.pos.z, t = Now()}\n    return\nend\nlocal wb = data.ealdWarpBoss\nif wb and (Now() - wb.t) < 15000 and (b.pos.x - wb.x)^2 + (b.pos.z - wb.z)^2 <= 4 then return end\n-- BossMod: rect range 70, half width 35 from the helper toward the arena centre (800,-800), drawn from the cast start, hits 6.5 s after the cast ends\nlocal heading = math.atan2(800 - b.pos.x, -800 - b.pos.z)\nlocal ms = math.floor(((e.channelTimeMax or 3.7) + 0.3 + 6.5) * 1000)\nlocal drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\ndrawer:addTimedRect(ms, b.pos.x, b.pos.y, b.pos.z, 70, 70, heading, 0, false, true)",
+						conditions = 
+						{
+							
+							{
+								"9710c955-8d33-4f2e-be39-677cb5f5e39e",
+								true,
+							},
+						},
+						name = "Draw Warp line",
+						uuid = "d9883969-2bcc-f25c-984d-6edc3d3680b6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal e = eventArgs\nreturn p ~= nil and p.localmapid == 1304 and e.entityContentID == 14086 and (e.spellID == 44374 or e.spellID == 44375)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and Warp casts",
+						uuid = "9710c955-8d33-4f2e-be39-677cb5f5e39e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Ealdnarche",
+			eventType = 3,
+			name = "Ealdnarche - Warp draw",
+			uuid = "3fb57091-c166-f45f-9756-2d3953a84667",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal e = eventArgs\nlocal now = Now()\nlocal st = data.ealdTiles\nif not st or now - st.t0 > 30000 then\n    st = {t0 = now, marks = {}, shapes = {}}\n    data.ealdTiles = st\nend\nlocal y = TensorCore.mGetPlayer().pos.y\nlocal function tilePos(i) return 784 + (i % 3) * 16, -816 + math.floor(i / 3) * 16 end\nlocal function clear()\n    for _, u in ipairs(st.shapes) do Argus.deleteTimedShape(u) end\n    st.shapes = {}\nend\nlocal function cross(tile, ms)\n    if ms <= 0 then return end\n    local x, z = tilePos(tile)\n    local d = TensorCore.getStaticDrawer(0x803333FF, 2)\n    for k = 0, 3 do\n        local u = d:addTimedRect(ms, x, y, z, 24, 16, k * math.pi / 2, 0, false, true)\n        if u then st.shapes[#st.shapes + 1] = u end\n    end\nend\nlocal function redraw()\n    clear()\n    for tile, m in pairs(st.marks) do\n        local t = tile\n        if st.src and st.dst and tile == st.src then t = st.dst end\n        cross(t, m.hit - now)\n    end\nend\nlocal a1, a2, a3 = e.a1, e.a2, e.a3\nif a1 <= 52 then\n    local tile = a1 - 44\n    if a2 == 1 then\n        -- tile marked (map effect index 44..52 = tile 0..8 of the 3x3, BossMod). The slow Duplicate moves the cross about 1.3 s later,\n        -- so this first draw is short; the full draw follows once we know whether the cross stays (fast) or moves (slow).\n        if st.src and st.dst and tile == st.src then\n            st.marks[tile] = {hit = now + 12600}\n            cross(st.dst, 12600)\n        else\n            st.marks[tile] = {hit = now + (st.slow and 12600 or 10300)}\n            cross(tile, st.slow and 12600 or 1400)\n        end\n    elseif not st.slow and st.marks[tile] then\n        -- confirmation of the marked tile (~1.1 s later) without any tile swap: fast Duplicate, the cross stays; draw it for the rest of the time\n        redraw()\n    end\n    return\nend\n-- index 53..61: tile swap of the Visions of Paradise phase (slow Duplicate, hits ~12.6 s after the marks)\nlocal tile = a1 - 53\nif a2 == 1 then\n    st.src = tile\n    st.slow = true\n    -- the vanishing tile, BossMod 7.9 s\n    local x, z = tilePos(tile)\n    local d = TensorCore.getStaticDrawer(0x803333FF, 2)\n    d:addTimedRect(7900, x, y, z - 8, 16, 16, 0, 0, false, true)\n    -- marks so far were given the fast timing: correct them to the slow one\n    for _, m in pairs(st.marks) do m.hit = math.max(m.hit, st.t0 + 12600) end\nelse\n    st.dst = tile\nend\nif st.slow then redraw() end",
+						conditions = 
+						{
+							
+							{
+								"bd5ec32c-da40-afce-a42a-185aa54c1429",
+								true,
+							},
+						},
+						name = "Draw crosses and follow tile swap",
+						uuid = "a79f6cc2-6f77-cabb-9fa0-18ad2cdca1d1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal e = eventArgs\nif not (p ~= nil and p.localmapid == 1304) then return false end\nlocal a1, a2, a3 = e.a1, e.a2, e.a3\nlocal mark = a1 >= 44 and a1 <= 52 and a2 == 1 and a3 == 2\nlocal confirm = a1 >= 44 and a1 <= 52 and a2 == 16 and a3 == 8\nlocal src = a1 >= 53 and a1 <= 61 and a2 == 1 and a3 == 2\nlocal dst = a1 >= 53 and a1 <= 61 and a2 == 16 and a3 == 8\nif not (mark or confirm or src or dst) then return false end\nreturn next(TensorCore.entityList(\"contentid=14086\") or {}) ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Duty and tile map effect",
+						uuid = "bd5ec32c-da40-afce-a42a-185aa54c1429",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Ealdnarche",
+			eventType = 14,
+			name = "Ealdnarche - Duplicate crosses and tile swap",
+			uuid = "8aedbae3-14e7-0daa-8824-a7134eabdd75",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal st = data.ealdTiles\nlocal player = TensorCore.mGetPlayer()\nif not st or not player or player.localmapid ~= 1304 then return end\nlocal now = Now()\nlocal channel = Argus2.getNextUnusedChannel(true)\nif not channel or channel == 0 then return end\nlocal flags = Argus2.RenderFlags\nlocal baseFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUSION_BASE\nlocal maskFlags = flags.FLAG_WARP_TERRAIN + flags.FLAG_OCCLUDE\nlocal safe = TensorCore.getStaticDrawer(0x5000FF00, 1, channel, baseFlags)\nlocal mask = TensorCore.getStaticDrawer(0xFFFFFFFF, 0, channel, maskFlags)\nlocal y = player.pos.y\n-- arena: square 48 m around (800,-800); a rect runs forward from its origin and is centred sideways on it\nsafe:addRect(800, y, -824, 48, 48, 0, false, baseFlags)\nlocal function tilePos(i) return 784 + (i % 3) * 16, -816 + math.floor(i / 3) * 16 end\nfor tile, m in pairs(st.marks) do\n    if m.hit > now - 300 then\n        local t = tile\n        if st.src and st.dst and tile == st.src then t = st.dst end\n        local x, z = tilePos(t)\n        for k = 0, 3 do\n            mask:addRect(x, y, z, 24, 16, k * math.pi / 2, false, maskFlags)\n        end\n    end\nend\n-- the vanishing tile of the swap is not standable either\nif st.src then\n    local x, z = tilePos(st.src)\n    mask:addRect(x, y, z - 8, 16, 16, 0, false, maskFlags)\nend",
+						conditions = 
+						{
+							
+							{
+								"dc5cf8b6-b937-7469-9ed3-3ee0f5a9309a",
+								true,
+							},
+						},
+						name = "Draw safe area minus crosses",
+						uuid = "dcc5d521-833e-3e7f-9fd6-903f80ed15e2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local st = data.ealdTiles\nif not st then return false end\nlocal now = Now()\nfor _, m in pairs(st.marks) do\n    if m.hit > now - 300 then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Crosses active",
+						uuid = "dc5cf8b6-b937-7469-9ed3-3ee0f5a9309a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Ealdnarche",
+			eventType = 12,
+			name = "Ealdnarche - Duplicate safe area (green)",
+			uuid = "e694c7ff-2130-109d-acba-ad8adefd60d0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "San d’Oria",
+			name = "Faithbound Kirin",
+			uuid = "3de6dc4e-b228-15da-8908-fbcf00beb833",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "San d’Oria/Faithbound Kirin",
+			name = "Draws",
+			uuid = "d1578d96-b8ed-a79e-ad2f-d219f0c5c2b9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local B=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal SOURCE='Ultimate Reactions Pack (Alliance Raid)'\nfor id,label in pairs({[44490]='Stonega IV',[44420]='Shattering Stomp',[44467]='Kirin Captivator',[44477]='Kirin Captivator',[44478]='Kirin Captivator',[45044]='Crimson Riddle',[45045]='Crimson Riddle',[43566]='Impact Roar',[44294]='Tractor Beam',[45190]='Tractor Beam',[44315]='Citadel Buster',[44331]='Ion Efflux',[45173]='Surface Missile',[45174]='Surface Missile',[44480]='Shockwave',[44211]='Shockwave',[44216]='Elemental Resonance',[44221]='Enspirited Swordplay',[44205]='Great Wheel',[44206]='Great Wheel',[44207]='Great Wheel',[44208]='Great Wheel',[44209]='Great Wheel',[44179]='Sublime Fire',[44180]='Sublime Earth',[44181]='Sublime Water',[44182]='Sublime Ice',[44183]='Sublime Lightning',[44184]='Sublime Wind',[44185]='Sublime Fire',[44186]='Sublime Earth',[44187]='Sublime Water',[44188]='Sublime Ice',[44189]='Sublime Lightning',[44190]='Sublime Wind',[44365]='Cronos Sling',[44366]='Cronos Sling',[44367]='Cronos Sling',[44368]='Cronos Sling',[44375]='Warp',[44379]='Tile Swap',[44406]='Duplicate',[44408]='Duplicate',[45120]='Excelsior'}) do\n B[id]={label=label,source=SOURCE}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4216d8f2-9870-b675-96fa-4f1da4305a7f",
+								true,
+							},
+							
+							{
+								"fb176bd3-17d9-3dac-845e-b30e7fbef14a",
+								true,
+							},
+						},
+						name = "Apply Second Walk blacklist",
+						uuid = "028ea751-bffe-535f-8400-3dad4d12e107",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1304,
+						name = "Second Walk map",
+						uuid = "4216d8f2-9870-b675-96fa-4f1da4305a7f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal B=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal SOURCE='Ultimate Reactions Pack (Alliance Raid)'\nlocal want={[44490]='Stonega IV',[44420]='Shattering Stomp',[44467]='Kirin Captivator',[44477]='Kirin Captivator',[44478]='Kirin Captivator',[45044]='Crimson Riddle',[45045]='Crimson Riddle',[43566]='Impact Roar',[44294]='Tractor Beam',[45190]='Tractor Beam',[44315]='Citadel Buster',[44331]='Ion Efflux',[45173]='Surface Missile',[45174]='Surface Missile',[44480]='Shockwave',[44211]='Shockwave',[44216]='Elemental Resonance',[44221]='Enspirited Swordplay',[44205]='Great Wheel',[44206]='Great Wheel',[44207]='Great Wheel',[44208]='Great Wheel',[44209]='Great Wheel',[44179]='Sublime Fire',[44180]='Sublime Earth',[44181]='Sublime Water',[44182]='Sublime Ice',[44183]='Sublime Lightning',[44184]='Sublime Wind',[44185]='Sublime Fire',[44186]='Sublime Earth',[44187]='Sublime Water',[44188]='Sublime Ice',[44189]='Sublime Lightning',[44190]='Sublime Wind',[44365]='Cronos Sling',[44366]='Cronos Sling',[44367]='Cronos Sling',[44368]='Cronos Sling',[44375]='Warp',[44379]='Tile Swap',[44406]='Duplicate',[44408]='Duplicate',[45120]='Excelsior'}\nfor id,label in pairs(want) do\n local e=B[id]\n if type(e)~='table' or e.label~=label or e.source~=SOURCE then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "fb176bd3-17d9-3dac-845e-b30e7fbef14a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Faithbound Kirin/Draws",
+			name = "[San d’Oria] Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "aa152fab-946a-e886-af4b-50ea3cdb0d99",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\n-- 180 degree cone, range 30 (BossMod); the event heading is the cone direction, front 45044 and back 45045\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    drawer:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(180), e.heading, 0, false, true)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"084924dd-9f35-1025-8602-fcbf618d38e2",
+								true,
+							},
+						},
+						name = "Draw Crimson Riddle cone",
+						uuid = "385574ce-58f6-7488-8eac-267ac5cd72ad",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1304 and (eventArgs.aoeID == 45044 or eventArgs.aoeID == 45045)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "084924dd-9f35-1025-8602-fcbf618d38e2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Faithbound Kirin/Draws",
+			eventType = 18,
+			name = "Faithbound Kirin - Crimson Riddle draws",
+			uuid = "1e373975-267d-2897-88a6-4de15a5dd817",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "San d’Oria/Faithbound Kirin",
+			name = "Targeting",
+			uuid = "089cc7f8-33cd-e3fe-aa96-7d1ded553e09",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true; return end\nlocal c = eventArgs.entityContentID\nlocal ent = TensorCore.mGetEntity(eventArgs.entityID)\nif not ent or not ent.alive or not ent.targetable or not ent.attackable then self.used = true; return end\ndata.kirinArmPhase = (c ~= 14053)\nlocal cur = TensorCore.mGetTarget()\nlocal curArm = cur and (cur.contentid == 14060 or cur.contentid == 14061)\nif cur and cur.alive and cur.targetable and cur.attackable and not (c == 14053 and curArm) then self.used = true; return end\nPlayer:SetTarget(ent.id)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"303d9257-dd1e-79c1-bb29-8701a7fc2062",
+								true,
+							},
+							
+							{
+								"2b39cc03-166a-a576-9368-c37691858a60",
+								true,
+							},
+						},
+						name = "Target when no target",
+						uuid = "61962032-398b-bd37-ac53-d4e704ec0a28",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal c = eventArgs.entityContentID\nreturn p ~= nil and p.localmapid == 1304 and eventArgs.isTargetable == true and (c == 14053 or c == 14060 or c == 14061)",
+						dequeueIfLuaFalse = true,
+						name = "Arm or Kirin became targetable",
+						uuid = "2b39cc03-166a-a576-9368-c37691858a60",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "303d9257-dd1e-79c1-bb29-8701a7fc2062",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Faithbound Kirin/Targeting",
+			eventType = 26,
+			name = "Faithbound Kirin - target Chiseled Arm or Kirin when targetable",
+			uuid = "cc9c663f-b373-7ee0-a12a-69db0f17c456",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.pos then self.used = true; return end\nlocal best, nearest = nil, math.huge\nfor _, cid in ipairs({14060, 14061}) do\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n        if e.alive and e.targetable and e.attackable and e.pos then\n            local dx, dz = e.pos.x - p.pos.x, e.pos.z - p.pos.z\n            local d2 = dx*dx + dz*dz\n            if d2 < nearest then best, nearest = e, d2 end\n        end\n    end\nend\nif not best then\n    -- both arms are down: back to Faithbound Kirin once she is targetable again\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14053}) or {}) do\n        if e.alive and e.targetable and e.attackable then best = e; data.kirinArmPhase = false; break end\n    end\nend\nif best then Player:SetTarget(best.id) end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e067e372-7aab-fba5-b55c-e22e68e4f8ce",
+								true,
+							},
+							
+							{
+								"316f8377-ff64-ed3a-b823-d5b5f6def2d7",
+								true,
+							},
+						},
+						name = "Target nearest arm or Kirin",
+						uuid = "19caafe5-bfa9-5328-b43d-6b35dd97c46b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data or data.kirinArmPhase ~= true then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 1304 or not p.alive or not p.incombat then return false end\nlocal cur = TensorCore.mGetTarget()\nreturn not (cur and cur.alive and cur.targetable and cur.attackable)",
+						dequeueIfLuaFalse = true,
+						name = "Arm phase and no valid target",
+						uuid = "316f8377-ff64-ed3a-b823-d5b5f6def2d7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "e067e372-7aab-fba5-b55c-e22e68e4f8ce",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Faithbound Kirin/Targeting",
+			name = "Faithbound Kirin - target the next Chiseled Arm",
+			throttleTime = 300,
+			uuid = "636f9680-fc8d-a60c-9438-d15e2f773ace",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "San d’Oria",
+			name = "Ultima and Omega",
+			uuid = "db060667-9e23-b78e-a025-c081b508f8f9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if e.aoeCastType == 12 then\n        drawer:addTimedRect(ms, e.x, e.y, e.z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n    else\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"327281a1-b838-f894-880d-ce10965fa3d8",
+								true,
+							},
+						},
+						name = "Draw Ultima/Omega AoE",
+						uuid = "324d10a8-2be9-ed08-b824-196de8244d90",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn p ~= nil and p.localmapid == 1304 and (id == 45190 or id == 45174 or id == 44331 or id == 44315)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "327281a1-b838-f894-880d-ce10965fa3d8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Ultima and Omega",
+			eventType = 18,
+			name = "Ultima and Omega - draws",
+			uuid = "0abffb86-2cc3-5f50-a89b-23037bde36de",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "San d’Oria",
+			name = "Kam'lanaut",
+			uuid = "f042aa22-b7cf-6227-aa05-fe399a380a95",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal id = e.aoeID\nlocal ms = math.floor(e.startTime + e.duration * 1000 - Now())\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x803333FF, 2)\n    if id >= 44179 and id <= 44190 then\n        -- Sublime elements: small 22 degree (44179-44184), large 98 degree (44185-44190), BossMod\n        local ang = id <= 44184 and 22 or 98\n        drawer:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(ang), e.heading, 0, false, true)\n    elseif id == 44209 then\n        -- Great Wheel half-arena cleave, 180 degree cone range 80\n        drawer:addTimedCone(ms, e.x, e.y, e.z, e.aoeLength, math.rad(180), e.heading, 0, false, true)\n    else\n        -- Great Wheel circles (r10) and Elemental Resonance (r18)\n        drawer:addTimedCircle(ms, e.x, e.y, e.z, e.aoeLength, 0, false, true)\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ffd59bb7-b511-6502-918a-7aec1503008e",
+								true,
+							},
+						},
+						name = "Draw Kam'lanaut AoE",
+						uuid = "86276f31-b43b-b642-bac7-ce9870f93751",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal id = eventArgs.aoeID\nreturn p ~= nil and p.localmapid == 1304 and ((id >= 44179 and id <= 44190) or (id >= 44205 and id <= 44209) or id == 44216)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "ffd59bb7-b511-6502-918a-7aec1503008e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "San d’Oria/Kam'lanaut",
+			eventType = 18,
+			name = "Kam'lanaut - draws",
+			uuid = "9eb2e179-d79c-2a47-871b-acd331083d7a",
 			version = 2,
 		},
 	},
