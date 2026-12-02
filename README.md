@@ -86,6 +86,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: added N, E, S and W letters on the arena rim for the whole fight (they clear on a wipe), a Bahamut Megaflare Dive line, and circles under the party while any Twister casts plus where it dropped. The opening Twister now has a Move for Twister call, the second Hatch releases your entry if no Twister comes, and the Fireball stack no longer gets a duplicate Stack call. (02-12-2026)
+
 - LPDU draws: both Dalamud Dive tankbuster circles (the one after the P2 Thermionic Burst cones and the one near the end of P2) are now drawn at Nael's position, because Nael is untargetable at those moments. (02-12-2026)
 
 - LPDU draws: the Tenstrike Meteor Stream spread now shows a radius circle around every player until the four casts resolve. (02-12-2026)
