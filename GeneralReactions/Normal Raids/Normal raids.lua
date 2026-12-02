@@ -4557,6 +4557,150 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.e8nGaze={id=eventArgs.entityID,at=Now()+5050}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"3cb99cf2-d2b6-da21-9348-68ac28bb1c7e",
+								true,
+							},
+						},
+						name = "track gaze",
+						uuid = "64f1a9b5-1d98-bbd7-b696-bc42ba94142e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 905 and eventArgs.entityContentID == 9353 and eventArgs.markerID == 214",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "3cb99cf2-d2b6-da21-9348-68ac28bb1c7e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/Draws",
+			eventType = 4,
+			name = "E8N capture Shining Armor gaze marker",
+			uuid = "12c120c7-c96e-d5e6-8df7-f63a3b79e09b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api=TensorCore.API.TensorACR\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal g=data.e8nGaze\nlocal heading\nif g and p and p.alive and p.localmapid==905 then\n if now>g.at+400 then\n  data.e8nGaze=nil\n elseif now>=g.at-3500 then\n  local e=TensorCore.mGetEntity(g.id)\n  if e and e.pos then\n   local toward=TensorCore.getHeadingToTarget(p.pos,e.pos)\n   heading=math.atan2(-math.sin(toward),-math.cos(toward))\n  end\n end\nelse\n data.e8nGaze=nil\nend\nif heading then\n api.setLockFaceHeading(heading)\n if not data.e8nLocked then\n  api.setHardLockFace(true)\n  api.toggleLockFace(true)\n  data.e8nLocked=true\n end\nelseif data.e8nLocked then\n api.toggleLockFace(false)\n api.setHardLockFace(false)\n data.e8nLocked=false\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"28e3866a-ff9a-bf6d-939f-2884c6628d8d",
+								true,
+							},
+						},
+						name = "Lock Face away from Shiva",
+						uuid = "e9dca0be-bde0-0729-a11d-b4ae54eef214",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data~=nil and (data.e8nGaze~=nil or data.e8nLocked==true)",
+						dequeueIfLuaFalse = true,
+						name = "Gaze tracked or lock held",
+						uuid = "28e3866a-ff9a-bf6d-939f-2884c6628d8d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/Draws",
+			name = "E8N face away from Shining Armor gaze",
+			throttleTime = 50,
+			uuid = "1b61196d-7dbf-c454-94b9-bda98988e826",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x803333FF,2)\n    if e.aoeID==19948 then\n        -- centre meteor, radius 15 (BossMod)\n        drawer:addTimedCircle(ms,100,e.y,100,15,0,false,true)\n    else\n        -- eight outer meteors, radius 12 at 16 yalms from the arena centre (BossMod)\n        for k=0,7 do\n            local a=math.rad(k*45)\n            drawer:addTimedCircle(ms,100+16*math.sin(a),e.y,100+16*math.cos(a),12,0,false,true)\n        end\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d43c6826-153d-ee4e-847e-e4019422b505",
+								true,
+							},
+						},
+						name = "Draw Holy meteors",
+						uuid = "c6a1c8a1-5a2a-29af-85ca-c26846df5dfd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 905 and (eventArgs.aoeID == 19948 or eventArgs.aoeID == 19949)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "d43c6826-153d-ee4e-847e-e4019422b505",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/Draws",
+			eventType = 18,
+			name = "E8N Holy meteor draws",
+			uuid = "955b5c9a-8105-8436-8d3f-27c82d00cfe1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva",
 			name = "AutoSim",
 			uuid = "fd6dc84d-d828-7a94-9f59-acfad73f29a2",
@@ -4703,7 +4847,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    api.setAutoSimKillTime(437)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{182.2,210.8},{219.4,224.8},{234.5,238.9},{246.8,252.9},{266.3,288.1},{346.5,419.1}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
+						actionLua = "\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == \"number\" and elapsed >= 0 and elapsed <= 60 and not data.normalRaidForecastSet then\n    -- three clears: Shiva untargetable 182.2 to 288.1 (adds phase), cutscene about 359-366 to +72.5 s, kill 452-459 s\n    api.setAutoSimKillTime(455)\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(0, 25)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    local downtime = {{182.2,210.8},{219.4,224.8},{234.5,238.9},{246.8,252.9},{266.3,288.1}}\n    for _, window in ipairs(downtime) do\n        api.addAutoSimPhase(\"FullDowntime\", window[1], window[2], 1)\n    end\n    -- stun phases (two clears, no player casts): after Shiva jumps away (182.3 to ~188), after Shattered World ends (~193.6 to ~207),\n    -- and the cutscene at the end; its exact start is replaced when Shiva goes untargetable\n    api.clearAutoSimPhases(\"Stun\")\n    local stuns = {{182.3,188.5},{193.6,207.0},{362,434.5}}\n    for _, window in ipairs(stuns) do\n        api.addAutoSimPhase(\"Stun\", window[1], window[2], 1)\n    end\n    data.normalRaidForecastSet = true\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -4753,6 +4897,418 @@ local tbl =
 			eventType = 3,
 			name = "E8N AutoSim baseline",
 			uuid = "ad3b9b77-c845-7230-9550-9cb7163fe126",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true; return end\nlocal c = eventArgs.entityContentID\nlocal ent = TensorCore.mGetEntity(eventArgs.entityID)\nif not ent or not ent.alive or not ent.targetable or not ent.attackable then self.used = true; return end\nif c == 9353 then\n    data.e8nAddPhase = false\nelse\n    data.e8nAddPhase = true\nend\nlocal cur = TensorCore.mGetTarget()\nlocal curAdd = cur and (cur.contentid == 9319 or cur.contentid == 9320 or cur.contentid == 9321)\nif cur and cur.alive and cur.targetable and cur.attackable and not (c == 9353 and curAdd) then self.used = true; return end\nPlayer:SetTarget(ent.id)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"853dae24-d6c4-6212-93af-f8b4717236d8",
+								true,
+							},
+							
+							{
+								"7df5eccb-6c53-cb95-a63d-409061ab1716",
+								true,
+							},
+						},
+						name = "Target when no target",
+						uuid = "3e313371-2c3a-5f96-a1e6-06894247b283",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nlocal c = eventArgs.entityContentID\nreturn p ~= nil and p.localmapid == 905 and eventArgs.isTargetable == true and (c == 9353 or c == 9319 or c == 9320 or c == 9321)",
+						dequeueIfLuaFalse = true,
+						name = "Add or Shiva became targetable",
+						uuid = "7df5eccb-6c53-cb95-a63d-409061ab1716",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "853dae24-d6c4-6212-93af-f8b4717236d8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/AutoSim",
+			eventType = 26,
+			name = "E8N target adds or Shiva when it becomes targetable",
+			uuid = "22e937cf-3ad5-bda5-98bc-a29e98e0117b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.pos then self.used = true; return end\nlocal best, nearest = nil, math.huge\nfor _, cid in ipairs({9319, 9320, 9321}) do\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n        if e.alive and e.targetable and e.attackable and e.pos then\n            local dx, dz = e.pos.x - p.pos.x, e.pos.z - p.pos.z\n            local d2 = dx*dx + dz*dz\n            if d2 < nearest then best, nearest = e, d2 end\n        end\n    end\nend\nif not best then\n    -- no add left: back to Shiva once she is targetable again\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9353}) or {}) do\n        if e.alive and e.targetable and e.attackable then best = e; data.e8nAddPhase = false; break end\n    end\nend\nif best then Player:SetTarget(best.id) end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"a120c624-a361-0084-ba50-a0f06661bb3d",
+								true,
+							},
+							
+							{
+								"446126b7-ff9c-70d6-ad2b-1c734c892c77",
+								true,
+							},
+						},
+						name = "Target nearest add or Shiva",
+						uuid = "215ba733-7218-0bbb-b5be-60f3b4d3fa5f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data or data.e8nAddPhase ~= true then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 905 or not p.alive or not p.incombat then return false end\nlocal cur = TensorCore.mGetTarget()\nreturn not (cur and cur.alive and cur.targetable and cur.attackable)",
+						dequeueIfLuaFalse = true,
+						name = "Add phase and no valid target",
+						uuid = "446126b7-ff9c-70d6-ad2b-1c734c892c77",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "a120c624-a361-0084-ba50-a0f06661bb3d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/AutoSim",
+			name = "E8N add phase - target the next add",
+			throttleTime = 300,
+			uuid = "822b87dc-8ff5-631e-a5f3-67f346109be3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- two clears (02-12-2026): Shiva untargetable at 358.9 / 366.5, players cannot act for 72-73 s, Ice Veil dies about 20 s after the cutscene\nlocal api = TensorCore.API.TensorACR\nlocal ok, elapsed = pcall(api.getAutoSimTime)\nif ok and type(elapsed) == 'number' and elapsed > 300 then\n    api.clearAutoSimPhases('Stun')\n    api.addAutoSimPhase('Stun', elapsed, elapsed + 72.5, 1)\n    api.setAutoSimKillTime(elapsed + 92.5)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"05cad586-26af-f808-bfcb-cd2284af7f81",
+								true,
+							},
+							
+							{
+								"8a74c98e-f7f9-eb13-96ab-bb481d090eab",
+								true,
+							},
+						},
+						name = "Stun for the cutscene",
+						uuid = "4e06c3ec-a25a-03c8-ac45-57c93829b14c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not (p ~= nil and p.localmapid == 905 and eventArgs.entityContentID == 9353 and eventArgs.isTargetable == false) then return false end\nlocal ok, elapsed = pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(elapsed) == 'number' and elapsed > 300",
+						dequeueIfLuaFalse = true,
+						name = "Shiva untargetable late in the fight",
+						uuid = "8a74c98e-f7f9-eb13-96ab-bb481d090eab",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "05cad586-26af-f808-bfcb-cd2284af7f81",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/AutoSim",
+			eventType = 26,
+			name = "E8N cutscene stun phase",
+			uuid = "2e6ed3b7-ebb7-7511-9919-6830bf78c9a8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal ids = { [9319] = \"Electric Aether\", [9320] = \"Aqueous Aether\", [9321] = \"Earthen Aether\" }\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 905 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = NormalE8NAetherDoT\n\n-- Restore previous entries on leaving the raid or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    for contentID, s in pairs(state.entries or {}) do\n        local label = \"[Normal raids] \" .. ids[contentID]\n        local entry = s.entry\n        if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if s.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == label then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = s.enabled\n                entry.allowIfTarget = s.allowIfTarget\n                entry.allowSmartDoT = s.allowSmartDoT\n            end\n        end\n    end\n    NormalE8NAetherDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalE8NAetherDoT = { job = j, entries = {} }\n    for contentID, name in pairs(ids) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, \"[Normal raids] \" .. name)\n            if ok and entry then\n                NormalE8NAetherDoT.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"5cf04b59-010f-8e47-9c6e-ae014b1d0231",
+								true,
+							},
+						},
+						name = "Manage Aether blacklist",
+						uuid = "06d87200-e0d4-294e-9c49-c14a9296b2cd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = NormalE8NAetherDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 905 and (j == 23 or j == 25 or j == 34 or j == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then return not eligible or j ~= state.job end\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "E8N job or owned cleanup",
+						uuid = "5cf04b59-010f-8e47-9c6e-ae014b1d0231",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/AutoSim",
+			name = "E8N Aether adds - DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "85c622c6-96e2-dfc9-9379-269d4368d728",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nbl[19927]={label='Absolute Zero',source='Normal Raids Reactions'}\nbl[19937]={label='Diamond Frost',source='Normal Raids Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"0037db4a-7d3a-293f-b31b-e93c944593b6",
+								true,
+							},
+							
+							{
+								"a5706674-b9fa-e7af-9530-e719ee763bf9",
+								true,
+							},
+						},
+						name = "Apply E8N blacklist",
+						uuid = "62d9e705-e17c-5654-bfdc-e34266ad3134",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 905,
+						name = "E8N map",
+						uuid = "0037db4a-7d3a-293f-b31b-e93c944593b6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal want={[19927]='Absolute Zero',[19937]='Diamond Frost'}\nfor id,label in pairs(want) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "a5706674-b9fa-e7af-9530-e719ee763bf9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva",
+			name = "[Utility] E8N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "5e736c6a-43df-5db5-bce6-d759b1ca7604",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva",
+			name = "Mitigations",
+			uuid = "81e6cc15-9b67-2008-9f41-0939904df201",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7548,
+						conditions = 
+						{
+							
+							{
+								"7b4ba7b2-6271-df4d-8e0e-43479479ea46",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Arm's Length",
+						uuid = "2bec3279-84cc-8d79-b1bb-8b710bf7124f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 905 and eventArgs.entityContentID == 9353 and eventArgs.spellID == 19928\n    and (p.job == 1 or p.job == 2 or p.job == 3 or p.job == 4 or p.job == 5\n        or p.job == 19 or p.job == 20 or p.job == 21 or p.job == 22 or p.job == 23\n        or p.job == 29 or p.job == 30 or p.job == 31 or p.job == 32 or p.job == 34\n        or p.job == 37 or p.job == 38 or p.job == 39 or p.job == 41)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "7b4ba7b2-6271-df4d-8e0e-43479479ea46",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/Mitigations",
+			eventType = 3,
+			name = "E8N Heavenly Strike - Arm's Length (physical jobs)",
+			uuid = "1c5a6890-9a1d-8997-95b8-6c315c4179bf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"c8656fcd-80ba-849d-bc87-f9ba5a35bb2c",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Surecast",
+						uuid = "2ece4f4f-2f55-c449-ab6e-87f41646e091",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 905 and eventArgs.entityContentID == 9353 and eventArgs.spellID == 19928 and (p.job == 6 or p.job == 7 or p.job == 24 or p.job == 25 or p.job == 26 or p.job == 27 or p.job == 28 or p.job == 33 or p.job == 35 or p.job == 40 or p.job == 42)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "c8656fcd-80ba-849d-bc87-f9ba5a35bb2c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/Eden's Verse: Refulgence/Shiva/Mitigations",
+			eventType = 3,
+			name = "E8N Heavenly Strike - Surecast (casters and healers)",
+			uuid = "4eb873cf-14e6-2dff-931a-a632fb8d1c05",
 			version = 2,
 		},
 	},
