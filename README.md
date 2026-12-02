@@ -86,6 +86,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: both Dalamud Dive tankbuster circles (the one after the P2 Thermionic Burst cones and the one near the end of P2) are now drawn at Nael's position, because Nael is untargetable at those moments. (02-12-2026)
+
 - LPDU draws: the Tenstrike Meteor Stream spread now shows a radius circle around every player until the four casts resolve. (02-12-2026)
 
 - LPDU draws: P3 now also draws the dive lanes (Twisting, Lunar and Megaflare Dive), the Cauterize lanes and the Megaflare puddles from the game's own ground-effect data, including at the 576 and 814 mechanics. (02-12-2026)

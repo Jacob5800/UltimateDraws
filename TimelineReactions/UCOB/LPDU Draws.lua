@@ -5804,8 +5804,8 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.targetable then nael=e break end\nend\nif not nael or not nael.targetid or nael.targetid==0 then self.used=true return end\nlocal t=TensorCore.mGetEntity(nael.targetid)\nif not t or not t.alive or not t.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2)\nd:addCircle(t.pos.x,t.pos.y,t.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
-							name = "Draw Dalamud Dive circle on Nael target",
+							actionLua = "local nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.pos then nael=e break end\nend\nif not nael then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2)\nd:addCircle(nael.pos.x,nael.pos.y,nael.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Draw Dalamud Dive circle at Nael",
 							uuid = "32644dcd-bca8-2647-99ff-81a5fc4d4f95",
 							version = 2.1,
 						},
@@ -10079,6 +10079,53 @@ local tbl =
 				timerEndOffset = 20,
 				timerStartOffset = -3,
 				uuid = "cffbe4f6-7a85-cccb-b9b0-30ab3aef5f81",
+				version = 2,
+			},
+		},
+	},
+	[74] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "a7dbbb41-4085-bbd4-9390-a8ce8a5294ad",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.pos then nael=e break end\nend\nif not nael then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2)\nd:addCircle(nael.pos.x,nael.pos.y,nael.pos.z,5,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Draw Dalamud Dive circle at Nael",
+							uuid = "6939d0b2-9df5-c7c1-bc42-60a60984aa16",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 341,
+				name = "[LPDU] P2 Quote Dalamud Dive - Tank circle",
+				timeRange = true,
+				timelineIndex = 74,
+				timerEndOffset = 3.5,
+				timerStartOffset = -1.5,
+				uuid = "39196814-b21c-6066-a468-beb12cc784be",
 				version = 2,
 			},
 		},
