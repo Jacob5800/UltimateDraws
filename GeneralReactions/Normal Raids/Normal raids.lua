@@ -9814,7 +9814,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1322 then self.used = true; return end\ndata.normalRaidsInitialTargets = data.normalRaidsInitialTargets or {}\nlocal states = data.normalRaidsInitialTargets\nlocal state = states[\"1322_14369\"] or {}\nstates[\"1322_14369\"] = state\nlocal current = TensorCore.mGetTarget()\nlocal label = \"[Normal raids targeting] Deep Blue\"\nif state.pending then\n    if current and current.id == state.pending then\n        d(label .. \" confirmed target=\" .. tostring(current.id))\n        state.pending = nil\n    elseif Now() - state.requestedAt >= 1500 then\n        d(label .. \" request not confirmed; intended=\" .. tostring(state.pending) ..\n            \" current=\" .. tostring(current and current.id))\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\nlocal boss, nearest = nil, 35 * 35\nfor _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=14369}) or {}) do\n    if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n        local dx = candidate.pos.x - player.pos.x\n        local dy = candidate.pos.y - player.pos.y\n        local dz = candidate.pos.z - player.pos.z\n        local distance = dx*dx + dy*dy + dz*dz\n        if distance <= nearest then\n            boss, nearest = candidate, distance\n        end\n    end\nend\nif not boss then\n    if not state.waitLogged then\n        d(label .. \" waiting for an attackable boss within 35 yalms; current=\" ..\n            tostring(current and current.id))\n        state.waitLogged = true\n    end\n    self.used = true\n    return\nend\nstate.done = true\nif current and current.alive and current.targetable and current.attackable then\n    d(label .. \" kept existing target; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current.id))\nelse\n    state.pending = boss.id\n    state.requestedAt = Now()\n    d(label .. \" target request; intended=\" .. tostring(boss.id) ..\n        \" current=\" .. tostring(current and current.id))\n    Player:SetTarget(boss.id)\nend\nself.used = true",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or player.localmapid ~= 1322 then self.used = true; return end\ndata.normalRaidsInitialTargets = data.normalRaidsInitialTargets or {}\nlocal states = data.normalRaidsInitialTargets\nlocal state = states[\"1322_14369\"] or {}\nstates[\"1322_14369\"] = state\nlocal current = TensorCore.mGetTarget()\nif state.pending then\n    if (current and current.id == state.pending) or Now() - state.requestedAt >= 1500 then\n        state.pending = nil\n    end\n    self.used = true\n    return\nend\nif player.incombat or state.done then self.used = true; return end\n-- Red Hot (14370) is the attackable boss at the start; Deep Blue (14369) takes over later.\nlocal boss, nearest = nil, 35 * 35\nfor _, contentID in ipairs({14370, 14369}) do\n    for _, candidate in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=contentID}) or {}) do\n        if candidate.alive and candidate.targetable and candidate.attackable and candidate.pos then\n            local dx = candidate.pos.x - player.pos.x\n            local dy = candidate.pos.y - player.pos.y\n            local dz = candidate.pos.z - player.pos.z\n            local distance = dx*dx + dy*dy + dz*dz\n            if distance <= nearest then\n                boss, nearest = candidate, distance\n            end\n        end\n    end\nend\nif not boss then self.used = true; return end\nstate.done = true\nif not (current and current.alive and current.targetable and current.attackable) then\n    state.pending = boss.id\n    state.requestedAt = Now()\n    Player:SetTarget(boss.id)\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -9928,6 +9928,328 @@ local tbl =
 			eventType = 3,
 			name = "M10N AutoSim baseline",
 			uuid = "04096360-c1f1-5c26-931c-f1e69291a36f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true; return end\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nif not boss or not boss.alive or not boss.targetable or not boss.attackable then self.used = true; return end\nlocal cur = TensorCore.mGetTarget()\nif cur and cur.alive and cur.targetable and cur.attackable then self.used = true; return end\nPlayer:SetTarget(boss.id)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"bfd03cce-3ebf-2082-b46d-7407003be972",
+								true,
+							},
+							
+							{
+								"dd5eeaec-a247-882e-bd3c-914af668894c",
+								true,
+							},
+						},
+						name = "Target the returning boss",
+						uuid = "f3c0987b-285d-3d28-825e-e8ffd5d24f86",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1322 and eventArgs.isTargetable == true and (eventArgs.entityContentID == 14369 or eventArgs.entityContentID == 14370)",
+						dequeueIfLuaFalse = true,
+						name = "Boss became targetable",
+						uuid = "dd5eeaec-a247-882e-bd3c-914af668894c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "bfd03cce-3ebf-2082-b46d-7407003be972",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue/AutoSim",
+			eventType = 26,
+			name = "M10N re-target boss when it returns",
+			uuid = "66b27f76-f492-5f12-9b82-9b860439ebe5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nbl[46466]={label=\"Diver's Dare\",source='Normal Raids Reactions'}\nbl[46467]={label=\"Diver's Dare\",source='Normal Raids Reactions'}\nbl[46462]={label='Firesnaking',source='Normal Raids Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"162dce40-f7fc-15e0-9030-2b5632c9f081",
+								true,
+							},
+							
+							{
+								"11907c4a-36f9-795e-8034-d3003e9d7b19",
+								true,
+							},
+						},
+						name = "Apply M10N blacklist",
+						uuid = "d5fe9193-1217-acc6-9a3f-3feeef343a83",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1322,
+						name = "M10N map",
+						uuid = "162dce40-f7fc-15e0-9030-2b5632c9f081",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal want={[46466]=\"Diver's Dare\",[46467]=\"Diver's Dare\",[46462]='Firesnaking'}\nfor id,label in pairs(want) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "11907c4a-36f9-795e-8034-d3003e9d7b19",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue",
+			name = "[Utility] M10N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "780ddae7-a944-9b0b-afc9-ecb0c1c9904b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue",
+			name = "Mitigations",
+			uuid = "3b67b383-b966-a972-97a6-86e86d9ff5da",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.m10nKB={at=Now()+7000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"3281b2c4-5cc5-1812-a993-e223b3393643",
+								true,
+							},
+						},
+						name = "track knockback",
+						uuid = "cea74979-1c01-e93a-adc5-0ba7ad334879",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1322 and eventArgs.spellID == 46481",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "3281b2c4-5cc5-1812-a993-e223b3393643",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue/Mitigations",
+			eventType = 3,
+			name = "M10N capture Sick Swell knockback",
+			uuid = "198ff32f-274e-78a7-ae81-f1971712b56f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7548,
+						conditions = 
+						{
+							
+							{
+								"d1ee5ff7-3bdd-7957-a450-be946a04cb7f",
+								true,
+							},
+							
+							{
+								"67b12447-738f-4bd4-99b9-045b41730948",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Arm's Length",
+						uuid = "232cffe7-a77c-5b1e-b0a0-a7d5f759591e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7548,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Arm's Length ready",
+						uuid = "d1ee5ff7-3bdd-7957-a450-be946a04cb7f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.m10nKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.m10nKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nif not (p and p.localmapid==1322 and p.alive and left>200 and left<=3000) then return false end\nlocal j=p.job\nreturn j==1 or j==2 or j==3 or j==4 or j==5 or j==19 or j==20 or j==21 or j==22 or j==23 or j==29 or j==30 or j==31 or j==32 or j==34 or j==37 or j==38 or j==39 or j==41",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 3 s (physical jobs)",
+						uuid = "67b12447-738f-4bd4-99b9-045b41730948",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue/Mitigations",
+			name = "M10N Sick Swell - Arm's Length (physical jobs)",
+			throttleTime = 100,
+			uuid = "08533b24-7886-4bcf-a584-04eeca89c106",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"2e46f19a-14c2-3ae8-a8ce-fd9e3f9a0fea",
+								true,
+							},
+							
+							{
+								"8e20f4b2-6f69-cc31-b6d5-44698fd69c8e",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Surecast",
+						uuid = "454af2e9-efd3-0da2-9142-8c27f41450ca",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7559,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Surecast ready",
+						uuid = "2e46f19a-14c2-3ae8-a8ce-fd9e3f9a0fea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.m10nKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.m10nKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nif not (p and p.localmapid==1322 and p.alive and left>200 and left<=3000) then return false end\nlocal j=p.job\nreturn j==6 or j==7 or j==24 or j==25 or j==26 or j==27 or j==28 or j==33 or j==35 or j==40 or j==42",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 3 s (casters and healers)",
+						uuid = "8e20f4b2-6f69-cc31-b6d5-44698fd69c8e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Heavyweight M2/Red Hot & Deep Blue/Mitigations",
+			name = "M10N Sick Swell - Surecast (casters and healers)",
+			throttleTime = 100,
+			uuid = "e56bdeea-8755-de82-9935-46ebe971e409",
 			version = 2,
 		},
 	},

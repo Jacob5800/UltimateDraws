@@ -314,6 +314,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
 
 ### Normal raids
+- Red Hot & Deep Blue (M10N): the boss is now auto-targeted at the start (Red Hot) and re-targeted whenever a boss comes back after jumping away, Moogle telegraphs are hidden for Diver's Dare and Firesnaking, and Arm's Length or Surecast is used automatically for the Sick Swell knockback. The profile folders are also grouped by expansion in release order. (02-12-2026)
 - Wicked Thunder: hide the Wrath of Zeus AoE, highlight safe floor for each Threefold and Fourfold Blast hit, and preview Stampeding Thunder earlier. (02-12-2026)
 - Added Abyssos: The Eighth Circle (P8N): Moogle telegraphs hidden for Genesis of Flame, Gorgoneion and Ektothermos, automatic turning away from the Gorgons' petrifying gaze, a "kill the gorgons" alert, attack draws (Scorching Fang, Sun's Pinion, Torch Flame, Chthonic Vent, Gorgospit), automatic Surecast or Arm's Length for the Blazing Footfalls knockbacks, boss targeting, helper setup, an AutoSim kill-time estimate and a Gorgon DoT blacklist for BRD, BLM, SAM and RPR. (02-12-2026)
 - Added Alexander - The Fist of the Father: Photon Spaser line and Resin Bomb circle draws, boss targeting, helper setup and an AutoSim kill-time estimate. (30-11-2026)
