@@ -34,6 +34,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Published a new Criterion-merchant general profile under Field duties for Another Merchant's Tale (Criterion): draws and guidance for all three bosses, forced marches that turn you to your pair's corner or donut, Swordmaster debuff-aware cones and safe sides, tether and stack/spread circles, puddles, a Fallen Rock DoT blacklist, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
 
+### Zadnor
+
+- Published a new Zadnor general profile under Field duties for Zadnor and Dalriada: automatic Lost Flare Star and Lost Font of Magic, draws per critical engagement, duel and Dalriada boss (one folder each), and automatic Surecast or Arm's Length shortly before knockbacks such as Looks to Die For, Tsunami and Turbine. (02-12-2026)
+
 ### Delubrum Reginae
 
 - Added an Aetherial Ward DoT blacklist for Bard, Black Mage, Samurai and Reaper. (29-11-2026)

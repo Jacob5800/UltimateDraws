@@ -77,6 +77,10 @@ Live `GeneralReactions\Eureka.lua` publishes to `GeneralReactions\Field duties\E
 
 Live `GeneralReactions\Delubrum Reginae.lua` publishes to `GeneralReactions\Field duties\Delubrum Reginae.lua` in this checkout (created 29-11-2026 at the user's request). Normal mode only; changelog entries must say so. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `DELUBRUM-REGINAE-TODO.md` in the Agent workspace.
 
+## Zadnor general profile
+
+Live `GeneralReactions\Field duties\Zadnor.lua` publishes to `GeneralReactions\Field duties\Zadnor.lua` in this checkout (created 02-12-2026 at the user's request). It covers Zadnor and Dalriada (same instance, map 975): Lost action helpers, per-CE/boss/duel draws, and knockback immunity (Surecast or Arm's Length). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `ZADNOR-TODO.md` in the Agent workspace.
+
 ## Variant general profile
 
 Live `GeneralReactions\Variant.lua` publishes to `GeneralReactions\Field duties\Variant\Variant.lua` in this checkout (created 30-11-2026 at the user's request). Variant difficulty only (Aloalo Island 1176, Sil'dihn Subterrane 1069); Advanced and Criterion difficulties do not belong here. Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: `VARIANT-TODO.md` in the Agent workspace.
