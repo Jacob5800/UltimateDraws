@@ -60,6 +60,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
+
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - LPDU draws: signs 1-3 are now cleared straight from each player (no chat commands), within about a second after the Granite Gaols and after a wipe, and only resent while a sign is still up. (01-12-2026)
@@ -78,13 +80,9 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Caster AutoSim no longer gets stuck recasting on an Ifrit nail it is softening: when AutoSim cancels the cast or the nail stops losing HP, it moves on to the next nail. (28-11-2026)
 
-- Caster AutoSim now stops softening Ifrit nails at 45% HP, giving the party more room before awakening. (25-11-2026)
-
-- Black Mage's Manaward after the first nail explosion now also casts directly if the ACR is slow to use it, so it lands right after the explosion instead of several seconds late. (21-11-2026)
-
-- Vulcan Burst Surecast fallback now starts about 2 seconds earlier, so it can slot into a weave gap instead of landing just before the knockback. (21-11-2026)
-
 ### UCOB
+
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: added N, E, S and W letters on the arena rim for the whole fight (they clear on a wipe), a Bahamut Megaflare Dive line, and circles under the party while any Twister casts plus where it dropped. The opening Twister now has a Move for Twister call, the second Hatch releases your entry if no Twister comes, and the Fireball stack no longer gets a duplicate Stack call. (02-12-2026)
 
@@ -104,13 +102,9 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Twintania at 0.5s. (29-11-2026)
 
-- Fixed the Golden Exaflare draw: it was one blast late, so the blast about to land was left uncovered. Both draw modes now cover the next blast plus the two after it in every lane, and the Subtractive mode no longer hides itself when a lane update arrives late. (23-11-2026)
-
-- Fixed the AutoSim forecast's boss lookup so it can track boss presence and targetability. (22-11-2026)
-
-- Fixed the personal Earthshaker cone during Quickmarch and Tenstrike, which could not find its source. (22-11-2026)
-
 ### TEA
+
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
@@ -129,10 +123,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - First and second Protean bait markers open earlier. Non-tanks get a tornado-relative north Drainage marker and a dodge callout. (22-11-2026)
 
 - AutoSim prioritizes Living Liquid for all roles when both P1 bosses reach 10% HP or lower. (22-11-2026)
-
-- First Cascade and Protean 2 Feint follow the M1 assignment. Duplicate unrestricted Feint reactions are disabled. (22-11-2026)
-
-- Limit Cut numbers 5 through 8 now hear “Start outside” with their assignment. (22-11-2026)
 
 ### Sil'dihn
 
@@ -166,6 +156,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
+
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - LPDU draws: Moogle now hides the Revenge of the Horde telegraph. (01-12-2026)
@@ -184,28 +176,33 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - AutoSim: Reaper no longer applies Shadow of Death to the Spear of the Fury. (29-11-2026)
 
-- P6: the Wroth Flames spread/pair and fire/ice debuffs are now also read directly from the party, so their calls no longer depend on the game announcing them. (29-11-2026)
-
-- Fixed the P5 Death of the Heavens green warrior circle and "WARRIOR - FACE" label pointing the wrong way: they now appear on the knight to face after it lands, matching the conga spots. (27-11-2026)
-
-- Added an optional P6 setting that stops actions and movement for the Pyretic from the fire debuff and resumes afterwards: "Pyretic: stop actions and movement" (off by default). (27-11-2026)
-
 ### TOP
+
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 - TOP LPDU fixes the Monitor lineup to put healers first, labels Pantokrator puddles in debug mode, removes the south transition circle, and adds Hello, World to the Moogle blacklist. (01-12-2026)
+
 - TOP LPDU adds a Party Synergy destination label toggle, shorter Hello World destination instructions and callouts, and an optional subtractive safe floor for P6 exasquares. (01-12-2026)
+
 - TOP LPDU Intermission guidance starts two seconds earlier, shows MT and OT, and identifies its circles and arrow when Label our draws is enabled. The monitor conga shows labels and circles for all eight roles. (01-12-2026)
+
 - TOP LPDU Draws shows the P3 south lineup spot without an arrow and hides the duplicate Moogle telegraph for Critical Error. (01-12-2026)
+
 - LPDU draws: Omega's Firewall is now added to the Moogle Telegraphs blacklist. (01-12-2026)
+
 - LPDU P1 Pantokrator: reduced flickering of the movement arrow. If a missile route can't be recalculated, the arrow now stays and moves to the closest safe spot on your party's side instead of disappearing. It also stays marked while you stand on a spread spot and no longer blinks on the edge of it. (30-11-2026)
+
 - AutoSim prepull: melee DPS use True North at 2s on the countdown, and Viper, Samurai (needs Kenki) and Reaper dash toward Omega at 0.5s. (29-11-2026)
+
 - P5 Delta now calls "Wait: don't go far" (blue tether) or "Wait: don't break" (green tether) while anyone still has a Ruin or vulnerability debuff, so you hold the tether until it's safe. The inner blue tether also waits until the monitors appear. (23-11-2026)
-- Hello World now calls "Wait for the vuln" for the blue tether holder at the last tower set, with a green circle and label on their spot, before the tether break. (23-11-2026)
-- Added a "Masado(LPDU) P5" option in TOP LPDU Settings (on by default). It swaps our P5 draws for Masado1170's Delta, Sigma and Omega guidance, world bounces, monitor facing and boss AoE draws (LPDU preset, used with his permission). Our spoken and text callouts stay on. Switch it off to keep our own P5 draws. (23-11-2026)
 
 ### FRU
+
+- AutoSim: Bard now turns both AOE and Smart AOE back on when P3 starts, and a failsafe turns them on again after the intermission if either is still off. (02-12-2026)
+
+- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
@@ -222,16 +219,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - AutoSim: the "FRU AutoSim" kill time window now hides 15 seconds into the pull, like the other FRU settings windows. (27-11-2026)
 
 - AutoSim: new "Edit estimated killtimes" option in a "FRU AutoSim" window before the pull, to set your own P1, Light crystal, P4 HP lock and P5 timings. The intermission raid buff is now 1.2 for Viper, Samurai and Black Mage, the P4 opener buff counts 1.1, Black Mage's other raid buffs count 1.1, and the damage value after Crystallize Time now stops counting when P4 uptime ends. (27-11-2026)
-
-- AutoSim: the intermission raid buff now counts less (1.1 for Viper, Samurai and Black Mage, 1.3 for other jobs), and the planned Light crystal death and P4 HP lock come slightly earlier. (27-11-2026)
-
-- AutoSim: the forecast now resyncs when P2 ends, and in P4 Ryne and Gaia keep fixed target slots instead of following your target. Reaper's P4 opener buff window starts slightly later, Black Mage plans without Ley Lines during Ultimate Relativity, and Samurai can plan Meditate in two more downtimes, dashes in with Gyoten and holds Kenki in P4. (26-11-2026)
-
-- LPDU P5 Subtractive exaflare mode: shows more of the real safe area (only the next explosion on each line is cut out), hides the game's own exaflare telegraphs while the mode is selected, and no longer shares a drawing channel with the other LPDU guides. (26-11-2026)
-
-- LPDU P4 and P5: the Darklit protean bait cone is now green and follows you; Crystallize Time shows countdowns on the first two exploding hourglasses; the first Akh Morn no longer draws a second set of circles over your group marker. Crystallize Time has fewer callouts (one place-rewind call, "Stand still" for healers, a shorter knockback call and no second-knockback call), and the repeat "Bait in front" in Polarizing Strikes is now on-screen text only. (26-11-2026)
-
-- AutoSim: Bard no longer moves on to the next intermission target by itself. It still starts on your assigned Light crystal and then follows the crystal or Ice Veil you target. (26-11-2026)
 
 ### M1S
 
