@@ -62,7 +62,9 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - LPDU draws: while the Titan gaols are going out, a player with a 1-3 sign now sees a circle and arrow on the nearest spot inside their own strip that is clear of the Landslide lanes, until the Landslides resolve. (02-12-2026)
 
-- LPDU draws: the Garuda call for the caster to take the west tether now comes 2 seconds earlier. (02-12-2026)
+- LPDU draws: the Garuda call for the caster to take the west tether now comes 3 seconds earlier, and the "Move to 3 (SE)" call 2 seconds earlier. (03-12-2026)
+
+- LPDU draws: the Ifrit Eruption bait route preview now appears 3.5 seconds earlier. (03-12-2026)
 
 - LPDU draws: during Ultima's Suppression gaols, the jailed player now gets an arrow and circle to waymark 3, starting when Titan throws the rock. (02-12-2026)
 
