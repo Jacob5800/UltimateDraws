@@ -61,12 +61,11 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 ### UWU
 
 - LPDU draws:
-  - Every Feather Rain now has a purple circle and every Eruption a yellow circle until it hits.
+  - Every Feather Rain now has a purple circle until it hits.
   - Feather Rain warns earlier: when Garuda or a sister jumps, a purple circle marks where each party member stands, then switches to the real drop spots and disappears the moment each Feather Rain lands.
-  - Ifrit Eruptions 2-4 now also show a yellow circle at each drop spot until it hits.
   - Eruption baits (Ifrit and Ultima Suppression): the yellow ring now stays on each baiter for all four of their drops and disappears after their own 4th. Suppression follows all three baiters.
   - Ultima Suppression green safe area now starts with the Eruptions (1202-1232), also cuts out the Mistral Song cones, and keeps the Aetherochemical Laser line cut out between the three lasers.
-  - Suppression Eruptions (1201-1214) are now red danger circles instead of yellow.
+  - Eruptions work like Liquid Hell: the yellow ring on each baiter is the preview, and every dropped Eruption is a red danger circle that fills in until it hits.
   - Ultima phase: every damaging boss AoE (wheels, Eye of the Storm, cyclones, plumes, bombs, landslides, lasers, Light Pillars, Mistral Song) now has a danger draw in your Moogle Telegraphs colors that fills in until it hits, and the Light Pillar baiter gets a red ring until the 6th pillar drops.
   - The melee light orb callout now only fires for the orb at the end of Titan, and only for melee DPS jobs.
   - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice.
