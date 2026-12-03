@@ -22,6 +22,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### General profiles
 
+- New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU (LPDU draws, AutoSim), UCOB (LPDU draws, AutoSim) and TEA (LPDU draws) settings in town. Changes are saved and used on your next pull. (03-12-2026)
+
 - On ACRs without AutoSim, the AutoSim settings windows, AutoSim-folder DoT blacklists and potion toggles, and the shared dungeon cooldown pooling in the dungeon profile are now inactive too. (30-11-2026)
 
 - Alliance raid, dungeon, Normal raids, Trials, Delubrum Reginae, Sil'dihn and Quantum 40 profiles: AutoSim setup, boss targeting and forecasts now run only on AutoSim ACRs and wait for AutoSim to finish loading. Draws and mitigations keep working on any ACR, and the Alliance raid Heavy Artillery tower timers no longer need an AutoSim ACR. (30-11-2026)
