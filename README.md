@@ -178,6 +178,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: in P3 Dive from Grace, if a jumper puts your east/west tower on the wrong side, the arrow now sends the west soaker to the westernmost tower and the east soaker to the other, instead of disappearing. (04-12-2026)
+
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
