@@ -22,7 +22,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### General profiles
 
-- New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU (LPDU draws, AutoSim), UCOB (LPDU draws, AutoSim) and TEA (LPDU draws) settings in town. Changes are saved and used on your next pull. (03-12-2026)
+- New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU, UCOB, DSR and FRU (LPDU draws, AutoSim), TEA and TOP (LPDU draws) settings in town. Changes are saved and used on your next pull. (03-12-2026)
 
 - On ACRs without AutoSim, the AutoSim settings windows, AutoSim-folder DoT blacklists and potion toggles, and the shared dungeon cooldown pooling in the dungeon profile are now inactive too. (30-11-2026)
 
