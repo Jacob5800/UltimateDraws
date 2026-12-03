@@ -14402,7 +14402,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local captured=data.uwu_predation_actors\nif not captured then return end\nlocal garuda,ifrit,titan,ultima=captured[1644],captured[1185],captured[1801],captured[2137]\nif not garuda or not ifrit or not titan or not ultima then return end\nlocal player=TensorCore.mGetPlayer()\nif not player then return end\n-- Analytic safe arcs: BossMod's Predation geometry, radius19 and2.5-degree cushion.\nlocal pi=math.pi\nlocal function normal(a)\n while a < -pi do a=a+2*pi end\n while a > pi do a=a-2*pi end\n return a\nend\nlocal function rect(actor,offset,width)\n return {kind=\"rect\",x=actor.x,z=actor.z,h=actor.h+offset,r=width}\nend\nlocal function circle(actor,r)\n return {kind=\"circle\",x=actor.x,z=actor.z,r=r}\nend\nlocal first={rect(titan,0,3),rect(titan,pi/4,3),rect(titan,-pi/4,3),rect(ifrit,0,9),circle(garuda,20)}\nlocal center={x=100,z=100,h=0}\nlocal second={rect(titan,pi/8,3),rect(titan,-pi/8,3),rect(titan,pi/2,3),rect(center,0,5),rect(center,pi/2,5),circle(garuda,20),circle(ultima,14)}\nlocal function safeArcs(shapes)\n local boundaries={-pi,pi}\n local function boundary(a) boundaries[#boundaries+1]=normal(a) end\n for _,shape in ipairs(shapes) do\n  local ox,oz=shape.x-100,shape.z-100\n  if shape.kind==\"circle\" then\n   local distance=math.sqrt(ox*ox+oz*oz)\n   if distance>0.001 then\n    local cosine=(distance*distance+361-shape.r*shape.r)/(38*distance)\n    if cosine>=-1 and cosine<=1 then\n     local h=math.atan2(ox,oz);local half=math.acos(cosine)\n     boundary(h-half);boundary(h+half)\n    end\n   end\n  else\n   local offset=-ox*math.cos(shape.h)+oz*math.sin(shape.h)\n   for _,edge in ipairs({-shape.r,shape.r}) do\n    local sine=(edge-offset)/19\n    if sine>=-1 and sine<=1 then\n     local a=math.asin(sine)\n     boundary(shape.h+a);boundary(shape.h+pi-a)\n    end\n   end\n  end\n end\n table.sort(boundaries)\n local forbidden={}\n for i=1,#boundaries-1 do\n  local lo,hi=boundaries[i],boundaries[i+1]\n  if hi-lo>0.000001 then\n   local angle=(lo+hi)*0.5\n   local x,z=100+19*math.sin(angle),100+19*math.cos(angle)\n   local hit=false\n   for _,shape in ipairs(shapes) do\n    local dx,dz=x-shape.x,z-shape.z\n    if shape.kind==\"circle\" then hit=dx*dx+dz*dz<shape.r*shape.r\n    else hit=math.abs(dx*math.cos(shape.h)-dz*math.sin(shape.h))<shape.r end\n    if hit then break end\n   end\n   if hit then\n    local last=forbidden[#forbidden]\n    if last and math.abs(last[2]-lo)<0.00001 then last[2]=hi\n    else forbidden[#forbidden+1]={lo,hi} end\n   end\n  end\n end\n if #forbidden==0 then return {{-pi,pi}} end\n local allowed={};local cushion=2.5*pi/180\n local function allow(lo,hi)\n  if lo+cushion<hi-cushion then allowed[#allowed+1]={lo+cushion,hi-cushion} end\n end\n local firstForbidden,lastForbidden=forbidden[1],forbidden[#forbidden]\n if firstForbidden[1]>-pi+0.000001 then allow(lastForbidden[2]-2*pi,firstForbidden[1]) end\n for i=2,#forbidden do allow(forbidden[i-1][2],forbidden[i][1]) end\n if lastForbidden[2]<pi-0.000001 then allow(lastForbidden[2],firstForbidden[1]+2*pi) end\n return allowed\nend\nlocal a,b=safeArcs(first),safeArcs(second)\nlocal bestA,bestB,bestDistance=nil,nil,math.huge\nlocal function consider(x,y)\n x,y=normal(x),normal(y)\n local distance=math.abs(x-y)\n if distance>pi then distance=2*pi-distance end\n if distance<bestDistance-0.0000001 then bestA,bestB,bestDistance=x,y,distance end\nend\nfor _,one in ipairs(a) do\n for _,two in ipairs(b) do\n  local lo,hi=math.max(one[1],two[1]),math.min(one[2],two[2])\n  if lo<hi then consider((lo+hi)/2,(lo+hi)/2)\n  else consider(one[2],two[1]);consider(one[1],two[2]) end\n end\nend\nif not bestA then\n TensorCore.timelineLogToFile(\"[UWU Predation] no safe pair from captured boss geometry\\n\")\n self.used=true;return\nend\nlocal firstSpot={x=100+19*math.sin(bestA),y=player.pos.y,z=100+19*math.cos(bestA)}\nlocal secondSpot={x=100+19*math.sin(bestB),y=player.pos.y,z=100+19*math.cos(bestB)}\nlocal state={rune=secondSpot,phase=\"first\",shapes={}}\ndata.uwu_lpdu_predation=state\nstate.arrowDrawer=TensorCore.getCachedDrawer(0xFFB6FFB6,0xFF55FF55,0xFFFFFFFF,0xFF000000,4)\nstate.circleDrawer=TensorCore.getCachedDrawer(0x5533CC66,0x5533CC66,0xAA22FF66,0xFF33FF66,2)\nfunction state.guide(destination,timeout)\n for _,id in ipairs(state.shapes) do Argus.deleteTimedShape(id) end\n state.shapes={};state.destination=destination;state.deadline=Now()+timeout\n local id=state.circleDrawer:addTimedCircle(timeout,destination.x,destination.y,destination.z,0.6,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n if id then state.shapes[#state.shapes+1]=id end\nend\nstate.guide(firstSpot,10000)\nTensorCore.timelineLogToFile(string.format(\"[UWU Predation] safe pair first=(%.3f,%.3f) second=(%.3f,%.3f) move=%.3fdeg\\n\",firstSpot.x,firstSpot.z,secondSpot.x,secondSpot.z,bestDistance*180/pi))\nself.used=true\n",
+							actionLua = "local captured=data.uwu_predation_actors\nif not captured then return end\nlocal garuda,ifrit,titan,ultima=captured[1644],captured[1185],captured[1801],captured[2137]\nif not garuda or not ifrit or not titan or not ultima then return end\nlocal player=TensorCore.mGetPlayer()\nif not player then return end\n-- Analytic safe arcs: BossMod's Predation geometry, radius19 and2.5-degree cushion.\nlocal pi=math.pi\nlocal function normal(a)\n while a < -pi do a=a+2*pi end\n while a > pi do a=a-2*pi end\n return a\nend\nlocal function rect(actor,offset,width)\n return {kind=\"rect\",x=actor.x,z=actor.z,h=actor.h+offset,r=width}\nend\nlocal function circle(actor,r)\n return {kind=\"circle\",x=actor.x,z=actor.z,r=r}\nend\nlocal first={rect(titan,0,3),rect(titan,pi/4,3),rect(titan,-pi/4,3),rect(ifrit,0,9),circle(garuda,20)}\nlocal center={x=100,z=100,h=0}\nlocal second={rect(titan,pi/8,3),rect(titan,-pi/8,3),rect(titan,pi/2,3),rect(center,0,5),rect(center,pi/2,5),circle(garuda,20),circle(ultima,14)}\nlocal function safeArcs(shapes)\n local boundaries={-pi,pi}\n local function boundary(a) boundaries[#boundaries+1]=normal(a) end\n for _,shape in ipairs(shapes) do\n  local ox,oz=shape.x-100,shape.z-100\n  if shape.kind==\"circle\" then\n   local distance=math.sqrt(ox*ox+oz*oz)\n   if distance>0.001 then\n    local cosine=(distance*distance+361-shape.r*shape.r)/(38*distance)\n    if cosine>=-1 and cosine<=1 then\n     local h=math.atan2(ox,oz);local half=math.acos(cosine)\n     boundary(h-half);boundary(h+half)\n    end\n   end\n  else\n   local offset=-ox*math.cos(shape.h)+oz*math.sin(shape.h)\n   for _,edge in ipairs({-shape.r,shape.r}) do\n    local sine=(edge-offset)/19\n    if sine>=-1 and sine<=1 then\n     local a=math.asin(sine)\n     boundary(shape.h+a);boundary(shape.h+pi-a)\n    end\n   end\n  end\n end\n table.sort(boundaries)\n local forbidden={}\n for i=1,#boundaries-1 do\n  local lo,hi=boundaries[i],boundaries[i+1]\n  if hi-lo>0.000001 then\n   local angle=(lo+hi)*0.5\n   local x,z=100+19*math.sin(angle),100+19*math.cos(angle)\n   local hit=false\n   for _,shape in ipairs(shapes) do\n    local dx,dz=x-shape.x,z-shape.z\n    if shape.kind==\"circle\" then hit=dx*dx+dz*dz<shape.r*shape.r\n    else hit=math.abs(dx*math.cos(shape.h)-dz*math.sin(shape.h))<shape.r end\n    if hit then break end\n   end\n   if hit then\n    local last=forbidden[#forbidden]\n    if last and math.abs(last[2]-lo)<0.00001 then last[2]=hi\n    else forbidden[#forbidden+1]={lo,hi} end\n   end\n  end\n end\n if #forbidden==0 then return {{-pi,pi}} end\n local allowed={};local cushion=2.5*pi/180\n local function allow(lo,hi)\n  if lo+cushion<hi-cushion then allowed[#allowed+1]={lo+cushion,hi-cushion} end\n end\n local firstForbidden,lastForbidden=forbidden[1],forbidden[#forbidden]\n if firstForbidden[1]>-pi+0.000001 then allow(lastForbidden[2]-2*pi,firstForbidden[1]) end\n for i=2,#forbidden do allow(forbidden[i-1][2],forbidden[i][1]) end\n if lastForbidden[2]<pi-0.000001 then allow(lastForbidden[2],firstForbidden[1]+2*pi) end\n return allowed\nend\nlocal a,b=safeArcs(first),safeArcs(second)\nlocal bestA,bestB,bestDistance=nil,nil,math.huge\nlocal function consider(x,y)\n x,y=normal(x),normal(y)\n local distance=math.abs(x-y)\n if distance>pi then distance=2*pi-distance end\n if distance<bestDistance-0.0000001 then bestA,bestB,bestDistance=x,y,distance end\nend\nfor _,one in ipairs(a) do\n for _,two in ipairs(b) do\n  local lo,hi=math.max(one[1],two[1]),math.min(one[2],two[2])\n  if lo<hi then consider((lo+hi)/2,(lo+hi)/2)\n  else consider(one[2],two[1]);consider(one[1],two[2]) end\n end\nend\nif not bestA then\n TensorCore.timelineLogToFile(\"[UWU Predation] no safe pair from captured boss geometry\\n\")\n self.used=true;return\nend\nlocal firstSpot={x=100+19*math.sin(bestA),y=player.pos.y,z=100+19*math.cos(bestA)}\nlocal secondSpot={x=100+19*math.sin(bestB),y=player.pos.y,z=100+19*math.cos(bestB)}\nlocal state={rune=secondSpot,phase=\"first\",shapes={},hazards={first=first,second=second}}\ndata.uwu_lpdu_predation=state\nstate.arrowDrawer=TensorCore.getCachedDrawer(0xFFB6FFB6,0xFF55FF55,0xFFFFFFFF,0xFF000000,4)\nstate.circleDrawer=TensorCore.getCachedDrawer(0x5533CC66,0x5533CC66,0xAA22FF66,0xFF33FF66,2)\nfunction state.guide(destination,timeout)\n for _,id in ipairs(state.shapes) do Argus.deleteTimedShape(id) end\n state.shapes={};state.destination=destination;state.deadline=Now()+timeout\n local id=state.circleDrawer:addTimedCircle(timeout,destination.x,destination.y,destination.z,0.6,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n if id then state.shapes[#state.shapes+1]=id end\nend\nstate.guide(firstSpot,10000)\nTensorCore.timelineLogToFile(string.format(\"[UWU Predation] safe pair first=(%.3f,%.3f) second=(%.3f,%.3f) move=%.3fdeg\\n\",firstSpot.x,firstSpot.z,secondSpot.x,secondSpot.z,bestDistance*180/pi))\nself.used=true\n",
 							displayPath = "Draws - Ultima",
 							name = "Solve BossMod safe edge geometry",
 							uuid = "163f8d28-6c36-3c00-b703-942e9d637d52",
@@ -14664,6 +14664,31 @@ local tbl =
 				timerEndOffset = 4,
 				timerStartOffset = -9,
 				uuid = "13aa7766-8193-4f31-a443-3b1bb8a548df",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local state=data.uwu_lpdu_predation\nif not state or not state.hazards or state.phase==\"done\" then return end\nlocal shapes=state.hazards[state.phase]\nif not shapes then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,s in ipairs(shapes) do\n if s.kind==\"circle\" then\n  Argus.addCircleFilled(s.x,0,s.z,s.r,64,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n else\n  local sx,sz=s.x-40*math.sin(s.h),s.z-40*math.cos(s.h)\n  Argus.addRectFilled(sx,0,sz,80,s.r*2,s.h,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1038,
+				name = "[LPDU] Predation - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 125,
+				timerEndOffset = 4,
+				timerStartOffset = -9,
+				uuid = "c6d410cd-dbec-ad5f-b846-a0b8565c72fe",
 				version = 2,
 			},
 		},
@@ -15191,6 +15216,31 @@ local tbl =
 				timerEndOffset = 13,
 				timerStartOffset = -3,
 				uuid = "7c62f68f-182c-cd87-b10c-40e976ff4671",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\n-- Middle Bury rocks not yet resolved (same circles as the rock draw).\nlocal bury=data.uwu_ultima_middle_bury\nif bury and bury.shapes then\n for _,s in ipairs(bury.shapes) do\n  if s.id then Argus.addCircleFilled(s.x,0,s.z,4.3,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel) end\n end\nend\n-- Every live hostile AoE: Radiant Plume, Bury, Titan and Ultima Landslides.\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly and a.aoeID~=11113 then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1069,
+				name = "[LPDU] Ultima 1072-1080 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 136,
+				timerEndOffset = 11,
+				timerStartOffset = 3,
+				uuid = "179c6ea9-61a7-9b3e-ba0a-4dc00147f6e2",
 				version = 2,
 			},
 		},
