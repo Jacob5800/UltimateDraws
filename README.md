@@ -107,6 +107,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: P2 Nael quotes and Fellruin Dynamo show danger and safe areas together. Fellruin spreads show party circles, Quickmarch Twisters mark confirmed drops, and unmarked Tenstrike players get a north arrow when waymark 4 is missing. (03-12-2026)
 - LPDU draws: added countdowns to Nael's In/Out calls, the lightning spread debuff and the 124.6 Fireball stack, a Spread call before the 205 Meteor Streams, a P1-end Heavensfall knockback landing arrow, Twister circles for the 540 and 681 Twisting Dives, and a donut for the P3 Fellruin Lunar Dynamo. (03-12-2026)
 - LPDU draws: "Liquid Hell, keep moving" now only plays for the player baiting the puddles, and "Dodge clockwise around boss" no longer shows twice. (03-12-2026)
 - LPDU draws: Earth Shaker cones are drawn at 550 and in Tenstrike (green with a white line for yours, red for others), Tenstrike spreads now cover all 8 Meteor Streams, the Megaflare Dive line follows Bahamut's facing until he dives, and Twintania's last Grand Octet lane only shows once she starts her own dive. (03-12-2026)
@@ -116,11 +117,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - LPDU draws: Twister's red circles now sit on the real twisters instead of where players stood a moment before they spawned. (03-12-2026)
 - LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
-
-- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
-- LPDU draws: added our own draws so the Anyone UCOB profile is no longer needed for them. P1: Liquid Hell puddle outlines with a next-puddle preview and timer, Fireball stack circles with a Stack call (at 36, 124.6 and 172), and Twister circles under the party. P2: Iron Chariot (Out) circle and Lunar Dynamo (In) donut from the Nael quote, Thermionic Burst cones, Dalamud Dive circle on the tank, Wings of Salvation circles, Bahamut's Favor Fireball stack circle, and Chain Lightning spread circles. P3 and later: Twisting, Lunar and Megaflare dive lanes, Earth Shaker cones, and Hypernova puddles. (01-12-2026)
-
-- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
 
 ### TEA
 
