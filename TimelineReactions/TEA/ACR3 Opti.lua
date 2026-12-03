@@ -1070,6 +1070,53 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_HoldNinki",
+							name = "NIN Hold Ninki on",
+							uuid = "bce62a25-36e6-e6a7-8c95-9a849b4e6714",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_KunaisBane",
+							gVarValue = 2,
+							name = "NIN Trick Attack off",
+							uuid = "e3841e8d-32cd-f2f7-9be6-cd94ded4bbbe",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_Bunshin",
+							gVarValue = 2,
+							name = "NIN Bunshin off",
+							uuid = "fe0bc675-f3a7-2248-8af6-5df4e800e6d1",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_PhantomKamaitachi",
+							gVarValue = 2,
+							name = "NIN Phantom off",
+							uuid = "1eaf8723-64e3-b4f1-8a44-92715fa0e9ef",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -1198,6 +1245,51 @@ local tbl =
 							gVar = "ACR_RikuDRG3_DragonFireDive",
 							name = "DRG Dragonfire Dive on",
 							uuid = "ed73cde5-2bab-5f23-9196-22e890781c48",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_HoldNinki",
+							gVarValue = 2,
+							name = "NIN Hold Ninki off",
+							uuid = "96e9fc8b-d89e-5ee4-a895-819cb3e31a5f",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_KunaisBane",
+							name = "NIN Trick Attack on",
+							uuid = "45080232-0814-0594-a82c-d17ce7823be6",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_Bunshin",
+							name = "NIN Bunshin on",
+							uuid = "be140a5b-24a4-2733-a3d2-7cf9b37bd413",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuNIN3_PhantomKamaitachi",
+							name = "NIN Phantom on",
+							uuid = "c589f6d5-dc75-531b-ba2b-a635bc64c211",
 							version = 2.1,
 						},
 					},
