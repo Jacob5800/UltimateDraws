@@ -234,7 +234,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local function isFarthest()\n local R=AnyoneCore and AnyoneCore.Roster\n local p=TensorCore.mGetPlayer()\n if not R or not R.current() or not R.isReady() or not p or p.hp.current<=0 then return false end\n local b=TensorCore.mGetEntity(p.targetid)\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then\n  b=data.ucobLHActualTwin and TensorCore.mGetEntity(data.ucobLHActualTwin)\n end\n if not b or b.contentid~=1482 or Argus.getEntityModel(b)~=8159 then return false end\n local d=(p.pos.x-b.pos.x)^2+(p.pos.z-b.pos.z)^2\n for _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n  local e=R.entOf(slot)\n  if e and e.id~=p.id and e.hp.current>0 and (e.pos.x-b.pos.x)^2+(e.pos.z-b.pos.z)^2>d+.01 then return false end\n end\n return true\nend\ndata.ucobLHActualTwin=eventArgs.entityID\nif eventArgs.castPosX==nil or eventArgs.castPosZ==nil then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobLiquidAlert\nif not s or now-s.last>2500 then s={count=0,last=now,puddles={},own=false};data.ucobLiquidAlert=s end\nif now-s.last<150 and s.count>0 then self.used=true return end\ns.count=s.count+1;s.last=now\ns.puddles[#s.puddles+1]={x=eventArgs.castPosX,z=eventArgs.castPosZ,expires=now+30000}\nlocal R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif p and (p.pos.x-eventArgs.castPosX)^2+(p.pos.z-eventArgs.castPosZ)^2<36 then s.own=true end\nlocal alertEligible\nif not data.ucobP1LHEnded then alertEligible=isFarthest() else alertEligible=R and R.current() and R.mySlot()=='R1' end\nif alertEligible then\n if s.count==1 then TensorCore.addAlertText(4000, 'Liquid Hell, keep moving', 1, 2, true, 75)\n elseif s.count==5 then TensorCore.addAlertText(3000, 'Last puddle, move clear', 1, 2, true, 75) end\nend\nself.used=true",
+							actionLua = "data.ucobLHActualTwin=eventArgs.entityID\nif eventArgs.castPosX==nil or eventArgs.castPosZ==nil then self.used=true return end\nlocal now=Now()\nlocal s=data.ucobLiquidAlert\nif not s or now-s.last>2500 then s={count=0,last=now,puddles={},own=false,bait=false};data.ucobLiquidAlert=s end\nif now-s.last<150 and s.count>0 then self.used=true return end\ns.count=s.count+1;s.last=now\ns.puddles[#s.puddles+1]={x=eventArgs.castPosX,z=eventArgs.castPosZ,expires=now+30000}\nlocal p=TensorCore.mGetPlayer()\nlocal d2=p and ((p.pos.x-eventArgs.castPosX)^2+(p.pos.z-eventArgs.castPosZ)^2) or 1e9\nif d2<36 then s.own=true end\nif s.count==1 and d2<9 then s.bait=true end\nif s.bait then\n if s.count==1 then TensorCore.addAlertText(4000, 'Liquid Hell, keep moving', 1, 2, true, 75)\n elseif s.count==5 then TensorCore.addAlertText(3000, 'Last puddle, move clear', 1, 2, true, 75) end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -3723,7 +3723,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "data.ucobFireball124 = {target=eventArgs.entityID, expires=Now()+9000}\nself.used=true",
+							actionLua = "data.ucobFireball124 = {target=eventArgs.entityID, expires=Now()+9000}\n-- Marker to Fireball hit is ~6.6s in logs; stack timer on the marked player.\nlocal left=math.max(500,(124.6-(TensorReactions_CurrentTimer or 118))*1000)\nAnyoneCore.addWorldTextCountdownOnEnt(math.min(left,9000),eventArgs.entityID,0xFFFFFFFF,true,1.35,2.1,0,\"Stack \")\nself.used=true",
 							conditions = 
 							{
 								
@@ -5917,6 +5917,40 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Heavensfall knocks back ~10y from arena center (log 03-12: 7.3->14.7, 10.3->19.9).\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos then return end\nlocal x,z=p.pos.x,p.pos.z\nlocal d=math.sqrt(x*x+z*z)\nlocal dx,dz\nif d<0.1 then dx,dz=0,1 else dx,dz=x/d,z/d end\nlocal kb=10\nlocal dest={x=x+dx*kb,y=p.pos.y,z=z+dz*kb}\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal col=(d+kb)>21 and GUI:ColorConvertFloat4ToU32(1,.2,.2,.7) or GUI:ColorConvertFloat4ToU32(1,.85,.1,.7)\nlocal drawer=TensorCore.getStaticDrawer(col,2)\ndrawer:addArrow(x,p.pos.y,z,TensorCore.getHeadingToTarget(p.pos,dest),kb-1,0.35,1,0.9,false,flags)\ndrawer:addCircle(dest.x,dest.y,dest.z,0.6,false,flags)",
+							name = "Draw knockback landing",
+							uuid = "646d53f2-669e-a8d8-8a50-e39795002670",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 200,
+				name = "[LPDU] P1 end Heavensfall - Knockback landing helper",
+				timeRange = true,
+				timelineIndex = 39,
+				timerEndOffset = 0.3,
+				timerStartOffset = -6,
+				uuid = "aaf53d5e-7de0-e6e3-8e3e-d2ec6fd01a7d",
+				version = 2,
+			},
+		},
 	},
 	[40] = 
 	{
@@ -6019,6 +6053,36 @@ local tbl =
 				timerEndOffset = 4,
 				timerStartOffset = -6,
 				uuid = "97a387d9-0aad-9300-90c2-2979dd2ff00b",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorCore.addAlertText(4000, 'Spread', 1, 2, true, 75)\nself.used=true",
+							name = "Spread callout",
+							uuid = "dabd4155-6278-fbba-8887-d7923ec52feb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				mechanicTime = 205.5,
+				name = "[LPDU] Meteor Stream - spread callout",
+				timelineIndex = 40,
+				timerOffset = -3,
+				uuid = "c8ee6c35-232e-9065-b28b-a78a765f745e",
 				version = 2,
 			},
 		},
@@ -6555,61 +6619,8 @@ local tbl =
 					{
 						data = 
 						{
-							aType = "Alert",
-							alertDuration = 4000,
-							alertPriority = 2,
-							alertTTS = true,
-							alertText = "Dodge clockwise around boss",
-							conditions = 
-							{
-								
-								{
-									"1d26f13b-1a9f-48b6-978a-ba1d69a5bc4a",
-									true,
-								},
-								
-								{
-									"6b9223ad-2c08-008a-b63c-c9bb0c8dc318",
-									true,
-								},
-							},
-							name = "First clockwise call (TTS)",
-							uuid = "29806dbc-2060-2c9c-a3cc-fd2a5b2782b0",
-							version = 2.1,
-						},
-					},
-					
-					{
-						data = 
-						{
-							aType = "Alert",
-							alertDuration = 4000,
-							alertPriority = 2,
-							alertText = "Dodge clockwise around boss",
-							conditions = 
-							{
-								
-								{
-									"1d26f13b-1a9f-48b6-978a-ba1d69a5bc4a",
-									true,
-								},
-								
-								{
-									"6b9223ad-2c08-008a-b63c-c9bb0c8dc318",
-									false,
-								},
-							},
-							name = "Later clockwise calls (text only)",
-							uuid = "311c8d74-329b-1ccf-852e-8da581b85dc1",
-							version = 2.1,
-						},
-					},
-					
-					{
-						data = 
-						{
 							aType = "Lua",
-							actionLua = "data.ucobDoomCWSpoken=true\nself.used=true",
+							actionLua = "local t=data.ucobDoomCWLast\nif t==nil or Now()-t>5000 then\n data.ucobDoomCWLast=Now()\n local tts=data.ucobDoomCWSpoken~=true\n data.ucobDoomCWSpoken=true\n TensorCore.addAlertText(4000, 'Dodge clockwise around boss', 1, 2, tts, 75)\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -6618,7 +6629,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Remember first clockwise call",
+							name = "Clockwise call (once per wave)",
 							uuid = "149fc2ce-93d7-d9ed-a945-f1559f618da8",
 							version = 2.1,
 						},
@@ -6639,17 +6650,6 @@ local tbl =
 								9929,
 							},
 							uuid = "1d26f13b-1a9f-48b6-978a-ba1d69a5bc4a",
-							version = 3,
-						},
-					},
-					
-					{
-						data = 
-						{
-							category = "Lua",
-							conditionLua = "return data.ucobDoomCWSpoken ~= true",
-							name = "First clockwise call",
-							uuid = "6b9223ad-2c08-008a-b63c-c9bb0c8dc318",
 							version = 3,
 						},
 					},
@@ -7151,7 +7151,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "data.ucobThunderBuffCalled=true\nself.used=true",
+							actionLua = "if data.ucobThunderBuffCalled~=true then\n local p=TensorCore.mGetPlayer()\n local b=p and TensorCore.getBuff(p,466)\n local ms=b and b.duration and b.duration*1000 or 0\n -- Skip if the 9927 cast cue already drew a countdown for this debuff.\n if p and ms>300 and not (data.ucobOwnThunderCall and Now()-data.ucobOwnThunderCall<3000) then\n  data.ucobOwnThunderCall=Now()\n  AnyoneCore.addWorldTextCountdownOnEnt(ms,p.id,0xFFFFFFFF,true,1.35,2.1,0,\"Spread \")\n end\nend\ndata.ucobThunderBuffCalled=true\nself.used=true",
 							conditions = 
 							{
 								
@@ -7269,6 +7269,18 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
+							actionLua = "local s=data.ucobNaelPersonalCallouts\nif s and s.step==1 and not s.positionCountdown and s.firstTimerFor~=s.started and Now()<s.expires and not data.ucobAddsQuote174 then\n local first=s.seq[1]\n local label=first==9915 and \"Out \" or first==9916 and \"In \"\n local remaining=s.started+5700-Now()\n local p=TensorCore.mGetPlayer()\n if label and remaining>0 and p and p.alive then\n  s.firstTimerFor=s.started\n  s.positionCountdown=AnyoneCore.addWorldTextCountdownOnEnt(remaining,p.id,0xFFFFFFFF,true,1.35,2.1,0,label)\n end\nend\nself.used=true",
+							name = "First In/Out countdown",
+							uuid = "3bbc0d84-1a06-e1c1-ada6-b7e5a766cfb4",
+							version = 2.1,
+						},
+						inheritedIndex = 2,
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
 							actionLua = "local s=data.ucobNaelPersonalCallouts\nif s and Now()<s.expires and s.seq[s.step] and s.calledStep~=s.step then\n s.calledStep=s.step\n self.used=true\nend",
 							conditions = 
 							{
@@ -7287,7 +7299,7 @@ local tbl =
 							uuid = "23b46a17-988b-ea90-ad99-fa58df435116",
 							version = 2.1,
 						},
-						inheritedIndex = 2,
+						inheritedIndex = 3,
 					},
 					
 					{
@@ -7569,7 +7581,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local quote=data.ucobNaelPersonalCallouts\nif not quote or Now()>=quote.expires or quote.seq[quote.step]~=eventArgs.spellID then\n self.used=true\n return\nend\nif quote.positionCountdown then\n AnyoneCore.removeTimedWorldText(quote.positionCountdown)\n quote.positionCountdown=nil\nend\nquote.step=quote.step+1\nlocal nextSpell=quote.seq[quote.step]\nlocal time=TensorReactions_CurrentTimer\nlocal label\nif time>=261.5 and time<=265.5 and nextSpell==9915 then\n label=\"Out \"\nelseif time>=294 and time<=297.5 and nextSpell==9916 then\n label=\"In \"\nend\nif label then\n local player=TensorCore.mGetPlayer()\n if player and player.alive then\n  quote.positionCountdown=AnyoneCore.addWorldTextCountdownOnEnt(3050,player.id,0xFFFFFFFF,true,1.35,2.1,0,label)\n end\nend\nself.used=true",
+							actionLua = "local quote=data.ucobNaelPersonalCallouts\nif not quote or Now()>=quote.expires or quote.seq[quote.step]~=eventArgs.spellID then\n self.used=true\n return\nend\nif quote.positionCountdown then\n AnyoneCore.removeTimedWorldText(quote.positionCountdown)\n quote.positionCountdown=nil\nend\nquote.step=quote.step+1\nlocal nextSpell=quote.seq[quote.step]\nlocal label=nextSpell==9915 and \"Out \" or nextSpell==9916 and \"In \" or nil\n-- The adds-phase quote reaction draws its own countdowns.\nif label and not data.ucobAddsQuote174 then\n local player=TensorCore.mGetPlayer()\n if player and player.alive then\n  quote.positionCountdown=AnyoneCore.addWorldTextCountdownOnEnt(3050,player.id,0xFFFFFFFF,true,1.35,2.1,0,label)\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -11375,6 +11387,40 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Twisting Dive channel 9906 (3.7s); twisters drop where players stand at cast end.\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend",
+							name = "Draw Twister circles under party",
+							uuid = "a30508a1-aaf8-e412-85d7-ba34b41a0e90",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 540,
+				name = "[LPDU] P3 Quickmarch - Twister preview circles",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 0.4,
+				timerStartOffset = -3.7,
+				uuid = "2d3230b6-2300-6692-9a60-b9bb08d6f448",
+				version = 2,
+			},
+		},
 	},
 	[93] = 
 	{
@@ -13910,6 +13956,50 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Draws",
+				uuid = "52b4abc7-f565-6f25-970d-5a9ba09408f2",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobFellruinGuide\nif not s or Now()>=s.expires or s.seq[s.step]~=9916 or not s.nael then return end\nlocal nael=TensorCore.mGetEntity(s.nael)\nif not nael or not nael.pos then return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.45,.1,.4),2)\nd:addDonut(nael.pos.x,nael.pos.y,nael.pos.z,6,22,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)",
+							name = "Draw Lunar Dynamo donut on Nael",
+							uuid = "b352fa96-9711-9b1d-9f7c-f6735d2b6626",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 626.6,
+				name = "[LPDU] P3 Fellruin - Lunar Dynamo donut",
+				timeRange = true,
+				timelineIndex = 116,
+				timerEndOffset = 10,
+				timerStartOffset = -6,
+				uuid = "d06a1b1f-fa47-a000-8eba-26615101e751",
+				version = 2,
+			},
+		},
 	},
 	[118] = 
 	{
@@ -15126,6 +15216,40 @@ local tbl =
 				timerEndOffset = 10,
 				timerStartOffset = -3,
 				uuid = "1d315a11-f812-1700-b0f8-e1c12588ad6f",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Twisting Dive channel 9906 (3.7s, log 677.8 -> 681.8); twisters drop where players stand at cast end.\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.9,.8,.1,.4),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.25,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend",
+							name = "Draw Twister circles under party",
+							uuid = "59040a9e-6f6a-6e36-80b0-8b18b14f41ab",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 681.4,
+				name = "[LPDU] P3 Heavensfall - Twister preview circles",
+				timeRange = true,
+				timelineIndex = 127,
+				timerEndOffset = 0.8,
+				timerStartOffset = -3.7,
+				uuid = "c897dc52-78ad-73ec-b17b-2adf5fee12e7",
 				version = 2,
 			},
 		},

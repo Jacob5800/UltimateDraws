@@ -107,6 +107,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: added countdowns to Nael's In/Out calls, the lightning spread debuff and the 124.6 Fireball stack, a Spread call before the 205 Meteor Streams, a P1-end Heavensfall knockback landing arrow, Twister circles for the 540 and 681 Twisting Dives, and a donut for the P3 Fellruin Lunar Dynamo. (03-12-2026)
+- LPDU draws: "Liquid Hell, keep moving" now only plays for the player baiting the puddles, and "Dodge clockwise around boss" no longer shows twice. (03-12-2026)
 - LPDU draws: the Grand Octet Megaflare Dive line now starts at Bahamut and points where Bahamut faces when the cast starts (60 long, 12 wide). (03-12-2026)
 - LPDU draws: Gigaflare is added to the Moogle Telegraphs blacklist. (03-12-2026)
 - LPDU draws: every Twister now shows the bait circle under you and the red drop circles, like the first Twister already did. (03-12-2026)
@@ -116,16 +118,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
-
-- LPDU draws: added N, E, S and W letters on the arena rim for the whole fight (they clear on a wipe), a Bahamut Megaflare Dive line, and circles under the party while any Twister casts plus where it dropped. The opening Twister now has a Move for Twister call, the second Hatch releases your entry if no Twister comes, and the Fireball stack no longer gets a duplicate Stack call. (02-12-2026)
-
-- LPDU draws: both Dalamud Dive tankbuster circles (the one after the P2 Thermionic Burst cones and the one near the end of P2) are now drawn at Nael's position, because Nael is untargetable at those moments. (02-12-2026)
-
-- LPDU draws: the Tenstrike Meteor Stream spread now shows a radius circle around every player until the four casts resolve. (02-12-2026)
-
-- LPDU draws: P3 now also draws the dive lanes (Twisting, Lunar and Megaflare Dive), the Cauterize lanes and the Megaflare puddles from the game's own ground-effect data, including at the 576 and 814 mechanics. (02-12-2026)
-
-- LPDU draws: before the P3 start knockback (Seventh Umbral Era) an arrow now guides you to the stack spot and a marker shows where the knockback will land you. Liquid Hell puddle outlines now also show in P3. (01-12-2026)
 
 - LPDU draws: the Nael quote in P2 now also draws spread circles around every player for Raven Dive (radius 3) and Meteor Stream (radius 4), with a Spread call. (01-12-2026)
 
