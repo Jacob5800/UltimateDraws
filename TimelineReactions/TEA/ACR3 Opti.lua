@@ -1022,6 +1022,54 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_Jumps",
+							gVarValue = 2,
+							name = "Jumps off",
+							uuid = "49859d55-8c8d-f009-9722-a5dee826f779",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_CDJump",
+							gVarValue = 2,
+							name = "DRG CD Jump off",
+							uuid = "ea37c379-f855-8235-988a-6943f27e84f2",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_HighJump",
+							gVarValue = 2,
+							name = "DRG High Jump off",
+							uuid = "b42540e2-6658-7fc3-a428-53d5f08db816",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_DragonFireDive",
+							gVarValue = 2,
+							name = "DRG Dragonfire Dive off",
+							uuid = "736774a6-7158-30b2-b8c5-44b084051e4b",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -1106,6 +1154,50 @@ local tbl =
 							gVar = "ACR_RikuDRG3_Geirskogul",
 							name = "DRG Geirskogul on",
 							uuid = "ec950430-8187-da3e-a114-b23a3744ab4a",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_Jumps",
+							name = "Jumps on",
+							uuid = "61089dec-1830-6ff0-bc22-99c79d497852",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_CDJump",
+							name = "DRG CD Jump on",
+							uuid = "2afe8731-885d-a67c-b50e-1e725077b27e",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_HighJump",
+							name = "DRG High Jump on",
+							uuid = "488b9cc1-bee3-1161-870a-a5ceb9a4fc4e",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_DragonFireDive",
+							name = "DRG Dragonfire Dive on",
+							uuid = "ed73cde5-2bab-5f23-9196-22e890781c48",
 							version = 2.1,
 						},
 					},
