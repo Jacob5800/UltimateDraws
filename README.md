@@ -62,7 +62,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - LPDU draws:
   - Every Feather Rain now has a purple circle and every Eruption a yellow circle until it hits.
-  - Feather Rain warns about 1.5 s earlier: purple circles follow every party member from Garuda's jump until the real Feather Rain circles appear (Garuda's sisters included).
+  - Feather Rain warns earlier: when Garuda or a sister jumps, a purple circle marks where each party member stands, then switches to the real drop spots and disappears the moment each Feather Rain lands.
+  - Ifrit Eruptions 2-4 now also show a yellow circle at each drop spot until it hits.
+  - The melee light orb callout now only fires for the orb at the end of Titan.
+  - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice.
   - "Go opposite of Titan" shows a second earlier, and "Dodge 2x + landslides" now appears when Weight of the Land starts casting.
   - Titan Landslide safe areas (671, 699, 727) now cut out every Landslide, including the follow-up wave, and no longer show a falsely safe area before the Landslides are cast. The last one covers both Landslide waves from 724, so you can dodge Landslide 1 straight into the safe spot for Landslide 2.
   - Eruption baits: a yellow 8y ring follows each predicted baiter (the players farthest from Ifrit without Searing Wind) before the first Eruption, then stays on the actual baiters, so they can place the drops ahead of time.
