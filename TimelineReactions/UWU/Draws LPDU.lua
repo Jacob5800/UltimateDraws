@@ -7,17 +7,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "91efc798-a2f7-246c-c624-54d640d96608",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "7c82c781-f4c1-68ef-9934-0c5d314d5e70",
 			},
@@ -181,6 +170,60 @@ local tbl =
 				timerEndOffset = 0.5,
 				timerStartOffset = -9.5,
 				uuid = "a061f66e-9de7-ebfe-a068-dda5e7b15176",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local feather=eventArgs.aoeID==11085\nlocal fill=feather and 0x55FF3CAA or 0x5500DCFF\nlocal edge=feather and 0xFFFF3CAA or 0xFF00DCFF\nlocal drawer=TensorCore.getCachedDrawer(fill,fill,edge,edge,2)\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\ndrawer:addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or (feather and 3 or 8),0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"d489ccf9-7712-24f5-b346-1373ce8f7a7d",
+									true,
+								},
+							},
+							name = "Draw circle until it hits",
+							uuid = "2a7c6cde-271c-0db8-a1cf-ae2ee6cac766",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==11085 or eventArgs.aoeID==11098",
+							dequeueIfLuaFalse = true,
+							name = "Feather Rain or Eruption AoE",
+							uuid = "d489ccf9-7712-24f5-b346-1373ce8f7a7d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Garuda",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 9,
+				name = "[Draw][LPDU] Feather Rain (purple) + Eruption (yellow) previews",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1600,
+				timerStartOffset = -10,
+				uuid = "69ae898b-0222-7c46-9518-175d21be346f",
 				version = 2,
 			},
 		},
@@ -1088,6 +1131,57 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "MoogleTelegraphs.Settings.aoeIDUserBlacklist[11144]={label='Aetheric Boom',source='UWU Reactions (EU Ultimate)'}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"315511b8-8365-a4b3-8c79-effcc86b088a",
+									true,
+								},
+							},
+							name = "Blacklist Aetheric Boom",
+							uuid = "3ac16e1e-c9b0-8c57-9eaa-70adae46577c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=MoogleTelegraphs and MoogleTelegraphs.Settings\nlocal list=s and s.aoeIDUserBlacklist\nif type(list)~='table' then return false end\nlocal e=list[11144]\nreturn not (type(e)=='table' and e.label=='Aetheric Boom' and e.source=='UWU Reactions (EU Ultimate)')",
+							name = "Aetheric Boom not blacklisted yet",
+							uuid = "315511b8-8365-a4b3-8c79-effcc86b088a",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 9,
+				name = "[Utility] UWU Moogle Telegraphs blacklist",
+				throttleTime = 5000,
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 20,
+				timerStartOffset = -10,
+				uuid = "82b85302-3b70-e849-bd33-15c673ec2279",
+				version = 2,
+			},
+		},
 	},
 	[3] = 
 	{
@@ -1519,17 +1613,6 @@ local tbl =
 	},
 	[9] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "cca67461-ab8e-55fd-e2cc-6ac7b6c62371",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -2632,47 +2715,8 @@ local tbl =
 			},
 		},
 	},
-	[15] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "8854a9ea-b0c6-1726-1e17-d5a410c2e7ba",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
-	[17] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "97a8b81e-6e3e-cc52-4dda-5980e5ff7a4e",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
-	},
 	[18] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "3ae49a33-66de-47c7-a390-13b56d510f03",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -3085,20 +3129,6 @@ local tbl =
 			},
 		},
 	},
-	[20] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "6a834902-bd2f-f096-2483-3ef82cf4aa12",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
 	[21] = 
 	{
 		
@@ -3449,17 +3479,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "50076158-738f-dbfc-ce0c-1ba20d1db668",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "b2e65a07-c442-72ac-bcfb-4d4ee4e69b12",
 			},
@@ -3753,17 +3772,6 @@ local tbl =
 	},
 	[26] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "cfe0448c-afa1-64c8-31a6-b086a2857f1c",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -4129,17 +4137,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "b97d14da-5fbe-c2ae-b904-9990ce2e3d2a",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "8a27b6f8-3c5d-396a-ae76-319a2e952326",
 			},
@@ -4406,20 +4403,6 @@ local tbl =
 				uuid = "f4b8ece1-a7a1-ff53-96e8-7d270ffd8fc1",
 				version = 2,
 			},
-		},
-	},
-	[30] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "c2b20e29-ce5c-1a5d-4cfe-3d7f795b73b9",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
 		},
 	},
 	[32] = 
@@ -5525,17 +5508,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "4d93aadf-ddfa-78fb-2989-1305b0c39faf",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "[Draw] Relative-North Nail Route",
 				uuid = "dea524b2-de4b-4b51-bbbf-8014217bd70a",
 				version = 2,
@@ -5545,17 +5517,6 @@ local tbl =
 			{
 				enabled = false,
 			},
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "b86142a3-0c2d-65e7-752c-244d01f39913",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
 		},
 		
 		{
@@ -6701,17 +6662,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "cbf0f556-4b1c-4ada-b1f1-8efc59e80426",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				name = "[Draw] Searing Wind Buff Cleanup",
 				uuid = "a46fd5de-c699-3895-aa70-b3dec57aad5f",
 				version = 2,
@@ -6932,17 +6882,6 @@ local tbl =
 	},
 	[47] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "f6de5293-ace0-0887-f55d-9169ea981ce3",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -7173,20 +7112,6 @@ local tbl =
 				uuid = "789cf34f-9b84-79e2-b5e0-a1d74ad2cde4",
 				version = 2,
 			},
-		},
-	},
-	[48] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "b25ee1a0-617f-7a8c-5a2f-3b8aefe34eb0",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
 		},
 	},
 	[52] = 
@@ -7635,17 +7560,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "0991de46-96e7-f64a-0064-c9f86651dd96",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Movement - Eruption",
 				uuid = "b4101758-6e48-e9b7-b30b-74b5c8440c9f",
 			},
@@ -7759,17 +7673,6 @@ local tbl =
 	},
 	[57] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "2f7b846c-1fdf-a2a0-a9ed-a6a21cb1c8fc",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -8053,17 +7956,6 @@ local tbl =
 	},
 	[61] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "95ae1473-9f91-9bcf-fb62-a7e1391b7643",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -8644,20 +8536,6 @@ local tbl =
 			},
 		},
 	},
-	[66] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "f67b0868-9cfc-456c-878c-782a6b2503f8",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
 	[69] = 
 	{
 		
@@ -8884,17 +8762,6 @@ local tbl =
 	},
 	[72] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "67f9ac77-032e-d573-316d-dad15601f587",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -9801,17 +9668,6 @@ local tbl =
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "1e696885-98e2-7fe1-7fd7-e2e35acfd155",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
 				actions = 
 				{
 					
@@ -9838,20 +9694,6 @@ local tbl =
 				uuid = "5ca6e7a9-d879-7a17-b3cc-7de6f8c29b6e",
 				version = 2,
 			},
-		},
-	},
-	[79] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "e2e36d48-ef25-9394-ef27-ca268ac88458",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
 		},
 	},
 	[82] = 
@@ -10193,17 +10035,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "28124c98-03d4-97a4-dbb1-3e6adc4ce3a8",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Titan LPDU",
 				uuid = "671e1e3b-b0b4-57c0-b290-f44b7a4e0ba0",
 			},
@@ -10394,28 +10225,6 @@ local tbl =
 	},
 	[85] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "667d9c95-77d5-4ff1-45b9-7ad706081165",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "72acc53d-9516-4091-aa63-069b969c112d",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -11016,20 +10825,6 @@ local tbl =
 			},
 		},
 	},
-	[87] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "9a20f1af-b5fa-d6db-9019-78ddb7be777f",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
 	[89] = 
 	{
 		
@@ -11268,34 +11063,44 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[94] = 
-	{
 		
 		{
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "c1ad671f-4b49-7a8b-aae8-d8f9d05f02ef",
+				name = "LPDU Guidance",
+				uuid = "de83cef4-ea98-1d97-8ba2-4c9efb8e1916",
 			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 671,
+				name = "[LPDU] Titan Landslides 671-673 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 3,
+				timerStartOffset = -4,
+				uuid = "95f5ba7a-9d11-4349-86b0-5a8f492d36ce",
+				version = 2,
+			},
 		},
 	},
 	[95] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "f38211f2-72e0-1cce-233c-d90c0481a282",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -12068,6 +11873,41 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "5cb3f347-27d3-f6c4-94b0-58711ff72b6f",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 699,
+				name = "[LPDU] Titan Landslides 699-701 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 96,
+				timerEndOffset = 3,
+				timerStartOffset = -4,
+				uuid = "3acf1196-cbcf-bb02-95ae-3701b6e28cd9",
+				version = 2,
+			},
+		},
 	},
 	[98] = 
 	{
@@ -12197,17 +12037,6 @@ local tbl =
 	},
 	[100] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "d7eefe71-dfbd-52b5-825b-b6ebbdbb0de1",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -12722,6 +12551,44 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[104] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "ffd8fb7a-be31-5f4a-b626-4a07d2c7fdb0",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 727,
+				name = "[LPDU] Titan Landslides 727-729 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 104,
+				timerEndOffset = 3,
+				timerStartOffset = -4,
+				uuid = "2ec6deb0-932b-9d7c-87cc-248d58e8b35a",
+				version = 2,
+			},
+		},
+	},
 	[107] = 
 	{
 		
@@ -13026,17 +12893,6 @@ local tbl =
 	},
 	[114] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "2c114910-4407-0f5c-c2e7-045a7999a700",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -13527,17 +13383,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "3d824997-a326-d953-b89e-1fe136492bc7",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Ultima",
 				uuid = "0466e0d5-9048-8b78-89b1-107d451107be",
 			},
@@ -13578,17 +13423,6 @@ local tbl =
 	},
 	[116] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "1130185a-0edf-c416-ddc8-35108f894e8a",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -13898,20 +13732,6 @@ local tbl =
 				uuid = "42300c25-9f9c-0c17-9eb5-f1c4a4ccf87d",
 				version = 2,
 			},
-		},
-	},
-	[117] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "06e733e1-3844-e07d-ef39-35974c041811",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
 		},
 	},
 	[118] = 
@@ -14693,33 +14513,8 @@ local tbl =
 			},
 		},
 	},
-	[127] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "23104b88-c716-cf5c-5f24-9206dd6c8158",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
 	[130] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "8dc5368c-0ca2-25f8-efbc-cc2e3d1ee8dc",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -14826,17 +14621,6 @@ local tbl =
 	},
 	[132] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "d53bbae6-b62b-02a2-91e3-8d74f775d2f6",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -15091,17 +14875,6 @@ local tbl =
 	},
 	[136] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "28683b02-19c5-9786-de1f-26601f9b2ad2",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -16368,17 +16141,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "747dd449-1f41-12f5-931c-aa6f06a3d099",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "ed3f9b49-d5d7-3927-b154-108720887911",
 			},
@@ -16677,17 +16439,6 @@ local tbl =
 	},
 	[147] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "27f5a4f6-920c-8da2-acc3-62588fcdb106",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -17120,17 +16871,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "ef4a359b-55ae-c21f-1354-e349c5a2a36b",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Titan LPDU",
 				uuid = "aec02ddb-19c3-3dfe-9606-4c37d97ec6cf",
 			},
@@ -17235,17 +16975,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "f2d94f64-d621-fec8-c6cc-b3f6c28cac74",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Guidance",
 				uuid = "375c4b5d-76ea-34b7-a3e6-8338649f846a",
 			},
@@ -17301,6 +17030,59 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -8,
 				uuid = "f4926322-b6bc-ca5e-b7c4-3cb46a49b5ad",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local drawer=TensorCore.getCachedDrawer(0x4433CC66,0x4433CC66,0xFF33FF66,0xFF33FF66,2)\ndrawer:addTimedCircleOnEnt(5300,eventArgs.entityID,4,0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"b496b23e-f308-13a8-bc5f-d4d9f7d79bdc",
+									true,
+								},
+							},
+							name = "Green stack circle on marked player",
+							uuid = "4141d72a-d050-6730-b771-d5bdb71a6c43",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID==117",
+							dequeueIfLuaFalse = true,
+							name = "Flaming Crush marker",
+							uuid = "b496b23e-f308-13a8-bc5f-d4d9f7d79bdc",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 4,
+				mechanicTime = 1114,
+				name = "[Draw][LPDU] Flaming Crush stack circle 1111",
+				timeRange = true,
+				timelineIndex = 152,
+				timerEndOffset = 1,
+				timerStartOffset = -8,
+				uuid = "4fd81ce8-9468-e8f8-b2d0-e3b2fd6f299e",
 				version = 2,
 			},
 		},
@@ -17679,17 +17461,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "47ab6c10-9a10-75fc-eef2-0bd20ec84560",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Guidance",
 				uuid = "4807115d-5bd3-2ac8-bf8a-55124ffbe78c",
 			},
@@ -17878,33 +17649,8 @@ local tbl =
 			},
 		},
 	},
-	[158] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "c04d8306-424e-228a-4fae-d6547dd71916",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-	},
 	[159] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "812083c3-5b38-3df7-d7b0-8fa1cea30d53",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -18149,28 +17895,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "4e2cfd7d-198c-c1d1-930a-9a0b5e77528d",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "977c9225-e715-67f1-adb4-5e97141fa315",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Ifrit",
 				uuid = "c8eaa061-e6d5-1b59-ad66-27bea5b2ec07",
 			},
@@ -18214,17 +17938,6 @@ local tbl =
 	},
 	[164] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "f622756b-8d5e-e1c7-8f8e-721dc6c402bb",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -18286,6 +17999,48 @@ local tbl =
 				timerEndOffset = -3,
 				timerStartOffset = -6,
 				uuid = "5ff93388-35d4-3094-8eab-f251a3ba628e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "[Raid calls]",
+				uuid = "d5fcf28f-4f9d-c163-bbc8-29ec85d7afce",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Alert",
+							alertDuration = 3000,
+							alertPriority = 3,
+							alertScale = 0.85,
+							alertTTS = true,
+							alertText = "Move out of Afterburn",
+							uuid = "f7f30f0d-3602-93a0-91c3-86aad4826de0",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "[Raid calls]",
+				mechanicTime = 1128,
+				name = "[Raid Call][UWU] Move out of Afterburn 1128",
+				timelineIndex = 164,
+				uuid = "569cecf1-5759-ebaa-a123-a30b692bc24c",
 				version = 2,
 			},
 		},
@@ -18508,17 +18263,6 @@ local tbl =
 	},
 	[169] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "5229cd72-d746-b126-8961-9b9cebebcec2",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -18815,17 +18559,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "58054247-4dab-9f8b-8d11-612d0e413d17",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "e3080a67-a0a1-df5b-bcbc-4d56c9adea71",
 			},
@@ -19109,20 +18842,6 @@ local tbl =
 				uuid = "d1105d8f-f502-b7b2-ba2b-cbf670836fdf",
 				version = 2,
 			},
-		},
-	},
-	[178] = 
-	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "86ba0818-4402-a11c-bff3-2de248c166e8",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
 		},
 	},
 	[179] = 
@@ -19593,17 +19312,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "aacf9474-dafd-bdf0-87ad-1d0a438ac704",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Ultima",
 				uuid = "2a0bf502-ee77-8a59-9b60-23b6817e13e1",
 			},
@@ -19674,28 +19382,6 @@ local tbl =
 	},
 	[190] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "d42eb6c2-45b1-ae0e-0172-a218205b7092",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "17ee259c-3bf4-d3d0-d97a-0d56e0e13b8c",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -19871,6 +19557,28 @@ local tbl =
 							displayPath = "Draws - Ultima",
 							name = "Move Behind Tanks",
 							uuid = "e45a19e6-94df-7321-a22b-330ba6700c3f",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Alert",
+							alertDuration = 3500,
+							alertPriority = 3,
+							alertScale = 0.85,
+							alertTTS = true,
+							alertText = "Hide behind tanks",
+							conditions = 
+							{
+								
+								{
+									"9ddd5a29-d08c-7e33-8131-e5eba0656224",
+									true,
+								},
+							},
+							uuid = "3d5cc391-2434-9d3d-924b-35b30c222608",
 							version = 2.1,
 						},
 					},
@@ -20731,17 +20439,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "59b027a6-c3d0-256a-e7c2-7b4c62c17db6",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "d17f6e6f-1bf0-8ad5-8e21-d311d53d6eb2",
 			},
@@ -20880,17 +20577,6 @@ local tbl =
 	},
 	[196] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "24ccf74c-c18e-34c0-1ca5-aba695ec459c",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -21165,17 +20851,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "5db1b44c-f326-b5b8-ce4f-1482ced1029c",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "LPDU Guidance",
 				uuid = "8df09589-e5cc-de5c-991d-f9a118c66576",
 			},
@@ -21445,20 +21120,62 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
-	[204] = 
-	{
 		
 		{
 			data = 
 			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "0d1373c2-d677-f646-33ac-100c59402d92",
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local drawer=TensorCore.getCachedDrawer(0x4433CC66,0x4433CC66,0xFF33FF66,0xFF33FF66,2)\ndrawer:addTimedCircleOnEnt(5300,eventArgs.entityID,4,0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"e409dd0c-8a6a-cbd7-9a82-8b732a500831",
+									true,
+								},
+							},
+							name = "Green stack circle on marked player",
+							uuid = "4048470a-5d5f-ea9e-8bef-e9044991a5ce",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID==117",
+							dequeueIfLuaFalse = true,
+							name = "Flaming Crush marker",
+							uuid = "e409dd0c-8a6a-cbd7-9a82-8b732a500831",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 4,
+				mechanicTime = 1227,
+				name = "[Draw][LPDU] Flaming Crush stack circle 1223",
+				timeRange = true,
+				timelineIndex = 203,
+				timerEndOffset = 1,
+				timerStartOffset = -8,
+				uuid = "e983b3fd-91e7-e278-bd40-77dc45ecfe2d",
+				version = 2,
 			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
 		},
+	},
+	[204] = 
+	{
 		
 		{
 			data = 
@@ -21707,17 +21424,6 @@ local tbl =
 	},
 	[207] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "b5cd2b15-515c-59d9-4777-742354b76ba5",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -22179,28 +21885,6 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "fd347d90-58c8-e91c-9f50-5532c45156e0",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "4b8f2e8e-db06-a2c2-3d62-28acfda3f33e",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
 				name = "Draws - Garuda",
 				uuid = "634a1373-5c8f-30d3-ac1f-292a63c8519f",
 			},
@@ -22334,6 +22018,41 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "11b8cb59-3741-39fc-be18-f94ad8b485bf",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1307,
+				name = "[LPDU] Ultima 1306-1310 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 211,
+				timerEndOffset = 3,
+				timerStartOffset = -1,
+				uuid = "20368d3e-839d-c55c-9164-2752c2182bdb",
+				version = 2,
+			},
+		},
 	},
 	[212] = 
 	{
@@ -22376,17 +22095,6 @@ local tbl =
 	},
 	[216] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "a4d3471b-d281-753f-267d-d9a97b2bb4eb",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -22479,17 +22187,6 @@ local tbl =
 	},
 	[218] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "edf7641d-353b-3561-e486-787b5f13e14d",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -22621,6 +22318,41 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "04a2f0b3-4695-d9e2-9b97-2072de6ff665",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1408,
+				name = "[LPDU] Ultima 1406-1410 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 218,
+				timerEndOffset = 2,
+				timerStartOffset = -2,
+				uuid = "b72fae23-2ecb-4df3-9fb9-4673d39c2783",
+				version = 2,
+			},
+		},
 	},
 	[219] = 
 	{
@@ -22727,28 +22459,6 @@ local tbl =
 	},
 	[224] = 
 	{
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\draws",
-				uuid = "a2e987ec-9086-cf70-0221-b9e2fdd81b3c",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\draws",
-			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				displayPath = "",
-				name = "store\\anyone\\uwu\\modules\\core",
-				uuid = "a407aff2-a0a4-adee-e517-423c0284e562",
-			},
-			inheritanceRoot = "store\\anyone\\uwu\\modules\\core",
-			objectType = "folder",
-		},
 		
 		{
 			data = 
@@ -23005,8 +22715,6 @@ local tbl =
 	},
 	inheritedProfiles = 
 	{
-		"store\\anyone\\uwu\\modules\\draws",
-		"store\\anyone\\uwu\\modules\\core",
 	},
 	timelineName = "uwu",
 	version = "1.0.2",

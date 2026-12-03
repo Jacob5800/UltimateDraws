@@ -60,6 +60,13 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws:
+  - Every Feather Rain now has a purple circle and every Eruption a yellow circle until it hits.
+  - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1306-1310 and 1406-1410.
+  - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
+  - New "Move out of Afterburn" call at 1128, and the 1208 green marker now also calls "Hide behind tanks".
+  - Aetheric Boom is added to the Moogle Telegraphs blacklist. (03-12-2026)
+
 - LPDU draws: Ultimate Predation now shows the safe area as a green arena with every dash and AoE cut out, first for the first set of dashes, then for the second. From 1072 to 1080 the same kind of safe area shows during the middle rocks, Radiant Plumes and Landslides, from 1125 to 1130 during the Crimson Cyclones and Landslides, and from 1215 to 1230 during the Feather Rains, Great Whirlwinds, Aetherochemical Lasers and Landslides. R1 and R2 now get a "Dodge left, away from orb" call when the first Ultima orb appears. The "OT takes Homing: stay away" call is removed; the OT still gets the invuln call. (03-12-2026)
 
 - LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
