@@ -60,6 +60,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later. (03-12-2026)
+
 - LPDU draws: the Garuda call for the caster to take the west tether now comes 3 seconds earlier, and the "Move to 3 (SE)" call 3 seconds earlier. The second Friction "Move outside" call also comes 0.3 seconds earlier. (03-12-2026)
 
 - LPDU draws: the Ifrit Eruption bait route preview has been rewritten (same circle and arrows) and now appears 3.5 seconds earlier. (03-12-2026)
