@@ -1215,9 +1215,9 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityContentID==1644 and eventArgs.newAnimID==7738",
+							conditionLua = "local c=eventArgs.entityContentID\nreturn eventArgs.newAnimID==7738 and (c==1644 or c==1645 or c==1646)",
 							dequeueIfLuaFalse = true,
-							name = "Garuda jump 7738",
+							name = "Garuda/sisters jump 7738",
 							uuid = "02a04a5a-13dc-f1d8-b6a4-d515009b3b72",
 							version = 3,
 						},
@@ -7166,6 +7166,30 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 345,
+				name = "[Draw] Eruption bait preview 345",
+				timeRange = true,
+				timelineIndex = 47,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "17f0ed04-6513-c9f3-a588-24f7ca21c959",
+				version = 2,
+			},
+		},
 	},
 	[52] = 
 	{
@@ -7720,6 +7744,30 @@ local tbl =
 				timerEndOffset = -5,
 				timerStartOffset = -7,
 				uuid = "f2c00e0a-5d4a-b32f-9de5-c9114596d936",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 383,
+				name = "[Draw] Eruption bait preview 383",
+				timeRange = true,
+				timelineIndex = 55,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "cbc02608-ae17-288a-ac67-ec20316ec70b",
 				version = 2,
 			},
 		},
@@ -8893,6 +8941,30 @@ local tbl =
 				timerEndOffset = 7,
 				timerStartOffset = -4,
 				uuid = "587d9df0-6a4f-71c4-a00c-73a1e20942ea",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 444,
+				name = "[Draw] Eruption bait preview 444",
+				timeRange = true,
+				timelineIndex = 72,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "cb5a6b84-94e5-04c3-a4c6-e779330c2065",
 				version = 2,
 			},
 		},
@@ -14925,6 +14997,30 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1059,
+				name = "[Draw] Eruption bait preview 1059",
+				timeRange = true,
+				timelineIndex = 134,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "93bfa4d0-3af0-0e8f-9109-d67c7b557e08",
+				version = 2,
+			},
+		},
 	},
 	[136] = 
 	{
@@ -20254,6 +20350,30 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=3\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1207,
+				name = "[Draw] Eruption bait preview 1207",
+				timeRange = true,
+				timelineIndex = 191,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "3f6920c7-f04f-0b8e-9546-368d1b211c8d",
+				version = 2,
+			},
+		},
 	},
 	[192] = 
 	{
@@ -22403,6 +22523,30 @@ local tbl =
 				timerEndOffset = 2,
 				timerStartOffset = -2,
 				uuid = "b72fae23-2ecb-4df3-9fb9-4673d39c2783",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				eventType = 12,
+				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1408,
+				name = "[Draw] Eruption bait preview 1408",
+				timeRange = true,
+				timelineIndex = 218,
+				timerEndOffset = 7,
+				timerStartOffset = -8,
+				uuid = "17dfd01a-b7fc-c28d-9ef2-978aa065642c",
 				version = 2,
 			},
 		},
