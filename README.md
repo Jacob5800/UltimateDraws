@@ -60,7 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
-- LPDU draws: Ultimate Predation now shows the safe area as a green arena with every dash and AoE cut out, first for the first set of dashes, then for the second. From 1072 to 1080 the same kind of safe area shows during the middle rocks, Radiant Plumes and Landslides. (03-12-2026)
+- LPDU draws: Ultimate Predation now shows the safe area as a green arena with every dash and AoE cut out, first for the first set of dashes, then for the second. From 1072 to 1080 the same kind of safe area shows during the middle rocks, Radiant Plumes and Landslides. R1 and R2 now get a "Dodge left, away from orb" call when the first Ultima orb appears. (03-12-2026)
 
 - LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
 
