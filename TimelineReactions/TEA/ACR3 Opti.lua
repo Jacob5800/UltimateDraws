@@ -1165,6 +1165,54 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_SaberDance",
+							gVarValue = 2,
+							name = "DNC Saber Dance off",
+							uuid = "d07c0358-4077-6e86-97c7-d5e7f75a4703",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_FanDance",
+							gVarValue = 2,
+							name = "DNC Fan Dance off",
+							uuid = "e6b947c1-9f35-b948-aac3-2a73227b06a9",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_TechnicalFinish",
+							gVarValue = 2,
+							name = "DNC Technical Finish off",
+							uuid = "d507594f-1c70-bca3-be9c-0f1d550173c0",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_Flourish",
+							gVarValue = 2,
+							name = "DNC Flourish off",
+							uuid = "366cb0f4-748e-65d5-af60-6141d1f4bc15",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -1382,6 +1430,50 @@ local tbl =
 							gVar = "ACR_TensorMagnum3_Reassemble",
 							name = "MCH Reassemble on",
 							uuid = "d97a1801-c893-72a5-aefb-db54b051ede2",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_SaberDance",
+							name = "DNC Saber Dance on",
+							uuid = "6c23672b-8111-27e6-a44e-9ccbf5012764",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_FanDance",
+							name = "DNC Fan Dance on",
+							uuid = "c987bdc6-db9b-de0b-8ce8-7ef081257bd3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_TechnicalFinish",
+							name = "DNC Technical Finish on",
+							uuid = "4dd56d22-0e2b-0ee4-bb60-763c351a1760",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDNC3_Flourish",
+							name = "DNC Flourish on",
+							uuid = "a1c7c649-ddf1-9db5-b26e-1dd9011fd77a",
 							version = 2.1,
 						},
 					},

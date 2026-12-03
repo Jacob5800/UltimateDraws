@@ -106,7 +106,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TEA
 
-- ACR3 Opti: while the True Heart is up during Inception, ACR3 turns CD and Burn off so cooldowns aren't wasted on the heart, then turns CD back on when Alexander Prime returns. Works on every ACR3 job. Reaper also holds Soul Gauge, Enshroud and Harvest Moon, Monk holds The Forbidden Chakra, Dragoon holds Geirskogul and all jumps, Ninja holds Ninki, Trick Attack, Bunshin and Phantom Kamaitachi, and Machinist holds Hypercharge, Queen, Wildfire and Reassemble, during the heart. (03-12-2026)
+- ACR3 Opti: while the True Heart is up during Inception, ACR3 turns CD and Burn off so cooldowns aren't wasted on the heart, then turns CD back on when Alexander Prime returns. Works on every ACR3 job. Reaper also holds Soul Gauge, Enshroud and Harvest Moon, Monk holds The Forbidden Chakra, Dragoon holds Geirskogul and all jumps, Ninja holds Ninki, Trick Attack, Bunshin and Phantom Kamaitachi, Machinist holds Hypercharge, Queen, Wildfire and Reassemble, and Dancer holds Saber Dance, Fan Dance, Technical Finish and Flourish, during the heart. (03-12-2026)
 
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
