@@ -1182,6 +1182,59 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local party=TensorCore.getEntityGroupList(\"Party\")\nif party then\n  local fill,edge=0x55FF3CAA,0xFFFF3CAA\n  local drawer=TensorCore.getCachedDrawer(fill,fill,edge,edge,2)\n  for id,e in pairs(party) do\n    local eid=type(e)==\"table\" and e.id or e\n    drawer:addTimedCircleOnEnt(1600,eid,3,0,false,true)\n  end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"02a04a5a-13dc-f1d8-b6a4-d515009b3b72",
+									true,
+								},
+							},
+							name = "Circles under party",
+							uuid = "6bb07eb3-0fe1-a402-96ec-69fff9850a00",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.entityContentID==1644 and eventArgs.newAnimID==7738",
+							dequeueIfLuaFalse = true,
+							name = "Garuda jump 7738",
+							uuid = "02a04a5a-13dc-f1d8-b6a4-d515009b3b72",
+							version = 3,
+						},
+					},
+				},
+				eventType = 23,
+				loop = true,
+				mechanicTime = 9,
+				name = "[Draw] Feather Rain early warning (Garuda jump)",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1600,
+				timerStartOffset = -10,
+				uuid = "228a8680-c8c2-8ff0-9bfb-0e661ed26102",
+				version = 2,
+			},
+		},
 	},
 	[3] = 
 	{

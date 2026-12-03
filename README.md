@@ -62,6 +62,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - LPDU draws:
   - Every Feather Rain now has a purple circle and every Eruption a yellow circle until it hits.
+  - Feather Rain warns about 1.5 s earlier: purple circles follow every party member from Garuda's jump until the real Feather Rain circles appear.
   - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1306-1310 and 1406-1410.
   - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
   - New "Move out of Afterburn" call at 1128, and the 1208 green marker now also calls "Hide behind tanks".
