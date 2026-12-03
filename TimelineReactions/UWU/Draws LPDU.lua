@@ -19148,7 +19148,7 @@ local tbl =
 				{
 				},
 				displayPath = "Raid Calls - Ultima LPDU",
-				execute = "local Roster = AnyoneCore and AnyoneCore.Roster\nif not Roster or not Roster.current() then return end\nlocal slot = Roster.mySlot()\nif slot == 'T2' then TensorCore.addAlertText(4000,'OT: invuln Homing Laser',1,1,true)\nelseif slot then TensorCore.addAlertText(4000,'OT takes Homing: stay away',1,2,false) end\nself.used = true",
+				execute = "local Roster = AnyoneCore and AnyoneCore.Roster\nif not Roster or not Roster.current() then return end\nif Roster.mySlot() == 'T2' then TensorCore.addAlertText(4000,'OT: invuln Homing Laser',1,1,true) end\nself.used = true",
 				executeType = 2,
 				mechanicTime = 1155,
 				name = "[Raid Call][LPDU][Post Annihilation] OT invuln Homing",
