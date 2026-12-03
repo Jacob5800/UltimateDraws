@@ -65,14 +65,15 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
   - Feather Rain warns earlier: when Garuda or a sister jumps, a purple circle marks where each party member stands, then switches to the real drop spots and disappears the moment each Feather Rain lands.
   - Ifrit Eruptions 2-4 now also show a yellow circle at each drop spot until it hits.
   - Eruption baits (Ifrit and Ultima Suppression): the yellow ring now stays on each baiter for all four of their drops and disappears after their own 4th. Suppression follows all three baiters.
-  - Ultima Suppression green safe area now starts with the Eruptions (1202-1232) and also cuts out the Mistral Song cones.
+  - Ultima Suppression green safe area now starts with the Eruptions (1202-1232), also cuts out the Mistral Song cones, and keeps the Aetherochemical Laser line cut out between the three lasers.
+  - Suppression Eruptions (1201-1214) are now red danger circles instead of yellow.
   - Ultima phase: every damaging boss AoE (wheels, Eye of the Storm, cyclones, plumes, bombs, landslides, lasers, Light Pillars, Mistral Song) now has a danger draw in your Moogle Telegraphs colors that fills in until it hits, and the Light Pillar baiter gets a red ring until the 6th pillar drops.
   - The melee light orb callout now only fires for the orb at the end of Titan, and only for melee DPS jobs.
   - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice.
   - "Go opposite of Titan" shows a second earlier, and "Dodge 2x + landslides" now appears when Weight of the Land starts casting.
   - Titan Landslide safe areas (671, 699, 727) now only cut out the Landslides actually being cast, so your real safe spot stays green, and the deadly arena edge is no longer shown as safe.
   - Eruption baits: a yellow 8y ring follows each predicted baiter (the players farthest from Ifrit without Searing Wind) before the first Eruption, then stays on the actual baiters, so they can place the drops ahead of time.
-  - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1306-1310 and 1406-1410.
+  - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1406-1410.
   - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
   - New "Move out of Afterburn" call at 1128, and the 1208 green marker now also calls "Hide behind tanks".
   - Aetheric Boom is added to the Moogle Telegraphs blacklist. (03-12-2026)
