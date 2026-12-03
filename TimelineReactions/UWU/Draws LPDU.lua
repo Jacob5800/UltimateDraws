@@ -9964,7 +9964,7 @@ local tbl =
 				mechanicTime = 631,
 				name = "MOVE!",
 				timelineIndex = 82,
-				timerOffset = -3.7999999523163,
+				timerOffset = -4.3,
 				uuid = "44fad792-05cc-d9e9-9cd5-e43b5204e24b",
 				version = 2,
 			},
