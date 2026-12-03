@@ -107,6 +107,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: every Twister now shows the bait circle under you and the red drop circles, like the first Twister already did. (03-12-2026)
 - LPDU draws: Nael's quote callouts (In, Out, Spread) now play once instead of twice. (03-12-2026)
 - LPDU draws: Twister's red circles now sit on the real twisters instead of where players stood a moment before they spawned. (03-12-2026)
 - LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
