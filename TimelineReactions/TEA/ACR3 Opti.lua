@@ -1117,6 +1117,54 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Hypercharge",
+							gVarValue = 2,
+							name = "MCH Hypercharge off",
+							uuid = "6dde584f-339b-a10b-ba60-1a22ff3c856a",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_SummonQueen",
+							gVarValue = 2,
+							name = "MCH Queen off",
+							uuid = "e67aac30-890b-242e-90e1-17ccb8f2d754",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Wildfire",
+							gVarValue = 2,
+							name = "MCH Wildfire off",
+							uuid = "d50eff9b-6cf0-d959-9de8-6d44e3c789d0",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Reassemble",
+							gVarValue = 2,
+							name = "MCH Reassemble off",
+							uuid = "418ba24e-cf10-4f9c-b0dc-8eaefc2ffc76",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -1290,6 +1338,50 @@ local tbl =
 							gVar = "ACR_RikuNIN3_PhantomKamaitachi",
 							name = "NIN Phantom on",
 							uuid = "c589f6d5-dc75-531b-ba2b-a635bc64c211",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Hypercharge",
+							name = "MCH Hypercharge on",
+							uuid = "37a0333e-5fb3-9d80-b965-78006c14329e",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_SummonQueen",
+							name = "MCH Queen on",
+							uuid = "0b9c9578-13a5-b5e5-a14a-92bb1b03edec",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Wildfire",
+							name = "MCH Wildfire on",
+							uuid = "ca439928-2737-8620-a9e1-63aaccde3778",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorMagnum3_Reassemble",
+							name = "MCH Reassemble on",
+							uuid = "d97a1801-c893-72a5-aefb-db54b051ede2",
 							version = 2.1,
 						},
 					},
