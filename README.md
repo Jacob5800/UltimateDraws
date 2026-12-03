@@ -22,7 +22,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### General profiles
 
-- New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU, UCOB, TEA, DSR and FRU (LPDU draws, AutoSim) and TOP (LPDU draws) settings in town. Changes are saved and used on your next pull. (03-12-2026)
+- New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU, UCOB, TEA, DSR, TOP and FRU (LPDU draws, AutoSim) settings in town. Changes are saved and used on your next pull. (03-12-2026)
 
 - On ACRs without AutoSim, the AutoSim settings windows, AutoSim-folder DoT blacklists and potion toggles, and the shared dungeon cooldown pooling in the dungeon profile are now inactive too. (30-11-2026)
 
@@ -198,6 +198,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
+- AutoSim: phase lengths (Omega push, Omega-M and Omega-F deaths, P3 push, Alpha Omega kill) can now be changed in Ultimate Settings > TOP > AutoSim. Off by default, so the current timings stay unless you turn it on. (03-12-2026)
 - LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
