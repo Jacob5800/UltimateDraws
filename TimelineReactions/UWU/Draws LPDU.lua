@@ -184,7 +184,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "TensorCore.timelineLogToFile('[LPDU Eruption] yellow draw x=' .. tostring(eventArgs.x) .. ' z=' .. tostring(eventArgs.z) .. '\\n')\nlocal drawer=TensorCore.getCachedDrawer(0x5500DCFF,0x5500DCFF,0xFF00DCFF,0xFF00DCFF,2)\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\ndrawer:addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
+							actionLua = "TensorCore.timelineLogToFile('[LPDU Eruption] yellow draw x=' .. tostring(eventArgs.x) .. ' z=' .. tostring(eventArgs.z) .. '\\n')\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\nTensorCore.getMoogleDrawer():addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
 							conditions = 
 							{
 								
@@ -218,7 +218,7 @@ local tbl =
 				eventType = 18,
 				loop = true,
 				mechanicTime = 9,
-				name = "[Draw][LPDU] Eruption (yellow) preview",
+				name = "[Draw][LPDU] Eruption drop spot (red)",
 				timeRange = true,
 				timelineIndex = 2,
 				timerEndOffset = 1192,
@@ -20858,7 +20858,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "TensorCore.timelineLogToFile('[LPDU Eruption] yellow draw x=' .. tostring(eventArgs.x) .. ' z=' .. tostring(eventArgs.z) .. '\\n')\nlocal drawer=TensorCore.getCachedDrawer(0x5500DCFF,0x5500DCFF,0xFF00DCFF,0xFF00DCFF,2)\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\ndrawer:addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
+							actionLua = "TensorCore.timelineLogToFile('[LPDU Eruption] yellow draw x=' .. tostring(eventArgs.x) .. ' z=' .. tostring(eventArgs.z) .. '\\n')\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\nTensorCore.getMoogleDrawer():addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
 							conditions = 
 							{
 								
@@ -20892,7 +20892,7 @@ local tbl =
 				eventType = 18,
 				loop = true,
 				mechanicTime = 1215,
-				name = "[Draw][LPDU] Eruption (yellow) preview 1214+",
+				name = "[Draw][LPDU] Eruption drop spot (red) 1214+",
 				timeRange = true,
 				timelineIndex = 194,
 				timerEndOffset = 400,
