@@ -107,6 +107,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: the Grand Octet Megaflare Dive line now starts at Bahamut and points where Bahamut faces when the cast starts (60 long, 12 wide). (03-12-2026)
 - LPDU draws: Gigaflare is added to the Moogle Telegraphs blacklist. (03-12-2026)
 - LPDU draws: every Twister now shows the bait circle under you and the red drop circles, like the first Twister already did. (03-12-2026)
 - LPDU draws: Nael's quote callouts (In, Out, Spread) now play once instead of twice. (03-12-2026)

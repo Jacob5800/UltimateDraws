@@ -18171,7 +18171,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9953 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
+							conditionLua = "-- Megaflare Dive (9953) is drawn from Bahamut's cast by [LPDU] P3 Megaflare Dive - Line from Bahamut\nreturn eventArgs.aoeID==9906 or eventArgs.aoeID==9923 or eventArgs.aoeID==9931 or eventArgs.aoeID==9932 or eventArgs.aoeID==9933 or eventArgs.aoeID==9934 or eventArgs.aoeID==9935 or eventArgs.aoeID==9949",
 							dequeueIfLuaFalse = true,
 							name = "Ground AOE",
 							uuid = "59c7e448-3a31-0c00-b610-fb799270bf40",
@@ -18223,6 +18223,59 @@ local tbl =
 				timerEndOffset = 8,
 				timerStartOffset = -3,
 				uuid = "46a9cab8-bd5e-c665-94d4-a479e4265525",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then self.used=true return end\nlocal ms=math.max(500,math.floor((eventArgs.channelTimeMax or 4)*1000))\nlocal d=TensorCore.getCachedDrawer(0x140000FF,0x280000FF,0x550000FF,0x880000FF,1.5)\nd:addTimedRect(ms,b.pos.x,b.pos.y,b.pos.z,60,12,b.pos.h,0,nil,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"7bf4dd1d-e6d6-dcbc-840f-2f3c74fdbcdf",
+									true,
+								},
+							},
+							name = "60y x 12y line ahead of Bahamut (BossMod shape)",
+							uuid = "9d8a774a-aaae-1915-a632-2def139ac694",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 9953",
+							dequeueIfLuaFalse = true,
+							name = "Megaflare Dive cast",
+							uuid = "7bf4dd1d-e6d6-dcbc-840f-2f3c74fdbcdf",
+							version = 3,
+						},
+					},
+				},
+				eventType = 3,
+				loop = true,
+				mechanicTime = 814.4,
+				name = "[LPDU] P3 Megaflare Dive - Line from Bahamut",
+				timeRange = true,
+				timelineIndex = 159,
+				timerEndOffset = 8,
+				timerStartOffset = -3,
+				uuid = "ddc8323d-72fc-e84a-9f6c-05469140fb0a",
 				version = 2,
 			},
 		},
