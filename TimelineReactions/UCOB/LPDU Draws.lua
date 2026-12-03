@@ -12017,7 +12017,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.3,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then d:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),TensorCore.getHeadingToTarget(boss.pos,t.pos),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal red=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.15,.1,.3),2)\nlocal green=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.35),2)\nlocal white=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,1,1,.9),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then\n   local h=TensorCore.getHeadingToTarget(boss.pos,t.pos)\n   if p and c.target==p.id then\n    green:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),h,false,f)\n    white:addLine(boss.pos.x,boss.pos.y,boss.pos.z,boss.pos.x+math.sin(h)*60,boss.pos.y,boss.pos.z+math.cos(h)*60,3)\n   else\n    red:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),h,false,f)\n   end\n  end\n end\nend\nself.used=true",
 							name = "Draw Earth Shaker cones",
 							uuid = "c6ce1f37-64e4-9a48-a382-a1e6e8bad31e",
 							version = 2.1,
@@ -12801,7 +12801,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local bahamut = eventArgs and TensorCore.mGetEntity(eventArgs.entityID)\nif not bahamut or not bahamut.pos then self.used = true return end\nlocal ms = math.max(500, math.floor((eventArgs.channelTimeMax or 3.7) * 1000))\nlocal d = TensorCore.getCachedDrawer(0x140000FF, 0x280000FF, 0x550000FF, 0x880000FF, 1.5)\nd:addTimedRect(ms, bahamut.pos.x, bahamut.pos.y, bahamut.pos.z, 50, 12, bahamut.pos.h, 0, nil, true)\nself.used = true",
+							actionLua = "data.ucobMFDive={id=eventArgs.entityID,expires=Now()+math.max(500,math.floor((eventArgs.channelTimeMax or 3.7)*1000))+200}\nself.used=true",
 							conditions = 
 							{
 								
@@ -12810,7 +12810,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "12y line ahead of Bahamut",
+							name = "Store Megaflare Dive caster",
 							uuid = "7a6aefac-48ee-5480-9315-084d0eae6193",
 							version = 2.1,
 						},
@@ -12841,6 +12841,40 @@ local tbl =
 				timerEndOffset = 260,
 				timerStartOffset = -20,
 				uuid = "3b34020b-bad2-9a7b-ade2-75f695f168e6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobMFDive\nif not s then self.used=true return end\nif Now()>=s.expires then data.ucobMFDive=nil self.used=true return end\nlocal b=TensorCore.mGetEntity(s.id)\nif not b or not b.pos then self.used=true return end\nTensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.2,.1,.35),2):addRect(b.pos.x,b.pos.y,b.pos.z,60,12,b.pos.h,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nself.used=true",
+							name = "Draw Megaflare Dive line from Bahamut's current facing",
+							uuid = "0178e64d-06f9-43eb-b2a6-b43cb3600ac7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Draws",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 580,
+				name = "[LPDU Draw] Bahamut Megaflare Dive line - Live facing",
+				timeRange = true,
+				timelineIndex = 105,
+				timerEndOffset = 260,
+				timerStartOffset = -20,
+				uuid = "d9a02759-f188-522d-bd1c-96e8faaa00fb",
 				version = 2,
 			},
 		},
@@ -16946,7 +16980,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMSParty\nif s then s.casts=s.casts+1 if s.casts>=4 then data.ucobMSParty=nil end end\nself.used=true",
+							actionLua = "-- Two waves of 4 (DPS ~741.5, T/H ~745.5); log 03-12: 8 casts 741.4-748.4.\nlocal s=data.ucobMSParty\nif s then s.casts=s.casts+1 if s.casts>=8 then data.ucobMSParty=nil end end\nself.used=true",
 							conditions = 
 							{
 								
@@ -17626,7 +17660,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 148,
 				timerEndOffset = 12,
-				timerStartOffset = -9,
+				timerStartOffset = -12,
 				uuid = "b391b8fb-bec1-68af-b8e3-4e18172468cf",
 				version = 2,
 			},
@@ -17642,7 +17676,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.3,.1,.3),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then d:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),TensorCore.getHeadingToTarget(boss.pos,t.pos),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\n end\nend\nself.used=true",
+							actionLua = "local s=data.ucobEShake\nif not s or #s==0 then self.used=true return end\nlocal now=Now()\nlocal boss\nfor _,e in pairs(TensorCore.entityList('contentid=3210') or {}) do\n if Argus.getEntityModel(e)==8168 then boss=e break end\nend\nif not boss or not boss.pos then self.used=true return end\nlocal p=TensorCore.mGetPlayer()\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal red=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,.15,.1,.3),2)\nlocal green=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.15,1,.2,.35),2)\nlocal white=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(1,1,1,.9),2)\nfor i=#s,1,-1 do\n local c=s[i]\n if now>=c.expires then table.remove(s,i) else\n  local t=TensorCore.mGetEntity(c.target)\n  if t and t.pos then\n   local h=TensorCore.getHeadingToTarget(boss.pos,t.pos)\n   if p and c.target==p.id then\n    green:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),h,false,f)\n    white:addLine(boss.pos.x,boss.pos.y,boss.pos.z,boss.pos.x+math.sin(h)*60,boss.pos.y,boss.pos.z+math.cos(h)*60,3)\n   else\n    red:addCone(boss.pos.x,boss.pos.y,boss.pos.z,60,math.rad(90),h,false,f)\n   end\n  end\n end\nend\nself.used=true",
 							name = "Draw Earth Shaker cones",
 							uuid = "e8c0f21e-6bfa-8654-824d-fbbb8fb776f7",
 							version = 2.1,
@@ -17660,7 +17694,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 148,
 				timerEndOffset = 12,
-				timerStartOffset = -9,
+				timerStartOffset = -12,
 				uuid = "49e66404-4a7c-13e7-b15a-1bbd89cc14c7",
 				version = 2,
 			},
@@ -18391,6 +18425,7 @@ local tbl =
 						},
 					},
 				},
+				enabled = false,
 				eventType = 3,
 				loop = true,
 				mechanicTime = 814.4,
@@ -18660,7 +18695,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 165,
 				timerEndOffset = 10,
-				timerStartOffset = -3,
+				timerStartOffset = -6,
 				uuid = "932a82e5-e3a2-de59-8c0a-a7239e02d6de",
 				version = 2,
 			},
@@ -18694,7 +18729,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 165,
 				timerEndOffset = 10,
-				timerStartOffset = -3,
+				timerStartOffset = -6,
 				uuid = "db1ef4ed-d412-8ecd-8d35-548bca953ec3",
 				version = 2,
 			},
