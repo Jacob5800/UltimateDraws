@@ -20843,6 +20843,40 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "c0478313-ec7f-4c54-a4b6-61ba43a256f7",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 12,
+				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\n-- Every live hostile AoE: Feather Rains, Grand Whirlwind, Aetherochemical Lasers, Landslides.\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1215,
+				name = "[LPDU] Ultima 1215-1230 - Subtractive safe area",
+				timeRange = true,
+				timelineIndex = 194,
+				timerEndOffset = 15,
+				uuid = "c3328e24-f44a-4df7-b68f-1c3f7b200ab1",
+				version = 2,
+			},
+		},
 	},
 	[196] = 
 	{
