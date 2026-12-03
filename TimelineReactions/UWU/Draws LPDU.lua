@@ -17609,6 +17609,68 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "[Raid calls]",
+				uuid = "63ecfddf-8c18-485d-842f-bfc6fb04f46e",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Alert",
+							alertDuration = 3000,
+							alertPriority = 3,
+							alertScale = 0.85,
+							alertTTS = true,
+							alertText = "Dodge left, away from orb",
+							conditions = 
+							{
+								
+								{
+									"77c2d213-f12b-0de0-bbec-a58d19b00ffb",
+									true,
+								},
+							},
+							uuid = "18385be5-df71-f6ee-aadb-182c7d2e84bc",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local r=AnyoneCore and AnyoneCore.Roster\nif not r or not r.current() then return false end\nlocal s=r.mySlot()\nreturn s==\"R1\" or s==\"R2\"",
+							name = "R1/R2 only",
+							uuid = "77c2d213-f12b-0de0-bbec-a58d19b00ffb",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "[Raid calls]",
+				mechanicTime = 1116,
+				name = "[Raid Call][Ultima] First orb - Dodge left (R1/R2)",
+				timelineIndex = 155,
+				timerOffset = -1,
+				uuid = "ee1d9da4-bfc3-4107-a240-3507e2e76046",
+				version = 2,
+			},
+		},
 	},
 	[156] = 
 	{
