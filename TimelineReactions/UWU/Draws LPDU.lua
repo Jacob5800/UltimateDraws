@@ -7207,7 +7207,7 @@ local tbl =
 				{
 				},
 				displayPath = "LPDU Callouts",
-				execute = "local roster=AnyoneCore.Roster\nif not roster or not roster.current() then return end\nlocal slot=roster.mySlot()\nif slot==\"R1\" or slot==\"R2\" then\n TensorCore.addAlertText(4000,\"Bait Eruption\",1.5,2,true,75)\nend\nself.used=true\n",
+				execute = "local roster=AnyoneCore.Roster\nif not roster or not roster.current() then return end\nlocal slot=roster.mySlot()\nif slot==\"R1\" or slot==\"R2\" then\n TensorCore.addAlertText(4000,\"Bait Eruption\", 1, 2, true, 75)\nend\nself.used=true\n",
 				executeType = 2,
 				mechanicTime = 345,
 				name = "[Call][LPDU] Ranged bait Eruption - 339",
@@ -7788,7 +7788,7 @@ local tbl =
 				{
 				},
 				displayPath = "LPDU Callouts",
-				execute = "local roster=AnyoneCore.Roster\nif not roster or not roster.current() then return end\nlocal slot=roster.mySlot()\nif slot==\"R1\" or slot==\"R2\" then\n TensorCore.addAlertText(4000,\"Bait Eruption\",1.5,2,true,75)\nend\nself.used=true\n",
+				execute = "local roster=AnyoneCore.Roster\nif not roster or not roster.current() then return end\nlocal slot=roster.mySlot()\nif slot==\"R1\" or slot==\"R2\" then\n TensorCore.addAlertText(4000,\"Bait Eruption\", 1, 2, true, 75)\nend\nself.used=true\n",
 				executeType = 2,
 				mechanicTime = 383,
 				name = "[Call][LPDU] Ranged bait Eruption - 376",
@@ -19567,7 +19567,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if data.uwu_sup_edge_drawn then self.used=true return end\ndata.uwu_sup_edge_drawn=true\nlocal player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal dx=player.pos.x-100\nlocal dz=player.pos.z-100\nlocal r=math.sqrt(dx*dx+dz*dz)\nif r<0.1 then dx=0;dz=-1;r=1 end\nlocal dest={x=100+dx/r*17,y=player.pos.y,z=100+dz/r*17}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFB6E0FF,0xFF55AAFF,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(3000,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nTensorCore.addAlertText(4000,\"Move to edge\",1.5,2,true,75)\nAnyoneCore.addTimedWorldText(3000,\"MOVE TO EDGE\",{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFB6E0FF,true,1.1)\nself.used=true",
+							actionLua = "if data.uwu_sup_edge_drawn then self.used=true return end\ndata.uwu_sup_edge_drawn=true\nlocal player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal dx=player.pos.x-100\nlocal dz=player.pos.z-100\nlocal r=math.sqrt(dx*dx+dz*dz)\nif r<0.1 then dx=0;dz=-1;r=1 end\nlocal dest={x=100+dx/r*17,y=player.pos.y,z=100+dz/r*17}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFB6E0FF,0xFF55AAFF,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(3000,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nTensorCore.addAlertText(4000,\"Move to edge\", 1, 2, true, 75)\nAnyoneCore.addTimedWorldText(3000,\"MOVE TO EDGE\",{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFB6E0FF,true,1.1)\nself.used=true",
 							conditions = 
 							{
 								

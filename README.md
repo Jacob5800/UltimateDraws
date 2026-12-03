@@ -68,7 +68,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
   - Eruptions work like Liquid Hell: the yellow ring on each baiter is the preview, and every dropped Eruption is a red danger circle that fills in until it hits.
   - Ultima phase: every damaging boss AoE (wheels, Eye of the Storm, cyclones, plumes, bombs, landslides, lasers, Light Pillars, Mistral Song) now has a danger draw in your Moogle Telegraphs colors that fills in until it hits, and the Light Pillar baiter gets a red ring until the 6th pillar drops.
   - The melee light orb callout now only fires for the orb at the end of Titan, and only for melee DPS jobs.
-  - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice.
+  - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice, sized so they fit on screen.
   - "Go opposite of Titan" shows a second earlier, and "Dodge 2x + landslides" now appears when Weight of the Land starts casting.
   - Titan Landslide safe areas (671, 699, 727) now only cut out the Landslides actually being cast, so your real safe spot stays green, and the deadly arena edge is no longer shown as safe.
   - Eruption baits: a yellow 8y ring follows each predicted baiter (the players farthest from Ifrit without Searing Wind) before the first Eruption, then stays on the actual baiters, so they can place the drops ahead of time.
@@ -107,7 +107,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
-- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore. (03-12-2026)
+- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
@@ -130,7 +130,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TEA
 
-- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore. (03-12-2026)
+- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 
 - ACR3 Opti: while the True Heart is up during Inception, ACR3 turns CD and Burn off so cooldowns aren't wasted on the heart, then turns CD back on when Alexander Prime returns. Works on every ACR3 job. Reaper also holds Soul Gauge, Enshroud and Harvest Moon, Monk holds The Forbidden Chakra, Dragoon holds Geirskogul and all jumps, Ninja holds Ninki, Trick Attack, Bunshin and Phantom Kamaitachi, Machinist holds Hypercharge, Queen, Wildfire and Reassemble, and Dancer holds Saber Dance, Fan Dance, Technical Finish and Flourish, during the heart. (03-12-2026)
 
@@ -204,7 +204,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### TOP
 
-- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore. (03-12-2026)
+- LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
