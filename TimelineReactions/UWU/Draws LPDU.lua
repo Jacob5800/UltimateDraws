@@ -6964,7 +6964,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Eruption bait route for R1/R2: four spots on the outer edge next to your nail pair.\n-- R1 takes SW then NW, R2 takes SE then NE (directions relative to the nails).\nself.used = true\nlocal function skip(reason)\n    TensorCore.timelineLogToFile('[LPDU Eruption] preview skipped: ' .. reason .. '\\n')\nend\n\nlocal role = AnyoneCore.Roster.mySlot()\nlocal state = data.uwu_relative_nails\nif not state or not state.nails then return skip('no nail state') end\n\nlocal nails = {}\nfor _, nail in pairs(state.nails) do\n    if nail.id and nail.x and nail.z then nails[#nails + 1] = nail end\nend\nif #nails ~= 4 then return skip('nails=' .. #nails) end\n\n-- The closest two nails are the north pair.\nlocal a, b, best = 1, 2, math.huge\nfor i = 1, 3 do\n    for j = i + 1, 4 do\n        local d = (nails[i].x - nails[j].x) ^ 2 + (nails[i].z - nails[j].z) ^ 2\n        if d < best then best, a, b = d, i, j end\n    end\nend\nlocal north, south = { nails[a], nails[b] }, {}\nfor i = 1, 4 do\n    if i ~= a and i ~= b then south[#south + 1] = nails[i] end\nend\n\nlocal nx = (north[1].x + north[2].x - south[1].x - south[2].x) / 2\nlocal nz = (north[1].z + north[2].z - south[1].z - south[2].z) / 2\nlocal len = math.sqrt(nx * nx + nz * nz)\nif len < 0.01 then return skip('nail pairs overlap') end\nlocal ex, ez = -nz / len, nx / len\n\n-- side = -1 picks the west nail of a pair (R1), +1 the east nail (R2).\nlocal side = role == 'R1' and -1 or 1\nlocal function pick(pair)\n    local cx, cz = (pair[1].x + pair[2].x) / 2, (pair[1].z + pair[2].z) / 2\n    local s = ((pair[1].x - cx) * ex + (pair[1].z - cz) * ez) * side\n    return s >= 0 and pair[1] or pair[2]\nend\nlocal first, second = pick(south), pick(north)\n\n-- UWU arena: centre (100, 100), floor y = 0, outer edge radius 17.\nlocal CX, CZ, R = 100, 100, 17.0\nlocal mx, mz = ex * side, ez * side\nlocal function edge(nail, offset)\n    local dx, dz = nail.x - CX, nail.z - CZ\n    local rl = math.sqrt(dx * dx + dz * dz)\n    if rl < 0.1 then return nil end\n    local rx, rz = dx / rl, dz / rl\n    local p = mx * rx + mz * rz\n    local tx, tz = mx - p * rx, mz - p * rz\n    local tl = math.sqrt(tx * tx + tz * tz)\n    if tl < 0.1 then return nil end\n    local ra = math.sqrt(R * R - offset * offset)\n    return { x = CX + rx * ra + tx / tl * offset, y = 0, z = CZ + rz * ra + tz / tl * offset }\nend\n\nlocal hit1, hit2 = edge(first, -2.0), edge(first, 2.0)\nlocal hit3, hit4 = edge(second, 2.0), edge(second, -2.0)\nif not (hit1 and hit2 and hit3 and hit4) then return skip('edge positions unresolved') end\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then return skip('no player') end\n\nlocal old = data.uwu_eruption_bait_route\nif old and old.drawIds then\n    for _, id in ipairs(old.drawIds) do Argus.deleteTimedShape(id) end\nend\n\nlocal route = {\n    role = role, step = 1,\n    hit1 = hit1, hit2 = hit2, hit3 = hit3, hit4 = hit4,\n    middle = { x = CX + mx * R, y = 0, z = CZ + mz * R },\n    drawIds = {}\n}\ndata.uwu_eruption_bait_route = route\n\nlocal drawer = TensorCore.getCachedDrawer(\n    0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2,\n    nil, Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n)\nlocal start = { x = player.pos.x, y = 0, z = player.pos.z }\nlocal function keep(id) if id then route.drawIds[#route.drawIds + 1] = id end end\nkeep(drawer:addTimedCircle(12000, start.x, 0, start.z, 0.85, 0, false, true,\n    Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\nlocal distance = TensorCore.getDistance2d(start, hit1)\nif distance > 0.25 then\n    local tip = math.min(1.5, distance * 0.35)\n    keep(drawer:addTimedArrow(12000, start.x, 0, start.z,\n        TensorCore.getHeadingToTarget(start, hit1),\n        math.max(0.1, distance - tip), 1.0, tip, 2.3, 0, false,\n        Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\nend\nTensorCore.timelineLogToFile(string.format('[LPDU Eruption] route %s: %.1f,%.1f > %.1f,%.1f > %.1f,%.1f > %.1f,%.1f\\n',\n    tostring(role), hit1.x, hit1.z, hit2.x, hit2.z, hit3.x, hit3.z, hit4.x, hit4.z))",
+							actionLua = "-- Eruption bait route for R1/R2: drop two Eruptions on your first nail, then two on your front nail.\n-- R1: SW nail then NW nail, R2: SE nail then NE nail (directions relative to the nails).\nself.used = true\nlocal function skip(reason)\n    TensorCore.timelineLogToFile('[LPDU Eruption] preview skipped: ' .. reason .. '\\n')\nend\n\nlocal role = AnyoneCore.Roster.mySlot()\nlocal state = data.uwu_relative_nails\nif not state or not state.nails then return skip('no nail state') end\n\nlocal nails = {}\nfor _, nail in pairs(state.nails) do\n    if nail.id and nail.x and nail.z then nails[#nails + 1] = nail end\nend\nif #nails ~= 4 then return skip('nails=' .. #nails) end\n\n-- The closest two nails are the north pair.\nlocal a, b, best = 1, 2, math.huge\nfor i = 1, 3 do\n    for j = i + 1, 4 do\n        local d = (nails[i].x - nails[j].x) ^ 2 + (nails[i].z - nails[j].z) ^ 2\n        if d < best then best, a, b = d, i, j end\n    end\nend\nlocal north, south = { nails[a], nails[b] }, {}\nfor i = 1, 4 do\n    if i ~= a and i ~= b then south[#south + 1] = nails[i] end\nend\n\nlocal nx = (north[1].x + north[2].x - south[1].x - south[2].x) / 2\nlocal nz = (north[1].z + north[2].z - south[1].z - south[2].z) / 2\nlocal len = math.sqrt(nx * nx + nz * nz)\nif len < 0.01 then return skip('nail pairs overlap') end\nnx, nz = nx / len, nz / len\nlocal ex, ez = -nz, nx\n\n-- side = -1 picks the west nail of a pair (R1), +1 the east nail (R2).\nlocal side = role == 'R1' and -1 or 1\nlocal function pick(pair)\n    local cx, cz = (pair[1].x + pair[2].x) / 2, (pair[1].z + pair[2].z) / 2\n    local s = ((pair[1].x - cx) * ex + (pair[1].z - cz) * ez) * side\n    return s >= 0 and pair[1] or pair[2]\nend\nlocal first, second = pick(south), pick(north)\n\n-- Two drops on each nail, 1.5 yalms apart along relative north/south.\nlocal O = 0.75\nlocal function at(nail, dir)\n    return { x = nail.x + nx * O * dir, y = 0, z = nail.z + nz * O * dir }\nend\nlocal hit1, hit2 = at(first, -1), at(first, 1)\nlocal hit3, hit4 = at(second, -1), at(second, 1)\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then return skip('no player') end\n\nlocal old = data.uwu_eruption_bait_route\nif old and old.drawIds then\n    for _, id in ipairs(old.drawIds) do Argus.deleteTimedShape(id) end\nend\n\nlocal route = {\n    role = role, step = 1,\n    hit1 = hit1, hit2 = hit2, hit3 = hit3, hit4 = hit4,\n    middle = { x = (hit2.x + hit3.x) / 2, y = 0, z = (hit2.z + hit3.z) / 2 },\n    group = { x = 100, y = 0, z = 100 },\n    drawIds = {}\n}\ndata.uwu_eruption_bait_route = route\n\nlocal drawer = TensorCore.getCachedDrawer(\n    0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2,\n    nil, Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n)\nlocal start = { x = player.pos.x, y = 0, z = player.pos.z }\nlocal function keep(id) if id then route.drawIds[#route.drawIds + 1] = id end end\nkeep(drawer:addTimedCircle(12000, start.x, 0, start.z, 0.85, 0, false, true,\n    Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\nlocal distance = TensorCore.getDistance2d(start, hit1)\nif distance > 0.25 then\n    local tip = math.min(1.5, distance * 0.35)\n    keep(drawer:addTimedArrow(12000, start.x, 0, start.z,\n        TensorCore.getHeadingToTarget(start, hit1),\n        math.max(0.1, distance - tip), 1.0, tip, 2.3, 0, false,\n        Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\nend\nTensorCore.timelineLogToFile(string.format('[LPDU Eruption] route %s: %.1f,%.1f > %.1f,%.1f > %.1f,%.1f > %.1f,%.1f\\n',\n    tostring(role), hit1.x, hit1.z, hit2.x, hit2.z, hit3.x, hit3.z, hit4.x, hit4.z))",
 							conditions = 
 							{
 								
@@ -6973,7 +6973,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Draw - Four eruption positions on outer edge",
+							name = "Draw - Two eruptions on each of your nails",
 							uuid = "049fec56-c008-b98c-b9c2-afa8a900095d",
 							version = 2.1,
 						},
@@ -8082,6 +8082,11 @@ local tbl =
 							{
 								
 								{
+									"13115422-5fef-2d48-8f62-4ada313f8c50",
+									true,
+								},
+								
+								{
 									"f8861ae0-27f0-80ae-b8e5-caf0d514d9c8",
 									true,
 								},
@@ -8106,13 +8111,25 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID==117",
+							dequeueIfLuaFalse = true,
+							name = "Flaming Crush marker",
+							uuid = "13115422-5fef-2d48-8f62-4ada313f8c50",
+							version = 3,
+						},
+					},
 				},
+				eventType = 4,
 				mechanicTime = 405,
 				name = "[Call][LPDU] Stack except Searing Wind",
 				timeRange = true,
 				timelineIndex = 61,
-				timerEndOffset = -2,
-				timerStartOffset = -3,
+				timerStartOffset = -10,
 				uuid = "6baf5f94-462f-3cb9-b02f-bee1551989ae",
 				version = 2,
 			},
