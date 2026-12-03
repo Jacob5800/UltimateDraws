@@ -930,6 +930,82 @@ local tbl =
 			},
 		},
 	},
+	[103] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorNuke4_CD",
+							gVarValue = 2,
+							name = "CD off (all ACR3 jobs)",
+							uuid = "46d27465-3ff8-6f5a-8942-4cff4e70b34d",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorNuke4_Burn",
+							gVarValue = 2,
+							name = "Burn off (all ACR3 jobs)",
+							uuid = "0956cb48-34d5-e9dd-a460-39ab7e7addbd",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				mechanicTime = 558.2,
+				name = "[ACR3] True Heart - CDs and Burn off",
+				timelineIndex = 103,
+				timerOffset = 0.6,
+				uuid = "4e83f189-f61b-93b1-ae85-fb94b2e6b9e3",
+				version = 2,
+			},
+		},
+	},
+	[114] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorNuke4_CD",
+							name = "CD on (all ACR3 jobs)",
+							uuid = "6bd82d06-945e-421f-8f82-1f638ef8ad7b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				mechanicTime = 600.3,
+				name = "[ACR3] Alexander back - CDs on",
+				timelineIndex = 114,
+				uuid = "4aa87a23-4669-9ca0-9fad-3283e44bfe10",
+				version = 2,
+			},
+		},
+	},
 	inheritedProfiles = 
 	{
 	},
