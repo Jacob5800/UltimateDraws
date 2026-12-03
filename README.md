@@ -70,7 +70,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
   - The melee light orb callout now only fires for the orb at the end of Titan, and only for melee DPS jobs.
   - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice.
   - "Go opposite of Titan" shows a second earlier, and "Dodge 2x + landslides" now appears when Weight of the Land starts casting.
-  - Titan Landslide safe areas (671, 699, 727) now cut out every Landslide, including the follow-up wave, and no longer show a falsely safe area before the Landslides are cast. The last one covers both Landslide waves from 724, so you can dodge Landslide 1 straight into the safe spot for Landslide 2.
+  - Titan Landslide safe areas (671, 699, 727) now only cut out the Landslides actually being cast, so your real safe spot stays green, and the deadly arena edge is no longer shown as safe.
   - Eruption baits: a yellow 8y ring follows each predicted baiter (the players farthest from Ifrit without Searing Wind) before the first Eruption, then stays on the actual baiters, so they can place the drops ahead of time.
   - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1306-1310 and 1406-1410.
   - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
