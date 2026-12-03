@@ -11173,6 +11173,14 @@ local tbl =
 							aType = "Alert",
 							alertTTS = true,
 							alertText = "Dodge 2x + landslides",
+							conditions = 
+							{
+								
+								{
+									"c637847e-5a21-b87e-8e20-5a715c8defa0",
+									true,
+								},
+							},
 							uuid = "dd364a2e-4391-2895-ab8f-1f1d9ef7af30",
 							version = 2.1,
 						},
@@ -11180,11 +11188,27 @@ local tbl =
 				},
 				conditions = 
 				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							dequeueIfLuaFalse = true,
+							eventArgType = 2,
+							eventSpellID = 11108,
+							name = "Weight of the Land cast",
+							uuid = "c637847e-5a21-b87e-8e20-5a715c8defa0",
+							version = 3,
+						},
+					},
 				},
+				eventType = 2,
 				mechanicTime = 666,
 				name = "[Raid Call][UWU] Dodge 2x + Landslides 664",
+				timeRange = true,
 				timelineIndex = 90,
 				timerOffset = -2,
+				timerStartOffset = -8,
 				uuid = "b95ec6d9-9d3a-4ce1-895a-7651729fcbb9",
 				version = 2,
 			},

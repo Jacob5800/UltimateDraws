@@ -60,7 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
-- LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. (03-12-2026)
+- LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
 
 - LPDU draws: the Ifrit Eruption bait route for R1/R2 now places your first two Eruptions on your first nail and the last two on your front nail (relative), and the last arrow back to the group works again. The Ifrit "Stack" call now comes when the Flaming Crush stack marker appears. (03-12-2026)
 
