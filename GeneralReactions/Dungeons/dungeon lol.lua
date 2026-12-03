@@ -10096,6 +10096,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local b=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nb[43616]={label='Brushfire',source='Dungeon lol Reactions'}\nb[43626]={label='Whirling Gaol',source='Dungeon lol Reactions'}\nb[43633]={label='Paranormal Activity',source='Dungeon lol Reactions'}\nb[43645]={label='Violet Bolt',source='Dungeon lol Reactions'}\nb[43654]={label='Fulgurous Howl',source='Dungeon lol Reactions'}\nb[43786]={label='Electrowave',source='Dungeon lol Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"b7c17f22-6ef4-d4a8-912d-95de9e62b0e0",
+								true,
+							},
+							
+							{
+								"92b33d1f-9438-4ac4-8171-386d2777cf23",
+								true,
+							},
+						},
+						name = "Apply blacklist",
+						uuid = "fdb317a0-8fbb-ff3a-b6ea-9980f8d23946",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1279,
+						name = "Map 1279",
+						uuid = "b7c17f22-6ef4-d4a8-912d-95de9e62b0e0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local M=MoogleTelegraphs\nlocal b=M and M.Settings and M.Settings.aoeIDUserBlacklist\nif not b then return false end\nlocal src='Dungeon lol Reactions'\nfor id,label in pairs({[43616]='Brushfire',[43626]='Whirling Gaol',[43633]='Paranormal Activity',[43645]='Violet Bolt',[43654]='Fulgurous Howl',[43786]='Electrowave'}) do\n local e=b[id]\n if type(e)~='table' or e.label~=label or e.source~=src then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "92b33d1f-9438-4ac4-8171-386d2777cf23",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "General",
+			name = "[Utility] Gwyddneu (map 1279) - Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "6491bf36-f3b0-8621-841d-bfbd59070dbb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Shared dungeon controls",
 			uuid = "aa7dea6f-81cf-d5e2-a112-c7cbb0f0e125",
