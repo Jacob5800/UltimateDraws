@@ -962,12 +962,48 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_SoulGauge",
+							gVarValue = 2,
+							name = "RPR Soul Gauge off",
+							uuid = "e04e602c-95eb-bfa9-a454-4763465c14b4",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_Enshroud",
+							gVarValue = 2,
+							name = "RPR Enshroud off",
+							uuid = "c01b6ba3-463b-eaa5-9a78-0694e271ddbb",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_HarvestMoon",
+							gVarValue = 2,
+							name = "RPR Harvest Moon off",
+							uuid = "244c205c-2312-f38b-a865-9bd6b814ad20",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
 				},
 				mechanicTime = 558.2,
-				name = "[ACR3] True Heart - CDs and Burn off",
+				name = "[ACR3] True Heart - CDs, Burn and RPR gauge off",
 				timelineIndex = 103,
 				timerOffset = 0.6,
 				uuid = "4e83f189-f61b-93b1-ae85-fb94b2e6b9e3",
@@ -994,12 +1030,45 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_SoulGauge",
+							name = "RPR Soul Gauge on",
+							uuid = "287e3951-41cf-8bd8-a50d-ed12e709e5b4",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_Enshroud",
+							name = "RPR Enshroud on",
+							uuid = "07877af0-a30d-c09d-9645-2c2537556f91",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorReaper3_HarvestMoon",
+							name = "RPR Harvest Moon on",
+							uuid = "bf02d9a6-017e-a729-b991-0d798abd3ab5",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
 				},
 				mechanicTime = 600.3,
-				name = "[ACR3] Alexander back - CDs on",
+				name = "[ACR3] Alexander back - CDs and RPR gauge on",
 				timelineIndex = 114,
 				uuid = "4aa87a23-4669-9ca0-9fad-3283e44bfe10",
 				version = 2,
