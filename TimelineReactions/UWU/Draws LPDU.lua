@@ -221,7 +221,7 @@ local tbl =
 				name = "[Draw][LPDU] Eruption (yellow) preview",
 				timeRange = true,
 				timelineIndex = 2,
-				timerEndOffset = 1600,
+				timerEndOffset = 1192,
 				timerStartOffset = -10,
 				uuid = "69ae898b-0222-7c46-9518-175d21be346f",
 				version = 2,
@@ -20797,6 +20797,114 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\nTensorCore.getMoogleDrawer():addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"cb2cef2b-ba07-297e-8dd9-c3474c1d48fe",
+									true,
+								},
+							},
+							name = "Draw red circle until it hits",
+							uuid = "979fdb8e-18b1-e710-9981-7af9bbc17276",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==11098",
+							dequeueIfLuaFalse = true,
+							name = "Eruption AoE",
+							uuid = "cb2cef2b-ba07-297e-8dd9-c3474c1d48fe",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Garuda",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 1215,
+				name = "[Draw][LPDU] Eruption (red) Suppression 1201-1214",
+				timeRange = true,
+				timelineIndex = 194,
+				timerEndOffset = -1,
+				timerStartOffset = -14,
+				uuid = "7ff5e127-0fcc-4e6b-928a-18817a3f3635",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorCore.timelineLogToFile('[LPDU Eruption] yellow draw x=' .. tostring(eventArgs.x) .. ' z=' .. tostring(eventArgs.z) .. '\\n')\nlocal drawer=TensorCore.getCachedDrawer(0x5500DCFF,0x5500DCFF,0xFF00DCFF,0xFF00DCFF,2)\nlocal ms=math.floor(((eventArgs.duration or 0)+(eventArgs.delay or 0))*1000)\nif ms<500 then ms=3000 end\nif ms>8000 then ms=8000 end\ndrawer:addTimedCircle(ms,eventArgs.x,eventArgs.y,eventArgs.z,eventArgs.aoeLength>0 and eventArgs.aoeLength or 8,0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"aed92c8a-96df-a889-bc25-77d9753529f8",
+									true,
+								},
+							},
+							name = "Draw circle until it hits",
+							uuid = "51da9fc1-6695-7879-b943-1b2396f13d7b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.aoeID==11098",
+							dequeueIfLuaFalse = true,
+							name = "Eruption AoE",
+							uuid = "aed92c8a-96df-a889-bc25-77d9753529f8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Garuda",
+				eventType = 18,
+				loop = true,
+				mechanicTime = 1215,
+				name = "[Draw][LPDU] Eruption (yellow) preview 1214+",
+				timeRange = true,
+				timelineIndex = 194,
+				timerEndOffset = 400,
+				timerStartOffset = -1,
+				uuid = "5a6de192-47a4-29f7-ac86-46fce706ae41",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "LPDU Guidance",
 				uuid = "c0478313-ec7f-4c54-a4b6-61ba43a256f7",
@@ -20815,7 +20923,7 @@ local tbl =
 				},
 				displayPath = "LPDU Guidance",
 				eventType = 12,
-				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\n-- Suppression boss AoEs only (healer AoEs are also in the AoE list): Eruption, Mistral Song, Great Whirlwind,\n-- Feather Rain, Light Pillar, Aetherochemical Lasers, Landslides\nlocal IDS={[11098]=true,[11150]=true,[11073]=true,[11085]=true,[11139]=true,[11140]=true,[11141]=true,[11142]=true,[11120]=true,[11121]=true,[11298]=true}\nlocal list={}\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do if IDS[a.aoeID] then list[#list+1]=a end end\nif #list==0 then return end\nArgus.addCircleFilled(100,0,100,19.5,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(list) do\n local ct=a.aoeCastType\n if a.aoeID==11150 then\n  -- Mistral Song: 21.7y cone, 150 degrees (BossMod AOEShapeCone(21.7, 75deg half-angle))\n  Argus.addConeFilled(a.x,0,a.z,a.aoeLength,math.rad(150),a.heading,30,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n elseif ct==4 and a.aoeWidth>0 then\n  Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n else\n  Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n end\nend",
+				execute = "local IDS={[11098]=true,[11150]=true,[11073]=true,[11085]=true,[11139]=true,[11140]=true,[11141]=true,[11142]=true,[11120]=true,[11121]=true,[11298]=true}\nlocal now=Now()\nlocal list={}\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if IDS[a.aoeID] and not a.friendly then\n  list[#list+1]=a\n  -- Aetherochemical Lasers repeat 3x on the same line: keep that line cut out in the gaps until the 3rd hits\n  if a.aoeID==11140 then\n   local L=self.laser\n   if not L or now>L.untilT then L={x=a.x,z=a.z,h=a.heading,len=a.aoeLength,w=a.aoeWidth} self.laser=L end\n   L.untilT=now+3000\n  end\n end\nend\nlocal L=self.laser\nif L and now>L.untilT then self.laser=nil L=nil end\nif #list==0 and not L then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,19.5,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nif L then Argus.addRectFilled(L.x,0,L.z,L.len,L.w,L.h,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel) end\nfor _,a in ipairs(list) do\n local ct=a.aoeCastType\n if a.aoeID==11150 then\n  Argus.addConeFilled(a.x,0,a.z,a.aoeLength,math.rad(150),a.heading,30,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n elseif ct==4 and a.aoeWidth>0 then\n  Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n else\n  Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n end\nend",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1215,
@@ -22316,31 +22424,6 @@ local tbl =
 				uuid = "11b8cb59-3741-39fc-be18-f94ad8b485bf",
 			},
 			objectType = "folder",
-		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-				},
-				conditions = 
-				{
-				},
-				displayPath = "LPDU Guidance",
-				eventType = 12,
-				execute = "local channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal F=Argus2.RenderFlags\nlocal baseFlags=bit.bor(F.FLAG_OCCLUSION_BASE,F.FLAG_WARP_TERRAIN)\nlocal blockFlags=bit.bor(F.FLAG_OCCLUDE,F.FLAG_WARP_TERRAIN)\nArgus.addCircleFilled(100,0,100,20,64,0x4433CC66,0xFF33FF66,2,0,0,0,false,baseFlags,channel)\nfor _,a in ipairs(Argus.getCurrentAOEs() or {}) do\n if not a.friendly then\n  local ct=a.aoeCastType\n  if ct==2 or ct==5 or ct==7 then\n   Argus.addCircleFilled(a.x,0,a.z,a.aoeLength,48,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  elseif (ct==4 or ct==8 or ct==12) and a.aoeWidth>0 then\n   Argus.addRectFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,false,0,0,0,false,blockFlags,channel)\n  elseif ct==11 and a.aoeWidth>0 then\n   Argus.addCrossFilled(a.x,0,a.z,a.aoeLength,a.aoeWidth,a.heading,0xFFFFFFFF,nil,0,0,0,0,false,blockFlags,channel)\n  end\n end\nend",
-				executeType = 2,
-				loop = true,
-				mechanicTime = 1307,
-				name = "[LPDU] Ultima 1306-1310 - Subtractive safe area",
-				timeRange = true,
-				timelineIndex = 211,
-				timerEndOffset = 3,
-				timerStartOffset = -1,
-				uuid = "20368d3e-839d-c55c-9164-2752c2182bdb",
-				version = 2,
-			},
 		},
 	},
 	[212] = 
