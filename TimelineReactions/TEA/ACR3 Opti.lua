@@ -1010,6 +1010,18 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_Geirskogul",
+							gVarValue = 2,
+							name = "DRG Geirskogul off",
+							uuid = "c319f9be-d7f2-ef1c-8cfb-ef6fa6512480",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -1083,6 +1095,17 @@ local tbl =
 							gVar = "ACR_RikuMNK3_TheForbiddenChakra",
 							name = "MNK Forbidden Chakra on",
 							uuid = "0c98b59a-3310-4a8c-9070-18d600881a85",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuDRG3_Geirskogul",
+							name = "DRG Geirskogul on",
+							uuid = "ec950430-8187-da3e-a114-b23a3744ab4a",
 							version = 2.1,
 						},
 					},
