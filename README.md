@@ -178,6 +178,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: in P3 Dive from Grace, towers are now predicted from the direction each jumper is actually facing, so your arrow points at a misplaced tower as soon as the jump happens. Each tower also stays linked to the player who made it, so the right group is sent to it. (04-12-2026)
 - LPDU draws: in P3 Dive from Grace, if a jumper puts your east/west tower on the wrong side, the arrow now sends the west soaker to the westernmost tower and the east soaker to the other, instead of disappearing. (04-12-2026)
 
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
