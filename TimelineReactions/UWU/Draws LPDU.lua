@@ -1954,6 +1954,56 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Alert",
+							alertPriority = 2,
+							alertTTS = true,
+							alertText = "Wait",
+							conditions = 
+							{
+								
+								{
+									"7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e01",
+									true,
+								},
+							},
+							uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e02",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local Roster = AnyoneCore and AnyoneCore.Roster\nif Roster == nil or Roster.current() == nil then\n  return false\nend\n\nlocal slot = Roster.mySlot()\nreturn slot ~= nil and slot ~= \"M1\" and slot ~= \"M2\" and slot ~= \"T2\"",
+							dequeueIfLuaFalse = true,
+							name = "Roster: not M1/M2/OT",
+							uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e01",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 51,
+				name = "First Friction - Wait",
+				timelineIndex = 12,
+				timerOffset = -2,
+				uuid = "7c2e91a4-5b3d-4e08-9f61-2a8d4c7b1e03",
+				version = 2,
+			},
+		},
 	},
 	[13] = 
 	{
@@ -2300,7 +2350,7 @@ local tbl =
 				mechanicTime = 57,
 				name = "Second Friction",
 				timelineIndex = 13,
-				timerOffset = -2.5,
+				timerOffset = -2.8,
 				uuid = "f00db3a6-4df6-093a-bde3-5383605e73e9",
 				version = 2,
 			},
@@ -2845,7 +2895,7 @@ local tbl =
 				mechanicTime = 100,
 				name = "[Raid Call][Garuda] Double Mistral",
 				timelineIndex = 19,
-				timerOffset = -1.8999999761581,
+				timerOffset = -4.9,
 				uuid = "17cd5836-d9c6-7195-8de4-93d3203a2db3",
 				version = 2,
 			},
@@ -3769,7 +3819,7 @@ local tbl =
 				mechanicTime = 124,
 				name = "[Raid Call][Garuda] Mesohigh",
 				timelineIndex = 26,
-				timerOffset = -1,
+				timerOffset = -4,
 				uuid = "2bc7ce40-829a-1e5d-8791-50992f76d1e7",
 				version = 2,
 			},
