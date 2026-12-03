@@ -1237,6 +1237,57 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local b=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nb[9942]={label='Gigaflare', source='UCOB Reactions (EU Ultimate)'}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"5f5f4ae6-07bc-1880-a188-f21411b35264",
+									true,
+								},
+							},
+							name = "Blacklist Gigaflare",
+							uuid = "b771a761-740d-061d-a868-634cb5b7eaba",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local S=MoogleTelegraphs and MoogleTelegraphs.Settings\nlocal b=S and S.aoeIDUserBlacklist\nif type(b)~='table' then return false end\nlocal e=b[9942]\nreturn not (type(e)=='table' and e.label=='Gigaflare' and e.source=='UCOB Reactions (EU Ultimate)')",
+							name = "Gigaflare entry missing",
+							uuid = "5f5f4ae6-07bc-1880-a188-f21411b35264",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 13.1,
+				name = "[Utility] UCOB Moogle Telegraphs blacklist",
+				throttleTime = 5000,
+				timeRange = true,
+				timelineIndex = 3,
+				timerEndOffset = 20,
+				timerStartOffset = -12,
+				uuid = "774214ea-226a-7624-a309-889e2a16413a",
+				version = 2,
+			},
+		},
 	},
 	[4] = 
 	{

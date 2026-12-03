@@ -107,6 +107,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UCOB
 
+- LPDU draws: Gigaflare is added to the Moogle Telegraphs blacklist. (03-12-2026)
 - LPDU draws: every Twister now shows the bait circle under you and the red drop circles, like the first Twister already did. (03-12-2026)
 - LPDU draws: Nael's quote callouts (In, Out, Spread) now play once instead of twice. (03-12-2026)
 - LPDU draws: Twister's red circles now sit on the real twisters instead of where players stood a moment before they spawned. (03-12-2026)
