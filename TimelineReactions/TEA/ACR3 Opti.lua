@@ -998,12 +998,24 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuMNK3_TheForbiddenChakra",
+							gVarValue = 2,
+							name = "MNK Forbidden Chakra off",
+							uuid = "584adccc-765e-00a4-800b-4bdcf1231e63",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
 				},
 				mechanicTime = 558.2,
-				name = "[ACR3] True Heart - CDs, Burn and RPR gauge off",
+				name = "[ACR3] True Heart - CDs, Burn and gauge off",
 				timelineIndex = 103,
 				timerOffset = 0.6,
 				uuid = "4e83f189-f61b-93b1-ae85-fb94b2e6b9e3",
@@ -1063,12 +1075,23 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_RikuMNK3_TheForbiddenChakra",
+							name = "MNK Forbidden Chakra on",
+							uuid = "0c98b59a-3310-4a8c-9070-18d600881a85",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
 				},
 				mechanicTime = 600.3,
-				name = "[ACR3] Alexander back - CDs and RPR gauge on",
+				name = "[ACR3] Alexander back - CDs and gauge on",
 				timelineIndex = 114,
 				uuid = "4aa87a23-4669-9ca0-9fad-3283e44bfe10",
 				version = 2,
