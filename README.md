@@ -178,6 +178,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- AA AutoSim: in P5, when no Meteor Circle is targeted, you now target the closest one, and the next one when it dies. Turn it off with "Auto-target Meteor Circles" in the pre-pull settings window. (04-12-2026)
 - LPDU draws: Moogle Telegraphs no longer draws King Thordan's Aetheric Burst. "Soak tower" in P3 is spoken once per tower. (04-12-2026)
 - LPDU draws: P3 opens with "SPREAD SOUTH OF NIDHOGG" instead of "GROUP SOUTH", so you can see your limit cut number. The same P3 instruction no longer shows twice on screen. (04-12-2026)
 - LPDU draws: P3 Dive from Grace has far fewer voice calls. You now only hear "soak tower", "bait line out", "stack north" (instead of "dodge lines"), "face east/west", and one "go in"/"go out" when Gnash/Lash switches. Other instructions still show as text. (04-12-2026)
