@@ -182,6 +182,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws: the P1 partner label follows your PlayStation partner continuously. The P2 Spiral Thrust safe-side ring stays visible across a blocked charge lane, and the arrow returns when the route clears. (04-12-2026)
 - LPDU draws: the P5 Death conga arrow, green circle and label now follow your selected DSR role, including fake melee. Other positions stay white. (04-12-2026)
 - AA AutoSim: new "P6 dragon HP switch cue" setting (off by default) for ranged and casters: when the other dragon is 2% or more ahead on HP and in range, a callout tells you to hit it. Change it in the pre-pull settings window or on the DSR AutoSim tab of Ultimate Settings. The settings window now also shows on Bard, Machinist and Dancer. (04-12-2026)
 - AA AutoSim: in P5, when no Meteor Circle is targeted, you now target the closest one, and the next one when it dies. Turn it off with "Auto-target Meteor Circles" in the pre-pull settings window or on the DSR AutoSim tab of Ultimate Settings. (04-12-2026)
@@ -191,7 +192,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - LPDU draws: in P3 Dive from Grace, the in/out call is now part of your dive instruction (for example "OUT - MOVE TO YOUR EAST DROP SPOT") instead of a separate callout. "FACE EAST" stays its own call. (04-12-2026)
 - LPDU draws: in P3 Dive from Grace, if someone dies before their jump, your jump guidance and the Geirskogul bait/dodge calls no longer come one wave late. (04-12-2026)
 - LPDU draws: in P3 Dive from Grace, your soak arrow now disappears as soon as that wave's towers are done, even if you missed your tower or its jumper died, instead of staying until it timed out. (04-12-2026)
-- LPDU draws: in P2 Strength of the Ward, the arrow to your group's stack spot no longer disappears behind "WAIT FOR RING". It now points straight to the spot, since you can walk through the rings. (04-12-2026)
 
 ### TOP
 
