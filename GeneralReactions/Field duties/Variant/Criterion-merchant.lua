@@ -440,7 +440,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nif data.cmOrbs then table.insert(data.cmOrbs.list,{x=e.x,z=e.z}) end\n-- every orb bursts 17.6 s after Swimming in the Air starts\nlocal left=data.cmSwimAt and (data.cmSwimAt+17600-Now()) or 0\nif left>0 and left<18000 then TensorCore.getStaticDrawer(0x803333FF,2,0,2):addTimedCircle(left,e.x,e.y,e.z,12,0,false,true) end\nself.used=true",
+						actionLua = "local e=eventArgs\nif data.cmOrbs then table.insert(data.cmOrbs.list,{x=e.x,z=e.z}) end\n-- every orb bursts 17.6 s after Swimming in the Air starts\nlocal left=data.cmSwimAt and (data.cmSwimAt+17600-Now()) or 0\nif left>0 and left<18000 then\n    -- faint while you sort out the march, solid red only for the last 3 s\n    local warn=math.min(left,3000)\n    if left>warn then TensorCore.getStaticDrawer(0x283333FF,1.5,0,2):addTimedCircle(left-warn,e.x,e.y,e.z,12,0,false,true) end\n    TensorCore.getStaticDrawer(0x803333FF,2,0,2):addTimedCircle(warn,e.x,e.y,e.z,12,left-warn,false,true)\nend\nself.used=true",
 						conditions = 
 						{
 							
