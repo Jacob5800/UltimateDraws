@@ -440,7 +440,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nif data.cmOrbs then table.insert(data.cmOrbs.list,{x=e.x,z=e.z}) end\n-- every orb bursts 17.6 s after Swimming in the Air starts\nlocal left=data.cmSwimAt and (data.cmSwimAt+17600-Now()) or 0\nif left>0 and left<18000 then\n    -- faint while you sort out the march, solid red only for the last 3 s\n    local warn=math.min(left,3000)\n    if left>warn then TensorCore.getStaticDrawer(0x283333FF,1.5,0,2):addTimedCircle(left-warn,e.x,e.y,e.z,12,0,false,true) end\n    TensorCore.getStaticDrawer(0x803333FF,2,0,2):addTimedCircle(warn,e.x,e.y,e.z,12,left-warn,false,true)\nend\nself.used=true",
+						actionLua = "local e=eventArgs\nif data.cmOrbs then table.insert(data.cmOrbs.list,{x=e.x,z=e.z}) end\n-- every orb bursts 17.6 s after Swimming in the Air starts; \"CM water orbs nearest\" draws the 2 closest to you\nlocal burst=data.cmSwimAt and (data.cmSwimAt+17600) or 0\nif burst>Now() and burst-Now()<18000 then\n    local keep={}\n    for _,o in ipairs(data.cmHydroOrbs or {}) do if o.burst>Now() then keep[#keep+1]=o end end\n    keep[#keep+1]={x=e.x,y=e.y,z=e.z,burst=burst}\n    data.cmHydroOrbs=keep\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -449,7 +449,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Store and draw orb",
+						name = "Store orb",
 						uuid = "e3259dca-73ae-97dc-99f6-c04df8b90f41",
 						version = 2.1,
 					},
@@ -2100,6 +2100,54 @@ local tbl =
 			eventType = 12,
 			name = "CM Watersong safe-spot arrow",
 			uuid = "13750fe6-d386-43de-828d-17a4b17e432e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal list={}\nfor _,o in ipairs(data.cmHydroOrbs or {}) do\n    if o.burst>now then\n        local dx,dz=o.x-p.pos.x,o.z-p.pos.z\n        list[#list+1]={o=o,d=dx*dx+dz*dz}\n    end\nend\ntable.sort(list,function(a,b) return a.d<b.d end)\n-- only the 2 orbs closest to you: faint until the last 3 s, then solid red\nfor i=1,math.min(2,#list) do\n    local o=list[i].o\n    local dr=(o.burst-now<=3000) and TensorCore.getStaticDrawer(0x803333FF,2,0,2) or TensorCore.getStaticDrawer(0x403333FF,1.5,0,2)\n    dr:addCircle(o.x,o.y,o.z,12,false)\nend",
+						conditions = 
+						{
+							
+							{
+								"4d157392-6639-1baa-adb1-9ec844a6c5d0",
+								true,
+							},
+						},
+						name = "Draw 2 closest orbs",
+						uuid = "c6dfb404-9b5d-105b-903f-5ee6b7998ad5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal o=data.cmHydroOrbs\nreturn o~=nil and o[1]~=nil and o[#o].burst>Now()",
+						dequeueIfLuaFalse = true,
+						name = "Orbs pending",
+						uuid = "4d157392-6639-1baa-adb1-9ec844a6c5d0",
+						version = 3,
+					},
+				},
+			},
+			eventType = 12,
+			name = "CM water orbs nearest",
+			timeout = 1,
+			uuid = "934d593c-4b48-0711-9b22-5f5f6fa9c8f6",
 			version = 2,
 		},
 	}, 
