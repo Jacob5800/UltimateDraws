@@ -2210,7 +2210,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- raidplan steps at cast start (Echoing Orbit/Eight, Waiting Wounds, Silent Eight, Maw of the Wolf)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\",[46713]=\"Go to 3\",[46711]=\"Bait star on your number\",[46715]=\"Dodge the half-room cleave\"})[id]\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
+						actionLua = "-- raidplan steps at cast start (Echoing Orbit/Eight, Waiting Wounds, Silent Eight, Maw of the Wolf)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\",[46713]=\"Go to 3\",[46711]=\"Bait star on your number\",[46715]=\"Dodge the half-room cleave\"})[id]\nif id==46711 and CM_RaidplanRoles then\n    -- Silent Eight markers: 1 tank, 2 melee, 3 healer, 4 ranged\n    local n=({T=1,M=2,H=3,R=4})[CM_RaidplanRoles.role(TensorCore.mGetPlayer())]\n    if n then text=\"Bait star at \"..n end\nend\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
