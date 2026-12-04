@@ -2210,7 +2210,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- raidplan: bait the big AoE (middle for Orbit, marker 1 for Eight), dodge out once it is placed,\n-- then back to the centre for the donuts (Orbit) or between the star arms (Eight)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\"})[id]\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
+						actionLua = "-- raidplan steps at cast start (Echoing Orbit/Eight, Waiting Wounds, Silent Eight, Maw of the Wolf)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\",[46713]=\"Go to 3\",[46711]=\"Bait star on your number\",[46715]=\"Dodge the half-room cleave\"})[id]\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
@@ -2232,18 +2232,66 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id=eventArgs.spellID\nif id~=46704 and id~=46705 and id~=46706 and id~=46707 and id~=46708 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal last=data.cmEchoCall\nreturn not (last and last.id==id and Now()-last.at<2000)",
+						conditionLua = "local id=eventArgs.spellID\nif id~=46704 and id~=46705 and id~=46706 and id~=46707 and id~=46708 and id~=46713 and id~=46711 and id~=46715 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal last=data.cmEchoCall\nreturn not (last and last.id==id and Now()-last.at<2000)",
 						dequeueIfLuaFalse = true,
-						name = "Echoing step, not called yet",
+						name = "Tracked step, not called yet",
 						uuid = "598e5a3b-f870-f829-a7f6-db6813824920",
 						version = 3,
 					},
 				},
 			},
 			eventType = 3,
-			name = "CM Echoing Orbit/Eight - callouts",
+			name = "CM Swordmaster - step callouts (cast start)",
 			timeout = 1,
 			uuid = "4bdc94af-504c-b3c5-a7f3-3861928c09e0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Waiting Wounds: first trine hit at 3, move to 1; Silent Eight: stars dropped on the markers, go center\nlocal text=eventArgs.spellID==46713 and \"Go to 1\" or \"Center - dodge stars\"\nTensorCore.addAlertText(2500,text,1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"09368f18-b7a4-b327-8fd6-7935962673ac",
+								true,
+							},
+						},
+						name = "Call next move",
+						uuid = "f4af28ff-9274-cb2b-9ebf-b303b2a27bbb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nif id~=46713 and id~=46711 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317)",
+						dequeueIfLuaFalse = true,
+						name = "Waiting Wounds or Silent Eight resolved",
+						uuid = "09368f18-b7a4-b327-8fd6-7935962673ac",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "CM Swordmaster - step callouts (cast end)",
+			timeout = 1,
+			uuid = "b139d09a-e428-8bff-ae8c-f828254ce992",
 			version = 2,
 		},
 	}, 
