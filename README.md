@@ -178,6 +178,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- AA AutoSim: new "P6 dragon HP switch cue" setting (off by default) for ranged and casters: when the other dragon is 2% or more ahead on HP and in range, a callout tells you to hit it. Change it in the pre-pull settings window or on the DSR AutoSim tab of Ultimate Settings. The settings window now also shows on Bard, Machinist and Dancer. (04-12-2026)
 - AA AutoSim: in P5, when no Meteor Circle is targeted, you now target the closest one, and the next one when it dies. Turn it off with "Auto-target Meteor Circles" in the pre-pull settings window or on the DSR AutoSim tab of Ultimate Settings. (04-12-2026)
 - LPDU draws: Moogle Telegraphs no longer draws King Thordan's Aetheric Burst. "Soak tower" in P3 is spoken once per tower. (04-12-2026)
 - LPDU draws: P3 opens with "SPREAD SOUTH OF NIDHOGG" instead of "GROUP SOUTH", so you can see your limit cut number. The same P3 instruction no longer shows twice on screen. (04-12-2026)
