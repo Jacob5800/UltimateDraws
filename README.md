@@ -52,6 +52,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Pyros: added draws for Skoll's The Storm Within (10y circle around Skoll) and The Storm Without (donut, safe close to Skoll). (04-12-2026)
+
 - Forecast window: new "Logos actions" section with a "Self Regen L below 70% HP" toggle (off by default). When on, Regen L is cast on yourself at 70% HP or lower in Pagos, Pyros and Hydatos if you have it equipped and no Regen is active. (04-12-2026)
 
 - Pyros: Leucosia's Eyes of Anguish now turns you away automatically with Lock Face and releases it after the cast. (29-11-2026)
