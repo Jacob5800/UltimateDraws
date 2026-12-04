@@ -1996,6 +1996,64 @@ local tbl =
 			uuid = "65d3864f-4888-3ff7-800e-e1db087648d2",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Darya",
+			uuid = "93eee92c-76c6-b1e4-904b-39b12941c3a5",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return end\nfor _,id in ipairs({45870,45872,45873}) do\n if b[id]==nil then b[id]={label=\"Piercing Plunge\",source=\"Criterion-merchant\"} end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"458edcc8-eb04-8749-9758-de1a48532440",
+								true,
+							},
+						},
+						name = "Blacklist Piercing Plunge",
+						uuid = "54e79771-b630-8e8b-8f18-af38595e94e5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nreturn not not (b and (b[45870]==nil or b[45872]==nil or b[45873]==nil))",
+						dequeueIfLuaFalse = true,
+						name = "Darya blacklist missing",
+						uuid = "458edcc8-eb04-8749-9758-de1a48532440",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Darya",
+			name = "CM Piercing Plunge - Moogle blacklist",
+			timeout = 1,
+			uuid = "ea9fb949-8b38-fcae-8b1e-7fa9d4e1c0ad",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
