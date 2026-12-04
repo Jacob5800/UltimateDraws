@@ -227,6 +227,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### FRU
 
+- AA AutoSim: Viper values the intermission raid buff window at 1.2 (was 1.1). (04-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
 - AutoSim: Bard now turns both AOE and Smart AOE back on when P3 starts, and a failsafe turns them on again after the intermission if either is still off. (02-12-2026)
