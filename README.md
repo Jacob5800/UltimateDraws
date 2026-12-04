@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Darya: Echoed Serenade waves show early, one wave at a time, with a green spot and arrow in your own quadrant; Surging Current shows the second wave green until the first hits; one Ceaseless Current line ahead; Aqua Spear spots; delayed Sunken Treasure draws; corrected second Alluring Order corners; more Moogle telegraphs suppressed; all draws use the Moogle layer and no longer flicker. (04-12-2026)
 - Suppressed Moogle telegraphs for Piercing Plunge during the Darya encounter. (04-12-2026)
 - Added configurable party roles, Darya familiar and spear tile guidance, Swordmaster assignment and rock-bait previews, and Pari carpet, tether and Doubling tower guidance. (04-12-2026)
 - Published a new Criterion-merchant general profile under Field duties for Another Merchant's Tale (Criterion): draws and guidance for all three bosses, forced marches that turn you to your pair's corner or donut, Swordmaster debuff-aware cones and safe sides, tether and stack/spread circles, puddles, a Fallen Rock DoT blacklist, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
