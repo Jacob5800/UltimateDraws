@@ -3578,6 +3578,70 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws - Garuda LPDU",
+				uuid = "c9df5de4-2a14-5292-9e5a-f49b19cf3646",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Wicked Wheel (11086): 8.7y point-blank circle on Garuda (BossMod UWU)\nlocal ms = ((tonumber(eventArgs.channelTimeMax) or 2.7) * 1000) + 300\nlocal dr = TensorCore.getCachedDrawer(0x330000FF, 0x550000FF, 0x880000FF, 0xFF0000FF, 2)\nif dr then dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 8.7, 0, false, true) end\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"bd7203fb-b89d-764c-bef1-5bcdd6fd7b74",
+									true,
+								},
+							},
+							name = "Red 8.7y circle on Garuda",
+							uuid = "7eebea6a-4303-ca7b-ba1f-6a088bd883d2",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.spellID == 11086 and eventArgs.entityContentID == 1644",
+							dequeueIfLuaFalse = true,
+							name = "Garuda Wicked Wheel cast",
+							uuid = "bd7203fb-b89d-764c-bef1-5bcdd6fd7b74",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Garuda LPDU",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 100,
+				name = "[Draw][LPDU][Garuda] Wicked Wheel circle",
+				timeRange = true,
+				timelineIndex = 21,
+				timerEndOffset = 1220,
+				timerStartOffset = -15,
+				uuid = "4d40fc44-2cb3-78e2-a7bb-a3f611819f74",
+				version = 2,
+			},
+		},
 	},
 	[22] = 
 	{
@@ -6983,6 +7047,70 @@ local tbl =
 				timerEndOffset = 18,
 				timerStartOffset = -1,
 				uuid = "713e491e-9139-b238-aac4-698405956c3d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws - Ifrit LPDU",
+				uuid = "5b772d8f-2cd6-9f95-ab10-b021b887ddc5",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Searing Wind (1578): 14y AoE pulsing on the debuffed player (BossMod UWU); lighter fill on yourself\nlocal ms = (tonumber(eventArgs.buffDuration) or 21) * 1000\nlocal p = TensorCore.mGetPlayer()\nlocal mine = p and p.id == eventArgs.entityID\nlocal dr\nif mine then\n  dr = TensorCore.getCachedDrawer(0x180000FF, 0x180000FF, 0x180000FF, 0xFF0000FF, 2)\nelse\n  dr = TensorCore.getCachedDrawer(0x500000FF, 0x500000FF, 0x500000FF, 0xFF0000FF, 2)\nend\nif dr then dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 14, 0, false, true) end\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"4de4d3e7-a283-2c21-9395-36475a1dc3e8",
+									true,
+								},
+							},
+							name = "Red 14y circle on Searing Wind target",
+							uuid = "3084f0fc-eb75-e40d-910b-69687875a56e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							dequeueIfLuaFalse = true,
+							name = "Searing Wind from Ifrit",
+							uuid = "4de4d3e7-a283-2c21-9395-36475a1dc3e8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Ifrit LPDU",
+				eventType = 8,
+				loop = true,
+				mechanicTime = 345,
+				name = "[Draw][LPDU][Ifrit] Searing Wind circles",
+				timeRange = true,
+				timelineIndex = 46,
+				timerEndOffset = 820,
+				timerStartOffset = -20,
+				uuid = "e1d76991-9bb4-8981-8421-f4e078610dd6",
 				version = 2,
 			},
 		},

@@ -73,6 +73,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: Wicked Wheel shows a red circle around Garuda while she casts it; every Searing Wind player gets a red circle, with a lighter fill when it's you. (04-12-2026)
 - LPDU draws:
   - Every Feather Rain now has a purple circle until it hits.
   - Feather Rain warns earlier: when Garuda or a sister jumps, a purple circle marks where each party member stands, then switches to the real drop spots and disappears the moment each Feather Rain lands.
