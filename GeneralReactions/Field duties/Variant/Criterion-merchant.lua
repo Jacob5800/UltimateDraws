@@ -344,7 +344,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal m=e.markerID\nlocal red=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal green=TensorCore.getStaticDrawer(0x6033FF33,2)\n-- marker = {duration ms, radius, stack} (BossMod C01MerchantsTale)\nlocal spec={[138]={5200,10},[161]={5200,6,true},[342]={5000,4},[499]={5000,8},[332]={5200,5},[333]={5200,5,true}}\nlocal s=spec[m]\nif s then\n    local dr=s[3] and green or red\n    dr:addTimedCircleOnEnt(s[1],e.entityID,s[2],0,false,true)\nelseif m==20 then\n    -- Cross Current bait: 36 y cross on the player\n    red:addTimedCrossOnEnt(6100,e.entityID,36,8,nil,0,false,true)\nelseif m==572 then\n    -- Fangs of the Underworld: line stack from the boss through the marked player\n    local boss\n    for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=14323}) or {}) do boss=b end\n    if boss then green:addTimedRectOnEnt(5200,boss.id,60,10,e.entityID,0,true,false,true) end\nelseif m==628 or m==629 or m==646 or m==647 then\n    local w=data.cmWheel and data.cmWheel[e.entityID]\n    if w then\n        local rot=(m==628 or m==646) and -math.pi/2 or math.pi/2\n        local left=w.ends+10000-Now()\n        if left>0 then red:addTimedCone(left,w.x,w.y,w.z,40,math.pi,w.h+rot,0,false,true) end\n    end\nelseif m==624 or m==625 or m==644 or m==645 then\n    -- Four Long Nights sides (BossMod FourLongNightsSide)\n    local s4=data.cmNights\n    local boss=TensorCore.mGetEntity(e.entityID)\n    if s4 and boss then\n        local N,E,S,W=1,2,3,4\n        local rotR={E,S,W,N}\n        local rotL={W,N,E,S}\n        local inv={S,W,N,E}\n        local ang={math.pi,math.pi/2,0,-math.pi/2}\n        if s4.n==0 then s4.prev=(m==624 or m==625) and W or E end\n        local side=(m==624 or m==644) and rotR[s4.prev] or rotL[s4.prev]\n        local hit=s4.start+3000*s4.n\n        local from=s4.n==0 and Now() or hit-3000\n        red:addTimedCone(math.max(hit-from,300),boss.pos.x,boss.pos.y,boss.pos.z,40,math.pi,ang[side],math.max(from-Now(),0),false,true)\n        s4.n=s4.n+1\n        s4.prev=inv[s4.prev]\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\nlocal m=e.markerID\nlocal red=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal green=TensorCore.getStaticDrawer(0x6033FF33,2)\n-- marker = {duration ms, radius, stack} (BossMod C01MerchantsTale)\nlocal spec={[138]={5200,10},[161]={5200,6,true},[342]={5000,4},[499]={5000,8}}\nlocal s=spec[m]\nif s then\n    local dr=s[3] and green or red\n    dr:addTimedCircleOnEnt(s[1],e.entityID,s[2],0,false,true)\nelseif m==20 then\n    -- Cross Current bait: 36 y cross on the player\n    red:addTimedCrossOnEnt(6100,e.entityID,36,8,nil,0,false,true)\nelseif m==572 then\n    -- Fangs of the Underworld: line stack from the boss through the marked player\n    local boss\n    for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=14323}) or {}) do boss=b end\n    if boss then green:addTimedRectOnEnt(5200,boss.id,60,10,e.entityID,0,true,false,true) end\nelseif m==628 or m==629 or m==646 or m==647 then\n    local w=data.cmWheel and data.cmWheel[e.entityID]\n    if w then\n        local rot=(m==628 or m==646) and -math.pi/2 or math.pi/2\n        local left=w.ends+10000-Now()\n        if left>0 then red:addTimedCone(left,w.x,w.y,w.z,40,math.pi,w.h+rot,0,false,true) end\n    end\nelseif m==624 or m==625 or m==644 or m==645 then\n    -- Four Long Nights sides (BossMod FourLongNightsSide)\n    local s4=data.cmNights\n    local boss=TensorCore.mGetEntity(e.entityID)\n    if s4 and boss then\n        local N,E,S,W=1,2,3,4\n        local rotR={E,S,W,N}\n        local rotL={W,N,E,S}\n        local inv={S,W,N,E}\n        local ang={math.pi,math.pi/2,0,-math.pi/2}\n        if s4.n==0 then s4.prev=(m==624 or m==625) and W or E end\n        local side=(m==624 or m==644) and rotR[s4.prev] or rotL[s4.prev]\n        local hit=s4.start+3000*s4.n\n        local from=s4.n==0 and Now() or hit-3000\n        red:addTimedCone(math.max(hit-from,300),boss.pos.x,boss.pos.y,boss.pos.z,40,math.pi,ang[side],math.max(from-Now(),0),false,true)\n        s4.n=s4.n+1\n        s4.prev=inv[s4.prev]\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -392,7 +392,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s=data.cmSerenade\nif not s or Now()-s.at>9000 then self.used=true return end\ns.n=s.n+1\n-- VFX order on Darya = Watersong order; first hits about 12.1 s after Echoed Serenade starts, then every 3.15 s\nlocal cid=({[2741]=14292,[2743]=14294,[2744]=14295,[2745]=14296,[2746]=14297})[eventArgs.vfxID]\nif not cid then self.used=true return end\nlocal hit=s.at+12100+(s.n-1)*3150\nlocal from=s.n==1 and s.at+8500 or hit-3150\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal wait=math.max(from-Now(),0)\nlocal dur=math.max(hit-math.max(from,Now()),500)\nfor _,c in pairs(TensorCore.entityList(\"contentid=\"..cid) or {}) do\n    if cid==14296 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,20,math.pi,c.pos.h,wait,false,true)\n    elseif cid==14297 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,45,math.pi/3,c.pos.h,wait,false,true)\n    else\n        dr:addTimedRect(dur,c.pos.x,c.pos.y,c.pos.z,40,8,c.pos.h,wait,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local s=data.cmSerenade\nif not s or Now()-s.at>9000 then self.used=true return end\ns.n=s.n+1\n-- VFX order on Darya = Watersong order; first hits about 12.1 s after Echoed Serenade starts, then every 3.15 s\nlocal cid=({[2741]=14292,[2743]=14294,[2744]=14295,[2745]=14296,[2746]=14297})[eventArgs.vfxID]\nif not cid then self.used=true return end\nlocal hit=s.at+12100+(s.n-1)*3150\nlocal from=s.n==1 and s.at+8500 or hit-3150\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2)\nlocal wait=math.max(from-Now(),0)\nlocal dur=math.max(hit-math.max(from,Now()),500)\nlocal sources=TensorCore.entityList(\"contentid=\"..cid) or {}\nfor _,c in pairs(sources) do\n    if cid==14296 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,20,math.pi,c.pos.h,wait,false,true)\n    elseif cid==14297 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,45,math.pi/3,c.pos.h,wait,false,true)\n    else\n        dr:addTimedRect(dur,c.pos.x,c.pos.y,c.pos.z,40,8,c.pos.h,wait,false,true)\n    end\nend\n-- Spread destinations belong to the opener only.\nif data.cmFirstFamiliarAt and s.at>=data.cmFirstFamiliarAt and s.at-data.cmFirstFamiliarAt<15000 and CM_RaidplanRoles then\n local role=CM_RaidplanRoles.role(TensorCore.mGetPlayer())\n local sx=(role==\"T\" or role==\"H\") and -1 or 1\n local sz=(role==\"T\" or role==\"R\") and -1 or 1\n local count=0\n for _ in pairs(sources) do count=count+1 end\n local required=(cid==14296 or cid==14297) and 2 or 4\n if count==required then\n  local best,cost=nil,math.huge\n  for _,ax in ipairs({8,10,12,14,16,18}) do\n   for _,az in ipairs({8,10,12,14,16,18}) do\n    local x,z=375+sx*ax,530+sz*az\n    local clear=true\n    for _,c in pairs(sources) do\n     local dx,dz=x-c.pos.x,z-c.pos.z\n     local h=c.pos.h\n     local f=dx*math.sin(h)+dz*math.cos(h)\n     local side=math.abs(dx*math.cos(h)-dz*math.sin(h))\n     local radius=(dx*dx+dz*dz)^0.5\n     if cid==14296 then clear=radius>21 or f < -1\n     elseif cid==14297 then clear=radius>46 or side*math.cos(math.pi/6)-f*.5>1\n     else clear=f < -1 or f>41 or side>5 end\n     if not clear then break end\n    end\n    local prev=s.lastSafe or {x=375+sx*12,z=530+sz*12}\n    local score=(x-prev.x)^2+(z-prev.z)^2\n    if clear and score<cost then best={x=x,z=z};cost=score end\n   end\n  end\n  if best then\n   s.lastSafe=best\n   TensorCore.getStaticDrawer(0x8833FF33,2):addTimedCircle(dur,best.x,-29.5,best.z,0.8,wait,false,true)\n  end\n end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -958,7 +958,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nlocal offsets={[2161]=0,[2162]=math.pi,[2163]=math.pi/2,[2164]=-math.pi/2}\nlocal D=18\nlocal off,remain\nfor _,b in pairs(p.buffs or {}) do\n    if offsets[b.id] then off,remain=offsets[b.id],b.duration end\nend\nif not off then self.used=true return end\nlocal CX,CZ=375,530\nlocal now=Now()\n-- clockwise angle from north around the arena centre\nlocal function ang(x,z) return math.atan2(x-CX,-(z-CZ)) end\nlocal function wrap(a) return a%(2*math.pi) end\n-- your groups' pairs (1317 logs): tank + ranged DPS, healer + melee DPS; DPS swap when both stack markers are in one pair\nlocal function role(j)\n    if j==19 or j==21 or j==32 or j==37 then return 'T' end\n    if j==24 or j==28 or j==33 or j==40 then return 'H' end\n    if j==20 or j==22 or j==30 or j==34 or j==39 or j==41 then return 'M' end\n    return 'R'\nend\nlocal members,seen={},{}\nfor _,m in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n    if not seen[m.id] then seen[m.id]=true members[#members+1]=m end\nend\nif not seen[p.id] then members[#members+1]=p end\nlocal dps={}\nlocal pair={}\nfor _,m in ipairs(members) do\n    local r=role(m.job)\n    if r=='T' then pair[m.id]=1 elseif r=='H' then pair[m.id]=2 else dps[#dps+1]=m end\nend\ntable.sort(dps,function(a,b)\n    local ra,rb=role(a.job),role(b.job)\n    if ra~=rb then return ra=='R' end\n    return a.id<b.id\nend)\nif dps[1] then pair[dps[1].id]=1 end\nif dps[2] then pair[dps[2].id]=2 end\nlocal stack={}\nfor _,m in ipairs(members) do\n    if TensorCore.hasBuff(m.id,4726) then stack[#stack+1]=pair[m.id] end\nend\nlocal mine=pair[p.id] or 1\nif #stack==2 and stack[1]==stack[2] and #dps==2 and (p.id==dps[1].id or p.id==dps[2].id) then mine=3-mine end\nlocal goal\nif data.cmSunken and now-data.cmSunken.at<12000 then\n    -- second march: the two donut centres away from the first circle sphere; tank pair takes the first one counterclockwise\n    local b=data.cmSunken\n    local c={}\n    for _,d in ipairs({{363,518},{387,518},{363,542},{387,542}}) do\n        if (d[1]-b.x)^2+(d[2]-b.z)^2>324 then c[#c+1]=d end\n    end\n    if #c==2 then\n        local ab=ang(b.x,b.z)\n        table.sort(c,function(u,v) return wrap(ab-ang(u[1],u[2]))<wrap(ab-ang(v[1],v[2])) end)\n        goal=c[mine]\n    end\nelseif data.cmOrbs and now-data.cmOrbs.at<25000 then\n    -- first march: the two corners without a water orb; tank pair takes the first one clockwise from the first outer orb\n    local start\n    for _,o in ipairs(data.cmOrbs.list) do\n        if (o.x-CX)^2+(o.z-CZ)^2>9 then start=o break end\n    end\n    local free={}\n    for _,d in ipairs({{390,515},{360,515},{360,545},{390,545}}) do\n        local taken=false\n        for _,o in ipairs(data.cmOrbs.list) do\n            if (o.x-d[1])^2+(o.z-d[2])^2<25 then taken=true end\n        end\n        if not taken then free[#free+1]=d end\n    end\n    if start and #free==2 then\n        local as=ang(start.x,start.z)\n        table.sort(free,function(u,v) return wrap(ang(u[1],u[2])-as)<wrap(ang(v[1],v[2])-as) end)\n        goal=free[mine]\n    end\nend\nlocal y=p.pos.y\nlocal ok=TensorCore.getStaticDrawer(0xA033FF33,2)\nlocal warn=TensorCore.getStaticDrawer(0xA03333FF,2)\nif goal then\n    local gx,gz=goal[1],goal[2]\n    ok:addCircle(gx,y,gz,1.5)\n    local dx,dz=gx-p.pos.x,gz-p.pos.z\n    local dist=math.sqrt(dx*dx+dz*dz)\n    if dist>0.1 then\n        -- where to stand so an 18 y march ends on the spot\n        TensorCore.getStaticDrawer(0xA000FFFF,2):addCircle(gx-dx/dist*D,y,gz-dz/dist*D,1)\n    end\n    local h=math.atan2(dx,dz)-off\n    ok:addArrow(p.pos.x,y,p.pos.z,h+off,D-3,0.6,3,1.8)\n    if remain<=3 then\n        if p:IsMoving() then p:Stop() end\n        Player:SetFacing(p.pos.x+math.sin(h)*5,y,p.pos.z+math.cos(h)*5)\n    end\nelse\n    -- spots not known yet: show where the march would take you now\n    local h=p.pos.h+off\n    local ex,ez=p.pos.x+math.sin(h)*D,p.pos.z+math.cos(h)*D\n    local inside=math.abs(ex-CX)<=19 and math.abs(ez-CZ)<=19\n    local dr=inside and ok or warn\n    dr:addArrow(p.pos.x,y,p.pos.z,h,D-3,0.6,3,1.8)\n    dr:addCircle(ex,y,ez,1)\nend\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nlocal offsets={[2161]=0,[2162]=math.pi,[2163]=math.pi/2,[2164]=-math.pi/2}\nlocal D=18\nlocal off,remain\nfor _,b in pairs(p.buffs or {}) do\n    if offsets[b.id] then off,remain=offsets[b.id],b.duration end\nend\nif not off then self.used=true return end\nlocal CX,CZ=375,530\nlocal now=Now()\n-- clockwise angle from north around the arena centre\nlocal function ang(x,z) return math.atan2(x-CX,-(z-CZ)) end\nlocal function wrap(a) return a%(2*math.pi) end\n-- your groups' pairs (1317 logs): tank + ranged DPS, healer + melee DPS; DPS swap when both stack markers are in one pair\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. \"CriterionMerchantRoles.lua\"\nif not CM_RaidplanRoles then\n    local saved = FileExists(path) and FileLoad(path)\n    CM_RaidplanRoles = {values = type(saved) == \"table\" and saved or {}}\n    function CM_RaidplanRoles.role(member)\n        local job = member.job\n        local key = tostring(member.name) .. \"/\" .. tostring(job)\n        local manual = CM_RaidplanRoles.values[key]\n        if manual == \"T\" or manual == \"H\" or manual == \"M\" or manual == \"R\" then return manual end\n        if job==19 or job==21 or job==32 or job==37 then return \"T\" end\n        if job==24 or job==28 or job==33 or job==40 then return \"H\" end\n        if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return \"M\" end\n        return \"R\"\n    end\nend\nlocal role=CM_RaidplanRoles.role\nlocal members,seen={},{}\nfor _,m in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n    if not seen[m.id] then seen[m.id]=true members[#members+1]=m end\nend\nif not seen[p.id] then members[#members+1]=p end\nlocal dps={}\nlocal pair={}\nfor _,m in ipairs(members) do\n    local r=role(m)\n    if r=='T' then pair[m.id]=1 elseif r=='H' then pair[m.id]=2 else dps[#dps+1]=m end\nend\ntable.sort(dps,function(a,b)\n    local ra,rb=role(a),role(b)\n    if ra~=rb then return ra=='R' end\n    return a.id<b.id\nend)\nif dps[1] then pair[dps[1].id]=1 end\nif dps[2] then pair[dps[2].id]=2 end\nlocal stack={}\nfor _,m in ipairs(members) do\n    if TensorCore.hasBuff(m.id,4726) then stack[#stack+1]=pair[m.id] end\nend\nlocal mine=pair[p.id] or 1\nif #stack==2 and stack[1]==stack[2] and #dps==2 and (p.id==dps[1].id or p.id==dps[2].id) then mine=3-mine end\nlocal goal\nif data.cmSunken and now-data.cmSunken.at<12000 then\n    -- second march: the two donut centres away from the first circle sphere; tank pair takes the first one counterclockwise\n    local b=data.cmSunken\n    local c={}\n    for _,d in ipairs({{363,518},{387,518},{363,542},{387,542}}) do\n        if (d[1]-b.x)^2+(d[2]-b.z)^2>324 then c[#c+1]=d end\n    end\n    if #c==2 then\n        local ab=ang(b.x,b.z)\n        table.sort(c,function(u,v) return wrap(ab-ang(u[1],u[2]))<wrap(ab-ang(v[1],v[2])) end)\n        goal=c[mine]\n    end\nelseif data.cmOrbs and now-data.cmOrbs.at<25000 then\n    -- first march: the two corners without a water orb; tank pair takes the first one clockwise from the first outer orb\n    local start\n    for _,o in ipairs(data.cmOrbs.list) do\n        if (o.x-CX)^2+(o.z-CZ)^2>9 then start=o break end\n    end\n    local free={}\n    for _,d in ipairs({{390,515},{360,515},{360,545},{390,545}}) do\n        local taken=false\n        for _,o in ipairs(data.cmOrbs.list) do\n            if (o.x-d[1])^2+(o.z-d[2])^2<25 then taken=true end\n        end\n        if not taken then free[#free+1]=d end\n    end\n    if start and #free==2 then\n        local as=ang(start.x,start.z)\n        table.sort(free,function(u,v) return wrap(ang(u[1],u[2])-as)<wrap(ang(v[1],v[2])-as) end)\n        goal=free[mine]\n    end\nend\nlocal y=p.pos.y\nlocal ok=TensorCore.getStaticDrawer(0xA033FF33,2)\nlocal warn=TensorCore.getStaticDrawer(0xA03333FF,2)\nif goal then\n    local gx,gz=goal[1],goal[2]\n    ok:addCircle(gx,y,gz,1.5)\n    local dx,dz=gx-p.pos.x,gz-p.pos.z\n    local dist=math.sqrt(dx*dx+dz*dz)\n    if dist>0.1 then\n        -- where to stand so an 18 y march ends on the spot\n        TensorCore.getStaticDrawer(0xA000FFFF,2):addCircle(gx-dx/dist*D,y,gz-dz/dist*D,1)\n    end\n    local h=math.atan2(dx,dz)-off\n    ok:addArrow(p.pos.x,y,p.pos.z,h+off,D-3,0.6,3,1.8)\n    if remain<=3 then\n        if p:IsMoving() then p:Stop() end\n        Player:SetFacing(p.pos.x+math.sin(h)*5,y,p.pos.z+math.cos(h)*5)\n    end\nelse\n    -- spots not known yet: show where the march would take you now\n    local h=p.pos.h+off\n    local ex,ez=p.pos.x+math.sin(h)*D,p.pos.z+math.cos(h)*D\n    local inside=math.abs(ex-CX)<=19 and math.abs(ez-CZ)<=19\n    local dr=inside and ok or warn\n    dr:addArrow(p.pos.x,y,p.pos.z,h,D-3,0.6,3,1.8)\n    dr:addCircle(ex,y,ez,1)\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -1347,6 +1347,653 @@ local tbl =
 			name = "CM Scattered Kindling spreads",
 			timeout = 1,
 			uuid = "05e391d2-83bb-8a8b-9a25-10f0e350bc69",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Raidplan helpers",
+			uuid = "090669f6-264a-9f7b-ac37-df08df6d6669",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. \"CriterionMerchantRoles.lua\"\nif not CM_RaidplanRoles then\n    local saved = FileExists(path) and FileLoad(path)\n    CM_RaidplanRoles = {values = type(saved) == \"table\" and saved or {}}\n    function CM_RaidplanRoles.role(member)\n        local job = member.job\n        local key = tostring(member.name) .. \"/\" .. tostring(job)\n        local manual = CM_RaidplanRoles.values[key]\n        if manual == \"T\" or manual == \"H\" or manual == \"M\" or manual == \"R\" then return manual end\n        if job==19 or job==21 or job==32 or job==37 then return \"T\" end\n        if job==24 or job==28 or job==33 or job==40 then return \"H\" end\n        if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return \"M\" end\n        return \"R\"\n    end\nend\nlocal p=TensorCore.mGetPlayer()\nlocal visible=GUI:Begin(\"Merchant raidplan roles\",true,GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n local choices={\"Auto\",\"T\",\"H\",\"M\",\"R\"}\n local seen={}\n local function row(e)\n  if seen[e.id] then return end\n  seen[e.id]=true\n  local key=tostring(e.name)..\"/\"..tostring(e.job)\n  local selected=1\n  for i=2,5 do if choices[i]==CM_RaidplanRoles.values[key] then selected=i end end\n  local index,changed=GUI:Combo(e.name..\" (\"..CM_RaidplanRoles.role(e)..\")##cm\"..e.id,selected,choices)\n  if changed then\n   CM_RaidplanRoles.values[key]=index>1 and choices[index] or nil\n   if not FolderExists(folder) then FolderCreate(folder) end\n   FileSave(path,CM_RaidplanRoles.values)\n  end\n end\n row(p)\n for _,m in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do row(m) end\nend\nGUI:End()\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f6cfc74c-7a95-b1d8-a72a-cf24abfb6cb4",
+								true,
+							},
+						},
+						name = "Party roles",
+						uuid = "b909a871-e751-74c9-959e-b0f5b0149b6f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and (not p.incombat)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "f6cfc74c-7a95-b1d8-a72a-cf24abfb6cb4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 13,
+			name = "CM raidplan - Party roles",
+			timeout = 1,
+			uuid = "355136c2-04d4-d4fb-a6b9-f7f8b0c07c99",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. \"CriterionMerchantRoles.lua\"\nif not CM_RaidplanRoles then\n    local saved = FileExists(path) and FileLoad(path)\n    CM_RaidplanRoles = {values = type(saved) == \"table\" and saved or {}}\n    function CM_RaidplanRoles.role(member)\n        local job = member.job\n        local key = tostring(member.name) .. \"/\" .. tostring(job)\n        local manual = CM_RaidplanRoles.values[key]\n        if manual == \"T\" or manual == \"H\" or manual == \"M\" or manual == \"R\" then return manual end\n        if job==19 or job==21 or job==32 or job==37 then return \"T\" end\n        if job==24 or job==28 or job==33 or job==40 then return \"H\" end\n        if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return \"M\" end\n        return \"R\"\n    end\nend\nlocal p=TensorCore.mGetPlayer()\nlocal r=CM_RaidplanRoles.role(p)\nlocal id=eventArgs.spellID\nlocal x,z,label\nif id==45771 then\n if data.cmRaidplanSpearAt and Now()-data.cmRaidplanSpearAt>=0 and Now()-data.cmRaidplanSpearAt<30000 then self.used=true; return end\n data.cmFirstFamiliarAt=Now()\n local west=r==\"T\" or r==\"H\"\n local north=r==\"T\" or r==\"R\"\n x,z=375+(west and -10 or 10),530+(north and -10 or 10)\n label=\"Start \"..(north and \"N\" or \"S\")..(west and \"W\" or \"E\")\nelseif id==45862 then\n local guidance={H=\"First in\",T=\"Second in\",M=\"Third in\",R=\"Fourth in\"}\n TensorCore.addAlertText(4000,\"Exa corner: \"..guidance[r],1,2,true,75)\n self.used=true\n return\nelseif id>=45434 and id<=45437 then\n data.cmRaidplanFlight={count=0,spread=id<=45435,ends=Now()+27000}\n TensorCore.addAlertText(3200,id<=45435 and \"After donut: spread\" or \"After donut: stack on boss\",1,2,true,75)\n self.used=true\n return\nelseif id==45852 then\n data.cmRaidplanSpearAt=Now()\n local offsets={T={-8,-16},R={16,-8},M={-16,8},H={-8,16}}\n x,z=375+offsets[r][1],530+offsets[r][2]\n label=r==\"H\" and \"Drop clockwise; dodge counterclockwise\" or \"Drop counterclockwise; dodge clockwise\"\nelse return end\nlocal pos={x=x,y=p.pos.y,z=z}\nlocal drawer=TensorCore.getStaticDrawer(0x8833FF33,2)\ndrawer:addTimedCircle(5000,x,pos.y,z,1,0,false,true)\nAnyoneCore.addTimedWorldText(5000,label,pos,0xFFFFFFFF,true,1.1)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a0260526-74bd-24e8-a517-f38742cfc4e0",
+								true,
+							},
+						},
+						name = "Quadrant and spear drop",
+						uuid = "8b1b9eba-a156-d91b-af04-b5643602a1bd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal id=eventArgs.spellID\nreturn (eventArgs.entityContentID==14291 and (id==45771 or id==45852 or id==45862)) or (eventArgs.entityContentID==14274 and id>=45434 and id<=45437)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "a0260526-74bd-24e8-a517-f38742cfc4e0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 3,
+			name = "CM raidplan - Quadrant and spear drop",
+			timeout = 1,
+			uuid = "8715de71-4cf2-e4c1-8f23-daee6d95a9e6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal now=Now()\nlocal id=e.spellID\nif id>=47566 and id<=47569 then\n local s=data.cmHeavenMarkers\n if not s or now-s.at>1800 then s={at=now,marks={}};data.cmHeavenMarkers=s end\n s.cast=id\n s.ends=now+(e.channelTimeMax or 0)*1000+700\nelseif id==47041 then\n data.cmDoubling={ends=now+32000,clones={},waves={}}\nelse\n local s=data.cmDoubling\n if not s or now>=s.ends then return end\n local caster=TensorCore.mGetEntity(e.entityID)\n if not caster or not caster.pos then return end\n local p=caster.pos\n if id==45532 then\n  local w=s.waves[#s.waves]\n  if not w or now-w.start>1500 then w={start=now,ends=now+e.channelTimeMax*1000+400,towers={}};s.waves[#s.waves+1]=w end\n  w.towers[e.entityID]={x=p.x,y=p.y,z=p.z}\n else\n  s.clones[e.entityID]={x=p.x,z=p.z,fast=id<=45450,right=id==45449 or id==45451}\n end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"00746e6c-d310-5542-a570-31287465d9ee",
+								true,
+							},
+						},
+						name = "Heaven assignments and tower capture",
+						uuid = "78f6cb34-7ef5-ae76-9e87-f043d3e1f620",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and ((eventArgs.entityContentID==14323 and eventArgs.spellID>=47566 and eventArgs.spellID<=47569) or eventArgs.spellID==47041 or (data.cmDoubling~=nil and ((eventArgs.spellID>=45449 and eventArgs.spellID<=45452) or eventArgs.spellID==45532)))",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "00746e6c-d310-5542-a570-31287465d9ee",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 3,
+			name = "CM raidplan - Heaven assignments and tower capture",
+			timeout = 1,
+			uuid = "5109d2af-49ca-d319-89bb-28adf317955c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local now=Now()\nlocal s=data.cmHeavenMarkers\nif not s or now-s.at>1800 then s={at=now,marks={}};data.cmHeavenMarkers=s end\ns.marks[eventArgs.entityID]=eventArgs.markerID\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"94da5503-f80e-c1a0-8341-11279501ee70",
+								true,
+							},
+						},
+						name = "Heaven markers",
+						uuid = "a2495f19-9aa6-3e56-9e61-e875f2d214ad",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and (eventArgs.markerID==332 or eventArgs.markerID==333 or eventArgs.markerID==652)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "94da5503-f80e-c1a0-8341-11279501ee70",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 4,
+			name = "CM raidplan - Heaven markers",
+			timeout = 1,
+			uuid = "94447362-8bbd-8d71-88e7-60dc757f624e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=data.cmDoubling\nif not s or Now()>=s.ends then return end\nlocal c=s.clones[eventArgs.sourceEntityID]\nif c then c.target=eventArgs.newTargetID end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"fc152d31-88b6-23e5-8a75-bce0f0dfe720",
+								true,
+							},
+						},
+						name = "Doubling tether owners",
+						uuid = "61a26f1b-43d4-de97-a7c2-5fa5c673897c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and (data.cmDoubling~=nil and eventArgs.newTetherID==17)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "fc152d31-88b6-23e5-8a75-bce0f0dfe720",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 15,
+			name = "CM raidplan - Doubling tether owners",
+			timeout = 1,
+			uuid = "2e6df34c-ceaf-1fea-9cb7-38cade46705e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive then return end\nlocal function show(pos,label,state,key)\n local flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n local d=TensorCore.getStaticDrawer(0x8833FF33,2)\n d:addCircle(pos.x,pos.y,pos.z,1,false,flags)\n local len=TensorCore.getDistance2d(p.pos,pos)\n if len>1 then\n  local tip=math.min(1.5,len*.35)\n  d:addArrow(p.pos.x,pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,pos),len-tip,.55,tip,1.1,false,flags)\n end\n if state.lastLabel~=key then\n  TensorCore.addAlertText(2300,label,1,2,true,75)\n  state.lastLabel=key\n end\nend\nlocal h=data.cmHeavenMarkers\nif h and h.ends and now<h.ends then\n local m=h.marks[p.id]\n local count=0\n for _ in pairs(h.marks) do count=count+1 end\n if not m and count~=3 then return end\n local near=h.cast==47566 or h.cast==47568\n local one=h.cast==47566 or h.cast==47567\n local mark,label\n if m==652 or (not m and not one) then mark,label=2,\"B - boss target\"\n elseif (m==332 and near) or (m==333 and not near) then mark,label=3,\"C - chariot\"\n else mark,label=4,\"D - center\" end\n local x,y,z,active=Argus.getWaymarkInfo(mark)\n if active then show({x=x,y=y,z=z},label,h,mark)\n elseif h.lastLabel~=mark then TensorCore.addAlertText(2300,label,1,2,true,75);h.lastLabel=mark end\n return\nend\nlocal s=data.cmDoubling\nif not s or now>=s.ends then return end\nlocal waveIndex,w\nfor i,wave in ipairs(s.waves) do\n if now<wave.ends then waveIndex,w=i,wave;break end\nend\nif not w then return end\nif not w.locked then\n local danger=TensorCore.getStaticDrawer(0x443333FF,1)\n for _,clone in pairs(s.clones) do\n  if clone.target and clone.fast==(waveIndex==1) then\n   local target=TensorCore.mGetEntity(clone.target)\n   if target and target.pos then\n    local origin={x=clone.x,y=-54,z=clone.z}\n    local heading=TensorCore.getHeadingToTarget(origin,target.pos)\n    danger:addCone(origin.x,origin.y,origin.z,50,math.pi,heading+(clone.right and -math.pi/2 or math.pi/2),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n   end\n  end\n end\nend\nif not w.assignments then\n local towers={}\n for _,tower in pairs(w.towers) do towers[#towers+1]=tower end\n if #towers~=4 then return end\n local clones={}\n for _,c in pairs(s.clones) do\n  if not c.target then return end\n  clones[#clones+1]=c\n end\n if #clones~=4 then return end\n table.sort(clones,function(a,b)return a.target<b.target end)\n table.sort(towers,function(a,b)return a.x<b.x or (a.x==b.x and a.z<b.z) end)\n local best,bestScore=nil,-math.huge\n local function score(c,t)\n  local rx,rz=c.x+760,c.z+805\n  local dx,dz=t.x-c.x,t.z-c.z\n  local len=math.sqrt(dx*dx+dz*dz)\n  if len<.01 then return -10000 end\n  local sign=c.right and 1 or -1\n  if c.fast==(waveIndex==1) then\n   -- Keep the active cleave facing out and the tether on its clone's side.\n   return 100*sign*(-dz*rx+dx*rz)/len - len\n  end\n  -- Inactive players fill the remaining tower on their cleave's E/W side.\n  local side=math.abs(rx)>math.abs(rz) and rx or sign*rz\n  return ((t.x+760)*side>0 and 100 or 0)-len*.01\n end\n for a=1,4 do for b=1,4 do if b~=a then\n  for c=1,4 do if c~=a and c~=b then\n   local d=10-a-b-c\n   local order={a,b,c,d}\n   local total=0\n   for i,cl in ipairs(clones) do total=total+score(cl,towers[order[i]]) end\n   if total>bestScore then bestScore=total;best=order end\n  end end\n end end end\n w.assignments={}\n for i,c in ipairs(clones) do w.assignments[c.target]={pos=towers[best[i]],bait=c.fast==(waveIndex==1)} end\nend\nlocal mine=w.assignments[p.id]\nif mine then show(mine.pos,mine.bait and \"Tower - aim cleave out\" or \"Fill tower on your side\",s,waveIndex) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"3c657c1d-47c1-8377-8109-da4ab2112e09",
+								true,
+							},
+						},
+						name = "Show assigned destination",
+						uuid = "c8bd0195-3fa8-d3ab-a4ac-1133e42abd57",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal h,d=data.cmHeavenMarkers,data.cmDoubling\nreturn not not ((h and h.ends and Now()<h.ends) or (d and Now()<d.ends))",
+						dequeueIfLuaFalse = true,
+						name = "Active assignment on 1317",
+						uuid = "3c657c1d-47c1-8377-8109-da4ab2112e09",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 12,
+			name = "CM raidplan - Personal Heaven and Doubling destinations",
+			timeout = 1,
+			uuid = "7717d70d-3571-48f3-988b-e68d4b8f1fc6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. \"CriterionMerchantRoles.lua\"\nif not CM_RaidplanRoles then\n    local saved = FileExists(path) and FileLoad(path)\n    CM_RaidplanRoles = {values = type(saved) == \"table\" and saved or {}}\n    function CM_RaidplanRoles.role(member)\n        local job = member.job\n        local key = tostring(member.name) .. \"/\" .. tostring(job)\n        local manual = CM_RaidplanRoles.values[key]\n        if manual == \"T\" or manual == \"H\" or manual == \"M\" or manual == \"R\" then return manual end\n        if job==19 or job==21 or job==32 or job==37 then return \"T\" end\n        if job==24 or job==28 or job==33 or job==40 then return \"H\" end\n        if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return \"M\" end\n        return \"R\"\n    end\nend\nlocal s=data.cmRaidplanFlight\nif not s or Now()>=s.ends then data.cmRaidplanFlight=nil;return end\ns.count=s.count+1\nif s.count<3 then self.used=true;return end\ndata.cmRaidplanFlight=nil\nlocal r=CM_RaidplanRoles.role(TensorCore.mGetPlayer())\nlocal calls={T=\"Left, close\",H=\"Left, out after donut\",M=\"Right, close\",R=\"Right, out after donut\"}\nTensorCore.addAlertText(3200,s.spread and (\"Face boss: \"..calls[r]) or \"Stack on boss\",1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"acc8e060-3b7f-5631-84e1-e0885944dfb6",
+								true,
+							},
+						},
+						name = "Call stack or role spread",
+						uuid = "75a909b4-4a9c-6a3f-9704-f443f6899006",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and data.cmRaidplanFlight~=nil and (eventArgs.spellID==45442 or eventArgs.spellID==45443)",
+						dequeueIfLuaFalse = true,
+						name = "Third carpet sequence",
+						uuid = "acc8e060-3b7f-5631-84e1-e0885944dfb6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 2,
+			name = "CM raidplan - Fireflight final carpet",
+			timeout = 1,
+			uuid = "e7a870f0-c99c-a375-aca3-94ceb1d6ad91",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local ms=math.floor(eventArgs.channelTimeMax*1000)\nif ms<=0 then self.used=true;return end\nlocal d=TensorCore.getStaticDrawer(0x653333FF,2)\nfor i=0,3 do\n local h=i*math.pi/2\n local x=170-10*math.cos(h)+10*math.sin(h)\n local z=-815+10*math.cos(h)+10*math.sin(h)\n d:addTimedRect(ms,x,-16,z,10,20,h,0,false,true)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"fabd11ab-041c-22ab-83dd-71f5ad0c7fdc",
+								true,
+							},
+						},
+						name = "Steelsbreath lava",
+						uuid = "3ef92274-d686-5c6a-a25e-5596c1134cba",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and eventArgs.entityContentID==14323 and eventArgs.spellID==46720)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "fabd11ab-041c-22ab-83dd-71f5ad0c7fdc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 3,
+			name = "CM raidplan - Steelsbreath lava",
+			timeout = 1,
+			uuid = "7b7f4407-3d73-1e7e-9935-9e21388c1ae1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local ms=math.floor(eventArgs.channelTimeMax*1000)\nif ms<=0 then self.used=true;return end\nlocal rocks=TensorCore.getEntityGroupList(\"ContentID\",{contentid=14324})\nlocal d=TensorCore.getStaticDrawer(0x403333FF,1)\nlocal found=false\nfor _,rock in pairs(rocks or {}) do\n local p=rock.pos\n if p and math.abs(p.x-170)<=20 and math.abs(p.z+815)<=20 and rock.alive then\n  found=true\n  for i=0,3 do\n   local h=i*math.pi/4\n   d:addTimedRect(ms,p.x-40*math.sin(h),p.y,p.z-40*math.cos(h),80,11.6,h,0,false,true)\n  end\n end\nend\nif found then TensorCore.addAlertText(ms,\"Bait crosses away from rocks\",1,2,true,75) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5935e68e-2844-7dcd-84a1-92d353cb021c",
+								true,
+							},
+						},
+						name = "Echoing Eight rock clearance",
+						uuid = "2b16b739-9a04-5399-90d6-81432f6b0b7c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and eventArgs.entityContentID==14323 and eventArgs.spellID==46707)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "5935e68e-2844-7dcd-84a1-92d353cb021c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 3,
+			name = "CM raidplan - Echoing Eight rock clearance",
+			timeout = 1,
+			uuid = "77a47ac4-16d7-555e-928c-f609fd67e6fb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nif e.spellID==45504 then\n local carpet=TensorCore.mGetEntity(e.entityID)\n if carpet and carpet.pos then\n  for _,ice in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=14278}) or {}) do\n   if ice.pos and (ice.pos.x-carpet.pos.x)^2+(ice.pos.z-carpet.pos.z)^2<=1 then\n    data.cmIceCarpet={id=e.entityID,count=0,at=Now()}\n   end\n  end\n end\nelse\n local s=data.cmIceCarpet\n if s and s.id==e.entityID and Now()-s.at<16000 then\n  s.count=s.count+1\n  if s.count==3 then\n   data.cmIceCarpet=nil\n   local p=TensorCore.mGetPlayer()\n   if p and e.castPosX and e.castPosZ then\n    local green=TensorCore.hasBuff(p.id,4617)\n    local d=TensorCore.getStaticDrawer(green and 0x6033FF33 or 0x803333FF,2)\n    d:addTimedCross(7000,e.castPosX,-54,e.castPosZ,40,10,0,0,false,true)\n   end\n  end\n end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9f03c4e9-1411-3347-b055-f5fd32b2df9e",
+								true,
+							},
+						},
+						name = "Chilling Gleam carpet prediction",
+						uuid = "a84314d8-7401-004a-b281-118f206b4603",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and eventArgs.entityContentID==14276 and (eventArgs.spellID==45504 or eventArgs.spellID==47153 and data.cmIceCarpet and data.cmIceCarpet.id==eventArgs.entityID))",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "9f03c4e9-1411-3347-b055-f5fd32b2df9e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 2,
+			name = "CM raidplan - Chilling Gleam carpet prediction",
+			timeout = 1,
+			uuid = "b5cf3f83-1c64-62bd-a106-8c0bcacbd666",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=data.cmDoubling\nif s then\n local now=Now()\n for _,w in ipairs(s.waves) do\n  if now<w.ends then w.locked=true;break end\n end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"dc84c87a-0aa7-98ad-a5b0-a4a4c4f055a5",
+								true,
+							},
+						},
+						name = "Lock Fableflight baits",
+						uuid = "51013c7e-cd73-1cc2-814b-c3267e63ff63",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and (eventArgs.spellID==46573 or eventArgs.spellID==46574) and data.cmDoubling and Now()<data.cmDoubling.ends)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "dc84c87a-0aa7-98ad-a5b0-a4a4c4f055a5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 3,
+			name = "CM raidplan - Lock Fableflight baits",
+			timeout = 1,
+			uuid = "4fee23a7-fd9d-8d40-8d77-827d8edc0610",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local now=Now()\nlocal s=data.cmSpearTiles\nif not s or now>=s.ends then s={ends=now+6000,targets={}};data.cmSpearTiles=s end\ns.targets[eventArgs.entityID]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a5b2718a-aa97-095c-856a-43ffe315d7aa",
+								true,
+							},
+						},
+						name = "Aqua Spear marked players",
+						uuid = "cafad18f-28e8-b7a1-ae08-14754a32a0d8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and eventArgs.markerID==185 and data.cmRaidplanSpearAt and Now()-data.cmRaidplanSpearAt>=0 and Now()-data.cmRaidplanSpearAt<12000)",
+						dequeueIfLuaFalse = true,
+						name = "Merchant and mechanic",
+						uuid = "a5b2718a-aa97-095c-856a-43ffe315d7aa",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 4,
+			name = "CM raidplan - Aqua Spear marked players",
+			timeout = 1,
+			uuid = "761d38d9-a2ff-154f-a9af-c2779f70c79d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=data.cmSpearTiles\nif not s or Now()>=s.ends then return end\nlocal d=TensorCore.getStaticDrawer(0x503333FF,1)\nfor id in pairs(s.targets) do\n local e=TensorCore.mGetEntity(id)\n if e and e.pos then\n  local x=375+8*math.floor((e.pos.x-375)/8+.5)\n  local z=530+8*math.floor((e.pos.z-530)/8+.5)\n  d:addRect(x,-29.5,z-4,8,8,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"04efe0b0-cb7f-4888-85ee-9d49f195732a",
+								true,
+							},
+						},
+						name = "Aqua Spear moving tiles",
+						uuid = "84dad4ae-a955-05f5-8f53-aff547708d79",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317 and data.cmSpearTiles and Now()<data.cmSpearTiles.ends)",
+						dequeueIfLuaFalse = true,
+						name = "Active assignment on 1317",
+						uuid = "04efe0b0-cb7f-4888-85ee-9d49f195732a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Raidplan helpers",
+			eventType = 12,
+			name = "CM raidplan - Aqua Spear moving tiles",
+			timeout = 1,
+			uuid = "65d3864f-4888-3ff7-800e-e1db087648d2",
 			version = 2,
 		},
 	}, 
