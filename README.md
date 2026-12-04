@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Lone Swordmaster: Malefic Quartering 3 shows a green circle and arrow to your safe spot for each of the first three slash sets, based on your debuff; Maw of the Wolf draws both cleaves as soon as the cast starts; Moogle telegraphs for Lash of Light and Maw of the Wolf are suppressed. (04-12-2026)
 - Lone Swordmaster: Malefic Portent tells players without a tether to take one and draws a line to the nearest holder; Waiting Wounds calls the last row to spawn, then the first row to step into, instead of a fixed marker; Near/Far from Heaven spots use the middle line of the arena, so any waymark layout works; Lash of Light side cleaves show the safe sides green as soon as the first pair is cast, then the second pair red once the first hits; Malefic Quartering 4 sends you to the middle when the rocks appear, calls your chain corner and tells you which Fallen Rock to hide behind for the wall lines; Malefic Quartering 2 circles the open exits next to your own bar and points the arrow at the closest one; Malefic Quartering 3 also marks the safe spot for the last set during the Portent tethers; Maw of the Wolf shows the second half green until the first hit, then red; the wrong "Bait at 1" callout is removed; the star dodge callout after Silent Eight waits until the puddles drop; Moogle telegraphs for Will of the Underworld and Unyielding Will are suppressed. (04-12-2026)
 - Darya: Echoed Serenade waves show early, one wave at a time, with a green spot and arrow in your own quadrant; Surging Current shows the second wave green until the first hits; one Ceaseless Current line ahead; Aqua Spear spots; delayed Sunken Treasure draws; corrected second Alluring Order corners; more Moogle telegraphs suppressed; all draws use the Moogle layer and no longer flicker. (04-12-2026)
 - Suppressed Moogle telegraphs for Piercing Plunge during the Darya encounter. (04-12-2026)
@@ -51,6 +52,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Published the Delubrum Reginae general profile under Field duties, for Delubrum Reginae normal mode only (not Savage): boss draws including subtractive safe areas for Seeker's Mercy Fourfold, Dahu's shockwaves, the Phantom's miasma and Pawn Off; Trinity Avowed weapon draws, in/out callouts and an arrow safe square; the Queen's guard crosses, movement squares, Judgment Blade and a knockback callout that names the bomb to aim for; plus AutoSim setup and Lost action helpers. It also hides the game and Moogle telegraphs that these draws replace. (29-11-2026)
 
 ### Eureka
+
+- Ying-Yang: hid Moogle's telegraph for Bloodburst. (04-12-2026)
 
 - Pyros: added draws for Skoll's The Storm Within (10y circle around Skoll) and The Storm Without (donut, safe close to Skoll). (04-12-2026)
 
