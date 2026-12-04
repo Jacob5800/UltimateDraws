@@ -3726,7 +3726,102 @@ local tbl =
 			uuid = "d8da325d-b381-d361-8255-ee443fbb88f8",
 			version = 2,
 		},
-	}, 
+	},
+
+	{
+		data =
+		{
+			actions =
+			{
+
+				{
+					data =
+					{
+						aType = "Lua",
+						actionLua = "-- Flauros (Pyros NM) Erratic Blaster 13410: look away until the cast resolves.\nlocal ms = (tonumber(eventArgs.channelTimeMax) or 3.3) * 1000\nEurekaFlaurosGaze = { id = eventArgs.entityID, deadline = Now() + ms + 300 }\nself.used = true",
+						conditions =
+						{
+
+							{
+								"9958ad1c-c31c-414a-a3dd-e3cffb36a2a6",
+								true,
+							},
+						},
+						name = "Start face-away",
+						uuid = "97ce6ffc-66d0-4b6a-84c9-6a7a214dab84",
+						version = 2.1,
+					},
+				},
+			},
+			conditions =
+			{
+
+				{
+					data =
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID == 13410 and Player.localmapid == 795",
+						dequeueIfLuaFalse = true,
+						name = "Erratic Blaster in Pyros",
+						uuid = "9958ad1c-c31c-414a-a3dd-e3cffb36a2a6",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			loop = true,
+			name = "[Utility] Eureka - Flauros Erratic Blaster capture",
+			uuid = "0e26ac25-aa42-4814-bc3e-5f76a9af4237",
+			version = 2,
+		},
+	},
+
+	{
+		data =
+		{
+			actions =
+			{
+
+				{
+					data =
+					{
+						aType = "Lua",
+						actionLua = "local g = EurekaFlaurosGaze\nlocal A = TensorCore.API.TensorACR\nlocal p = TensorCore.mGetPlayer()\nlocal e = g and TensorCore.mGetEntity(g.id)\nif not g or not p or not p.alive or not e or Now() >= g.deadline or Player.localmapid ~= 795 then\n  if EurekaFlaurosLockOwned then\n    A.toggleLockFace(false)\n    A.setHardLockFace(false)\n    EurekaFlaurosLockOwned = nil\n  end\n  EurekaFlaurosGaze = nil\n  self.used = true\n  return\nend\nA.setLockFaceHeading(TensorCore.getHeadingToTarget(p.pos, e.pos) + math.pi)\nA.setHardLockFace(true)\nA.toggleLockFace(true)\nEurekaFlaurosLockOwned = true\nself.used = true",
+						conditions =
+						{
+
+							{
+								"d00f424c-0259-407f-9034-9e806aadcbed",
+								true,
+							},
+						},
+						name = "Face away from Flauros; release after the cast",
+						uuid = "7b3f1c52-1d1e-4c8a-9a0e-5b6e2f4d8c11",
+						version = 2.1,
+					},
+				},
+			},
+			conditions =
+			{
+
+				{
+					data =
+					{
+						category = "Lua",
+						conditionLua = "return EurekaFlaurosGaze ~= nil or EurekaFlaurosLockOwned == true",
+						dequeueIfLuaFalse = true,
+						name = "Only while Erratic Blaster is pending",
+						uuid = "d00f424c-0259-407f-9034-9e806aadcbed",
+						version = 3,
+					},
+				},
+			},
+			eventType = 1,
+			name = "[Utility] Eureka - Flauros Erratic Blaster face away",
+			uuid = "3c8e5a07-6f2b-4d91-b0a4-c1e7d9f25a36",
+			version = 2,
+		},
+	},
 	inheritedProfiles = 
 	{
 	},
