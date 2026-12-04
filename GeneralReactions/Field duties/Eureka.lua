@@ -3029,6 +3029,140 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Hits within 10y of Skoll (14053).\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 0.3) * 1000, eventArgs.entityID, 10, 0, false)\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"f74ef36b-fff5-b965-a407-bb354b995c60",
+								true,
+							},
+							
+							{
+								"9e8f5c76-5bfc-a14f-b7f9-ceffdd4dc7c5",
+								true,
+							},
+						},
+						name = "Draw 10y circle",
+						uuid = "bab9cf8f-f4a1-4917-8dfe-16c7cf04b730",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "f74ef36b-fff5-b965-a407-bb354b995c60",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 14044,
+						name = "The Storm Within",
+						uuid = "9e8f5c76-5bfc-a14f-b7f9-ceffdd4dc7c5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Skoll - The Storm Within",
+			uuid = "38bd270f-9e65-2c6e-8587-258cf35bc0af",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Hits from 10y to 40y around Skoll (14054); safe close in.\nTensorCore.getMoogleDrawer():addTimedDonutOnEnt((eventArgs.channelTimeMax + 0.3) * 1000, eventArgs.entityID, 10, 40, 0, false)\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"fa28bd46-6d46-9ef0-89d9-28d6a4d40f84",
+								true,
+							},
+							
+							{
+								"9446ffe4-331c-ac2c-b044-0eb4012659f4",
+								true,
+							},
+						},
+						name = "Draw 10-40y donut",
+						uuid = "a44d7ebd-71f8-03d6-9fcf-bffdde3056c0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "In Pyros",
+						uuid = "fa28bd46-6d46-9ef0-89d9-28d6a4d40f84",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 14045,
+						name = "The Storm Without",
+						uuid = "9446ffe4-331c-ac2c-b044-0eb4012659f4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Pyros",
+			eventType = 3,
+			name = "[Pyros] Skoll - The Storm Without",
+			uuid = "cbf4814d-32a4-c489-97fd-5c7a214f0df7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Eureka Hydatos",
 			uuid = "07a366ce-6dce-7b43-9a24-bf2fd4aaf496",
