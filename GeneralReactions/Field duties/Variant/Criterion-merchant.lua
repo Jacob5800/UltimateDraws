@@ -2020,7 +2020,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return end\nlocal names={[45870]=\"Piercing Plunge\",[45872]=\"Piercing Plunge\",[45873]=\"Piercing Plunge\",[45863]=\"Ceaseless Current\",[45864]=\"Ceaseless Current\",[45866]=\"Surging Current\",[45861]=\"Alluring Order\",[45773]=\"Echoed Serenade\",[45839]=\"Watersong\",[45840]=\"Watersong\",[45841]=\"Watersong\",[45842]=\"Watersong\",[45843]=\"Watersong\",[45853]=\"Aqua Spear\",[45848]=\"Hydrobullet\",[45847]=\"Hydrobullet\",[45811]=\"Hydrobullet\",[45815]=\"Hydrobullet\",[45816]=\"Hydrobullet\",[45821]=\"Sea Shackles\",[45856]=\"Sea Shackles\",[46632]=\"Steelsbreath Release\",[46638]=\"Steelsbreath Release\",[46681]=\"Steelsbreath Release\",[46686]=\"Steelsbreath Release\",[46720]=\"Steelsbreath Release\",[46716]=\"Maw of the Wolf\",[46708]=\"Echoing Eight\",[46614]=\"Lash of Light\",[46655]=\"Lash of Light\",[46701]=\"Lash of Light\"}\nfor id,label in pairs(names) do\n if b[id]==nil then b[id]={label=label,source=\"Criterion-merchant\"} end\nend\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return end\nlocal names={[45870]=\"Piercing Plunge\",[45872]=\"Piercing Plunge\",[45873]=\"Piercing Plunge\",[45863]=\"Ceaseless Current\",[45864]=\"Ceaseless Current\",[45866]=\"Surging Current\",[45861]=\"Alluring Order\",[45773]=\"Echoed Serenade\",[45839]=\"Watersong\",[45840]=\"Watersong\",[45841]=\"Watersong\",[45842]=\"Watersong\",[45843]=\"Watersong\",[45853]=\"Aqua Spear\",[45848]=\"Hydrobullet\",[45847]=\"Hydrobullet\",[45811]=\"Hydrobullet\",[45815]=\"Hydrobullet\",[45816]=\"Hydrobullet\",[45821]=\"Sea Shackles\",[45856]=\"Sea Shackles\",[46632]=\"Steelsbreath Release\",[46638]=\"Steelsbreath Release\",[46681]=\"Steelsbreath Release\",[46686]=\"Steelsbreath Release\",[46720]=\"Steelsbreath Release\",[46716]=\"Maw of the Wolf\",[46708]=\"Echoing Eight\",[46614]=\"Lash of Light\",[46655]=\"Lash of Light\",[46701]=\"Lash of Light\",[46749]=\"Will of the Underworld\"}\nfor id,label in pairs(names) do\n if b[id]==nil then b[id]={label=label,source=\"Criterion-merchant\"} end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2042,7 +2042,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return false end\nfor _,id in ipairs({45870,45872,45873,45863,45864,45866,45861,45773,45839,45840,45841,45842,45843,45853,45848,45847,45811,45815,45816,45821,45856,46632,46638,46681,46686,46720,46716,46708,46614,46655,46701}) do\n if b[id]==nil then return true end\nend\nreturn false",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return false end\nfor _,id in ipairs({45870,45872,45873,45863,45864,45866,45861,45773,45839,45840,45841,45842,45843,45853,45848,45847,45811,45815,45816,45821,45856,46632,46638,46681,46686,46720,46716,46708,46614,46655,46701,46749}) do\n if b[id]==nil then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Darya blacklist missing",
 						uuid = "458edcc8-eb04-8749-9758-de1a48532440",
@@ -2292,6 +2292,53 @@ local tbl =
 			name = "CM Swordmaster - step callouts (cast end)",
 			timeout = 1,
 			uuid = "b139d09a-e428-8bff-ae8c-f828254ce992",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Malefic Quartering 3 (logic from Poneglyph's Splatoon script): each set of 4 slash Forces of Will\n-- gives a safe quadrant spot from your debuff's two sides (4777 N+W, 4778 N+E, 4781 S+W, 4782 S+E)\nlocal p=TensorCore.mGetPlayer()\nlocal deb\nfor _,b in pairs(p.buffs or {}) do\n if b.id==4777 or b.id==4778 or b.id==4781 or b.id==4782 then deb=b.id end\nend\nif not deb then self.used=true return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or Argus.getEntityModel(e)~=19227 then self.used=true return end\nlocal s=data.cmMQ3\nif not s or Now()-s.last>15000 then s={step=1,list={}} data.cmMQ3=s end\ns.last=Now()\ns.list[#s.list+1]={x=e.pos.x,z=e.pos.z}\nif #s.list<4 then self.used=true return end\nlocal north=deb==4777 or deb==4778\nlocal east=deb==4778 or deb==4782\nlocal pz=north and -835 or -795\nlocal sx=east and 190 or 150\nlocal pSlot,sSlot\nfor _,f in ipairs(s.list) do\n if math.abs(f.z-pz)<3 then\n  if math.abs(f.x-165)<3 then pSlot=1 elseif math.abs(f.x-175)<3 then pSlot=2 end\n end\n if math.abs(f.x-sx)<3 then\n  if math.abs(f.z+820)<3 then sSlot=1 elseif math.abs(f.z+810)<3 then sSlot=2 end\n end\nend\ns.list={}\nlocal step=s.step\ns.step=step+1\nif not pSlot or not sSlot or step>3 then self.used=true return end\nlocal x=pSlot==1 and 165 or 175\nlocal z=sSlot==1 and -820 or -810\n-- drawn by CM Watersong safe-spot arrow (ring + arrow), until the next set spawns\ndata.cmSafeArrows=data.cmSafeArrows or {}\ntable.insert(data.cmSafeArrows,{x=x,z=z,from=Now(),to=Now()+5000,circle=true})\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7b472b27-3f77-5af3-a542-b54ddaca1cde",
+								true,
+							},
+						},
+						name = "Green circle + arrow to safe spot",
+						uuid = "3dc9416b-6715-16f5-a1ea-304656e1c89c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID~=14326 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317)",
+						dequeueIfLuaFalse = true,
+						name = "Force of Will in 1317",
+						uuid = "7b472b27-3f77-5af3-a542-b54ddaca1cde",
+						version = 3,
+					},
+				},
+			},
+			eventType = 5,
+			name = "CM Malefic Quartering 3 - safe spot",
+			uuid = "fe3da7b9-e59e-336c-95b2-ebe08deb9f3b",
 			version = 2,
 		},
 	}, 
