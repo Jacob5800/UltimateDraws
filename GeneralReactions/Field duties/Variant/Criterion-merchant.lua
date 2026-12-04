@@ -1618,7 +1618,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not CM_Steady or CM_Steady.v~=6 then\n CM_Steady={v=6,d={},n={Circle=4,Rect=6,Cone=6,Arrow=8,Line=8}}\n -- plain per-frame draw (this reaction loops every frame, like the TEA/TOP draws); the key is kept only for readability\n function CM_Steady.draw(dr,key,kind,...)\n  local k=CM_Steady.n[kind]\n  local a={...}\n  a[k+1]=false\n  dr[\"add\"..kind](dr,unpack(a,1,k+1))\n end\n function CM_Steady.sweep() end\nend\nlocal _k=0\nlocal function K() _k=_k+1 return \"CMraidplanPe0_\".._k end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive then return end\nlocal function show(pos,label,state,key)\n local flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n local d=TensorCore.getStaticDrawer(0x8833FF33,2,0,2)\n CM_Steady.draw(d,\"cmDestRing\",\"Circle\",pos.x,pos.y,pos.z,1,false,flags)\n local len=TensorCore.getDistance2d(p.pos,pos)\n if len>1 then\n  local tip=math.min(1.5,len*.35)\n  CM_Steady.draw(d,\"cmDestArrow\",\"Arrow\",p.pos.x,pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,pos),len-tip,.55,tip,1.1,false,flags)\n end\n if state.lastLabel~=key then\n  TensorCore.addAlertText(2300,label,1,2,true,75)\n  state.lastLabel=key\n end\nend\nlocal h=data.cmHeavenMarkers\nif h and h.ends and now<h.ends then\n local m=h.marks[p.id]\n local count=0\n for _ in pairs(h.marks) do count=count+1 end\n if not m and count~=3 then return end\n local near=h.cast==47566 or h.cast==47568\n local one=h.cast==47566 or h.cast==47567\n local mark,label\n if m==652 or (not m and not one) then mark,label=2,\"B - boss target\"\n elseif (m==332 and near) or (m==333 and not near) then mark,label=3,\"C - chariot\"\n else mark,label=4,\"D - center\" end\n local x,y,z,active=Argus.getWaymarkInfo(mark)\n if active then show({x=x,y=y,z=z},label,h,mark)\n elseif h.lastLabel~=mark then TensorCore.addAlertText(2300,label,1,2,true,75);h.lastLabel=mark end\n return\nend\nlocal s=data.cmDoubling\nif not s or now>=s.ends then return end\nlocal waveIndex,w\nfor i,wave in ipairs(s.waves) do\n if now<wave.ends then waveIndex,w=i,wave;break end\nend\nif not w then return end\nif not w.locked then\n local danger=TensorCore.getStaticDrawer(0x443333FF,1,0,2)\n for _,clone in pairs(s.clones) do\n  if clone.target and clone.fast==(waveIndex==1) then\n   local target=TensorCore.mGetEntity(clone.target)\n   if target and target.pos then\n    local origin={x=clone.x,y=-54,z=clone.z}\n    local heading=TensorCore.getHeadingToTarget(origin,target.pos)\n    CM_Steady.draw(danger,K(),\"Cone\",origin.x,origin.y,origin.z,50,math.pi,heading+(clone.right and -math.pi/2 or math.pi/2),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n   end\n  end\n end\nend\nif not w.assignments then\n local towers={}\n for _,tower in pairs(w.towers) do towers[#towers+1]=tower end\n if #towers~=4 then return end\n local clones={}\n for _,c in pairs(s.clones) do\n  if not c.target then return end\n  clones[#clones+1]=c\n end\n if #clones~=4 then return end\n table.sort(clones,function(a,b)return a.target<b.target end)\n table.sort(towers,function(a,b)return a.x<b.x or (a.x==b.x and a.z<b.z) end)\n local best,bestScore=nil,-math.huge\n local function score(c,t)\n  local rx,rz=c.x+760,c.z+805\n  local dx,dz=t.x-c.x,t.z-c.z\n  local len=math.sqrt(dx*dx+dz*dz)\n  if len<.01 then return -10000 end\n  local sign=c.right and 1 or -1\n  if c.fast==(waveIndex==1) then\n   -- Keep the active cleave facing out and the tether on its clone's side.\n   return 100*sign*(-dz*rx+dx*rz)/len - len\n  end\n  -- Inactive players fill the remaining tower on their cleave's E/W side.\n  local side=math.abs(rx)>math.abs(rz) and rx or sign*rz\n  return ((t.x+760)*side>0 and 100 or 0)-len*.01\n end\n for a=1,4 do for b=1,4 do if b~=a then\n  for c=1,4 do if c~=a and c~=b then\n   local d=10-a-b-c\n   local order={a,b,c,d}\n   local total=0\n   for i,cl in ipairs(clones) do total=total+score(cl,towers[order[i]]) end\n   if total>bestScore then bestScore=total;best=order end\n  end end\n end end end\n w.assignments={}\n for i,c in ipairs(clones) do w.assignments[c.target]={pos=towers[best[i]],bait=c.fast==(waveIndex==1)} end\nend\nlocal mine=w.assignments[p.id]\nif mine then show(mine.pos,mine.bait and \"Tower - aim cleave out\" or \"Fill tower on your side\",s,waveIndex) end\nself.used=true",
+						actionLua = "if not CM_Steady or CM_Steady.v~=6 then\n CM_Steady={v=6,d={},n={Circle=4,Rect=6,Cone=6,Arrow=8,Line=8}}\n -- plain per-frame draw (this reaction loops every frame, like the TEA/TOP draws); the key is kept only for readability\n function CM_Steady.draw(dr,key,kind,...)\n  local k=CM_Steady.n[kind]\n  local a={...}\n  a[k+1]=false\n  dr[\"add\"..kind](dr,unpack(a,1,k+1))\n end\n function CM_Steady.sweep() end\nend\nlocal _k=0\nlocal function K() _k=_k+1 return \"CMraidplanPe0_\".._k end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive then return end\nlocal function show(pos,label,state,key)\n local flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n local d=TensorCore.getStaticDrawer(0x8833FF33,2,0,2)\n CM_Steady.draw(d,\"cmDestRing\",\"Circle\",pos.x,pos.y,pos.z,1,false,flags)\n local len=TensorCore.getDistance2d(p.pos,pos)\n if len>1 then\n  local tip=math.min(1.5,len*.35)\n  CM_Steady.draw(d,\"cmDestArrow\",\"Arrow\",p.pos.x,pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,pos),len-tip,.55,tip,1.1,false,flags)\n end\n if state.lastLabel~=key then\n  TensorCore.addAlertText(2300,label,1,2,true,75)\n  state.lastLabel=key\n end\nend\nlocal h=data.cmHeavenMarkers\nif h and h.ends and now<h.ends then\n local m=h.marks[p.id]\n local count=0\n for _ in pairs(h.marks) do count=count+1 end\n if not m and count~=3 then return end\n local near=h.cast==47566 or h.cast==47568\n local one=h.cast==47566 or h.cast==47567\n -- fixed spots on the arena's north-south middle line, so any waymark layout works\n local spots={north={x=170,y=-16,z=-822},south={x=170,y=-16,z=-808},center={x=170,y=-16,z=-815}}\n local key,label\n if m==652 or (not m and not one) then key,label=\"north\",\"North middle - boss target\"\n elseif (m==332 and near) or (m==333 and not near) then key,label=\"south\",\"South middle - chariot\"\n else key,label=\"center\",\"Center\" end\n show(spots[key],label,h,key)\n return\nend\nlocal s=data.cmDoubling\nif not s or now>=s.ends then return end\nlocal waveIndex,w\nfor i,wave in ipairs(s.waves) do\n if now<wave.ends then waveIndex,w=i,wave;break end\nend\nif not w then return end\nif not w.locked then\n local danger=TensorCore.getStaticDrawer(0x443333FF,1,0,2)\n for _,clone in pairs(s.clones) do\n  if clone.target and clone.fast==(waveIndex==1) then\n   local target=TensorCore.mGetEntity(clone.target)\n   if target and target.pos then\n    local origin={x=clone.x,y=-54,z=clone.z}\n    local heading=TensorCore.getHeadingToTarget(origin,target.pos)\n    CM_Steady.draw(danger,K(),\"Cone\",origin.x,origin.y,origin.z,50,math.pi,heading+(clone.right and -math.pi/2 or math.pi/2),false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n   end\n  end\n end\nend\nif not w.assignments then\n local towers={}\n for _,tower in pairs(w.towers) do towers[#towers+1]=tower end\n if #towers~=4 then return end\n local clones={}\n for _,c in pairs(s.clones) do\n  if not c.target then return end\n  clones[#clones+1]=c\n end\n if #clones~=4 then return end\n table.sort(clones,function(a,b)return a.target<b.target end)\n table.sort(towers,function(a,b)return a.x<b.x or (a.x==b.x and a.z<b.z) end)\n local best,bestScore=nil,-math.huge\n local function score(c,t)\n  local rx,rz=c.x+760,c.z+805\n  local dx,dz=t.x-c.x,t.z-c.z\n  local len=math.sqrt(dx*dx+dz*dz)\n  if len<.01 then return -10000 end\n  local sign=c.right and 1 or -1\n  if c.fast==(waveIndex==1) then\n   -- Keep the active cleave facing out and the tether on its clone's side.\n   return 100*sign*(-dz*rx+dx*rz)/len - len\n  end\n  -- Inactive players fill the remaining tower on their cleave's E/W side.\n  local side=math.abs(rx)>math.abs(rz) and rx or sign*rz\n  return ((t.x+760)*side>0 and 100 or 0)-len*.01\n end\n for a=1,4 do for b=1,4 do if b~=a then\n  for c=1,4 do if c~=a and c~=b then\n   local d=10-a-b-c\n   local order={a,b,c,d}\n   local total=0\n   for i,cl in ipairs(clones) do total=total+score(cl,towers[order[i]]) end\n   if total>bestScore then bestScore=total;best=order end\n  end end\n end end end\n w.assignments={}\n for i,c in ipairs(clones) do w.assignments[c.target]={pos=towers[best[i]],bait=c.fast==(waveIndex==1)} end\nend\nlocal mine=w.assignments[p.id]\nif mine then show(mine.pos,mine.bait and \"Tower - aim cleave out\" or \"Fill tower on your side\",s,waveIndex) end\nself.used=true",
 						conditions = 
 						{
 							
@@ -2210,7 +2210,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- raidplan steps at cast start (Echoing Orbit/Eight, Waiting Wounds, Silent Eight, Maw of the Wolf)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\",[46713]=\"Go to 3\",[46711]=\"Bait star on your number\",[46715]=\"Dodge the half-room cleave\"})[id]\nif id==46711 and CM_RaidplanRoles then\n    -- Silent Eight markers: 1 tank, 2 melee, 3 healer, 4 ranged\n    local n=({T=1,M=2,H=3,R=4})[CM_RaidplanRoles.role(TensorCore.mGetPlayer())]\n    if n then text=\"Bait star at \"..n end\nend\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
+						actionLua = "-- raidplan steps at cast start (Echoing Orbit/Eight, Waiting Wounds, Silent Eight, Maw of the Wolf)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\n-- Waiting Wounds: the destination depends on the spawn order; CM Waiting Wounds spawn order calls it\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\",[46713]=\"Watch the spawn order\",[46711]=\"Bait star on your number\",[46715]=\"Dodge the half-room cleave\"})[id]\nif id==46711 and CM_RaidplanRoles then\n    -- Silent Eight markers: 1 tank, 2 melee, 3 healer, 4 ranged\n    local n=({T=1,M=2,H=3,R=4})[CM_RaidplanRoles.role(TensorCore.mGetPlayer())]\n    if n then text=\"Bait star at \"..n end\nend\nlocal ms=math.max(math.floor(eventArgs.channelTimeMax*1000),1500)\nif id==46713 then ms=1500 end\nTensorCore.addAlertText(ms,text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
@@ -2258,7 +2258,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Waiting Wounds: first trine hit at 3, move to 1; Silent Eight: stars dropped on the markers, go center\nlocal text=eventArgs.spellID==46713 and \"Go to 1\" or \"Center - dodge stars\"\nTensorCore.addAlertText(2500,text,1,2,true,75)\nself.used=true",
+						actionLua = "-- Waiting Wounds: first row hits now, step into it; Silent Eight: stars dropped on the markers, go center\nlocal text=\"Center - dodge stars\"\nif eventArgs.spellID==46713 then\n    local w=data.cmWW\n    text=(w and w.first and Now()-w.at<15000) and (\"Into \"..w.first) or \"Into the first hit\"\nend\nTensorCore.addAlertText(2500,text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
@@ -2339,6 +2339,150 @@ local tbl =
 			eventType = 5,
 			name = "CM Malefic Quartering 3 - safe spot",
 			uuid = "fe3da7b9-e59e-336c-95b2-ebe08deb9f3b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- hits land ~1 s after the 5.7 s cast\ndata.cmPortent={ends=Now()+math.floor(eventArgs.channelTimeMax*1000)+1200}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5a9876ea-3baf-1179-9caa-96062e8b8850",
+								true,
+							},
+						},
+						name = "Open tether window",
+						uuid = "f2b29ac0-2fe8-e21f-ba68-7f3ab4cf479c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.spellID~=46698 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						dequeueIfLuaFalse = true,
+						name = "Duty, Malefic Portent cast",
+						uuid = "5a9876ea-3baf-1179-9caa-96062e8b8850",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "CM Malefic Portent start",
+			timeout = 1,
+			uuid = "23e41a1f-9772-df9c-bef8-0492c5c5224b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nlocal w=data.cmPortent\nlocal active=w and Now()<w.ends\nlocal mine,best,bd=false,nil,nil\nif active then\n    -- boss tethers 357-360 run from the holder (source) to the boss\n    for source,t in pairs(data.cmTethers or {}) do\n        if t.id>=357 and t.id<=360 and Now()-t.at<9000 then\n            if source==p.id then mine=true\n            else\n                local h=TensorCore.mGetEntity(source)\n                if h then\n                    local d=math.distance2d(p.pos,h.pos)\n                    if not bd or d<bd then best,bd=h,d end\n                end\n            end\n        end\n    end\nend\nlocal want=(active and not mine and best) and best.id or nil\nif CM_PortentLine and CM_PortentLine.to~=want then\n    Argus.deleteTimedShape(CM_PortentLine.shape)\n    CM_PortentLine=nil\nend\nif want then\n    if not w.alerted then\n        w.alerted=true\n        TensorCore.addAlertText(3000,\"Take a tether\",1,2,true,75)\n    end\n    if not CM_PortentLine then\n        local left=math.max(math.floor(w.ends-Now()),100)\n        local green=TensorCore.getStaticDrawer(0x8033FF33,3,0,2)\n        CM_PortentLine={to=want,shape=green:addTimedRectOnEnt(left,p.id,1,0.4,want,0,false,false,true)}\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"33accdd2-7af5-4424-97cf-e510690138ea",
+								true,
+							},
+						},
+						name = "Guide to a tether",
+						uuid = "5eb1302c-63cb-a6aa-9b8c-11bfd6d8e2aa",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not CM_PortentLine and not (data.cmPortent and Now()<data.cmPortent.ends) then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						dequeueIfLuaFalse = true,
+						name = "Portent window or guide line left",
+						uuid = "33accdd2-7af5-4424-97cf-e510690138ea",
+						version = 3,
+					},
+				},
+			},
+			name = "CM Malefic Portent take a tether",
+			throttleTime = 250,
+			timeout = 1,
+			uuid = "25171d9c-85eb-6961-a31e-99a14cca1399",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- three rows of three circles spawn ~1 s apart; stand in the last row, then step into the first after it hits\nlocal e=eventArgs\nlocal w=data.cmWW\nif not w or Now()-w.at>6000 then w={at=Now(),waves={}} data.cmWW=w end\nlocal last=w.waves[#w.waves]\nif not last or Now()-last.t>400 then last={t=Now(),x=0,z=0,n=0} w.waves[#w.waves+1]=last end\nlast.x,last.z,last.n=last.x+e.x,last.z+e.z,last.n+1\nlocal function dir(v)\n    -- arena centre 169.97,-815.03; -z is north\n    local dx,dz=v.x/v.n-169.97,v.z/v.n+815.03\n    if math.abs(dx)<4 and math.abs(dz)<4 then return \"center\" end\n    if math.abs(dz)>=math.abs(dx) then return dz<0 and \"north\" or \"south\" end\n    return dx>0 and \"east\" or \"west\"\nend\nif #w.waves==3 and last.n==3 and not w.called then\n    w.called=true\n    w.first=dir(w.waves[1])\n    TensorCore.addAlertText(3000,\"Go \"..dir(last)..\", then into \"..w.first,1,2,true,75)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"80c1dc43-1ca2-a5bc-b9cd-bd8e563ce2cf",
+								true,
+							},
+						},
+						name = "Track rows, call last",
+						uuid = "0c53ac16-6a3d-8c1e-a290-0bbd8f9fc62a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.aoeID~=46714 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						dequeueIfLuaFalse = true,
+						name = "Duty, Waiting Wounds circle",
+						uuid = "80c1dc43-1ca2-a5bc-b9cd-bd8e563ce2cf",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "CM Waiting Wounds spawn order",
+			timeout = 1,
+			uuid = "25bd069a-9637-a22c-b5f3-f31cbbb52637",
 			version = 2,
 		},
 	}, 
