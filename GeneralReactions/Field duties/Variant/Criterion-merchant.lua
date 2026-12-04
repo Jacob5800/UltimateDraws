@@ -2088,8 +2088,8 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return data.cmSafeArrows~=nil",
-						name = "Safe spot pending",
+						conditionLua = "if data.cmSafeArrows==nil then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						name = "Duty and safe spot pending",
 						uuid = "9f9049db-4ff3-edbf-b043-3c3550c46760",
 						version = 3,
 					},
