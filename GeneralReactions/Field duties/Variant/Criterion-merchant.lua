@@ -1085,6 +1085,7 @@ local tbl =
 					{
 						category = "Lua",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 or data.cmHold then return false end\nfor _,b in pairs(p.buffs or {}) do\n    if b.id>=2161 and b.id<=2164 then return b.duration<=3 end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
 						name = "March about to start",
 						uuid = "1128924f-fcdd-4dc0-b35e-56fe650fd25b",
 						version = 3,
@@ -1096,6 +1097,7 @@ local tbl =
 					{
 						category = "Lua",
 						conditionLua = "if not data.cmHold then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p then return false end\nfor _,b in pairs(p.buffs or {}) do\n    if b.id>=2161 and b.id<=2164 then return Now()-data.cmHold>12000 end\nend\nreturn Now()-data.cmHold>3500",
+						dequeueIfLuaFalse = true,
 						name = "Held and march over",
 						uuid = "52b3c0eb-644f-d456-bca1-dcc587ef07d3",
 						version = 3,
@@ -2098,52 +2100,6 @@ local tbl =
 			eventType = 12,
 			name = "CM Watersong safe-spot arrow",
 			uuid = "13750fe6-d386-43de-828d-17a4b17e432e",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\n-- everything goes when leaving the duty; otherwise only shapes nothing drew for 0.3 s\nCM_Steady.sweep(not p or p.localmapid~=1317)\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"3a01e441-7a26-1790-86fb-fb8ab0c0a588",
-								true,
-							},
-						},
-						name = "Remove finished draws",
-						uuid = "03b9dbe0-5faf-051c-8330-d222d99ddc41",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not CM_Steady or next(CM_Steady.d)==nil then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return true end\nlocal now=Now()\nfor _,e in pairs(CM_Steady.d) do\n if now-e.t>300 then return true end\nend\nreturn false",
-						name = "Finished draws to remove",
-						uuid = "3a01e441-7a26-1790-86fb-fb8ab0c0a588",
-						version = 3,
-					},
-				},
-			},
-			name = "CM steady draw cleanup",
-			throttleTime = 100,
-			uuid = "3122dffd-f455-9c23-bbad-3b5b1f9cc4ba",
 			version = 2,
 		},
 	}, 
