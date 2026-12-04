@@ -53,6 +53,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Regen L (Pyros, Hydatos): the toggle now also casts Regen L on party members below 50% HP within 30y, after yourself below 70%. (05-12-2026)
 - Ying-Yang: hid Moogle's telegraph for Bloodburst. (04-12-2026)
 
 - Pyros: added draws for Skoll's The Storm Within (10y circle around Skoll) and The Storm Without (donut, safe close to Skoll). (04-12-2026)
