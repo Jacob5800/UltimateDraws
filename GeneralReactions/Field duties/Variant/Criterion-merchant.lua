@@ -248,7 +248,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal id=e.aoeID\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then self.used=true return end\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nlocal green=TensorCore.getStaticDrawer(0x6033FF33,2,0,2)\nlocal x,y,z,h=e.x,e.y,e.z,e.heading\nlocal circles={[45488]=true,[45527]=true,[45868]=true,[45519]=true,[46705]=true,[46714]=true,[46727]=true,[46728]=true,[46729]=true}\nlocal donuts={[45448]=8,[46706]=8}\nlocal crosses={[45548]=true,[46708]=true}\nlocal rects={[45467]=true,[45468]=true,[47031]=true,[47032]=true,[46716]=true,[45449]=true,[45450]=true,[45451]=true,[45452]=true,[45478]=true,[45479]=true}\nlocal cones={[46701]=math.pi/2,[45842]=math.pi,[45843]=math.pi/3,[46735]=math.pi/2}\nif circles[id] then\n    dr:addTimedCircle(ms,x,y,z,e.aoeLength,0,false,true)\nelseif donuts[id] then\n    dr:addTimedDonut(ms,x,y,z,donuts[id],e.aoeLength,0,false,true)\nelseif crosses[id] then\n    dr:addTimedCross(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==46716 then\n    -- Maw of the Wolf: the boss cleave (46715) hits the opposite half first (~1.7 s earlier), then this half\n    local first=ms-1700\n    if first>0 then dr:addTimedRect(first,x,y,z,e.aoeLength,e.aoeWidth,h+math.pi,0,false,true) end\n    dr:addTimedRect(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif rects[id] then\n    dr:addTimedRect(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==46701 then\n    -- Lash of Light (Cardinal Horizons): a second pair cast while an earlier pair is pending shows 1 s later\n    local endT=Now()+ms\n    local first=data.cmLashEnd\n    local wait=(first and first>Now() and first<endT-500) and 1000 or 0\n    if not first or first<=Now() or math.abs(first-endT)<500 then data.cmLashEnd=endT end\n    if ms>wait then dr:addTimedCone(ms-wait,x,y,z,e.aoeLength,math.pi/2,h,wait,false,true) end\nelseif cones[id] then\n    dr:addTimedCone(ms,x,y,z,e.aoeLength,cones[id],h,0,false,true)\nelseif id==45848 and e.targetAttach and e.targetAttach~=0 then\n    -- Hydrobullet: 15 y spread on a player; drawn once on them (like the TEA/TOP spreads) so it follows them smoothly\n    dr:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\nelseif id==45866 then\n    -- Surging Current cones: the wave that hits first is red; a later wave is green (go there) until the earlier one hits, then red\n    local now=Now()\n    local endT=now+ms\n    local keep,prev={},nil\n    for _,w in ipairs(data.cmSurgeWaves or {}) do\n        if w>now then\n            keep[#keep+1]=w\n            if w<endT-500 and (not prev or w>prev) then prev=w end\n        end\n    end\n    keep[#keep+1]=endT\n    data.cmSurgeWaves=keep\n    if prev then\n        local wait=prev-now\n        TensorCore.getStaticDrawer(0x8633FF33,2,0,2):addTimedCone(wait,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n        dr:addTimedCone(ms-wait,x,y,z,e.aoeLength,math.pi/2,h,wait,false,true)\n    else\n        dr:addTimedCone(ms,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n    end\nelseif id==45501 then\n    -- Chilling Gleam: players with Curse of Immolation must stand in it\n    local p=TensorCore.mGetPlayer()\n    local d=TensorCore.hasBuff(p.id,4617) and green or dr\n    d:addTimedCross(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==45532 then\n    -- Explosion towers: soak them, an empty tower wipes the party\n    green:addTimedCircle(ms,x,y,z,e.aoeLength,0,false,true)\nelseif id==46730 then\n    -- Plummet meteor: damage falls off with distance, get far (BossMod uses 30 y)\n    TensorCore.getStaticDrawer(0x500080FF,2,0,2):addTimedCircle(ms,x,y,z,30,0,false,true)\nelseif id==45438 or id==45439 then\n    -- very slow Fableflight: the half in front of the flame, lands 2 s after the cast\n    dr:addTimedRect(ms+2000,x,y,z,40,160,h,0,false,true)\nelseif id==45853 then\n    -- Aqua Spear tiles: a later wave cast before the earlier one lands waits until that wave hits\n    local now=Now()\n    local endT=now+ms\n    local waves=data.cmSpearWaves or {}\n    local keep,known,prev={},false,nil\n    for _,w in ipairs(waves) do\n        if w>now then\n            keep[#keep+1]=w\n            if math.abs(w-endT)<500 then known=true\n            elseif w<endT and (not prev or w>prev) then prev=w end\n        end\n    end\n    if not known then keep[#keep+1]=endT end\n    data.cmSpearWaves=keep\n    local wait=prev and (prev-now) or 0\n    dr:addTimedRect(ms-wait,x-math.sin(h)*4,y,z-math.cos(h)*4,8,8,h,wait,false,true)\nelseif id==45863 then\n    -- Ceaseless Current: first line, then it steps 8 y every 2.1 s; the next line shows faintly one step in advance\n    local nextDr=TensorCore.getStaticDrawer(0x303333FF,2,0,2)\n    dr:addTimedRect(ms,x,y,z,8,40,h,0,false,true)\n    for i=1,4 do\n        local sx,sz=x+math.sin(h)*8*i,z+math.cos(h)*8*i\n        dr:addTimedRect(2100,sx,y,sz,8,40,h,ms+(i-1)*2100,false,true)\n        if i==1 then\n            nextDr:addTimedRect(ms,sx,y,sz,8,40,h,0,false,true)\n        else\n            nextDr:addTimedRect(2100,sx,y,sz,8,40,h,ms+(i-2)*2100,false,true)\n        end\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\nlocal id=e.aoeID\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then self.used=true return end\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nlocal green=TensorCore.getStaticDrawer(0x6033FF33,2,0,2)\nlocal x,y,z,h=e.x,e.y,e.z,e.heading\nlocal circles={[45488]=true,[45527]=true,[45868]=true,[45519]=true,[46705]=true,[46714]=true,[46727]=true,[46728]=true,[46729]=true}\nlocal donuts={[45448]=8,[46706]=8}\nlocal crosses={[45548]=true,[46708]=true}\nlocal rects={[45467]=true,[45468]=true,[47031]=true,[47032]=true,[46716]=true,[45449]=true,[45450]=true,[45451]=true,[45452]=true,[45478]=true,[45479]=true}\nlocal cones={[46701]=math.pi/2,[45842]=math.pi,[45843]=math.pi/3,[46735]=math.pi/2}\nif circles[id] then\n    dr:addTimedCircle(ms,x,y,z,e.aoeLength,0,false,true)\nelseif donuts[id] then\n    dr:addTimedDonut(ms,x,y,z,donuts[id],e.aoeLength,0,false,true)\nelseif crosses[id] then\n    dr:addTimedCross(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==46716 then\n    -- Maw of the Wolf: the boss cleave (46715) hits the opposite half first (~1.7 s earlier), then this half\n    local first=ms-1700\n    if first>0 then dr:addTimedRect(first,x,y,z,e.aoeLength,e.aoeWidth,h+math.pi,0,false,true) end\n    dr:addTimedRect(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif rects[id] then\n    dr:addTimedRect(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==46701 then\n    -- Lash of Light (Steel/Cardinal Horizons): a second pair cast while an earlier pair is pending is green (go there)\n    -- until the first pair hits, then red until it hits itself\n    local now=Now()\n    local endT=now+ms\n    local first=data.cmLashEnd\n    if first and first>now and first<endT-500 then\n        local wait=first-now\n        green:addTimedCone(wait,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n        dr:addTimedCone(ms-wait,x,y,z,e.aoeLength,math.pi/2,h,wait,false,true)\n    else\n        if not first or first<=now or math.abs(first-endT)<500 then data.cmLashEnd=endT end\n        dr:addTimedCone(ms,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n    end\nelseif cones[id] then\n    dr:addTimedCone(ms,x,y,z,e.aoeLength,cones[id],h,0,false,true)\nelseif id==45848 and e.targetAttach and e.targetAttach~=0 then\n    -- Hydrobullet: 15 y spread on a player; drawn once on them (like the TEA/TOP spreads) so it follows them smoothly\n    dr:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\nelseif id==45866 then\n    -- Surging Current cones: the wave that hits first is red; a later wave is green (go there) until the earlier one hits, then red\n    local now=Now()\n    local endT=now+ms\n    local keep,prev={},nil\n    for _,w in ipairs(data.cmSurgeWaves or {}) do\n        if w>now then\n            keep[#keep+1]=w\n            if w<endT-500 and (not prev or w>prev) then prev=w end\n        end\n    end\n    keep[#keep+1]=endT\n    data.cmSurgeWaves=keep\n    if prev then\n        local wait=prev-now\n        TensorCore.getStaticDrawer(0x8633FF33,2,0,2):addTimedCone(wait,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n        dr:addTimedCone(ms-wait,x,y,z,e.aoeLength,math.pi/2,h,wait,false,true)\n    else\n        dr:addTimedCone(ms,x,y,z,e.aoeLength,math.pi/2,h,0,false,true)\n    end\nelseif id==45501 then\n    -- Chilling Gleam: players with Curse of Immolation must stand in it\n    local p=TensorCore.mGetPlayer()\n    local d=TensorCore.hasBuff(p.id,4617) and green or dr\n    d:addTimedCross(ms,x,y,z,e.aoeLength,e.aoeWidth,h,0,false,true)\nelseif id==45532 then\n    -- Explosion towers: soak them, an empty tower wipes the party\n    green:addTimedCircle(ms,x,y,z,e.aoeLength,0,false,true)\nelseif id==46730 then\n    -- Plummet meteor: damage falls off with distance, get far (BossMod uses 30 y)\n    TensorCore.getStaticDrawer(0x500080FF,2,0,2):addTimedCircle(ms,x,y,z,30,0,false,true)\nelseif id==45438 or id==45439 then\n    -- very slow Fableflight: the half in front of the flame, lands 2 s after the cast\n    dr:addTimedRect(ms+2000,x,y,z,40,160,h,0,false,true)\nelseif id==45853 then\n    -- Aqua Spear tiles: a later wave cast before the earlier one lands waits until that wave hits\n    local now=Now()\n    local endT=now+ms\n    local waves=data.cmSpearWaves or {}\n    local keep,known,prev={},false,nil\n    for _,w in ipairs(waves) do\n        if w>now then\n            keep[#keep+1]=w\n            if math.abs(w-endT)<500 then known=true\n            elseif w<endT and (not prev or w>prev) then prev=w end\n        end\n    end\n    if not known then keep[#keep+1]=endT end\n    data.cmSpearWaves=keep\n    local wait=prev and (prev-now) or 0\n    dr:addTimedRect(ms-wait,x-math.sin(h)*4,y,z-math.cos(h)*4,8,8,h,wait,false,true)\nelseif id==45863 then\n    -- Ceaseless Current: first line, then it steps 8 y every 2.1 s; the next line shows faintly one step in advance\n    local nextDr=TensorCore.getStaticDrawer(0x303333FF,2,0,2)\n    dr:addTimedRect(ms,x,y,z,8,40,h,0,false,true)\n    for i=1,4 do\n        local sx,sz=x+math.sin(h)*8*i,z+math.cos(h)*8*i\n        dr:addTimedRect(2100,sx,y,sz,8,40,h,ms+(i-1)*2100,false,true)\n        if i==1 then\n            nextDr:addTimedRect(ms,sx,y,sz,8,40,h,0,false,true)\n        else\n            nextDr:addTimedRect(2100,sx,y,sz,8,40,h,ms+(i-2)*2100,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2258,7 +2258,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Waiting Wounds: first row hits now, step into it; Silent Eight: stars dropped on the markers, go center\nlocal text=\"Center - dodge stars\"\nif eventArgs.spellID==46713 then\n    local w=data.cmWW\n    text=(w and w.first and Now()-w.at<15000) and (\"Into \"..w.first) or \"Into the first hit\"\nend\nTensorCore.addAlertText(2500,text,1,2,true,75)\nself.used=true",
+						actionLua = "-- Waiting Wounds: first row hits now, step into it; Silent Eight: after the puddle spreads drop, go center for the stars\nlocal text=\"Center - dodge stars\"\nif eventArgs.spellID==46713 then\n    local w=data.cmWW\n    text=(w and w.first and Now()-w.at<15000) and (\"Into \"..w.first) or \"Into the first hit\"\nelse\n    data.cmStarsCalled=Now()\nend\nTensorCore.addAlertText(2500,text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
@@ -2280,9 +2280,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id=eventArgs.spellID\nif id~=46713 and id~=46711 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1317)",
+						conditionLua = "local id=eventArgs.spellID\nif id~=46713 and id~=46712 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nif id==46713 then return true end\n-- Resounding Silence also ends Malefic Quartering 2: only after Silent Eight, once per drop\nlocal c=data.cmEchoCall\nif not (c and c.id==46711 and Now()-c.at<15000) then return false end\nreturn not (data.cmStarsCalled and Now()-data.cmStarsCalled<3000)",
 						dequeueIfLuaFalse = true,
-						name = "Waiting Wounds or Silent Eight resolved",
+						name = "Waiting Wounds resolved or Silent Eight puddles dropped",
 						uuid = "09368f18-b7a4-b327-8fd6-7935962673ac",
 						version = 3,
 					},
@@ -2483,6 +2483,54 @@ local tbl =
 			name = "CM Waiting Wounds spawn order",
 			timeout = 1,
 			uuid = "25bd069a-9637-a22c-b5f3-f31cbbb52637",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Malefic Quartering 2 (Aerelia Shinrin strat): stand on your cardinal next to the boss.\n-- An L's first bar (48653) runs from its wall to the tethered player's line; if a N-S bar reaches the boss,\n-- the N and S players go right, else left (facing the boss); same for E-W bars and the E/W players.\n-- The four exits are where the wall shots (46722) come from.\nlocal e=eventArgs\nlocal cx,cz=169.97,-815.03\nlocal s=data.cmMQ2\nif not s or Now()-s.at>5000 then s={at=Now(),bars={},holes={}} data.cmMQ2=s end\nif e.aoeID==48653 then\n    local ns=math.abs(math.sin(e.heading))<0.5\n    -- origin is the corner; it reaches under the boss when it gets to within 2.5 y of the boss line\n    local under=ns and math.abs(e.z-cz)<2.5 or (not ns and math.abs(e.x-cx)<2.5)\n    s.bars[#s.bars+1]={ns=ns,under=under}\nelse\n    s.holes[#s.holes+1]={x=e.x,z=e.z}\nend\nif s.done or #s.bars<4 or #s.holes<4 then self.used=true return end\ns.done=true\nlocal p=TensorCore.mGetPlayer()\nlocal dx,dz=p.pos.x-cx,p.pos.z-cz\nlocal card\nif math.abs(dz)>=math.abs(dx) then card=dz<0 and \"N\" or \"S\" else card=dx>0 and \"E\" or \"W\" end\nlocal myNS=card==\"N\" or card==\"S\"\nlocal right=false\nfor _,b in ipairs(s.bars) do if b.ns==myNS and b.under then right=true end end\nlocal pick=right and ({N=\"W\",W=\"S\",S=\"E\",E=\"N\"})[card] or ({N=\"E\",E=\"S\",S=\"W\",W=\"N\"})[card]\nlocal hole\nfor _,h in ipairs(s.holes) do\n    local hx,hz=h.x-cx,h.z-cz\n    local side=math.abs(hz)>=math.abs(hx) and (hz<0 and \"N\" or \"S\") or (hx>0 and \"E\" or \"W\")\n    if side==pick then hole=h end\nend\nif not hole then self.used=true return end\n-- stand 3 y in from the wall, in the exit lane\nlocal len=math.sqrt((hole.x-cx)^2+(hole.z-cz)^2)\nlocal x,z=hole.x-(hole.x-cx)/len*3,hole.z-(hole.z-cz)/len*3\nlocal names={N=\"north\",E=\"east\",S=\"south\",W=\"west\"}\ndata.cmSafeArrows=data.cmSafeArrows or {}\ntable.insert(data.cmSafeArrows,{x=x,z=z,from=Now(),to=Now()+8500,circle=true})\nTensorCore.addAlertText(4000,(right and \"Right\" or \"Left\")..\" - \"..names[pick]..\" exit\",1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"1ecaed9e-ba8e-1ccf-87fd-0512e690fe58",
+								true,
+							},
+						},
+						name = "Pick exit, ring + arrow",
+						uuid = "81d0515c-782b-862a-b4bd-a125fc0bae11",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nif id~=48653 and id~=46722 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						dequeueIfLuaFalse = true,
+						name = "Duty, L bar or wall shot",
+						uuid = "1ecaed9e-ba8e-1ccf-87fd-0512e690fe58",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "CM Malefic Quartering 2 - exit spot",
+			timeout = 1,
+			uuid = "70b92e6b-d525-8c5e-b167-132a6b9756b1",
 			version = 2,
 		},
 	}, 
