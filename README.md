@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Lone Swordmaster: Malefic Portent tells players without a tether to take one and draws a line to the nearest holder; Waiting Wounds calls the last row to spawn, then the first row to step into, instead of a fixed marker; Near/Far from Heaven spots use the middle line of the arena, so any waymark layout works. (04-12-2026)
 - Darya: Echoed Serenade waves show early, one wave at a time, with a green spot and arrow in your own quadrant; Surging Current shows the second wave green until the first hits; one Ceaseless Current line ahead; Aqua Spear spots; delayed Sunken Treasure draws; corrected second Alluring Order corners; more Moogle telegraphs suppressed; all draws use the Moogle layer and no longer flicker. (04-12-2026)
 - Suppressed Moogle telegraphs for Piercing Plunge during the Darya encounter. (04-12-2026)
 - Added configurable party roles, Darya familiar and spear tile guidance, Swordmaster assignment and rock-bait previews, and Pari carpet, tether and Doubling tower guidance. (04-12-2026)
