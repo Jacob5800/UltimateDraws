@@ -2180,7 +2180,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  for id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst' }) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  for id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame' }) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -2220,7 +2220,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nfor id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst' }) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nfor id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame' }) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
 						name = "Entry missing",
 						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
 						version = 3,
