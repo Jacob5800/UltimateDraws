@@ -392,7 +392,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s=data.cmSerenade\nif not s or Now()-s.at>9000 then self.used=true return end\ns.n=s.n+1\n-- VFX order on Darya = Watersong order; first hits about 12.1 s after Echoed Serenade starts, then every 3.15 s\nlocal cid=({[2741]=14292,[2743]=14294,[2744]=14295,[2745]=14296,[2746]=14297})[eventArgs.vfxID]\nif not cid then self.used=true return end\nlocal hit=s.at+12100+(s.n-1)*3150\n-- first wave shows as soon as its VFX appears; later waves appear when the previous one hits\nlocal from=s.n==1 and Now() or hit-3150\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nlocal wait=math.max(from-Now(),0)\nlocal dur=math.max(hit-math.max(from,Now()),500)\nlocal sources=TensorCore.entityList(\"contentid=\"..cid) or {}\nfor _,c in pairs(sources) do\n    if cid==14296 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,20,math.pi,c.pos.h,wait,false,true)\n    elseif cid==14297 then\n        dr:addTimedCone(dur,c.pos.x,c.pos.y,c.pos.z,45,math.pi/3,c.pos.h,wait,false,true)\n    else\n        dr:addTimedRect(dur,c.pos.x,c.pos.y,c.pos.z,40,8,c.pos.h,wait,false,true)\n    end\nend\nlocal function clearOf(wcid,list,x,z)\n for _,c in ipairs(list) do\n  local dx,dz=x-c.x,z-c.z\n  local h=c.h\n  local f=dx*math.sin(h)+dz*math.cos(h)\n  local side=math.abs(dx*math.cos(h)-dz*math.sin(h))\n  local radius=(dx*dx+dz*dz)^0.5\n  local ok\n  if wcid==14296 then ok=radius>21 or f < -1\n  elseif wcid==14297 then ok=radius>46 or side*math.cos(math.pi/6)-f*.5>1\n  else ok=f < -1 or f>41 or side>5 end\n  if not ok then return false end\n end\n return true\nend\nlocal list={}\nfor _,c in pairs(sources) do list[#list+1]={x=c.pos.x,z=c.pos.z,h=c.pos.h} end\nif not CM_RaidplanRoles then self.used=true return end\n-- every spot stays in your own quadrant (T NW, R NE, H SW, M SE): no crossing the middle\nlocal role=CM_RaidplanRoles.role(TensorCore.mGetPlayer())\nlocal sx=(role==\"T\" or role==\"H\") and -1 or 1\nlocal sz=(role==\"T\" or role==\"R\") and -1 or 1\nlocal opener=data.cmFirstFamiliarAt and s.at>=data.cmFirstFamiliarAt and s.at-data.cmFirstFamiliarAt<15000\nif opener then\n local required=(cid==14296 or cid==14297) and 2 or 4\n if #list==required then\n  local best,cost=nil,math.huge\n  for _,ax in ipairs({8,10,12,14,16,18}) do\n   for _,az in ipairs({8,10,12,14,16,18}) do\n    local x,z=375+sx*ax,530+sz*az\n    local prev=s.lastSafe or {x=375+sx*12,z=530+sz*12}\n    local score=(x-prev.x)^2+(z-prev.z)^2\n    if clearOf(cid,list,x,z) and score<cost then best={x=x,z=z};cost=score end\n   end\n  end\n  if best then\n   s.lastSafe=best\n   -- ring and arrow are drawn by CM Watersong safe-spot arrow, which keeps them steady between waves\n   data.cmSafeArrows=data.cmSafeArrows or {}\n   table.insert(data.cmSafeArrows,{x=best.x,z=best.z,from=Now()+wait,to=Now()+wait+dur,circle=true})\n  end\n end\nelse\n -- Later Serenades: one green spot clear of this wave and the next, so you move once per two waves\n s.waves=s.waves or {}\n s.waves[s.n]={cid=cid,list=list,from=Now()+wait,to=Now()+wait+dur}\n local function pick(a,b,prev)\n  local best,cost=nil,math.huge\n  for ax=2,18,2 do\n   for az=2,18,2 do\n    local x,z=375+sx*ax,530+sz*az\n    if clearOf(a.cid,a.list,x,z) and (not b or clearOf(b.cid,b.list,x,z)) then\n     local score=(x-prev.x)^2+(z-prev.z)^2\n     if score<cost then best={x=x,z=z};cost=score end\n    end\n   end\n  end\n  return best\n end\n data.cmSafeArrows=data.cmSafeArrows or {}\n local prevSpot=(s.n>2 and s.waves[s.n-2] and s.waves[s.n-2].spot) or {x=375+sx*10,z=530+sz*10}\n local before=s.waves[s.n-1]\n if before and before.entry then\n  -- the previous wave now knows its follow-up: prefer a spot safe for both\n  local both=pick(before,s.waves[s.n],prevSpot)\n  if both then before.entry.x,before.entry.z=both.x,both.z;before.spot=both end\n end\n -- until the next wave is known, this wave gets a spot clear of itself\n local own=pick(s.waves[s.n],nil,(before and before.spot) or prevSpot)\n if own then\n  local entry={x=own.x,z=own.z,from=s.waves[s.n].from,to=s.waves[s.n].to,circle=true}\n  s.waves[s.n].entry=entry\n  s.waves[s.n].spot=own\n  table.insert(data.cmSafeArrows,entry)\n end\nend\nself.used=true",
+						actionLua = "local s=data.cmSerenade\nif not s or Now()-s.at>9000 then self.used=true return end\ns.n=s.n+1\n-- VFX order on Darya = Watersong order; first hits about 12.1 s after Echoed Serenade starts, then every 3.15 s\nlocal cid=({[2741]=14292,[2743]=14294,[2744]=14295,[2745]=14296,[2746]=14297})[eventArgs.vfxID]\nif not cid then self.used=true return end\nlocal hit=s.at+12100+(s.n-1)*3150\n-- first wave shows as soon as its VFX appears; later waves appear when the previous one hits\nlocal from=s.n==1 and Now() or hit-3150\nlocal wait=math.max(from-Now(),0)\nlocal dur=math.max(hit-math.max(from,Now()),500)\nlocal sources=TensorCore.entityList(\"contentid=\"..cid) or {}\nlocal list={}\nfor _,c in pairs(sources) do list[#list+1]={x=c.pos.x,y=c.pos.y,z=c.pos.z,h=c.pos.h} end\nlocal opener=data.cmFirstFamiliarAt and s.at>=data.cmFirstFamiliarAt and s.at-data.cmFirstFamiliarAt<15000\nif not opener then\n -- later Serenades: \"CM Serenade safe floor\" shows the arena in green minus the current wave\n local keep={}\n for _,w in ipairs(data.cmSerenWaves or {}) do if w.to>Now() then keep[#keep+1]=w end end\n keep[#keep+1]={cid=cid,list=list,from=Now()+wait,to=Now()+wait+dur}\n data.cmSerenWaves=keep\n self.used=true\n return\nend\nlocal dr=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nfor _,c in ipairs(list) do\n    if cid==14296 then\n        dr:addTimedCone(dur,c.x,c.y,c.z,20,math.pi,c.h,wait,false,true)\n    elseif cid==14297 then\n        dr:addTimedCone(dur,c.x,c.y,c.z,45,math.pi/3,c.h,wait,false,true)\n    else\n        dr:addTimedRect(dur,c.x,c.y,c.z,40,8,c.h,wait,false,true)\n    end\nend\nlocal function clearOf(wcid,list,x,z)\n for _,c in ipairs(list) do\n  local dx,dz=x-c.x,z-c.z\n  local h=c.h\n  local f=dx*math.sin(h)+dz*math.cos(h)\n  local side=math.abs(dx*math.cos(h)-dz*math.sin(h))\n  local radius=(dx*dx+dz*dz)^0.5\n  local ok\n  if wcid==14296 then ok=radius>21 or f < -1\n  elseif wcid==14297 then ok=radius>46 or side*math.cos(math.pi/6)-f*.5>1\n  else ok=f < -1 or f>41 or side>5 end\n  if not ok then return false end\n end\n return true\nend\nif not CM_RaidplanRoles then self.used=true return end\n-- every spot stays in your own quadrant (T NW, R NE, H SW, M SE): no crossing the middle\nlocal role=CM_RaidplanRoles.role(TensorCore.mGetPlayer())\nlocal sx=(role==\"T\" or role==\"H\") and -1 or 1\nlocal sz=(role==\"T\" or role==\"R\") and -1 or 1\nlocal required=(cid==14296 or cid==14297) and 2 or 4\nif #list==required then\n local best,cost=nil,math.huge\n for _,ax in ipairs({8,10,12,14,16,18}) do\n  for _,az in ipairs({8,10,12,14,16,18}) do\n   local x,z=375+sx*ax,530+sz*az\n   local prev=s.lastSafe or {x=375+sx*12,z=530+sz*12}\n   local score=(x-prev.x)^2+(z-prev.z)^2\n   if clearOf(cid,list,x,z) and score<cost then best={x=x,z=z};cost=score end\n  end\n end\n if best then\n  s.lastSafe=best\n  -- ring and arrow are drawn by CM Watersong safe-spot arrow, which keeps them steady between waves\n  data.cmSafeArrows=data.cmSafeArrows or {}\n  table.insert(data.cmSafeArrows,{x=best.x,z=best.z,from=Now()+wait,to=Now()+wait+dur,circle=true})\n end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2148,6 +2148,54 @@ local tbl =
 			name = "CM water orbs nearest",
 			timeout = 1,
 			uuid = "934d593c-4b48-0711-9b22-5f5f6fa9c8f6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal now=Now()\n-- the wave hitting next (from <= now < to, earliest first)\nlocal cur\nfor _,w in ipairs(data.cmSerenWaves) do\n    if now>=w.from and now<w.to and (not cur or w.to<cur.to) then cur=w end\nend\nif not cur then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif channel==1 then channel=Argus2.getNextUnusedChannel(true) end\nif not channel or channel<=1 then return end\nlocal flags=Argus2.RenderFlags\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal y=TensorCore.mGetPlayer().pos.y\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\n-- Darya's square: x 355..395, z 510..550\nsafe:addRect(375,y,510,40,40,0,false,baseFlags)\nfor _,c in ipairs(cur.list) do\n    if cur.cid==14296 then\n        mask:addCone(c.x,y,c.z,20,math.pi,c.h,false,maskFlags)\n    elseif cur.cid==14297 then\n        mask:addCone(c.x,y,c.z,45,math.pi/3,c.h,false,maskFlags)\n    else\n        mask:addRect(c.x,y,c.z,40,8,c.h,false,maskFlags)\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"c008460f-0a01-f6d9-b300-d228df72deb4",
+								true,
+							},
+						},
+						name = "Arena minus current wave",
+						uuid = "696cca68-7d48-0744-9e61-638c735659cd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local w=data.cmSerenWaves\nif not w or not w[1] or w[#w].to<=Now() then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						dequeueIfLuaFalse = true,
+						name = "Later Serenade wave pending",
+						uuid = "c008460f-0a01-f6d9-b300-d228df72deb4",
+						version = 3,
+					},
+				},
+			},
+			eventType = 12,
+			name = "CM Serenade safe floor",
+			timeout = 1,
+			uuid = "52f6dd57-8ffd-792b-98c7-0203187367e9",
 			version = 2,
 		},
 	}, 
