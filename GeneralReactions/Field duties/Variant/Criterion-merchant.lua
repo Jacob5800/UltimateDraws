@@ -2198,6 +2198,54 @@ local tbl =
 			uuid = "52f6dd57-8ffd-792b-98c7-0203187367e9",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- the 8 cross AoEs are all placed at once; call it once per set\ndata.cmEightOutAt=Now()\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),\"Out\",1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"598e5a3b-f870-f829-a7f6-db6813824920",
+								true,
+							},
+						},
+						name = "Call Out",
+						uuid = "f74f3efb-6d0a-ef8d-b36b-5f74ae15cf17",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.spellID~=46708 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nreturn Now()-(data.cmEightOutAt or 0)>2000",
+						dequeueIfLuaFalse = true,
+						name = "Crosses dropped, not called yet",
+						uuid = "598e5a3b-f870-f829-a7f6-db6813824920",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "CM Echoing Eight - Out callout",
+			timeout = 1,
+			uuid = "4bdc94af-504c-b3c5-a7f3-3861928c09e0",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
