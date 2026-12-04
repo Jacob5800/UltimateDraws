@@ -2210,7 +2210,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- the 8 cross AoEs are all placed at once; call it once per set\ndata.cmEightOutAt=Now()\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),\"Out\",1,2,true,75)\nself.used=true",
+						actionLua = "-- raidplan: bait the big AoE (middle for Orbit, marker 1 for Eight), dodge out once it is placed,\n-- then back to the centre for the donuts (Orbit) or between the star arms (Eight)\nlocal id=eventArgs.spellID\ndata.cmEchoCall={id=id,at=Now()}\nlocal text=({[46704]=\"Bait middle\",[46707]=\"Bait at 1\",[46705]=\"Out\",[46706]=\"Back to center\",[46708]=\"Dodge the star\"})[id]\nTensorCore.addAlertText(math.max(math.floor(eventArgs.channelTimeMax*1000),1500),text,1,2,true,75)\nself.used=true",
 						conditions = 
 						{
 							
@@ -2219,7 +2219,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Call Out",
+						name = "Call the step",
 						uuid = "f74f3efb-6d0a-ef8d-b36b-5f74ae15cf17",
 						version = 2.1,
 					},
@@ -2232,16 +2232,16 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if eventArgs.spellID~=46708 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nreturn Now()-(data.cmEightOutAt or 0)>2000",
+						conditionLua = "local id=eventArgs.spellID\nif id~=46704 and id~=46705 and id~=46706 and id~=46707 and id~=46708 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal last=data.cmEchoCall\nreturn not (last and last.id==id and Now()-last.at<2000)",
 						dequeueIfLuaFalse = true,
-						name = "Crosses dropped, not called yet",
+						name = "Echoing step, not called yet",
 						uuid = "598e5a3b-f870-f829-a7f6-db6813824920",
 						version = 3,
 					},
 				},
 			},
 			eventType = 3,
-			name = "CM Echoing Eight - Out callout",
+			name = "CM Echoing Orbit/Eight - callouts",
 			timeout = 1,
 			uuid = "4bdc94af-504c-b3c5-a7f3-3861928c09e0",
 			version = 2,
