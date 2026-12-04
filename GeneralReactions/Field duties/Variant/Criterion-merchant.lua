@@ -2020,7 +2020,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return end\nlocal names={[45870]=\"Piercing Plunge\",[45872]=\"Piercing Plunge\",[45873]=\"Piercing Plunge\",[45863]=\"Ceaseless Current\",[45864]=\"Ceaseless Current\",[45866]=\"Surging Current\",[45861]=\"Alluring Order\",[45773]=\"Echoed Serenade\",[45839]=\"Watersong\",[45840]=\"Watersong\",[45841]=\"Watersong\",[45842]=\"Watersong\",[45843]=\"Watersong\",[45853]=\"Aqua Spear\",[45848]=\"Hydrobullet\",[45847]=\"Hydrobullet\",[45811]=\"Hydrobullet\",[45815]=\"Hydrobullet\",[45816]=\"Hydrobullet\",[45821]=\"Sea Shackles\",[45856]=\"Sea Shackles\"}\nfor id,label in pairs(names) do\n if b[id]==nil then b[id]={label=label,source=\"Criterion-merchant\"} end\nend\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return end\nlocal names={[45870]=\"Piercing Plunge\",[45872]=\"Piercing Plunge\",[45873]=\"Piercing Plunge\",[45863]=\"Ceaseless Current\",[45864]=\"Ceaseless Current\",[45866]=\"Surging Current\",[45861]=\"Alluring Order\",[45773]=\"Echoed Serenade\",[45839]=\"Watersong\",[45840]=\"Watersong\",[45841]=\"Watersong\",[45842]=\"Watersong\",[45843]=\"Watersong\",[45853]=\"Aqua Spear\",[45848]=\"Hydrobullet\",[45847]=\"Hydrobullet\",[45811]=\"Hydrobullet\",[45815]=\"Hydrobullet\",[45816]=\"Hydrobullet\",[45821]=\"Sea Shackles\",[45856]=\"Sea Shackles\",[46632]=\"Steelsbreath Release\",[46638]=\"Steelsbreath Release\",[46681]=\"Steelsbreath Release\",[46686]=\"Steelsbreath Release\",[46720]=\"Steelsbreath Release\"}\nfor id,label in pairs(names) do\n if b[id]==nil then b[id]={label=label,source=\"Criterion-merchant\"} end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2042,7 +2042,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return false end\nfor _,id in ipairs({45870,45872,45873,45863,45864,45866,45861,45773,45839,45840,45841,45842,45843,45853,45848,45847,45811,45815,45816,45821,45856}) do\n if b[id]==nil then return true end\nend\nreturn false",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not b then return false end\nfor _,id in ipairs({45870,45872,45873,45863,45864,45866,45861,45773,45839,45840,45841,45842,45843,45853,45848,45847,45811,45815,45816,45821,45856,46632,46638,46681,46686,46720}) do\n if b[id]==nil then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Darya blacklist missing",
 						uuid = "458edcc8-eb04-8749-9758-de1a48532440",
