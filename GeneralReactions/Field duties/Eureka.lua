@@ -3693,6 +3693,101 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "-- Chilling Glare 15030 (gaze): look away until the cast resolves.\nlocal ms = (tonumber(eventArgs.channelTimeMax) or 3.9) * 1000\nEurekaChillingGaze = { id = eventArgs.entityID, deadline = Now() + ms + 300 }\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e988c87c-05dd-c16b-917d-94378876464b",
+								true,
+							},
+						},
+						name = "Start face-away",
+						uuid = "bfcc9b10-97c5-ec2c-b6f3-fcb35661b88a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID == 15030 and Player.localmapid == 827",
+						dequeueIfLuaFalse = true,
+						name = "Chilling Glare in Hydatos",
+						uuid = "e988c87c-05dd-c16b-917d-94378876464b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Utility] Eureka - Chilling Glare capture",
+			uuid = "a7bcbaa0-2569-d917-bb25-f214fa7fe47f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local g = EurekaChillingGaze\nlocal A = TensorCore.API.TensorACR\nlocal p = TensorCore.mGetPlayer()\nlocal e = g and TensorCore.mGetEntity(g.id)\nif not g or not p or not p.alive or not e or Now() >= g.deadline or Player.localmapid ~= 827 then\n  if EurekaChillingLockOwned then\n    A.toggleLockFace(false)\n    A.setHardLockFace(false)\n    EurekaChillingLockOwned = nil\n  end\n  EurekaChillingGaze = nil\n  self.used = true\n  return\nend\nA.setLockFaceHeading(TensorCore.getHeadingToTarget(p.pos, e.pos) + math.pi)\nA.setHardLockFace(true)\nA.toggleLockFace(true)\nEurekaChillingLockOwned = true\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"b8522c7d-098d-01bf-90f3-7b54e1816cb1",
+								true,
+							},
+						},
+						name = "Face away from caster; release after the cast",
+						uuid = "e95d5d74-1db6-0821-932e-12d0a17bca74",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return EurekaChillingGaze ~= nil or EurekaChillingLockOwned == true",
+						dequeueIfLuaFalse = true,
+						name = "Only while Chilling Glare is pending",
+						uuid = "b8522c7d-098d-01bf-90f3-7b54e1816cb1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			name = "[Utility] Eureka - Chilling Glare face away",
+			uuid = "6766798c-438f-18c6-9997-6bf2a2b3af4a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "local s = EurekaNMEcho\nif s then\n  -- Map sheet row for each Eureka territory, needed to place the map flag.\n  local mapRow = { [732] = 414, [763] = 467, [795] = 484, [827] = 515 }\n  for _, nm in ipairs(s.pending) do\n    local text = nm.text\n    -- <flag> turns into a clickable link to the flag just placed on the NM.\n    if nm.x and nm.z and SetMapFlagPosition(mapRow[s.map], s.map, nm.x, nm.z) then\n      text = text .. ' <flag>'\n    end\n    SendTextCommand('/e ' .. text)\n  end\n  s.pending = {}\nend\nself.used = true\n",
 						conditions = 
 						{
