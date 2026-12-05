@@ -3646,7 +3646,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local map = Player and Player.localmapid\nlocal names = { [2]='Fair Skies', [4]='Fog', [6]='Gales', [8]='Showers', [9]='Thunder', [10]='Thunderstorms', [14]='Heat Waves', [15]='Snow', [16]='Blizzards', [17]='Gloom', [49]='Umbral Wind' }\n-- {cumulative chance, weather id}, from the game's WeatherRate sheet.\nlocal rates = {\n  [732] = { {30,2}, {60,6}, {90,8}, {100,15} },\n  [763] = { {10,2}, {28,4}, {46,14}, {64,15}, {82,9}, {100,16} },\n  [795] = { {10,2}, {28,14}, {46,9}, {64,16}, {82,49}, {100,15} },\n  [827] = { {12,2}, {34,8}, {56,17}, {78,10}, {100,15} },\n}\n-- {label, weather id, or nil for night}. NM conditions as listed by the EurekaHelper plugin.\nlocal nms = {\n  [732] = { {'Pazuzu (NM)', 6}, {'Jahannam: Typhoon Sprite', 6}, {'Pazuzu: Shadow Wraith'}, {'Fafnir: Fossil Dragon'}, {'Bombadeel: Traveling Gourmand'}, {'Lamashtu: Val Specter'}, {'White Rider: Duskfall Dullahan'} },\n  [763] = { {'Anapos: Snowmelt Sprite', 4}, {'King Arthro (NM)', 4}, {'Hadhayosh (NM)', 9}, {'Horus (NM)', 14}, {'Cassie (NM)', 16}, {'Louhi: Val Corpse'}, {'Taxim: Demon of the Incunable'} },\n  [795] = { {'Flauros: Thunderstorm Sprite', 9}, {'Dux (NM)', 9}, {'Askalaphos (NM)', 49}, {'Skoll (NM)', 16}, {'Penthesilea (NM)', 14}, {'Leucosia: Pyros Bhoot'}, {'Batym: Dark Troubadour'} },\n  [827] = { {'King Goldemar: Hydatos Wraith'} },\n}\nlocal table_ = rates[map]\nif not table_ then self.used = true return end\n\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. 'EurekaForecast.lua'\nlocal function save()\n  if not FolderExists(folder) then FolderCreate(folder) end\n  FileSave(path, EurekaForecastSettings)\nend\nif not EurekaForecastSettings or EurekaForecastSettings.showWeather == nil then\n  local loaded = FileExists(path) and FileLoad(path) or nil\n  if type(loaded) ~= 'table' then loaded = {} end\n  EurekaForecastSettings = {\n    hidden = loaded.hidden == true,\n    showWeather = loaded.showWeather ~= false,\n    showWeatherNMs = loaded.showWeatherNMs ~= false,\n    showRespawns = loaded.showRespawns ~= false,\n    selfRegenL = loaded.selfRegenL == true,\n  }\nend\nlocal settings = EurekaForecastSettings\n\n-- Weather changes every 1400 real seconds (8 Eorzea hours).\nlocal function weatherAt(t)\n  local bell = math.floor(t / 175)\n  local increment = (bell + 8 - (bell % 8)) % 24\n  local base = math.floor(t / 4200) * 100 + increment\n  local s1 = bit.bxor(bit.lshift(base, 11), base)\n  local s2 = bit.bxor(bit.rshift(s1, 8), s1)\n  local chance = (s2 % 4294967296) % 100\n  for _, r in ipairs(table_) do\n    if chance < r[1] then return r[2] end\n  end\nend\n\nlocal s = EurekaForecast\nif not s or s.map ~= map then\n  s = { map = map, nextUpdate = 0 }\n  EurekaForecast = s\nend\nlocal now = os.time()\nif now >= s.nextUpdate then\n  s.nextUpdate = now + 1\n  -- Typing /e forecast shows or hides the window.\n  local lines = GetChatLines()\n  if lines then\n    local newest, toggles = 0, 0\n    for i, entry in pairs(lines) do\n      if i > newest then newest = i end\n      if s.lastChat and i > s.lastChat and entry.line and string.lower(entry.line) == 'forecast' then toggles = toggles + 1 end\n    end\n    s.lastChat = newest\n    if toggles % 2 == 1 then\n      settings.hidden = not settings.hidden\n      save()\n    end\n  end\n  local function fmt(sec)\n    if sec >= 3600 then return string.format('%d:%02d:%02d', math.floor(sec / 3600), math.floor(sec / 60) % 60, sec % 60) end\n    return string.format('%d:%02d', math.floor(sec / 60), sec % 60)\n  end\n  local start = now - (now % 1400)\n  local current = weatherAt(start)\n  -- Seconds until each weather next begins (0 = active now).\n  local untilW, found, want = { [current] = 0 }, 1, #table_\n  for i = 1, 100 do\n    if found >= want then break end\n    local t = start + i * 1400\n    local w = weatherAt(t)\n    if w and not untilW[w] then untilW[w] = t - now found = found + 1 end\n  end\n  local endsIn = start + 1400 - now\n  -- Night is Eorzea 19:00 to 06:00; one Eorzea hour is 175 seconds.\n  local etHour = (now / 175) % 24\n  local night = etHour >= 19 or etHour < 6\n  local change = night and ((6 - etHour) % 24) or (19 - etHour)\n  local changeIn = math.ceil(change * 175)\n  s.header = {\n    string.format('ET %02d:%02d  %s, %s in %s', math.floor(etHour), math.floor((etHour % 1) * 60), night and 'Night' or 'Day', night and 'day' or 'night', fmt(changeIn)),\n    string.format('Now: %s (%s left)', names[current] or '?', fmt(endsIn)),\n  }\n  s.weather = {}\n  for _, r in ipairs(table_) do\n    local w = r[2]\n    if w ~= current then\n      s.weather[#s.weather + 1] = { sec = untilW[w] or math.huge, text = string.format('%s in %s', names[w], untilW[w] and fmt(untilW[w]) or '?') }\n    end\n  end\n  table.sort(s.weather, function(a, b) return a.sec < b.sec end)\n  s.nms = {}\n  for _, nm in ipairs(nms[map]) do\n    local label, w = nm[1], nm[2]\n    local need = w and names[w] or 'Night'\n    local active, sec\n    if w then\n      active = w == current\n      sec = active and endsIn or untilW[w]\n    else\n      active = night\n      sec = changeIn\n    end\n    local state = active and ('NOW, ' .. fmt(sec) .. ' left') or (sec and ('in ' .. fmt(sec)) or '?')\n    s.nms[#s.nms + 1] = { order = active and -1 or (sec or math.huge), text = string.format('%s - %s: %s', label, need, state) }\n  end\n  table.sort(s.nms, function(a, b) return a.order < b.order end)\n\n  -- NM respawns: 2 hours after the pop, using the pop times the NM echo reaction records.\n  s.respawns = {}\n  local echo = EurekaNMEcho\n  if echo and echo.map == map and echo.timers then\n    for _, t in pairs(echo.timers) do\n      local left = t.at + 7200 - now\n      local text\n      if left <= 0 then\n        text = t.name .. ': can pop again'\n      else\n        -- NMs already up on arrival popped earlier, so their time is only an upper limit.\n        text = string.format('%s: %s %s', t.name, t.early and 'within' or 'in', fmt(left))\n      end\n      s.respawns[#s.respawns + 1] = { sec = left, text = text }\n    end\n    table.sort(s.respawns, function(a, b) return a.sec < b.sec end)\n  end\n\n  -- Echo when a weather or night that matters starts; silent on entering the zone.\n  if s.lastWindow and s.lastWindow ~= start then\n    local list = {}\n    for _, nm in ipairs(nms[map]) do\n      if nm[2] == current then list[#list + 1] = nm[1] end\n    end\n    if #list > 0 then SendTextCommand('/e ' .. names[current] .. ' started: ' .. table.concat(list, ', ')) end\n  end\n  if s.lastNight == false and night then\n    local list = {}\n    for _, nm in ipairs(nms[map]) do\n      if not nm[2] then list[#list + 1] = nm[1] end\n    end\n    if #list > 0 then SendTextCommand('/e Night started: ' .. table.concat(list, ', ')) end\n  end\n  s.lastWindow, s.lastNight = start, night\nend\n\nif not settings.hidden then\n  if GUI:Begin('Eureka Forecast', true, GUI.WindowFlags_AlwaysAutoResize + GUI.WindowFlags_NoFocusOnAppearing) then\n    if settings.showWeather then\n      for _, line in ipairs(s.header) do GUI:Text(line) end\n      GUI:Separator()\n      for _, w in ipairs(s.weather) do GUI:Text(w.text) end\n      GUI:Separator()\n    end\n    if settings.showWeatherNMs then\n      for _, nm in ipairs(s.nms) do\n        -- Active lines (NOW) in green.\n        if nm.order < 0 then GUI:TextColored(0.2, 1, 0.2, 1, nm.text) else GUI:Text(nm.text) end\n      end\n      GUI:Separator()\n    end\n    if settings.showRespawns and s.respawns and #s.respawns > 0 then\n      GUI:Text('NM respawns')\n      for _, r in ipairs(s.respawns) do\n        -- 'can pop again' lines in green.\n        if r.sec <= 0 then GUI:TextColored(0.2, 1, 0.2, 1, r.text) else GUI:Text(r.text) end\n      end\n      GUI:Separator()\n    end\n    local changed = false\n    local function toggle(label, key)\n      local value = GUI:Checkbox(label .. '##EurekaForecast', settings[key] == true)\n      if value ~= (settings[key] == true) then\n        settings[key] = value\n        changed = true\n      end\n    end\n    toggle('Weather', 'showWeather')\n    GUI:SameLine()\n    toggle('Weather NMs', 'showWeatherNMs')\n    GUI:SameLine()\n    toggle('Respawns', 'showRespawns')\n    GUI:Separator()\n    GUI:Text('Logos actions')\n    toggle('Regen L: self below 70%, party below 50%', 'selfRegenL')\n    if changed then save() end\n    if GUI:Button('Hide') then\n      settings.hidden = true\n      save()\n      SendTextCommand('/e Eureka forecast hidden. Type /e forecast to show it again.')\n    end\n  end\n  GUI:End()\nend\nself.used = true\n",
+						actionLua = "local map = Player and Player.localmapid\nlocal names = { [2]='Fair Skies', [4]='Fog', [6]='Gales', [8]='Showers', [9]='Thunder', [10]='Thunderstorms', [14]='Heat Waves', [15]='Snow', [16]='Blizzards', [17]='Gloom', [49]='Umbral Wind' }\n-- {cumulative chance, weather id}, from the game's WeatherRate sheet.\nlocal rates = {\n  [732] = { {30,2}, {60,6}, {90,8}, {100,15} },\n  [763] = { {10,2}, {28,4}, {46,14}, {64,15}, {82,9}, {100,16} },\n  [795] = { {10,2}, {28,14}, {46,9}, {64,16}, {82,49}, {100,15} },\n  [827] = { {12,2}, {34,8}, {56,17}, {78,10}, {100,15} },\n}\n-- {label, weather id, or nil for night}. NM conditions as listed by the EurekaHelper plugin.\nlocal nms = {\n  [732] = { {'Pazuzu (NM)', 6}, {'Jahannam: Typhoon Sprite', 6}, {'Pazuzu: Shadow Wraith'}, {'Fafnir: Fossil Dragon'}, {'Bombadeel: Traveling Gourmand'}, {'Lamashtu: Val Specter'}, {'White Rider: Duskfall Dullahan'} },\n  [763] = { {'Anapos: Snowmelt Sprite', 4}, {'King Arthro (NM)', 4}, {'Hadhayosh (NM)', 9}, {'Horus (NM)', 14}, {'Cassie (NM)', 16}, {'Louhi: Val Corpse'}, {'Taxim: Demon of the Incunable'} },\n  [795] = { {'Flauros: Thunderstorm Sprite', 9}, {'Dux (NM)', 9}, {'Askalaphos (NM)', 49}, {'Skoll (NM)', 16}, {'Penthesilea (NM)', 14}, {'Leucosia: Pyros Bhoot'}, {'Batym: Dark Troubadour'} },\n  [827] = { {'King Goldemar: Hydatos Wraith'} },\n}\nlocal table_ = rates[map]\nif not table_ then self.used = true return end\n\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. 'EurekaForecast.lua'\nlocal function save()\n  if not FolderExists(folder) then FolderCreate(folder) end\n  FileSave(path, EurekaForecastSettings)\nend\nif not EurekaForecastSettings or EurekaForecastSettings.showWeather == nil or EurekaForecastSettings.spiritDartMinHP == nil then\n  local loaded = FileExists(path) and FileLoad(path) or nil\n  if type(loaded) ~= 'table' then loaded = {} end\n  EurekaForecastSettings = {\n    hidden = loaded.hidden == true,\n    showWeather = loaded.showWeather ~= false,\n    showWeatherNMs = loaded.showWeatherNMs ~= false,\n    showRespawns = loaded.showRespawns ~= false,\n    selfRegenL = loaded.selfRegenL == true,\n    spiritDartL = loaded.spiritDartL == true,\n    spiritDartMinHP = tonumber(loaded.spiritDartMinHP) or 500,\n  }\nend\nlocal settings = EurekaForecastSettings\n\n-- Weather changes every 1400 real seconds (8 Eorzea hours).\nlocal function weatherAt(t)\n  local bell = math.floor(t / 175)\n  local increment = (bell + 8 - (bell % 8)) % 24\n  local base = math.floor(t / 4200) * 100 + increment\n  local s1 = bit.bxor(bit.lshift(base, 11), base)\n  local s2 = bit.bxor(bit.rshift(s1, 8), s1)\n  local chance = (s2 % 4294967296) % 100\n  for _, r in ipairs(table_) do\n    if chance < r[1] then return r[2] end\n  end\nend\n\nlocal s = EurekaForecast\nif not s or s.map ~= map then\n  s = { map = map, nextUpdate = 0 }\n  EurekaForecast = s\nend\nlocal now = os.time()\nif now >= s.nextUpdate then\n  s.nextUpdate = now + 1\n  -- Typing /e forecast shows or hides the window.\n  local lines = GetChatLines()\n  if lines then\n    local newest, toggles = 0, 0\n    for i, entry in pairs(lines) do\n      if i > newest then newest = i end\n      if s.lastChat and i > s.lastChat and entry.line and string.lower(entry.line) == 'forecast' then toggles = toggles + 1 end\n    end\n    s.lastChat = newest\n    if toggles % 2 == 1 then\n      settings.hidden = not settings.hidden\n      save()\n    end\n  end\n  local function fmt(sec)\n    if sec >= 3600 then return string.format('%d:%02d:%02d', math.floor(sec / 3600), math.floor(sec / 60) % 60, sec % 60) end\n    return string.format('%d:%02d', math.floor(sec / 60), sec % 60)\n  end\n  local start = now - (now % 1400)\n  local current = weatherAt(start)\n  -- Seconds until each weather next begins (0 = active now).\n  local untilW, found, want = { [current] = 0 }, 1, #table_\n  for i = 1, 100 do\n    if found >= want then break end\n    local t = start + i * 1400\n    local w = weatherAt(t)\n    if w and not untilW[w] then untilW[w] = t - now found = found + 1 end\n  end\n  local endsIn = start + 1400 - now\n  -- Night is Eorzea 19:00 to 06:00; one Eorzea hour is 175 seconds.\n  local etHour = (now / 175) % 24\n  local night = etHour >= 19 or etHour < 6\n  local change = night and ((6 - etHour) % 24) or (19 - etHour)\n  local changeIn = math.ceil(change * 175)\n  s.header = {\n    string.format('ET %02d:%02d  %s, %s in %s', math.floor(etHour), math.floor((etHour % 1) * 60), night and 'Night' or 'Day', night and 'day' or 'night', fmt(changeIn)),\n    string.format('Now: %s (%s left)', names[current] or '?', fmt(endsIn)),\n  }\n  s.weather = {}\n  for _, r in ipairs(table_) do\n    local w = r[2]\n    if w ~= current then\n      s.weather[#s.weather + 1] = { sec = untilW[w] or math.huge, text = string.format('%s in %s', names[w], untilW[w] and fmt(untilW[w]) or '?') }\n    end\n  end\n  table.sort(s.weather, function(a, b) return a.sec < b.sec end)\n  s.nms = {}\n  for _, nm in ipairs(nms[map]) do\n    local label, w = nm[1], nm[2]\n    local need = w and names[w] or 'Night'\n    local active, sec\n    if w then\n      active = w == current\n      sec = active and endsIn or untilW[w]\n    else\n      active = night\n      sec = changeIn\n    end\n    local state = active and ('NOW, ' .. fmt(sec) .. ' left') or (sec and ('in ' .. fmt(sec)) or '?')\n    s.nms[#s.nms + 1] = { order = active and -1 or (sec or math.huge), text = string.format('%s - %s: %s', label, need, state) }\n  end\n  table.sort(s.nms, function(a, b) return a.order < b.order end)\n\n  -- NM respawns: 2 hours after the pop, using the pop times the NM echo reaction records.\n  s.respawns = {}\n  local echo = EurekaNMEcho\n  if echo and echo.map == map and echo.timers then\n    for _, t in pairs(echo.timers) do\n      local left = t.at + 7200 - now\n      local text\n      if left <= 0 then\n        text = t.name .. ': can pop again'\n      else\n        -- NMs already up on arrival popped earlier, so their time is only an upper limit.\n        text = string.format('%s: %s %s', t.name, t.early and 'within' or 'in', fmt(left))\n      end\n      s.respawns[#s.respawns + 1] = { sec = left, text = text }\n    end\n    table.sort(s.respawns, function(a, b) return a.sec < b.sec end)\n  end\n\n  -- Echo when a weather or night that matters starts; silent on entering the zone.\n  if s.lastWindow and s.lastWindow ~= start then\n    local list = {}\n    for _, nm in ipairs(nms[map]) do\n      if nm[2] == current then list[#list + 1] = nm[1] end\n    end\n    if #list > 0 then SendTextCommand('/e ' .. names[current] .. ' started: ' .. table.concat(list, ', ')) end\n  end\n  if s.lastNight == false and night then\n    local list = {}\n    for _, nm in ipairs(nms[map]) do\n      if not nm[2] then list[#list + 1] = nm[1] end\n    end\n    if #list > 0 then SendTextCommand('/e Night started: ' .. table.concat(list, ', ')) end\n  end\n  s.lastWindow, s.lastNight = start, night\nend\n\nif not settings.hidden then\n  if GUI:Begin('Eureka Forecast', true, GUI.WindowFlags_AlwaysAutoResize + GUI.WindowFlags_NoFocusOnAppearing) then\n    if settings.showWeather then\n      for _, line in ipairs(s.header) do GUI:Text(line) end\n      GUI:Separator()\n      for _, w in ipairs(s.weather) do GUI:Text(w.text) end\n      GUI:Separator()\n    end\n    if settings.showWeatherNMs then\n      for _, nm in ipairs(s.nms) do\n        -- Active lines (NOW) in green.\n        if nm.order < 0 then GUI:TextColored(0.2, 1, 0.2, 1, nm.text) else GUI:Text(nm.text) end\n      end\n      GUI:Separator()\n    end\n    if settings.showRespawns and s.respawns and #s.respawns > 0 then\n      GUI:Text('NM respawns')\n      for _, r in ipairs(s.respawns) do\n        -- 'can pop again' lines in green.\n        if r.sec <= 0 then GUI:TextColored(0.2, 1, 0.2, 1, r.text) else GUI:Text(r.text) end\n      end\n      GUI:Separator()\n    end\n    local changed = false\n    local function toggle(label, key)\n      local value = GUI:Checkbox(label .. '##EurekaForecast', settings[key] == true)\n      if value ~= (settings[key] == true) then\n        settings[key] = value\n        changed = true\n      end\n    end\n    toggle('Weather', 'showWeather')\n    GUI:SameLine()\n    toggle('Weather NMs', 'showWeatherNMs')\n    GUI:SameLine()\n    toggle('Respawns', 'showRespawns')\n    GUI:Separator()\n    GUI:Text('Logos actions')\n    toggle('Regen L: self below 70%, party below 50%', 'selfRegenL')\n    toggle('Spirit Dart L: on target without the debuff', 'spiritDartL')\n    if settings.spiritDartL then\n      GUI:PushItemWidth(150)\n      local v = GUI:SliderInt('Min target max HP (x1000)##EurekaForecast', settings.spiritDartMinHP, 0, 3000)\n      GUI:PopItemWidth()\n      if v ~= settings.spiritDartMinHP then settings.spiritDartMinHP = v changed = true end\n    end\n    if changed then save() end\n    if GUI:Button('Hide') then\n      settings.hidden = true\n      save()\n      SendTextCommand('/e Eureka forecast hidden. Type /e forecast to show it again.')\n    end\n  end\n  GUI:End()\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -3727,21 +3727,21 @@ local tbl =
 			version = 2,
 		},
 	},
-
+	
 	{
-		data =
+		data = 
 		{
-			actions =
+			actions = 
 			{
-
+				
 				{
-					data =
+					data = 
 					{
 						aType = "Lua",
 						actionLua = "-- Flauros (Pyros NM) Erratic Blaster 13410: look away until the cast resolves.\nlocal ms = (tonumber(eventArgs.channelTimeMax) or 3.3) * 1000\nEurekaFlaurosGaze = { id = eventArgs.entityID, deadline = Now() + ms + 300 }\nself.used = true",
-						conditions =
+						conditions = 
 						{
-
+							
 							{
 								"9958ad1c-c31c-414a-a3dd-e3cffb36a2a6",
 								true,
@@ -3753,11 +3753,11 @@ local tbl =
 					},
 				},
 			},
-			conditions =
+			conditions = 
 			{
-
+				
 				{
-					data =
+					data = 
 					{
 						category = "Lua",
 						conditionLua = "return eventArgs.spellID == 13410 and Player.localmapid == 795",
@@ -3775,21 +3775,21 @@ local tbl =
 			version = 2,
 		},
 	},
-
+	
 	{
-		data =
+		data = 
 		{
-			actions =
+			actions = 
 			{
-
+				
 				{
-					data =
+					data = 
 					{
 						aType = "Lua",
 						actionLua = "local g = EurekaFlaurosGaze\nlocal A = TensorCore.API.TensorACR\nlocal p = TensorCore.mGetPlayer()\nlocal e = g and TensorCore.mGetEntity(g.id)\nif not g or not p or not p.alive or not e or Now() >= g.deadline or Player.localmapid ~= 795 then\n  if EurekaFlaurosLockOwned then\n    A.toggleLockFace(false)\n    A.setHardLockFace(false)\n    EurekaFlaurosLockOwned = nil\n  end\n  EurekaFlaurosGaze = nil\n  self.used = true\n  return\nend\nA.setLockFaceHeading(TensorCore.getHeadingToTarget(p.pos, e.pos) + math.pi)\nA.setHardLockFace(true)\nA.toggleLockFace(true)\nEurekaFlaurosLockOwned = true\nself.used = true",
-						conditions =
+						conditions = 
 						{
-
+							
 							{
 								"d00f424c-0259-407f-9034-9e806aadcbed",
 								true,
@@ -3801,11 +3801,11 @@ local tbl =
 					},
 				},
 			},
-			conditions =
+			conditions = 
 			{
-
+				
 				{
-					data =
+					data = 
 					{
 						category = "Lua",
 						conditionLua = "return EurekaFlaurosGaze ~= nil or EurekaFlaurosLockOwned == true",
@@ -3816,12 +3816,57 @@ local tbl =
 					},
 				},
 			},
-			eventType = 1,
 			name = "[Utility] Eureka - Flauros Erratic Blaster face away",
 			uuid = "3c8e5a07-6f2b-4d91-b0a4-c1e7d9f25a36",
 			version = 2,
 		},
 	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local t = Player:GetTarget()\nlocal a = ActionList:Get(1, 12977)\nif t and a and a:IsReady(t.id) and a:Cast(t.id) then EurekaSpiritDartAt = Now() end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"498e0309-4b15-0300-9b3c-47182ccf3fe2",
+								true,
+							},
+						},
+						name = "Cast Spirit Dart L on target",
+						uuid = "2e62fb8e-52c4-d701-ac9c-f9a92f256221",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s = EurekaForecastSettings\nif not (s and s.spiritDartL == true) then return false end\nlocal map = Player.localmapid\nif map ~= 795 and map ~= 827 then return false end\nif not Player.alive then return false end\nif EurekaSpiritDartAt and TimeSince(EurekaSpiritDartAt) < 3000 then return false end\nlocal t = Player:GetTarget()\nif not (t and t.attackable and t.alive and t.hp) then return false end\n-- Skip small mobs: NMs have millions of HP, normal mobs around 100k.\nif (t.hp.max or 0) < (s.spiritDartMinHP or 500) * 1000 then return false end\nfor _, b in pairs(t.buffs or {}) do\n  if b.name == 'Spirit Dart' then return false end\nend\n-- Only ready when Spirit Dart L is equipped from the Logos Manipulator.\nlocal a = ActionList:Get(1, 12977)\nreturn not not (a and a:IsReady(t.id))",
+						name = "Toggle on, big target without Spirit Dart",
+						uuid = "498e0309-4b15-0300-9b3c-47182ccf3fe2",
+						version = 3,
+					},
+				},
+			},
+			name = "[Utility] Eureka - Spirit Dart L on big targets",
+			throttleTime = 500,
+			uuid = "4e512309-3679-9152-ab8b-9de352b2edf7",
+			version = 2,
+		},
+	}, 
 	inheritedProfiles = 
 	{
 	},
