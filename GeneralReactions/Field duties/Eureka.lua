@@ -3554,6 +3554,53 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "-- Chillstorm donut (11-40y) hits about 1 s after the cast ends; stand close to the boss.\nTensorCore.getMoogleDrawer():addTimedDonutOnEnt((eventArgs.channelTimeMax + 1.3) * 1000, eventArgs.entityID, 11, 40, 0, false)\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"fc180127-d9d5-d45a-b649-4cf61c645321",
+								true,
+							},
+						},
+						name = "Draw donut 11-40",
+						uuid = "b47e78ed-b360-440f-b816-2f0b8704825d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Player.localmapid == 827 and eventArgs.spellID == 14997",
+						name = "Hydatos, Ice and Levin cast",
+						uuid = "fc180127-d9d5-d45a-b649-4cf61c645321",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Hydatos] Provenance Watcher - Ice and Levin donut",
+			uuid = "d0910f9d-4b51-8911-b1e6-694bb482d43f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "local s = EurekaNMEcho\nif s then\n  -- Map sheet row for each Eureka territory, needed to place the map flag.\n  local mapRow = { [732] = 414, [763] = 467, [795] = 484, [827] = 515 }\n  for _, nm in ipairs(s.pending) do\n    local text = nm.text\n    -- <flag> turns into a clickable link to the flag just placed on the NM.\n    if nm.x and nm.z and SetMapFlagPosition(mapRow[s.map], s.map, nm.x, nm.z) then\n      text = text .. ' <flag>'\n    end\n    SendTextCommand('/e ' .. text)\n  end\n  s.pending = {}\nend\nself.used = true\n",
 						conditions = 
 						{
