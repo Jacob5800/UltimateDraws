@@ -2180,12 +2180,12 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  for id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame' }) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  local ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n    [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm' }\n  for id, label in pairs(ids) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
 							{
-								"05cbd15d-b599-9c20-b74a-ac5041f84c6e",
+								"a9b5ddca-8517-d1b9-931e-c548558f0dd8",
 								true,
 							},
 							
@@ -2206,12 +2206,10 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Self",
-						conditionType = 8,
-						dequeueIfLuaFalse = true,
-						localmapid = 795,
-						name = "In Pyros",
-						uuid = "05cbd15d-b599-9c20-b74a-ac5041f84c6e",
+						category = "Lua",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nlocal ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n  [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm' }\nfor id, label in pairs(ids) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
+						name = "Entry missing",
+						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
 						version = 3,
 					},
 				},
@@ -2220,9 +2218,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nfor id, label in pairs({ [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame' }) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
-						name = "Entry missing",
-						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
+						conditionLua = "local m = Player.localmapid\nreturn m == 795 or m == 827",
+						name = "In Pyros or Hydatos",
+						uuid = "a9b5ddca-8517-d1b9-931e-c548558f0dd8",
 						version = 3,
 					},
 				},
@@ -3587,6 +3585,100 @@ local tbl =
 			eventType = 3,
 			name = "[Hydatos] Provenance Watcher - Ice and Levin donut",
 			uuid = "d0910f9d-4b51-8911-b1e6-694bb482d43f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Shapes from BossMod ProvenanceWatcher.cs.\nlocal d = TensorCore.getMoogleDrawer()\nlocal id, ent = eventArgs.spellID, eventArgs.entityID\nlocal ms = (eventArgs.channelTimeMax + 0.3) * 1000\nif id == 15000 then\n  -- The Scarlet Whisper: 22y cone, 120 degrees, in front of the boss.\n  d:addTimedConeOnEnt(ms, ent, 22, math.rad(120), nil, 0, false)\nelseif id == 15001 then\n  -- The Scarlet Price: 3y circle on the targeted player.\n  d:addTimedCircleOnEnt(ms, eventArgs.targetID, 3, 0, false)\nelseif id == 14992 then\n  -- Euhedral Swat: 100y line, 26y wide.\n  d:addTimedRectOnEnt(ms, ent, 100, 26, nil, 0, false, false)\nelseif id == 15344 then\n  -- Pillar Pierce: 52.5y line, 10y wide, from the icicle.\n  d:addTimedRectOnEnt(ms, ent, 52.5, 10, nil, 0, false, false)\nelseif id == 15346 then\n  -- Pillar Impact: 6.5y circle on the icicle.\n  d:addTimedCircleOnEnt(ms, ent, 6.5, 0, false)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"927fa824-620c-a909-989c-64da9fa1849b",
+								true,
+							},
+						},
+						name = "Draw by spell",
+						uuid = "3b1ca404-1035-5ecd-82f1-723eaa9aaa2d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15000 or id == 15001 or id == 14992 or id == 15344 or id == 15346)",
+						name = "Hydatos, Provenance Watcher cast",
+						uuid = "927fa824-620c-a909-989c-64da9fa1849b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Hydatos] Provenance Watcher - cone, line and pillar draws",
+			uuid = "b0a0be06-d515-73e0-bbf4-e4777d7b869a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Thunderstorm: 5y circle at the targeted spot, 3 s cast.\nTensorCore.getMoogleDrawer():addTimedCircle(3300, eventArgs.x, eventArgs.y, eventArgs.z, 5, 0, false)\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"97006fa2-3ee8-60d8-97ec-1f423b671bd3",
+								true,
+							},
+						},
+						name = "Draw 5y circle",
+						uuid = "513bb2bb-575b-dc74-9ff4-98601a3ca847",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Player.localmapid == 827 and eventArgs.aoeID == 15005",
+						name = "Hydatos, Thunderstorm",
+						uuid = "97006fa2-3ee8-60d8-97ec-1f423b671bd3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 18,
+			name = "[Hydatos] Provenance Watcher - Thunderstorm circles",
+			uuid = "291a14f4-7fa7-a2cf-bd11-54753337b7ee",
 			version = 2,
 		},
 	},
