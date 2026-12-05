@@ -2692,6 +2692,102 @@ local tbl =
 			uuid = "e533fb2e-753f-c0a1-8c6b-baebd23353eb",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=eventArgs.spellID\nlocal now=Now()\nif s>=45434 and s<=45437 then\n    -- Emberlight ends in spreads, Pyrelight in a stack; the final hit lands ~21 s after this cast starts\n    local spread=(s==45434 or s==45435)\n    local txt=spread and \"Spread after carpets\" or \"Stack after carpets\"\n    TensorCore.addAlertText(4000,txt,1,2,true,75)\n    data.cmFireEnd={t=now+16000,text=spread and \"Spread now\" or \"Stack now\"}\nelseif s==45538 then\n    -- Kindled Flame: two 6 y stacks on the supports (tank and healer), resolves ~8 s after cast start\n    local g=TensorCore.getStaticDrawer(0x6033FF33,2,0,2)\n    local seen={}\n    local list=TensorCore.getEntityGroupList(\"Party\") or {}\n    list[#list+1]=TensorCore.mGetPlayer()\n    for _,m in pairs(list) do\n        if m and not seen[m.id] and (TensorCore.isTank(m) or TensorCore.isHealer(m)) then\n            seen[m.id]=true\n            g:addTimedCircleOnEnt(8200,m.id,6,0,false,true)\n        end\n    end\n    TensorCore.addAlertText(4000,\"Stacks on tank and healer\",1,2,true,75)\nelseif s==45468 then\n    -- Four Long Nights: four close/far stack+spread baits start ~18 s after this cast and finish ~28 s\n    data.cmFLN={s=now+15000,e=now+29500}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"28284d54-e0c9-9b26-9939-db2d0bbbaea5",
+								true,
+							},
+						},
+						name = "Queue callouts and draws",
+						uuid = "ead36ebe-51ce-5703-aee3-829ed532719f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=eventArgs.spellID\nreturn Player.localmapid==1317 and (s==45434 or s==45435 or s==45436 or s==45437 or s==45538 or s==45468)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and Pari casts",
+						uuid = "28284d54-e0c9-9b26-9939-db2d0bbbaea5",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "CM Pari Fireflight end, Kindled Flame, Long Nights start",
+			timeout = 1,
+			uuid = "bd006496-24e7-8c2a-b074-57975a92395c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local now=Now()\nlocal fe=data.cmFireEnd\nif fe and now>=fe.t then\n    TensorCore.addAlertText(4000,fe.text,1,2,true,75)\n    data.cmFireEnd=nil\nend\nlocal f=data.cmFLN\nif not f then self.used=true return end\nif now>f.e then data.cmFLN=nil self.used=true return end\nif now<f.s then self.used=true return end\nlocal boss\nfor _,e in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=14274}) or {}) do boss=e break end\nif not boss then self.used=true return end\nlocal b=TensorCore.getBuff(boss.id,2970)\nif not b then self.used=true return end\nif b.stacks~=1012 and b.stacks~=1013 then self.used=true return end\nlocal close=(b.stacks==1012)\n-- Witch Hunt: close = spread on the player nearest the boss and stack on the farthest; far = swapped (BossMod)\nlocal bp=boss.pos\nlocal list=TensorCore.getEntityGroupList(\"Party\") or {}\nlist[#list+1]=TensorCore.mGetPlayer()\nlocal near,far,dn,dfar,seen=nil,nil,math.huge,-1,{}\nfor _,m in pairs(list) do\n    if m and not seen[m.id] and m.alive~=false then\n        seen[m.id]=true\n        local d=math.sqrt((m.pos.x-bp.x)^2+(m.pos.z-bp.z)^2)\n        if d<dn then dn,near=d,m end\n        if d>dfar then dfar,far=d,m end\n    end\nend\nif not near or not far then self.used=true return end\nlocal spreadT,stackT=near,far\nif not close then spreadT,stackT=far,near end\nTensorCore.getStaticDrawer(0x803333FF,2,0,2):addTimedCircleOnEnt(260,spreadT.id,5,0,false,true)\nTensorCore.getStaticDrawer(0x6033FF33,2,0,2):addTimedCircleOnEnt(260,stackT.id,6,0,false,true)\nlocal mode=close and \"close\" or \"far\"\nif f.mode~=mode then\n    f.mode=mode\n    TensorCore.addAlertText(2500,close and \"Spread close, stack far\" or \"Spread far, stack close\",1,2,true,75)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"1aa9cb17-94ee-5b79-adaf-01106ebf66d5",
+								true,
+							},
+						},
+						name = "Call and draw baits",
+						uuid = "818cea05-34d8-ae39-913e-3f6222fbe43e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Player.localmapid==1317 and (data.cmFireEnd~=nil or data.cmFLN~=nil)",
+						dequeueIfLuaFalse = true,
+						name = "Pending Pari work",
+						uuid = "1aa9cb17-94ee-5b79-adaf-01106ebf66d5",
+						version = 3,
+					},
+				},
+			},
+			name = "CM Pari Long Nights baits + Fireflight end call",
+			throttleTime = 200,
+			timeout = 1,
+			uuid = "9cf52916-fd97-c7ba-8031-1afcd4a303c8",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
