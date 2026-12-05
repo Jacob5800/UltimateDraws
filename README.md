@@ -60,6 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Provenance Watcher (Hydatos): Ice and Levin now draws its donut (safe within 11y of the boss). (05-12-2026)
 - Spirit Dart L (Pyros, Hydatos): a new toggle in the forecast window casts it on your target when the target doesn't already have Spirit Dart. Targets below a max-HP threshold (500k minimum, adjustable upward) are skipped. (05-12-2026)
 - Demonic Flame: hid Moogle's telegraph. (05-12-2026)
 - Flauros (Pyros): you automatically face away during Erratic Blaster and get control back once it resolves. (05-12-2026)
