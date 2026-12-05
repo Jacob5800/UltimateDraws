@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Lone Swordmaster: Maw of the Wolf colours were swapped; the half that gets hit is now red and the safe half green. (05-12-2026)
 - Lone Swordmaster: the Malefic Quartering 2 safe-spot arrow now points to a spot with clear room from the lines and bars instead of right on their edge. (05-12-2026)
 - Lone Swordmaster: Near/Far from Heaven pre-draws the circle and donut on the marked players as soon as the cast starts (first hit red, second faint until it is next); Echoing Hush pre-draws the Echoing Orbit donut or Echoing Eight crosses that follow; Moogle Telegraphs no longer doubles Echoing Hush, Echoing Orbit and Waiting Wounds. (05-12-2026)
 - Pari of Plenty: Fireflight calls whether it ends in a spread or a stack, Kindled Flame shows the two stacks on the tank and healer, and Four Long Nights marks who takes the spread and who takes the stack (close/far). (05-12-2026)
