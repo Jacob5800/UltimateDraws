@@ -34,7 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
-- Lone Swordmaster: on the last Malefic Quartering 3 hit, a player holding a Malefic Portent tether is now guided to the corner of their safe quadrant instead of the spot near the middle. Moogle Telegraphs no longer doubles the Plummet circles. Malefic Portent no longer tells you to take a tether while you have the Unyielding Will lines on you. (05-12-2026)
+- Lone Swordmaster: on the last Malefic Quartering 3 hit, a player holding a Malefic Portent tether is now guided to the corner of their safe quadrant instead of the spot near the middle. Moogle Telegraphs no longer doubles the Plummet circles. Malefic Portent no longer tells you to take a tether while you have the Unyielding Will lines on you. Circle AoEs (such as the ones around Into the Center) now use your Moogle Telegraphs colours instead of flat red. (05-12-2026)
 - Lone Swordmaster: Maw of the Wolf colours were swapped; the half that gets hit is now red and the safe half green. (05-12-2026)
 - Lone Swordmaster: the Malefic Quartering 2 safe-spot arrow now points to a spot with clear room from the lines and bars instead of right on their edge. (05-12-2026)
 - Lone Swordmaster: Near/Far from Heaven pre-draws the circle and donut on the marked players as soon as the cast starts (first hit red, second faint until it is next); Echoing Hush pre-draws the Echoing Orbit donut that follows; Moogle Telegraphs no longer doubles Echoing Hush, Echoing Orbit and Waiting Wounds. (05-12-2026)
