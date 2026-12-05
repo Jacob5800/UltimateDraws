@@ -193,6 +193,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
+- LPDU draws now checks when you will cross each P6 Wroth Flames lane and allows two seconds at your destination. In P2, "Dodge cones" is callout-only and the return cue says "Move north, behind the boss". In P3, LPDU handles Drachenlance cones without duplicate Moogle draws. (05-12-2026)
 - New LPDU DSR mits profile with M1/M2 Feint assignments, primary and secondary plans for Addle and physical ranged mitigation, and early AM2 plus late AM3 coverage in the default primary ranged plan. (04-12-2026)
 - LPDU draws: the P1 partner label follows your PlayStation partner continuously. The P2 Spiral Thrust safe-side ring stays visible across a blocked charge lane, and the arrow returns when the route clears. (04-12-2026)
 - LPDU draws: the P5 Death conga arrow, green circle and label now follow your selected DSR role, including fake melee. Other positions stay white. (04-12-2026)
@@ -202,7 +203,6 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - LPDU draws: P3 opens with "SPREAD SOUTH OF NIDHOGG" instead of "GROUP SOUTH", so you can see your limit cut number. The same P3 instruction no longer shows twice on screen. (04-12-2026)
 - LPDU draws: P3 Dive from Grace has far fewer voice calls. You now only hear "soak tower", "bait line out", "stack north" (instead of "dodge lines"), "face east/west", and one "go in"/"go out" when Gnash/Lash switches. Other instructions still show as text. (04-12-2026)
 - LPDU draws: in P3 Dive from Grace, the in/out call is now part of your dive instruction (for example "OUT - MOVE TO YOUR EAST DROP SPOT") instead of a separate callout. "FACE EAST" stays its own call. (04-12-2026)
-- LPDU draws: in P3 Dive from Grace, if someone dies before their jump, your jump guidance and the Geirskogul bait/dodge calls no longer come one wave late. (04-12-2026)
 
 ### TOP
 
