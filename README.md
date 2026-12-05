@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Lone Swordmaster: Near/Far from Heaven pre-draws the circle and donut on the marked players as soon as the cast starts (first hit red, second faint until it is next); Echoing Hush pre-draws the Echoing Orbit donut or Echoing Eight crosses that follow; Moogle Telegraphs no longer doubles Echoing Hush, Echoing Orbit and Waiting Wounds. (05-12-2026)
 - Pari of Plenty: Fireflight calls whether it ends in a spread or a stack, Kindled Flame shows the two stacks on the tank and healer, and Four Long Nights marks who takes the spread and who takes the stack (close/far). (05-12-2026)
 - Lone Swordmaster: Lash of Light shows only the pair that hits next in red, then the first pair's quadrants green once they have hit; Malefic Quartering 2 points you to the closest spot that is safe for your own debuff instead of a fixed exit. (05-12-2026)
 - Darya: Ceaseless Current lines are orange, with the next line faintly ahead; each lane moves on when its own hit lands instead of on a fixed timer. (05-12-2026)
