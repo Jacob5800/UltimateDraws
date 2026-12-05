@@ -60,6 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Spirit Dart L (Pyros, Hydatos): a new toggle in the forecast window casts it on your target when the target doesn't already have Spirit Dart. Targets below a max-HP threshold (default 500k) are skipped. (05-12-2026)
 - Demonic Flame: hid Moogle's telegraph. (05-12-2026)
 - Flauros (Pyros): you automatically face away during Erratic Blaster and get control back once it resolves. (05-12-2026)
 - Regen L (Pyros, Hydatos): the toggle now also casts Regen L on party members below 50% HP within 30y, after yourself below 70%. (05-12-2026)
