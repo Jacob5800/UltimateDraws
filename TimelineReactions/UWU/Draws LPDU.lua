@@ -1196,7 +1196,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "MoogleTelegraphs.Settings.aoeIDUserBlacklist[11144]={label='Aetheric Boom',source='UWU Reactions (EU Ultimate)'}\nself.used=true",
+							actionLua = "local b=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[11144]='Aetheric Boom',[11093]='Aerial Blast',[11102]='Hellfire'}) do\n b[id]={label=label,source='UWU Reactions (EU Ultimate)'}\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -1205,7 +1205,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Blacklist Aetheric Boom",
+							name = "Blacklist Aetheric Boom, Aerial Blast, Hellfire",
 							uuid = "3ac16e1e-c9b0-8c57-9eaa-70adae46577c",
 							version = 2.1,
 						},
@@ -1218,8 +1218,8 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=MoogleTelegraphs and MoogleTelegraphs.Settings\nlocal list=s and s.aoeIDUserBlacklist\nif type(list)~='table' then return false end\nlocal e=list[11144]\nreturn not (type(e)=='table' and e.label=='Aetheric Boom' and e.source=='UWU Reactions (EU Ultimate)')",
-							name = "Aetheric Boom not blacklisted yet",
+							conditionLua = "local s=MoogleTelegraphs and MoogleTelegraphs.Settings\nlocal list=s and s.aoeIDUserBlacklist\nif type(list)~='table' then return false end\nfor id,label in pairs({[11144]='Aetheric Boom',[11093]='Aerial Blast',[11102]='Hellfire'}) do\n local e=list[id]\n if not (type(e)=='table' and e.label==label and e.source=='UWU Reactions (EU Ultimate)') then return true end\nend\nreturn false",
+							name = "Blacklist entries missing",
 							uuid = "315511b8-8365-a4b3-8c79-effcc86b088a",
 							version = 3,
 						},
@@ -7071,7 +7071,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Searing Wind (1578): 14y AoE pulsing on the debuffed player (BossMod UWU); lighter fill on yourself\nlocal ms = (tonumber(eventArgs.buffDuration) or 21) * 1000\nlocal p = TensorCore.mGetPlayer()\nlocal mine = p and p.id == eventArgs.entityID\nlocal dr\nif mine then\n  dr = TensorCore.getCachedDrawer(0x180000FF, 0x180000FF, 0x180000FF, 0xFF0000FF, 2)\nelse\n  dr = TensorCore.getCachedDrawer(0x500000FF, 0x500000FF, 0x500000FF, 0xFF0000FF, 2)\nend\nif dr then dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 14, 0, false, true) end\nself.used = true",
+							actionLua = "-- Searing Wind (1578): 14y AoE pulsing on the debuffed player (BossMod UWU); lighter fill on yourself\n-- the draw id is kept so [Draw][LPDU][Ifrit] Searing Wind early cleanup can remove it when the buff drops early\nlocal ms = (tonumber(eventArgs.buffDuration) or 21) * 1000\nlocal p = TensorCore.mGetPlayer()\nlocal mine = p and p.id == eventArgs.entityID\nlocal dr\nif mine then\n  dr = TensorCore.getCachedDrawer(0x180000FF, 0x180000FF, 0x180000FF, 0xFF0000FF, 2)\nelse\n  dr = TensorCore.getCachedDrawer(0x500000FF, 0x500000FF, 0x500000FF, 0xFF0000FF, 2)\nend\nif dr then\n  data.uwuSearingDraws = data.uwuSearingDraws or {}\n  local old = data.uwuSearingDraws[eventArgs.entityID]\n  if old then Argus.deleteTimedShape(old) end\n  data.uwuSearingDraws[eventArgs.entityID] = dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 14, 0, false, true)\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -7111,6 +7111,59 @@ local tbl =
 				timerEndOffset = 820,
 				timerStartOffset = -20,
 				uuid = "e1d76991-9bb4-8981-8421-f4e078610dd6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Searing Wind can end early (end of Ifrit / start of Titan): remove its circle as soon as the buff is gone\nlocal t=data.uwuSearingDraws\nif t then\n for id,h in pairs(t) do\n  if not TensorCore.hasBuff(id,1578) then\n   Argus.deleteTimedShape(h)\n   t[id]=nil\n  end\n end\n if next(t)==nil then data.uwuSearingDraws=nil end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"97975e5d-dd66-07bc-896d-387d1e629d43",
+									true,
+								},
+							},
+							name = "Remove circles whose buff is gone",
+							uuid = "e1305f05-7f3f-79b8-b5fc-2aacdf98b8d1",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=data.uwuSearingDraws\nif not t then return false end\nfor id in pairs(t) do\n if not TensorCore.hasBuff(id,1578) then return true end\nend\nreturn false",
+							dequeueIfLuaFalse = true,
+							name = "A drawn Searing Wind has dropped",
+							uuid = "97975e5d-dd66-07bc-896d-387d1e629d43",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws - Ifrit LPDU",
+				loop = true,
+				mechanicTime = 345,
+				name = "[Draw][LPDU][Ifrit] Searing Wind early cleanup",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 46,
+				timerEndOffset = 200,
+				uuid = "e04d6dba-5d21-1862-8f8b-cedf1def693d",
 				version = 2,
 			},
 		},
@@ -8306,6 +8359,69 @@ local tbl =
 				timelineIndex = 61,
 				timerStartOffset = -10,
 				uuid = "6baf5f94-462f-3cb9-b02f-bee1551989ae",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Guidance",
+				uuid = "4c02db2f-037c-9f7e-9a02-0839e6d5cf71",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local drawer=TensorCore.getCachedDrawer(0x4433CC66,0x4433CC66,0xFF33FF66,0xFF33FF66,2)\ndrawer:addTimedCircleOnEnt(5300,eventArgs.entityID,4,0,false,true)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"8bc98c86-3693-e816-8fe9-1b7f852bc981",
+									true,
+								},
+							},
+							name = "Green stack circle on marked player",
+							uuid = "56a07dff-293e-eec0-870b-ebc0e3d97080",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return eventArgs.markerID==117",
+							dequeueIfLuaFalse = true,
+							name = "Flaming Crush marker",
+							uuid = "8bc98c86-3693-e816-8fe9-1b7f852bc981",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "LPDU Guidance",
+				eventType = 4,
+				mechanicTime = 405,
+				name = "[Draw][LPDU] Flaming Crush stack circle 405",
+				timeRange = true,
+				timelineIndex = 61,
+				timerEndOffset = 1,
+				timerStartOffset = -10,
+				uuid = "aaddd61f-6830-dd24-97db-29d744525b07",
 				version = 2,
 			},
 		},
@@ -10968,7 +11084,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local m=Player.marker\nif not m or m<1 or m>3 then return end\nlocal C=100\nlocal titan\nlocal lanes={}\nfor id,ent in pairs(TensorCore.entityList(\"contentid=1801\") or {}) do\n if ent.pos then\n  local ci=ent.castinginfo\n  local cid=ci and ((ci.castingid or 0)~=0 and ci.castingid or ci.channelingid)\n  if cid==11119 or cid==11120 or cid==11121 then lanes[#lanes+1]=ent.pos.h end\n  if Argus.isEntityVisible(id) then\n   local d=math.sqrt((ent.pos.x-C)^2+(ent.pos.z-C)^2)\n   if math.abs(d-14)<1.5 then titan=ent end\n  end\n end\nend\nif not titan or #lanes==0 then return end\nlocal dx,dz=titan.pos.x-C,titan.pos.z-C\nlocal len=math.sqrt(dx*dx+dz*dz)\nlocal ux,uz=dx/len,dz/len\nlocal K=(m==1 and 6.7) or (m==2 and 0) or -6.7\nlocal sx0,sz0=C+ux*K,C+uz*K\nlocal function hit(px,pz)\n for _,h in ipairs(lanes) do\n  local sx,sz=math.sin(h),math.cos(h)\n  local rx,rz=px-titan.pos.x,pz-titan.pos.z\n  if rx*sx+rz*sz>-1 and math.abs(rx*sz-rz*sx)<3.7 then return true end\n end\n return false\nend\nlocal p=Player.pos\nlocal bx,bz,best=nil,nil,1e9\nfor a=-3,3,0.5 do for l=-5,5,0.5 do\n local x,z=sx0+ux*a-uz*l,sz0+uz*a+ux*l\n if not hit(x,z) then\n  local d=(x-p.x)^2+(z-p.z)^2\n  if d<best then best=d;bx=x;bz=z end\n end\nend end\nif not data.uwuGapLogged then\n data.uwuGapLogged=true\n local hs={}\n for _,h in ipairs(lanes) do hs[#hs+1]=string.format('%.3f',h) end\n TensorCore.timelineLogToFile(string.format('[LPDU Gap] marker=%d titan=%.2f,%.2f lanes=%d(%s) spot=%.2f,%.2f gap=%s me=%.2f,%.2f\\n',m,titan.pos.x,titan.pos.z,#lanes,table.concat(hs,','),sx0,sz0,bx and string.format('%.2f,%.2f',bx,bz) or 'none',p.x,p.z))\nend\nif not bx then return end\nlocal drawer=TensorCore.getStaticDrawer(1342242598)\ndrawer.colorOutline=4294967295\ndrawer:addTimedCircle(300,bx,p.y,bz,1.2,nil,true)\nlocal dist=math.sqrt(best)\nif dist>1.5 then\n local heading=TensorCore.getHeadingToTarget(p,{x=bx,y=p.y,z=bz})\n local tip=math.min(2.5,dist*0.35)\n drawer:addTimedArrow(300,p.x,p.y,p.z,heading,math.max(0.1,dist-tip),1.4,tip,2.8,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
+							actionLua = "local m=Player.marker\nif not m or m<1 or m>3 then return end\nlocal C=100\nlocal titan\nlocal lanes={}\nfor id,ent in pairs(TensorCore.entityList(\"contentid=1801\") or {}) do\n if ent.pos then\n  local ci=ent.castinginfo\n  local cid=ci and ((ci.castingid or 0)~=0 and ci.castingid or ci.channelingid)\n  if cid==11119 or cid==11120 or cid==11121 then lanes[#lanes+1]=ent.pos.h end\n  if Argus.isEntityVisible(id) then\n   local d=math.sqrt((ent.pos.x-C)^2+(ent.pos.z-C)^2)\n   if math.abs(d-14)<1.5 then titan=ent end\n  end\n end\nend\nif not titan or #lanes==0 then return end\nlocal dx,dz=titan.pos.x-C,titan.pos.z-C\nlocal len=math.sqrt(dx*dx+dz*dz)\nlocal ux,uz=dx/len,dz/len\nlocal K=(m==1 and 6.7) or (m==2 and 0) or -6.7\nlocal sx0,sz0=C+ux*K,C+uz*K\nlocal function hit(px,pz)\n for _,h in ipairs(lanes) do\n  local sx,sz=math.sin(h),math.cos(h)\n  local rx,rz=px-titan.pos.x,pz-titan.pos.z\n  if rx*sx+rz*sz>-1 and math.abs(rx*sz-rz*sx)<3.7 then return true end\n end\n return false\nend\nlocal p=Player.pos\nlocal bx,bz,best=nil,nil,1e9\nfor a=-3,3,0.5 do for l=-5,5,0.5 do\n local x,z=sx0+ux*a-uz*l,sz0+uz*a+ux*l\n if not hit(x,z) then\n  local d=(x-p.x)^2+(z-p.z)^2\n  if d<best then best=d;bx=x;bz=z end\n end\nend end\nif not data.uwuGapLogged then\n data.uwuGapLogged=true\n local hs={}\n for _,h in ipairs(lanes) do hs[#hs+1]=string.format('%.3f',h) end\n TensorCore.timelineLogToFile(string.format('[LPDU Gap] marker=%d titan=%.2f,%.2f lanes=%d(%s) spot=%.2f,%.2f gap=%s me=%.2f,%.2f\\n',m,titan.pos.x,titan.pos.z,#lanes,table.concat(hs,','),sx0,sz0,bx and string.format('%.2f,%.2f',bx,bz) or 'none',p.x,p.z))\nend\nif not bx then return end\n-- purple (ABGR 0x50FF00A0) so this spot stands apart from the green draws\nlocal drawer=TensorCore.getStaticDrawer(0x50FF00A0)\ndrawer.colorOutline=0xFFFF00C0\ndrawer:addTimedCircle(300,bx,p.y,bz,1.2,nil,true)\nlocal dist=math.sqrt(best)\nif dist>1.5 then\n local heading=TensorCore.getHeadingToTarget(p,{x=bx,y=p.y,z=bz})\n local tip=math.min(2.5,dist*0.35)\n drawer:addTimedArrow(300,p.x,p.y,p.z,heading,math.max(0.1,dist-tip),1.4,tip,2.8,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
 							name = "Draw safe gap spot",
 							uuid = "5c1f0a9e-3b7d-4e8a-9a41-6d2e7f8b1c30",
 							version = 2.1,
@@ -14304,6 +14420,66 @@ local tbl =
 				timerEndOffset = 420,
 				timerStartOffset = -5,
 				uuid = "d591dfc3-a447-cd5f-b172-64953b96140c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "[Raid calls]",
+				uuid = "1dca1b82-4ca2-95f3-bbd5-773092efdb64",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorCore.addAlertText(5000,\"Tanks: move into position\",1,2,true,75)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"e08249c6-5e1c-14a4-ac7a-ada3746fa89b",
+									true,
+								},
+							},
+							name = "Tank position reminder",
+							uuid = "4d5ed61a-c6c6-7850-b817-30e0d9c5c7e4",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==19 or j==21 or j==32 or j==37",
+							dequeueIfLuaFalse = true,
+							name = "Tank",
+							uuid = "e08249c6-5e1c-14a4-ac7a-ada3746fa89b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "[Raid calls]",
+				mechanicTime = 1000,
+				name = "[Call][LPDU][Ultima] Tanks move into position 970",
+				timelineIndex = 118,
+				timerOffset = -30,
+				uuid = "e0c99fcc-490e-63d1-b269-c59afa37a1b2",
 				version = 2,
 			},
 		},

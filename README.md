@@ -83,6 +83,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### UWU
 
+- LPDU draws: Moogle Telegraphs no longer draws Aerial Blast or Hellfire. The Searing Wind circle disappears as soon as the debuff ends early (end of Ifrit, start of Titan). The Landslide gap spot for jailed players is now purple. The Flaming Crush stack around 405 gets a green circle on the marked player. At 970 tanks get a reminder to move into position. (05-12-2026)
 - LPDU draws: Wicked Wheel shows a red circle around Garuda while she casts it; every Searing Wind player gets a red circle, with a lighter fill when it's you. (04-12-2026)
 - LPDU draws:
   - Every Feather Rain now has a purple circle until it hits.
