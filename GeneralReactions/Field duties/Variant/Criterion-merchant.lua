@@ -2978,6 +2978,64 @@ local tbl =
 			uuid = "14af3993-8b91-6d0c-a1e5-bb531c37b14c",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Pari",
+			uuid = "f11fbfe6-0817-0bf5-9b6b-e8ab179a80ab",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Pari's Curse (BossMod ParisCurseStackSpread): Curse of Solitude 4615 = 15y spread, Companionship 4616 = 15y stack (2).\n-- The statuses are not delivered as buff events, so read them once when Charming Baubles finishes (~24.9 s before Fire Powder).\nlocal me=TensorCore.mGetPlayer()\nlocal red=TensorCore.getStaticDrawer(0x503333FF,2,0,2)\nlocal green=TensorCore.getStaticDrawer(0x5033FF33,2,0,2)\nlocal list={}\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif party then for _,e in pairs(party) do if type(e)==\"table\" and e.id then list[e.id]=e end end end\nlist[me.id]=me\nlocal mine\nfor id,e in pairs(list) do\n local b=TensorCore.getBuff(id,4615)\n local stack=false\n if not b then b=TensorCore.getBuff(id,4616);stack=b~=nil end\n if b then\n  local ms=(b.duration and b.duration>1) and b.duration*1000 or 24850\n  ;(stack and green or red):addTimedCircleOnEnt(ms,id,15,0,false,true)\n  if id==me.id then mine=stack and \"Stack with a partner\" or \"Spread\" end\n end\nend\nif TensorCore.hasBuff(me.id,4617) then mine=(mine and mine..\" - \" or \"\")..\"Fire curse: stand in the ice cross\" end\nif mine then TensorCore.addAlertText(4000,mine,1,2,true,75) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4d350d8f-ed6c-c6b5-be94-79edffe97575",
+								true,
+							},
+						},
+						name = "Draw curse stack and spread",
+						uuid = "01e2344b-6e5f-07fb-b596-11bde47c1701",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and eventArgs.spellID==45503",
+						dequeueIfLuaFalse = true,
+						name = "Charming Baubles",
+						uuid = "4d350d8f-ed6c-c6b5-be94-79edffe97575",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Pari",
+			eventType = 2,
+			name = "CM Pari's Curse stack/spread",
+			uuid = "49c39cdc-c7cf-480c-a7a8-a7633428b0d9",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
