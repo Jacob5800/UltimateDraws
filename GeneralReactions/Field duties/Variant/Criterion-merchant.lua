@@ -2592,7 +2592,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- MQ4 Plummet (46727) telegraph under the diagonal Fallen Rocks (~234 s; the finished cast never queues): remember one rock, send everyone to D (middle) once.\ndata.cmMQ4Rock={x=eventArgs.x,z=eventArgs.z,t=Now()}\nif not data.cmMQ4D or Now()-data.cmMQ4D>20000 then\n data.cmMQ4D=Now()\n data.cmSafeArrows=data.cmSafeArrows or {}\n table.insert(data.cmSafeArrows,{x=169.97,z=-815.03,from=Now(),to=Now()+6000,circle=true})\n TensorCore.addAlertText(3000,\"Go to D (middle)\",1,2,true,75)\nend\nself.used=true",
+						actionLua = "-- MQ4 Plummet (46727) telegraph under the diagonal Fallen Rocks (~234 s; the finished cast never queues): remember one rock,\n-- then send each player once to their role spot around the middle (raidplan): supports north (tank NW, healer NE),\n-- DPS south (melee SW, ranged SE), so the chains can be seen and broken N/S.\ndata.cmMQ4Rock={x=eventArgs.x,z=eventArgs.z,t=Now()}\nif not data.cmMQ4D or Now()-data.cmMQ4D>20000 then\n data.cmMQ4D=Now()\n local p=TensorCore.mGetPlayer()\n local j=p.job\n local tank={[1]=true,[3]=true,[19]=true,[21]=true,[32]=true,[37]=true}\n local heal={[6]=true,[24]=true,[28]=true,[33]=true,[40]=true}\n local melee={[2]=true,[4]=true,[20]=true,[22]=true,[29]=true,[30]=true,[34]=true,[39]=true,[41]=true}\n local cx,cz,o=169.97,-815.03,3\n local dx,dz,label\n if tank[j] then dx,dz,label=-o,-o,\"Tank spot - north-west of middle\"\n elseif heal[j] then dx,dz,label=o,-o,\"Healer spot - north-east of middle\"\n elseif melee[j] then dx,dz,label=-o,o,\"Melee spot - south-west of middle\"\n else dx,dz,label=o,o,\"Ranged spot - south-east of middle\" end\n data.cmSafeArrows=data.cmSafeArrows or {}\n table.insert(data.cmSafeArrows,{x=cx+dx,z=cz+dz,from=Now(),to=Now()+6000,circle=true})\n TensorCore.addAlertText(3000,label,1,2,true,75)\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2601,7 +2601,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Store rock, guide to D",
+						name = "Store rock, guide to role spot",
 						uuid = "c7213195-0898-c147-b981-7d3d8a0aa430",
 						version = 2.1,
 					},
@@ -2623,7 +2623,7 @@ local tbl =
 				},
 			},
 			eventType = 18,
-			name = "CM Malefic Quartering 4 - rocks, go to D",
+			name = "CM Malefic Quartering 4 - rocks, role spots mid",
 			uuid = "74746086-55a2-8e8f-b7c9-fb919ec2a654",
 			version = 2,
 		},
