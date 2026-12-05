@@ -60,6 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Fixed a repeated forecast window error when the Spirit Dart L minimum target HP slider was visible. (06-12-2026)
 - Chilling Glare (Hydatos): you automatically face away during the cast and get control back once it resolves. (05-12-2026)
 - Provenance Watcher (Hydatos): Ice and Levin now draws its donut (safe within 11y of the boss). (05-12-2026)
 - Provenance Watcher (Hydatos): added draws for The Scarlet Whisper, The Scarlet Price, Euhedral Swat, Pillar Pierce, Pillar Impact and Thunderstorm, and hid Moogle's telegraphs for them. (05-12-2026)
@@ -68,22 +69,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Flauros (Pyros): you automatically face away during Erratic Blaster and get control back once it resolves. (05-12-2026)
 - Regen L (Pyros, Hydatos): the toggle now also casts Regen L on party members below 50% HP within 30y, after yourself below 70%. (05-12-2026)
 - Ying-Yang: hid Moogle's telegraph for Bloodburst. (04-12-2026)
-
 - Pyros: added draws for Skoll's The Storm Within (10y circle around Skoll) and The Storm Without (donut, safe close to Skoll). (04-12-2026)
-
-- Forecast window: new "Logos actions" section with a "Self Regen L below 70% HP" toggle (off by default). When on, Regen L is cast on yourself at 70% HP or lower in Pagos, Pyros and Hydatos if you have it equipped and no Regen is active. (04-12-2026)
-
-- Pyros: Leucosia's Eyes of Anguish now turns you away automatically with Lock Face and releases it after the cast. (29-11-2026)
-
-- Pyros: fixed Penthesilea's Center of Convection callout, which now says "In"; added In/Out callouts for Ying-Yang, Lumber Jack and Dux, and a draw for Ying-Yang's circle Ravening Shadow. (29-11-2026)
-
-- Hydatos Stegodon: added Tusk Charge lines, Trunk Tawse and Siphon cones and an early Tusk Butt warning, with a stronger fill for rough ground. (28-11-2026)
-
-- Penthesilea: added a "Move away from boss" callout for Center of Convection and a circle for the first Rain of Ire. (28-11-2026)
-
-- Ying-Yang: added draws for Sadistic Attack (pointing where it really hits), Ravening Shadow and the Dark circles, and hid Moogle's telegraphs for the first two. (28-11-2026)
-
-- Published the Eureka general profile under Field duties: a weather and night forecast window with NM respawn timers (hide it with its button or `/e forecast`), a chat message with a clickable map flag when an NM pops, Pyros draws and knockback immunity for Dux, Penthesilea, Graffiacane and other NMs, a Pyros adds DoT blacklist, and bunny chest, fairy and dragon helpers. (28-11-2026)
 
 ### UWU
 
