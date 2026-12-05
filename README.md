@@ -34,6 +34,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Criterion-merchant
 
+- Pari of Plenty: Fireflight calls whether it ends in a spread or a stack, Kindled Flame shows the two stacks on the tank and healer, and Four Long Nights marks who takes the spread and who takes the stack (close/far). (05-12-2026)
 - Lone Swordmaster: Lash of Light shows only the pair that hits next in red, then the first pair's quadrants green once they have hit; Malefic Quartering 2 points you to the closest spot that is safe for your own debuff instead of a fixed exit. (05-12-2026)
 - Darya: Ceaseless Current lines are orange, with the next line faintly ahead; each lane moves on when its own hit lands instead of on a fixed timer. (05-12-2026)
 - Lone Swordmaster: Malefic Quartering 3 shows a green circle and arrow to your safe spot for each of the first three slash sets, based on your debuff; Maw of the Wolf draws both cleaves as soon as the cast starts; Moogle telegraphs for Lash of Light and Maw of the Wolf are suppressed. (04-12-2026)
