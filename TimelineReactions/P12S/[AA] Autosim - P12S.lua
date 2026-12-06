@@ -1,0 +1,2052 @@
+local tbl = 
+{
+	
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "ca8d3a10-5a5b-5244-b5b0-c89ed253bfa0",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				name = "Disable Duty Helper",
+				uuid = "fbb193e4-fd4f-0625-85e6-f515efb25a01",
+				version = 2,
+			},
+			inheritedObjectUUID = "52c59f00-5f86-7381-b817-1bf446c51192",
+			inheritedOverwrites = 
+			{
+				enabled = false,
+			},
+		},
+	},
+	
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "6b3003a1-2514-6c55-748a-11c3ffb94ef1",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "311e9e46-5024-f066-a434-6520d037c3b5",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Setup and cleanup",
+				uuid = "ebe9487e-480b-9b3b-b710-e838b30c56a9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				execute = "gStartCombat=false\nif AnyoneCore.Settings.PrepullHelper and AnyoneCore.Settings.DutyHelper then\n AnyoneCore.Settings.PrepullHelper.enabled=false\n AnyoneCore.Settings.DutyHelper.enabled=false\n self.used=true\nend",
+				executeType = 2,
+				mechanicTime = 11.1,
+				name = "AutoSim | Disable encounter helpers",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "ed455d96-27c7-f4f1-9c02-26ca3492bb35",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.p12sPrecast;if s then s.cancelled=true end\nself.used=true",
+							name = "Cancel countdown selection",
+							uuid = "b5f1d0b8-9510-cdfb-afae-803e30ae379d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 17,
+				loop = true,
+				mechanicTime = 11.1,
+				name = "[P12S] Countdown target cancellation",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "b909492d-784b-028f-a814-c7648ccdfcb0",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "gStartCombat=false\nAnyoneCore.Settings.PrepullHelper.enabled=false\nAnyoneCore.Settings.DutyHelper.enabled=false\ndata.p12sPrecast={deadline=eventArgs.timeQueued+eventArgs.time*1000,cancelled=false}\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"4fb5c9ad-b4d1-e6f4-9d8a-c8f1e99fb8d9",
+									false,
+								},
+							},
+							name = "Keep Start Combat off",
+							uuid = "7132c867-1fce-a39d-842d-bc32bd5ece6b",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Misc",
+							conditions = 
+							{
+								
+								{
+									"4fb5c9ad-b4d1-e6f4-9d8a-c8f1e99fb8d9",
+									false,
+								},
+								
+								{
+									"da55a416-2aec-7952-99c8-852fcd85a253",
+									true,
+								},
+								
+								{
+									"69508932-a9c8-7130-a6dd-b0fb48f54fb1",
+									true,
+								},
+							},
+							name = "Select Athena for precast",
+							setTarget = true,
+							targetType = "Detection Target",
+							uuid = "d681edd7-0e6e-6dc9-bc9f-56042945212f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 7,
+							uuid = "4fb5c9ad-b4d1-e6f4-9d8a-c8f1e99fb8d9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.p12sPrecast\nreturn not not (s and not s.cancelled and Now()<s.deadline)",
+							name = "Countdown still active",
+							uuid = "da55a416-2aec-7952-99c8-852fcd85a253",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal p=TensorCore.mGetPlayer()\nreturn not not (e and p and e.contentid==12377 and e.attackable and e.targetable and e.hp.current>0 and TensorCore.getDistance2d(p.pos,e.pos)<=60+e.hitradius)",
+							name = "Athena in range",
+							uuid = "2b04502c-e8f1-fe1f-9f44-9ba920f30a29",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Filter",
+							conditions = 
+							{
+								
+								{
+									"2b04502c-e8f1-fe1f-9f44-9ba920f30a29",
+									true,
+								},
+							},
+							filterTargetType = "Enemy",
+							name = "Nearest eligible boss",
+							uuid = "69508932-a9c8-7130-a6dd-b0fb48f54fb1",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				loop = true,
+				mechanicTime = 11.1,
+				name = "[P12S] Countdown boss targeting",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "f81a2f1b-a522-0449-a465-54dfccff84a6",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"1d6ec78b-dc19-d495-9cd1-89a1db61a23b",
+									true,
+								},
+								
+								{
+									"c74fbd89-cd6b-7da0-ad72-2cdc5ba795f0",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "987ef141-99b5-4781-9978-ef5df8c2f580",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"e0ae66d8-1883-e2c6-9dfc-349e9d9bd2a9",
+									true,
+								},
+								
+								{
+									"39388a58-ce2b-a3b1-9682-ddaa5982576e",
+									true,
+								},
+								
+								{
+									"dcc2ee10-f595-6e47-a24c-5f8619676cd1",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Athena",
+							targetType = "Current Target",
+							uuid = "31f2b6b0-0cfe-6b7f-8daa-f45f5d0f42c4",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"f2b674e6-2323-80a4-9ff6-e61403a74106",
+									true,
+								},
+								
+								{
+									"39388a58-ce2b-a3b1-9682-ddaa5982576e",
+									true,
+								},
+								
+								{
+									"dcc2ee10-f595-6e47-a24c-5f8619676cd1",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Athena",
+							targetType = "Current Target",
+							uuid = "9e74ae0c-9e0c-ebd7-a9d0-c1dc817f59a0",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nPlayer:SetFacing(t.pos.x,t.pos.y,t.pos.z)\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"072315f6-6655-9cdd-bef0-247277d2920d",
+									true,
+								},
+								
+								{
+									"39388a58-ce2b-a3b1-9682-ddaa5982576e",
+									true,
+								},
+								
+								{
+									"dcc2ee10-f595-6e47-a24c-5f8619676cd1",
+									true,
+								},
+							},
+							name = "Face Athena",
+							uuid = "680dc1ff-ba82-7ea2-ac37-86c86c91e64f",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"072315f6-6655-9cdd-bef0-247277d2920d",
+									true,
+								},
+								
+								{
+									"39388a58-ce2b-a3b1-9682-ddaa5982576e",
+									true,
+								},
+								
+								{
+									"dcc2ee10-f595-6e47-a24c-5f8619676cd1",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Athena",
+							uuid = "0c4ec64e-ffd5-7b48-b6e1-a287d03b919a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							name = "Melee DPS",
+							uuid = "1d6ec78b-dc19-d495-9cd1-89a1db61a23b",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.p12sPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=2000 and left>1000)",
+							name = "Countdown 2s",
+							uuid = "c74fbd89-cd6b-7da0-ad72-2cdc5ba795f0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.p12sPrecast\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn not not (s and not s.cancelled and left<=500 and left>-100)",
+							name = "Countdown 0.5s",
+							uuid = "39388a58-ce2b-a3b1-9682-ddaa5982576e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==12377 and t.targetable and t.attackable)",
+							name = "Athena targeted",
+							uuid = "dcc2ee10-f595-6e47-a24c-5f8619676cd1",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "e0ae66d8-1883-e2c6-9dfc-349e9d9bd2a9",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "f2b674e6-2323-80a4-9ff6-e61403a74106",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "072315f6-6655-9cdd-bef0-247277d2920d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 16,
+				mechanicTime = 11.1,
+				name = "[P12S] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "034415da-2f11-1fff-852f-d67d3c23b9a7",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "AutoSim",
+				eventType = 16,
+				execute = "-- [AA] Autosim - P12S: one shared schedule for every AutoSim job. Clock: seconds since combat start\n-- (acr.getAutoSimTime()), the SECOND timestamp column of the debug logs. Entities by content ID:\n-- Athena 12377 (P1, model 16171), Pallas Athena 12382 (P2, model 16181).\n-- Sources: user kill times 06-12-2026 (Athena 1:59, Pallas Athena 2:36; n=1 each), debug logs map 1154:\n-- 20261206-1645-1154-19 (Athena untargetable 119.469, Pallas targetable 183.328), 1703-1154-28 (Pallas\n-- untargetable at 156.735 combat s after P2 start = kill). Raid buffs at P2 combat ~2.0 and ~123.3.\n-- Not verified: raid-buff windows in P1 (only the opener is known), AoE windows and adds (not modelled).\nlocal acr = TensorCore.API.TensorACR\nlocal job = TensorCore.mGetPlayer().job\n-- Planning preference, not a boss modifier: neutral until the user states a raid-buff strength.\nlocal raidBuffWeight = 1.0\nlocal function live(content)\n    for id, _ in pairs(TensorCore.entityList(\"contentid=\" .. content)) do\n        local e = TensorCore.mGetEntity(id)\n        if e and e.targetable and e.attackable and e.hp and e.hp.current > 0 then return id end\n    end\nend\n-- Replays can start at P2 (Pallas Athena targetable, Athena not): then P2 starts at combat 0.\nlocal startP2 = live(12382) ~= nil and live(12377) == nil\nlocal P1E = 119.469          -- Athena untargetable (kill); log 1645-1154-19, user kill 1:59\nlocal P2S = startP2 and 0 or (P1E + 63.859)   -- Pallas Athena targetable; log 1645-1154-19 (183.328)\nlocal KILL = P2S + 156.735   -- Pallas Athena untargetable after P2 start; log 1703-1154-28, user kill 2:36\nlocal aoeTypes = {\n    \"SelfCircle5Yd\", \"SelfCircle8Yd\", \"Cone8Yd\", \"Cone12Yd\", \"Line10Yd\", \"Line15Yd\", \"Line25Yd\",\n    \"TargetCircle5YdRange3Yd\", \"TargetCircle5YdRange5Yd\", \"TargetCircle5YdRange20Yd\",\n    \"TargetCircle5YdRange25Yd\", \"TargetCircle8YdRange25Yd\",\n}\ndata.p12s_autosim = {\n    version = 1,\n    done = {},\n    kill_time = KILL,\n    hp_anchors = {P1E, KILL},\n    anchors = {\n        p1_end = {t = P1E, model = 16171, up = false},\n        p2_start = {t = P2S, model = 16181, up = true, after = \"p1_end\"},\n    },\n}\nlocal forecast = data.p12s_autosim\nif startP2 then forecast.done.p1_end = true; forecast.done.p2_start = true end\nfunction forecast.build()\n    local s = {}\n    if not startP2 then\n        s[#s + 1] = {\"FullDowntime\", P1E, P2S, 1, 0}\n        s[#s + 1] = {\"TargetLifetime\", 0, P1E, 1, 0}\n        s[#s + 1] = {\"DotAvailability\", 0, P1E - 0.5, 1, 0}\n        s[#s + 1] = {\"RaidBuff\", 2.0, 22.0, raidBuffWeight, 0}\n    end\n    s[#s + 1] = {\"TargetLifetime\", P2S, KILL, 1, 0}\n    s[#s + 1] = {\"DotAvailability\", P2S, KILL, 1, 0}\n    s[#s + 1] = {\"RaidBuff\", P2S + 2.0, P2S + 22.0, raidBuffWeight, 0}\n    s[#s + 1] = {\"RaidBuff\", P2S + 123.3, math.min(P2S + 143.3, KILL), raidBuffWeight, 0}\n    forecast.schedule = s\nend\nfunction forecast.apply(anchor, actual)\n    local api = TensorCore.API.TensorACR\n    forecast.build()\n    api.setAutoSimKillTime(actual + forecast.kill_time - anchor)\n    api.clearAutoSimPhases(\"FullDowntime\")\n    api.clearAutoSimPhases(\"CasterDowntime\")\n    api.clearAutoSimPhases(\"RaidBuff\")\n    for i = 1, #aoeTypes do api.clearAutoSimPhases(aoeTypes[i]) end\n    for slot = 0, 5 do\n        api.clearAutoSimPhases(\"TargetLifetime\", slot)\n        api.clearAutoSimPhases(\"DotAvailability\", slot)\n        if job == 25 then api.clearAutoSimPhases(\"DotAvailability\", slot, 1) end\n    end\n    local s = forecast.schedule\n    for i = 1, #s do\n        local w = s[i]\n        if w[3] > anchor then\n            local sourceStart = w[2]\n            if w[1] == \"FullDowntime\" then sourceStart = sourceStart - 0.5 end\n            local start = actual + math.max(0, sourceStart - anchor)\n            if w[1] == \"TargetLifetime\" then start = actual + w[2] - anchor end\n            local finish = actual + w[3] - anchor\n            api.addAutoSimPhase(w[1], start, finish, w[4], w[5])\n            if w[1] == \"FullDowntime\" then api.addAutoSimPhase(\"CasterDowntime\", start, finish, 1, 0) end\n            if job == 25 and w[1] == \"DotAvailability\" then api.addAutoSimPhase(w[1], start, finish, w[4], w[5], 1) end\n        end\n    end\n    api.clearAutoSimUncertainty()\n    api.addAutoSimUncertainty(actual, 0.5)\n    for i = 1, #forecast.hp_anchors do\n        local h = forecast.hp_anchors[i]\n        if h > anchor + 0.01 then\n            api.addAutoSimUncertainty(actual + h - anchor, 10)\n            break\n        end\n    end\n    forecast.anchor = anchor\n    forecast.actual = actual\nend\nfunction forecast.match(key, args)\n    local a = forecast.anchors[key]\n    if a == nil or forecast.done[key] or args.isTargetable ~= a.up then return false end\n    if a.after and not forecast.done[a.after] then return false end\n    return Argus.getEntityModel(args.entityID) == a.model\nend\nfunction forecast.reanchor(key, entityID)\n    local api = TensorCore.API.TensorACR\n    local actual = api.getAutoSimTime()\n    if actual <= 0 then return end\n    local a = forecast.anchors[key]\n    forecast.done[key] = true\n    if key == \"p2_start\" then api.setAutoSimTarget(0, entityID) end\n    TensorCore.timelineLogToFile(string.format(\"[P12S AutoSim] reanchor %s anchor=%.3f actual=%.3f\\n\", key, a.t, actual))\n    forecast.apply(a.t, actual)\nend\nlocal boss = live(12382) or live(12377)\nif boss then acr.setAutoSimTarget(0, boss) end\nTensorCore.timelineLogToFile(string.format(\"[P12S AutoSim] baseline startP2=%s boss=%s kill=%.1f\\n\", tostring(startP2), tostring(boss), KILL))\nforecast.apply(0, 0)\nself.used = true\n",
+				executeType = 2,
+				mechanicTime = 11.1,
+				name = "AutoSim | P12S baseline",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1000,
+				timerStartOffset = -120,
+				uuid = "180db638-a891-a18d-bb6e-29b3850b1174",
+				version = 2,
+			},
+		},
+	}, 
+	[4] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "8977b793-c677-96bf-ba5b-6b916ee19423",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[5] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "d9a7980c-4465-5288-a528-29523bebb75c",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[8] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "2b4ced5f-933b-1e73-da4e-2825a34b012f",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[11] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "7024f6b1-747c-983d-93e8-ece30499c241",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[12] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "ace6f660-2d2c-6d8c-b2eb-3b3eb21bb230",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[14] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "8ce14c3e-ef43-a7e2-d2f0-e560812a6bce",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[16] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "17c49c1c-1e12-0f90-608d-f6726d4320ac",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[19] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "53991a69-29cb-9075-8e26-3fbb6729a079",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "b3972721-833c-76c1-8e1f-dcc3b260ea59",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Reanchors",
+				uuid = "ee78b9f7-4394-ae80-b88b-007097f8d6d2",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.p12s_autosim.reanchor(\"p1_end\", eventArgs.entityID)\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"a2a30f19-64c9-314f-8e38-bb3dac84ff91",
+									true,
+								},
+							},
+							name = "Apply P1 end forecast",
+							uuid = "6c97667e-4b9f-bc9c-ae75-322552bfb1de",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local f = data.p12s_autosim\nreturn not not (f ~= nil and f.version == 1 and f.match(\"p1_end\", eventArgs))",
+							dequeueIfLuaFalse = true,
+							name = "Athena HP push",
+							uuid = "a2a30f19-64c9-314f-8e38-bb3dac84ff91",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Reanchors",
+				eventType = 26,
+				mechanicTime = 116.1,
+				name = "AutoSim | Reanchor P1 end",
+				timeRange = true,
+				timelineIndex = 19,
+				timerEndOffset = 40,
+				timerStartOffset = -60,
+				uuid = "075ca656-fd4b-5d27-a725-b6472bca0de0",
+				version = 2,
+			},
+		},
+	},
+	[21] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "8a23940a-ec16-2ce6-ae48-a7f063ce7e5a",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[23] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "955657f8-4d06-5f24-db3d-ff42c3d1ea88",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[24] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "c0467985-508d-b219-5d9a-0873a4810455",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[25] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "3f781f76-7054-c33a-1249-0f6c0aab8086",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[28] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "ebe71f71-fbfa-87fd-90d6-80bf300b0001",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[29] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "052ef432-cc02-30ee-0ec4-3c88904bad42",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[33] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "69b30af9-0720-9345-e731-535b53084689",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[34] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "7b36eb04-6adc-bdb8-711b-dd6aac95cd14",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[35] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "fab73d0b-2bc5-0d6f-9dfa-98899c3f015b",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[38] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "b4a51cb0-1928-7e9c-341c-825ec2700b80",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[39] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "a01acf67-6f42-e063-a3f0-b5edb0890bf7",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[41] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "332dd580-67ab-1fd4-d5ca-af7a818a86d0",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[42] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "5c46bb51-8db2-a2a5-3543-6fdf05ac3361",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[43] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "afdfcf12-0df9-c616-077c-76a8099d1e22",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[44] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "04d94483-a9af-714f-e03d-3d7507bcd253",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[45] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "a225f2bc-0ef5-2d18-105c-d226bb77dbcc",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[46] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "c9bc2ded-c650-0e49-bf13-316bd5ae427d",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[51] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "0608b575-04b8-4b19-69ad-59afe0d44dc5",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[52] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "af2dcb64-1446-d668-6458-1c0afeee9574",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "f3179255-e23b-4377-abcf-bc6052f53d37",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Reanchors",
+				uuid = "0e419ffb-6402-afd8-b558-34f968f5c178",
+			},
+			objectType = "folder",
+		},
+	},
+	[53] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "e4dea96b-01c9-989f-f574-1d294333edbb",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[60] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "32d0484d-0fa9-fa71-4c94-98c38c8f2e5d",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[63] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "639a031c-e244-6b20-8dbb-4f9eb91887ac",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "e9d6fceb-df67-0e22-9576-8d5972d78bf1",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Reanchors",
+				uuid = "3e17820a-f47d-cf16-9f38-f08bfb703818",
+			},
+			objectType = "folder",
+		},
+	},
+	[64] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "bbfa5db1-240e-b90d-20e0-6a37506f2941",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[65] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "86596e72-3c72-4ffe-3bec-e2c099706e82",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[66] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "f34d21d7-7ed2-3fa3-9265-f291e966cbe7",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[69] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "81b380b6-ade6-6f0a-8c51-2c5474ac7cc6",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[70] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "3814876c-d867-f7b0-08ba-0922d2ac28fc",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[72] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "ce5be38e-73e7-4d02-80a7-71d08e9e649e",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[74] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "d4141ff0-938f-662c-a4d2-d66e3ccff7c0",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[76] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "01097742-a776-b14e-ba94-c6cc7e15c552",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[78] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "4a85b444-5f12-9148-4925-68ba8d344154",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[80] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "1c46e9bb-f4b1-0457-dff1-38c5ac586b8b",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[81] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "d8019174-fa20-3fe0-1012-a1b62cd81984",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[83] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "ea08b2b6-87bd-50f2-fe0b-8074dd01aec6",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[84] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "de8bc3ef-bb18-4763-2dcd-a26901d515ff",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[85] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "655d3a23-c87f-cf59-8764-dee95fd9bbca",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Reanchors",
+				uuid = "32feee9f-57a0-f11f-ae71-ebc6ad330d64",
+			},
+			objectType = "folder",
+		},
+	},
+	[86] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "07c3b369-3434-2acd-0495-b2ef1b543979",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[88] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "220996e3-779a-746f-c12f-694dac484fb3",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "AutoSim",
+				uuid = "0cdb781d-c501-d865-8408-0fd9b65295e9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Misc",
+							conditions = 
+							{
+								
+								{
+									"69d810b6-8550-2c70-8811-f7b352a3c533",
+									true,
+								},
+							},
+							name = "Target Pallas Athena",
+							setTarget = true,
+							targetType = "Event Entity",
+							uuid = "c792b8eb-4005-6e87-aaf5-def7d946b385",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "if not (eventArgs.isTargetable and eventArgs.entityContentID==12382) then return false end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nreturn not not (e and e.attackable and e.targetable and e.hp.current>0)",
+							dequeueIfLuaFalse = true,
+							name = "Pallas Athena became targetable",
+							uuid = "69d810b6-8550-2c70-8811-f7b352a3c533",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				eventType = 26,
+				loop = true,
+				mechanicTime = 1012.1,
+				name = "[P12S] P2 Pallas Athena targeting",
+				timeRange = true,
+				timelineIndex = 88,
+				timerEndOffset = 30,
+				timerStartOffset = -60,
+				uuid = "690c4697-b012-4ce4-8805-dd91790d52be",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Setup and cleanup",
+				uuid = "b6d46070-3c8d-4878-8da2-5e7e56ccc74f",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				execute = "gStartCombat=false\nif AnyoneCore.Settings.PrepullHelper and AnyoneCore.Settings.DutyHelper then\n AnyoneCore.Settings.PrepullHelper.enabled=false\n AnyoneCore.Settings.DutyHelper.enabled=false\n self.used=true\nend",
+				executeType = 2,
+				mechanicTime = 1012.1,
+				name = "AutoSim | P2 disable encounter helpers",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 88,
+				timerEndOffset = 60,
+				timerStartOffset = -60,
+				uuid = "51bf7ecd-e995-998d-962c-d821d281b9fd",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Misc",
+							conditions = 
+							{
+								
+								{
+									"8c3f1c9b-8ddf-2183-89c7-fa85a903b386",
+									true,
+								},
+								
+								{
+									"b3ddb582-ce85-28c9-919e-087c527d7381",
+									true,
+								},
+							},
+							name = "Target Pallas Athena",
+							setTarget = true,
+							targetType = "Detection Target",
+							uuid = "03f2249d-ef9a-8564-948c-5f9480ac28e6",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not (t and t.contentid==12382 and t.targetable)",
+							dequeueIfLuaFalse = true,
+							name = "Not on Pallas Athena",
+							uuid = "8c3f1c9b-8ddf-2183-89c7-fa85a903b386",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=TensorCore.mGetEntity(eventArgs.detectionTargetID)\nreturn not not (e and e.contentid==12382 and e.attackable and e.targetable and e.hp.current>0)",
+							name = "Pallas Athena",
+							uuid = "02e0aea2-76d5-2508-af40-dfcb56f0ebb6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Filter",
+							conditions = 
+							{
+								
+								{
+									"02e0aea2-76d5-2508-af40-dfcb56f0ebb6",
+									true,
+								},
+							},
+							filterTargetType = "Enemy",
+							name = "Nearest Pallas Athena",
+							uuid = "b3ddb582-ce85-28c9-919e-087c527d7381",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				loop = true,
+				mechanicTime = 1012.1,
+				name = "[P12S] P2 start boss targeting",
+				throttleTime = 500,
+				timeRange = true,
+				timelineIndex = 88,
+				timerEndOffset = 60,
+				timerStartOffset = -60,
+				uuid = "ff64015a-783c-e4ac-8781-95369aacca32",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "AutoSim",
+				name = "Reanchors",
+				uuid = "25d93bca-c5d0-3da2-bbc3-6c4d1d4bca15",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.p12s_autosim.reanchor(\"p2_start\", eventArgs.entityID)\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"b6b7eb1d-10e1-cfb9-8144-815af143cd3f",
+									true,
+								},
+							},
+							name = "Apply P2 start forecast",
+							uuid = "5bf45e40-507d-ee78-838d-a02dc9e420a3",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local f = data.p12s_autosim\nreturn not not (f ~= nil and f.version == 1 and f.match(\"p2_start\", eventArgs))",
+							dequeueIfLuaFalse = true,
+							name = "Pallas Athena targetable",
+							uuid = "b6b7eb1d-10e1-cfb9-8144-815af143cd3f",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Reanchors",
+				eventType = 26,
+				mechanicTime = 1012.1,
+				name = "AutoSim | Reanchor P2 start",
+				timeRange = true,
+				timelineIndex = 88,
+				timerEndOffset = 30,
+				timerStartOffset = -60,
+				uuid = "da2896ba-3b36-2620-b886-f8fa7d7960c7",
+				version = 2,
+			},
+		},
+	},
+	[89] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "cbef351c-b6b2-24b8-6715-d43e216db9ac",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[92] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "9ce4e688-4be9-96c4-09c8-6b869cd38098",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[94] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "e3be7c86-d5f0-2ada-c2ee-d5889bd81996",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[96] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "b2dae644-35f3-9708-62eb-695af5897354",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[97] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "79cfa54b-b805-db3f-bcc0-82391c49e79b",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[98] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "695ea942-cfbf-c60e-c673-a86ce66af752",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[99] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "091dfc01-218c-f49d-11c4-a173fb9e3991",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[100] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "71593d98-3230-9fec-a742-47f634a0a1e8",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[101] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "0c1381cf-7d81-98f3-2810-a2052223641f",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[102] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "4090b3aa-c877-fc0e-3d04-cbb444d927ba",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[107] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "f016b325-9ae4-e281-f742-fa2f1b3309b5",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[109] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "5e9e6e37-0b96-8bcb-6816-068de3e41c87",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[111] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "d123529a-d2d2-cbbe-6219-5d10fe866eaa",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[113] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "c176a1c8-5db6-1b9c-334a-f5622f4ef898",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[114] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "70418895-b616-7631-2103-da93ae0c6e25",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[115] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "b1876bc6-8075-86f2-7133-bb0c2e539196",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[116] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "80de288b-ed69-3a57-b883-e5bdaec55f9b",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[117] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "015dd684-f2d8-75e0-2d6c-56ae8804eb54",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[120] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "3b5afbc2-3044-62a6-09f0-1b3ca8270e92",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[121] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "db1a4e81-0024-cdf5-6ca3-6d03548dfad1",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[122] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "0e65a470-a949-e3e4-c1b2-22de2b751500",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[124] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "08ad680e-f5b2-3ffa-9af7-fe00522f39de",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[126] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "72660bec-2764-0728-17a9-f7929a6d323c",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[128] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "0eddccda-bfbe-46ae-851d-bf948f2e94ea",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[133] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "130837be-a9fb-e792-9fde-afecc6a3230e",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[135] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "330de1e0-9c42-0b3c-68d3-9fc2cc5b5f70",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[144] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "b954c100-7553-0384-ea50-a50e3e6bdb10",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[145] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "a76dc177-f4d3-558b-3c1d-d39d63b3a3c7",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[148] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "a37a8294-aec1-3530-f081-09daf34a71e4",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[150] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "a64ffd9d-155b-ada9-d5a9-26630dd8d46d",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[152] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "098c6bf3-8994-ea2f-4ec5-09cd48f5eb03",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[154] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "26efb581-ba62-9205-0f41-e357a06361d1",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[155] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "873062c2-3994-37f6-14b1-1ee0f3fc7592",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[157] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "5a3b0b70-cf56-bbb4-a24e-2ff2774a7c00",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[158] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "9b65b9d5-e603-37f1-cfe6-793b11f40a65",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[160] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "c59f0af6-34a0-1ff2-52fc-7a986f7d26c6",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	[162] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "store\\anyone\\savage3\\p12s",
+				uuid = "5b618eb4-a703-0ee0-2233-f0aabf539184",
+			},
+			inheritanceRoot = "store\\anyone\\savage3\\p12s",
+			objectType = "folder",
+		},
+	},
+	inheritedProfiles = 
+	{
+		"store\\anyone\\savage3\\p12s",
+	},
+	timelineName = "p12s",
+	version = "1.0.3",
+}
+
+
+
+return tbl
