@@ -330,6 +330,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Big Jeuno update: new Ark Angels and Shadow Lord draws (including Rampage, Havoc Spiral, knockback landing lines, Giga Slash order, Implosion and Umbra Smash waves) that replace some Moogle telegraphs, a run-away callout when a clone chases you, green safe areas for Offensive Posture, an earlier Brittle Impact ring, a Samurai DoT blacklist for Darters, and an optional Black Mage dash out of Spike Flail (off by default, new Jeuno settings window). (27-11-2026)
 
+### EX1 Valigarmanda
+
+- Autosim (Valigarmanda) forecasts a 4:39.7 kill and adjusts when the boss returns after Beacons. It targets the boss and available Beacons, waiting for your current cast before switching. (06-12-2026)
+
 ### EX5 Necron
 
 - [AA] Autosim Necro: on a countdown, melee use True North at 2 s and dash in on Necron at 0.5 s (Viper Slither, Samurai Gyoten, Reaper Hell's Ingress after facing the boss). (06-12-2026)
