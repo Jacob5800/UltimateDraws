@@ -12310,7 +12310,55 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [2808] = \"[Syrcus Tower] Staff of Eldering\",\n    [2794] = \"[Syrcus Tower] Doga's Clone\",\n    [2793] = \"[Syrcus Tower] Unei's Clone\",\n    [2813] = \"[Syrcus Tower] Clockwork Wright\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 372 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceSyrcusDoT\n\n-- Restore the previous entries on leaving Syrcus Tower or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceSyrcusDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceSyrcusDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						actionLua = "-- Coloratura: instant 12y 120-degree cleave in front of Amon (BossMod A23Amon).\nlocal s = SyrcusAmonCone\nif s then\n    Argus.deleteTimedShape(s.uuid)\n    SyrcusAmonCone = nil\nend\nlocal p = TensorCore.mGetPlayer()\nif p and p.localmapid == 372 then\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 2821}) or {}) do\n        if e.alive then\n            local uuid = TensorCore.getStaticDrawer(0x603333FF, 2):addTimedConeOnEnt(30000, e.id, 12, 2 * math.pi / 3, nil, 0, false, true)\n            if uuid then SyrcusAmonCone = { uuid = uuid, id = e.id, t = Now() } end\n            break\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"be3ba211-2b71-ffbc-a0aa-b68667038ef1",
+								true,
+							},
+						},
+						name = "Draw Coloratura cone",
+						uuid = "ed6f6773-9ea4-08a1-8b3d-0742cfc450a0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s = SyrcusAmonCone\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 372 then return s ~= nil end\nlocal boss\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 2821}) or {}) do\n    if e.alive then boss = e; break end\nend\nif not boss then return s ~= nil end\nreturn s == nil or s.id ~= boss.id or Now() - s.t > 25000",
+						dequeueIfLuaFalse = true,
+						name = "Amon up or cone to refresh",
+						uuid = "be3ba211-2b71-ffbc-a0aa-b68667038ef1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Syrcus Tower/Amon",
+			name = "[Syrcus] Amon Coloratura cone",
+			throttleTime = 500,
+			uuid = "3aacd568-2b30-8d3d-9cc3-dbf6368779e5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [2808] = \"[Syrcus Tower] Staff of Eldering\",\n    [2794] = \"[Syrcus Tower] Doga's Clone\",\n    [2793] = \"[Syrcus Tower] Unei's Clone\",\n    [2813] = \"[Syrcus Tower] Clockwork Wright\",\n    [2817] = \"[Syrcus Tower] Experimental By-product #66\",\n    [2818] = \"[Syrcus Tower] Experimental By-product #33\",\n    [2826] = \"[Syrcus Tower] Kichiknebik\",\n    [2822] = \"[Syrcus Tower] Stonefall Circle\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 372 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceSyrcusDoT\n\n-- Restore the previous entries on leaving Syrcus Tower or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceSyrcusDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceSyrcusDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
