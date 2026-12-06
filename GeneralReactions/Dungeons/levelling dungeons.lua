@@ -338,6 +338,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- The helpers are created once, so their own `data` is the table from before the\n-- last encounter reset. Point state and cleanup at the current shared data.\nlocal L=LevellingDungeons\nlocal live=data\nL.boundData=live\nfunction L.state()\n    local p=TensorCore.mGetPlayer()\n    if not p then return end\n    local S=live.levelling_dungeons\n    if not S or S.map~=p.localmapid then\n        S={map=p.localmapid,draws={},phases={},done={},lastHold=0}\n        live.levelling_dungeons=S\n    end\n    L.lastState=S\n    return S,p\nend\nfunction L.cleanup()\n    L.restoreApex()\n    local S=live.levelling_dungeons or L.lastState\n    if S then L.clearDraws(S);L.clearPhases(S) end\n    live.levelling_dungeons=nil;L.lastState=nil\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"59f25a37-2b86-bc28-a170-b270aa47c8b9",
+								true,
+							},
+						},
+						name = "Rebind state and cleanup",
+						uuid = "e399c2a7-6c74-5b98-a6c0-52b293af1ac8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local L=LevellingDungeons\nreturn L~=nil and L.state~=nil and L.boundData~=data",
+						dequeueIfLuaFalse = true,
+						name = "Helper bound to old data",
+						uuid = "59f25a37-2b86-bc28-a170-b270aa47c8b9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Settings",
+			name = "Bind dungeon state to live reaction data",
+			throttleTime = 100,
+			uuid = "9df41031-edc0-ca76-8254-d774d0a09cb8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Ihuykatumu",
 			uuid = "2916a95b-3d8d-522b-8efd-6b41ae6e79c9",
@@ -11167,7 +11215,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local state, p = LevellingDungeons.state()\nlocal m, e = state.babilMagnet, state.babilRelease\nlocal repel = state.babilPole == m.pole\nlocal x, z\nif m.line then\n    -- Keep the landing inside the arena and outside the six-yalm lane.\n    local nx, nz = math.cos(e.heading), -math.sin(e.heading)\n    local side = ((p.pos.x-e.x)*nx + (p.pos.z-e.z)*nz) >= 0 and 1 or -1\n    local offset = (repel and 4.5 or 13.2) * side\n    x, z = e.x + math.sin(e.heading)*19 + nx*offset, e.z + math.cos(e.heading)*19 + nz*offset\nelse\n    local dx, dz = p.pos.x-e.x, p.pos.z-e.z\n    local length = math.sqrt(dx*dx + dz*dz)\n    if length < 0.1 then dx, dz, length = 0, 1, 1 end\n    local radius = repel and 6 or 14\n    x, z = e.x + dx/length*radius, e.z + dz/length*radius\nend\nlocal finish = math.min(m.started+8000,e.finish)\nlocal ms = math.min(260,finish-Now())\nlocal destination = {x=x,y=p.pos.y,z=z}\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x9033FF33,2)\n    drawer:addTimedCircle(ms,x,p.pos.y,z,0.9,0,false,true)\n    local distance = TensorCore.getDistance2d(p.pos,destination)\n    if distance > 0.9 then\n        local tip = math.min(1.2,distance*0.4)\n        drawer:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,destination),distance-tip,0.45,tip,1,0,false)\n    end\nend\nself.used = true",
+						actionLua = "local state, p = LevellingDungeons.state()\nlocal m, e = state.babilMagnet, state.babilRelease\nlocal repel = state.babilPole == m.pole\n-- Same charge pushes you out, so stand close; opposite charge pulls you in, so stand out.\nif not m.called then\n    m.called = true\n    TensorCore.addAlertText(5000, repel and 'Magnet: stand CLOSE' or 'Magnet: stand OUT', 1, 2, true, 75)\nend\nlocal x, z\nif m.line then\n    -- Keep the landing inside the arena and outside the six-yalm lane.\n    local nx, nz = math.cos(e.heading), -math.sin(e.heading)\n    local side = ((p.pos.x-e.x)*nx + (p.pos.z-e.z)*nz) >= 0 and 1 or -1\n    local offset = (repel and 4.5 or 13.2) * side\n    x, z = e.x + math.sin(e.heading)*19 + nx*offset, e.z + math.cos(e.heading)*19 + nz*offset\nelse\n    local dx, dz = p.pos.x-e.x, p.pos.z-e.z\n    local length = math.sqrt(dx*dx + dz*dz)\n    if length < 0.1 then dx, dz, length = 0, 1, 1 end\n    local radius = repel and 6 or 14\n    x, z = e.x + dx/length*radius, e.z + dz/length*radius\nend\nlocal finish = math.min(m.started+8000,e.finish)\nlocal ms = math.min(260,finish-Now())\nlocal destination = {x=x,y=p.pos.y,z=z}\nif ms > 0 then\n    local drawer = TensorCore.getStaticDrawer(0x9033FF33,2)\n    drawer:addTimedCircle(ms,x,p.pos.y,z,0.9,0,false,true)\n    local distance = TensorCore.getDistance2d(p.pos,destination)\n    if distance > 0.9 then\n        local tip = math.min(1.2,distance*0.4)\n        drawer:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,destination),distance-tip,0.45,tip,1,0,false)\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
