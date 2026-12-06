@@ -195,7 +195,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### DSR
 
-- LPDU draws: during P2 Sanctity of the Ward, CLOCKWISE / COUNTERCLOCKWISE (then INTO CLEARED ORBS) now stays visible above your character, so you no longer depend on the TTS. Toggle "Sanctity: direction text above you" in the P2 settings (on by default). (06-12-2026)
+- LPDU draws: during P2 Sanctity of the Ward, CLOCKWISE / COUNTERCLOCKWISE (then INTO CLEARED ORBS) now stays visible above your character, so you no longer depend on the TTS. The callout now just says CLOCKWISE or COUNTERCLOCKWISE. Toggle "Sanctity: direction text above you" in the P2 settings (on by default). (06-12-2026)
 - LPDU draws: new P7 Exaflare green safe area (on by default, P7 settings). It cuts out the in/out and every exaflare wave, including the sideways spread, until that wave has hit. Thanks to Masado's DSR Draws. (06-12-2026)
 - LPDU draws now checks when you will cross each P6 Wroth Flames lane and allows two seconds at your destination. In P2, "Dodge cones" is callout-only and the return cue says "Move north, behind the boss". In P3, LPDU handles Drachenlance cones without duplicate Moogle draws. (05-12-2026)
 - New LPDU DSR mits profile with M1/M2 Feint assignments, primary and secondary plans for Addle and physical ranged mitigation, and early AM2 plus late AM3 coverage in the default primary ranged plan. (04-12-2026)
