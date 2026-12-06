@@ -7066,7 +7066,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  for id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout' }) do\n    list[id] = { label = label, source = 'High Level Dungeons Reactions' }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  for id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry' }) do\n    list[id] = { label = label, source = 'High Level Dungeons Reactions' }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -7106,7 +7106,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nfor id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout' }) do\n  local e = list[id]\n  if type(e) ~= 'table' or e.label ~= label or e.source ~= 'High Level Dungeons Reactions' then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nfor id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry' }) do\n  local e = list[id]\n  if type(e) ~= 'table' or e.label ~= label or e.source ~= 'High Level Dungeons Reactions' then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "e582b89b-9acf-ad42-9717-68eacec2981a",
