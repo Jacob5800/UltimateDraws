@@ -324,6 +324,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - Big Jeuno update: new Ark Angels and Shadow Lord draws (including Rampage, Havoc Spiral, knockback landing lines, Giga Slash order, Implosion and Umbra Smash waves) that replace some Moogle telegraphs, a run-away callout when a clone chases you, green safe areas for Offensive Posture, an earlier Brittle Impact ring, a Samurai DoT blacklist for Darters, and an optional Black Mage dash out of Spike Flail (off by default, new Jeuno settings window). (27-11-2026)
 
+### EX5 Necron
+
+- New [AA] Autosim Necro profile for the Minstrel's Ballad: Necron's Embrace (timeline necron-ex): AutoSim forecast with an adjustable kill time (hard enrage about 658 s), downtime for the jail intermission, caster downtime for Cold Grip, End's Embrace and Grand Cross, party burst windows that skip the adds and jail and restart at P2 (adjustable strength), no DoTs on the hands for BRD, BLM, SAM and RPR, and automatic Necron targeting. Settings window out of combat. (06-12-2026)
+
 ### Trials
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
 - Added Castrum Fluminis (Tsukuyomi, normal mode): fan, blade, moonlight, cone, line stack and stack draws, boss targeting, combat helper setup and an AutoSim forecast. (30-11-2026)
