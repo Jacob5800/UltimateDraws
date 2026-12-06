@@ -461,7 +461,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [189] = {[3259] = 'Ruins Wamoura', [3263] = 'Ruins Wamouracampa'},\n    [510] = {[4558] = '8th Order Alchemist', [4566] = 'Pharos Wall', [4565] = 'Time Grenade', [4580] = 'Lava Bomb', [4568] = 'Corruption'},\n    [373] = {[2857] = 'Groom-to-be', [2854] = 'Nameless Spirit', [2970] = 'Bridesmaid'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = HighLevelShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    HighLevelShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    HighLevelShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif not p then self.used = true; return end\nlocal maps = {\n    [189] = {[3259] = 'Ruins Wamoura', [3263] = 'Ruins Wamouracampa'},\n    [510] = {[4558] = '8th Order Alchemist', [4566] = 'Pharos Wall', [4565] = 'Time Grenade', [4580] = 'Lava Bomb', [4568] = 'Corruption'},\n    [373] = {[2857] = 'Groom-to-be', [2854] = 'Nameless Spirit', [2970] = 'Bridesmaid'},\n    -- Brayflox Hard: Gobmachine bombs (~15 s) and boss-fight snipers (7-17 s). Illuminati Glider has its own Vangob-only reaction.\n    [362] = {[1385] = 'Bomb', [2654] = 'Illuminati Sniper'},\n}\nlocal api = TensorCore.API.TensorACR\nlocal j, m = p.job, p.localmapid\nlocal eligible = maps[m] ~= nil and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal s = HighLevelShortAddDoT\n\n-- Restore owned entries on leaving the duty or changing job; entries the user changed are left alone.\nif s and (not eligible or s.job ~= j or s.map ~= m) then\n    for id, saved in pairs(s.entries) do\n        local e = saved.entry\n        if e.enabled and e.allowIfTarget == false and e.allowSmartDoT == false then\n            if saved.created then\n                e.enabled = false\n                if j == s.job and api.getBlacklistEntry(id) then\n                    local current = api.addBlacklistEntry(id)\n                    if current == e and current.name == saved.label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled = saved.enabled\n                e.allowIfTarget = saved.allowIfTarget\n                e.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    HighLevelShortAddDoT = nil\n    s = nil\nend\n\nif eligible and not s then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    s = {job = j, map = m, entries = {}}\n    HighLevelShortAddDoT = s\n    for id, name in pairs(maps[m]) do\n        local label = '[Dungeon add] ' .. name\n        local supported, exists = pcall(api.getBlacklistEntry, id)\n        if supported then\n            local ok, e = pcall(api.addBlacklistEntry, id, label)\n            if ok and e then\n                s.entries[id] = {entry = e, label = label, created = not exists, enabled = e.enabled, allowIfTarget = e.allowIfTarget, allowSmartDoT = e.allowSmartDoT}\n                e.enabled = true\n                e.allowIfTarget = false\n                e.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -483,7 +483,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = HighLevelShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 189 or m == 510 or m == 373) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal s = HighLevelShortAddDoT\nlocal j = p.job\nlocal m = p.localmapid\nlocal eligible = (m == 189 or m == 510 or m == 373 or m == 362) and (j == 23 or j == 25 or j == 34 or j == 39)\nif s then return not eligible or s.job ~= j or s.map ~= m end\nreturn not not eligible",
 						dequeueIfLuaFalse = true,
 						name = "Listed duty or owned cleanup",
 						uuid = "7b56a3f9-c15a-2f93-8cbb-a98a267f074b",
@@ -532,7 +532,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
+						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true, [362]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true,\n  [2548]=true, [2549]=true, [2547]=true }\n-- Never picked: Brayflox Hard Gobmachine bombs (they roll and explode on their own).\nlocal ignore = { [1385]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat and not ignore[e.contentid] then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
 						name = "Supported dungeon, in combat, no live target, no boss",
 						uuid = "6d8dcb81-0bf1-fb31-8dee-ac5b97fe5467",
 						version = 3,
@@ -3567,6 +3567,372 @@ local tbl =
 			name = "Selected attack telegraphs",
 			timeout = 3,
 			uuid = "7a640846-3daa-f1d6-a307-ce13b1a40d60",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
+			name = "Brayflox's Longstop (Hard)",
+			uuid = "9a46e448-abea-e279-83c9-714bc0becb11",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)",
+			name = "AutoSim",
+			uuid = "eeef2d49-5490-7b5e-84e2-005801224ab6",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.brayfloxHardSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"914625b5-f261-76e4-b814-f1593aa188c0",
+								true,
+							},
+							
+							{
+								"e118d085-543f-b837-aa11-0e1f812c4b43",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "28f7fbdb-a17e-40e5-9ccd-72b611d9c707",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "914625b5-f261-76e4-b814-f1593aa188c0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==362 and not data.brayfloxHardSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Duty setup due",
+						uuid = "e118d085-543f-b837-aa11-0e1f812c4b43",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/AutoSim",
+			name = "[Brayflox Hard] Disable combat helpers",
+			throttleTime = 1000,
+			uuid = "be595144-22f6-9b69-89cc-f74f063c8630",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal plan=data.brayfloxHardPlan\nif not plan then self.used=true return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(plan.kill)\napi.addAutoSimUncertainty(0,20)\nif plan.cid==2547 then\n    -- Gobmachine goes untargetable while its bombs roll (logged at 31-67 s and 85-121 s after the pull)\n    local now=api.getAutoSimTime()\n    for _,w in ipairs({{31,67},{85,121}}) do\n        if w[2]>now then api.addAutoSimPhase('FullDowntime',math.max(now,w[1]),w[2],1) end\n    end\nend\ndata.brayfloxHardForecast=data.brayfloxHardForecast or {}\ndata.brayfloxHardForecast[plan.cid]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"524e36e1-7788-b114-999b-2fe719e90bbd",
+								true,
+							},
+							
+							{
+								"e914af4c-381b-7fa7-b14a-146320ca34a7",
+								true,
+							},
+						},
+						name = "Set kill time and bomb downtime",
+						uuid = "200c76ad-d669-eece-90cb-d51eded904b1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "524e36e1-7788-b114-999b-2fe719e90bbd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=362 or not p.incombat then return false end\nlocal t=TensorCore.mGetTarget()\n-- Illuminati Commander, Magitek Vangob G-III, Gobmachine G-VI (one sampled clear each, 06-12-2026)\nlocal kill={[2548]=44,[2549]=46,[2547]=134}\nif not t or not kill[t.contentid] or (data.brayfloxHardForecast and data.brayfloxHardForecast[t.contentid]) then return false end\nlocal s=TensorCore.API.TensorACR.getAutoSimTime()\nif type(s)~=\"number\" or s<0 or s>60 then return false end\ndata.brayfloxHardPlan={cid=t.contentid,kill=kill[t.contentid]}\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "New boss engaged",
+						uuid = "e914af4c-381b-7fa7-b14a-146320ca34a7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/AutoSim",
+			name = "[Brayflox Hard] Set boss forecast",
+			throttleTime = 500,
+			uuid = "fa2bbdef-6dce-a2a5-9f3e-d50bc37b824e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nPlayer:SetTarget(data.brayfloxHardPick)\ndata.brayfloxHardTargets=data.brayfloxHardTargets or {}\ndata.brayfloxHardTargets[data.brayfloxHardPick]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"c37195d7-85d6-cf63-acda-fe52c8aa4793",
+								true,
+							},
+							
+							{
+								"d4e20c37-e4ae-3c3a-8651-af5209afbc59",
+								true,
+							},
+						},
+						name = "Select boss",
+						uuid = "aa44f102-eaf2-5648-b257-ff340087ccb1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c37195d7-85d6-cf63-acda-fe52c8aa4793",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=362 or not p.alive or p.incombat or not p.pos or ActionList:IsCasting() then return false end\nlocal current=TensorCore.mGetTarget()\nif current and current.alive and current.targetable and current.attackable then return false end\nfor _,cid in ipairs({2548,2549,2547}) do\n    for _,boss in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=cid}) or {}) do\n        if boss.alive and boss.attackable and boss.targetable and boss.pos and not (data.brayfloxHardTargets and data.brayfloxHardTargets[boss.id]) then\n            local dx,dy,dz=boss.pos.x-p.pos.x,boss.pos.y-p.pos.y,boss.pos.z-p.pos.z\n            if dx*dx+dy*dy+dz*dz<=35*35 then data.brayfloxHardPick=boss.id return true end\n        end\n    end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Unselected boss nearby",
+						uuid = "d4e20c37-e4ae-3c3a-8651-af5209afbc59",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/AutoSim",
+			name = "[Brayflox Hard] Target boss before pull",
+			throttleTime = 750,
+			uuid = "47c65e9f-841e-47f7-b42c-396b36202a71",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal id,label=2656,'[Dungeon add] Illuminati Glider'\nlocal s=BrayfloxGliderDoT\nif s then\n    -- Vangob fight over, duty left or job changed: restore only the entry this reaction owns.\n    local saved=s.saved\n    if saved then\n        local e=saved.entry\n        if e.enabled and e.allowIfTarget==false and e.allowSmartDoT==false then\n            if saved.created then\n                e.enabled=false\n                if p.job==s.job and api.getBlacklistEntry(id) then\n                    local current=api.addBlacklistEntry(id)\n                    if current==e and current.name==label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled=saved.enabled\n                e.allowIfTarget=saved.allowIfTarget\n                e.allowSmartDoT=saved.allowSmartDoT\n            end\n        end\n    end\n    BrayfloxGliderDoT=nil\n    self.used=true\n    return\nend\n-- Recorded before the attempt so an unsupported ACR is not retried every update.\ns={job=p.job}\nBrayfloxGliderDoT=s\nlocal supported,exists=pcall(api.getBlacklistEntry,id)\nif supported then\n    local ok,e=pcall(api.addBlacklistEntry,id,label)\n    if ok and e then\n        s.saved={entry=e,created=not exists,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\n        e.enabled=true\n        e.allowIfTarget=false\n        e.allowSmartDoT=false\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"45ac4d5e-c16c-ceec-8b6b-cbd4be3c07d0",
+								true,
+							},
+						},
+						name = "Apply or restore Glider blacklist",
+						uuid = "3e4e321f-b15c-2cf3-9f0a-e02699b2f9b8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal s=BrayfloxGliderDoT\nlocal j=p.job\nif p.localmapid~=362 or not (j==23 or j==25 or j==34 or j==39) then return s~=nil end\nlocal active=false\nif p.incombat then\n    for _,e in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=2549}) or {}) do\n        if e.alive and e.incombat then active=true break end\n    end\nend\nif s then return (not active) or s.job~=j end\nreturn active",
+						dequeueIfLuaFalse = true,
+						name = "Vangob fight on a DoT job, or owned cleanup",
+						uuid = "45ac4d5e-c16c-ceec-8b6b-cbd4be3c07d0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/AutoSim",
+			name = "[Brayflox Hard] Illuminati Glider DoT blacklist during Magitek Vangob (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "bbbacef2-1a65-784d-8fbb-ee8b90cba373",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)",
+			name = "Draws",
+			uuid = "f45b571e-1912-491b-80ba-d39aba67a71c",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- rects: Burst (Hot Cross Bomb lines) and Drill Cannons; the rest are circles\nlocal rects={[1923]=true,[1940]=true}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if rects[e.aoeID] then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"df212625-3d4b-654c-b7f4-40136c819473",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "7227c7c5-56f9-6d27-b11b-0b9c2be8c28f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=362 then return false end\nlocal ids={[2140]=true,[1923]=true,[2182]=true,[1940]=true,[1921]=true,[2177]=true,[1932]=true,[1935]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "df212625-3d4b-654c-b7f4-40136c819473",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/Draws",
+			eventType = 18,
+			name = "[Brayflox Hard] Hazard draws",
+			uuid = "133400aa-e5d8-ec40-b3c6-84bf439880da",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Bombs roll for ~14 s before Burst (12y, 0.7 s cast); follow them so the warning is early.\nlocal list=data.brayfloxBombs\nif not list then self.used=true return end\nlocal drawer=TensorCore.getStaticDrawer(0x403333FF,2)\nfor _,pos in ipairs(list) do\n    drawer:addTimedCircle(200,pos.x,pos.y,pos.z,12,0,false,true)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"58b812cc-6404-f3e5-9d25-7db07bc7b74b",
+								true,
+							},
+						},
+						name = "Draw 12y blast around each bomb",
+						uuid = "48401ed1-c94c-ac1f-afad-b3b50d5662c2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=362 or not p.incombat then return false end\nlocal list={}\nfor _,e in pairs(TensorCore.entityList(\"contentid=1385\") or {}) do\n    if e.alive and e.targetable and e.pos then list[#list+1]=e.pos end\nend\ndata.brayfloxBombs=list\nreturn #list>0",
+						dequeueIfLuaFalse = true,
+						name = "Live Gobmachine bombs",
+						uuid = "58b812cc-6404-f3e5-9d25-7db07bc7b74b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/Draws",
+			name = "[Brayflox Hard] Rolling Bomb blast radius",
+			throttleTime = 100,
+			uuid = "a0b0d269-1bf9-9274-8fb2-bfe210307fba",
 			version = 2,
 		},
 	},
