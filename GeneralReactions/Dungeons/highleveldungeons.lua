@@ -3834,6 +3834,70 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if data.brayfloxBombPick then Player:SetTarget(data.brayfloxBombPick) end\ndata.brayfloxBombPick=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"199c2141-4b9d-1abe-abed-d6f85fabc4d9",
+								true,
+							},
+							
+							{
+								"a5f4ab94-a694-3d0c-862d-f2561388847a",
+								true,
+							},
+						},
+						name = "Target bomb",
+						uuid = "9da0e290-f009-524f-a666-06f350615fc9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "199c2141-4b9d-1abe-abed-d6f85fabc4d9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=362 or not p.alive or not p.incombat or not p.pos then return false end\n-- Bomb HP never drops; hitting it only pushes it. Pick by distance, never by HP.\nlocal best,bestD,cur,curD\nlocal t=TensorCore.mGetTarget()\nfor _,e in pairs(TensorCore.entityList(\"contentid=1385\") or {}) do\n    if e.alive and e.targetable and e.attackable and e.pos then\n        local d=(e.pos.x-p.pos.x)^2+(e.pos.z-p.pos.z)^2\n        if d<=15*15 and (not best or d<bestD) then best,bestD=e,d end\n        if t and e.id==t.id then cur,curD=e,d end\n    end\nend\nif not best then return false end\n-- keep the current bomb while it is still threatening and about as close (avoids flicking)\nif cur and curD<=15*15 and math.sqrt(curD)<=math.sqrt(bestD)+1.5 then return false end\ndata.brayfloxBombPick=best.id\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Closer bomb than current target",
+						uuid = "a5f4ab94-a694-3d0c-862d-f2561388847a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)/AutoSim",
+			name = "[Brayflox Hard] Target nearest rolling Bomb to push it away",
+			throttleTime = 300,
+			uuid = "892e0be4-07d4-805e-b916-8a16725f3131",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "A Realm Reborn/Brayflox's Longstop (Hard)",
 			name = "Draws",
 			uuid = "f45b571e-1912-491b-80ba-d39aba67a71c",
