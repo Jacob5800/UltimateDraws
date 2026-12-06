@@ -28,6 +28,7 @@ This procedure applies to every mapped profile below. Keep one procedure here; p
 
 | Fight/profile | Timeline / version | Authoritative source | Published destination | TODO file |
 |---|---|---|---|---|
+| EX1 Valigarmanda AutoSim | `valigarmanda-ex` / `1.0.2` | `Autosim (Valigarmanda).lua` | `EX1/Autosim (Valigarmanda).lua` | `VALIGARMANDA-EX-AUTOSIM-TODO.md` |
 | FRU LPDU | Confirm live | `Frureactions\lpdu strats.lua` | `FRU\lpdu strats.lua` | `FRU-REACTIONS-TODO.md` |
 | FRU ACR3 Opti | `fru` / `1.0.5` | `Frureactions\\ACR3 opti FRU.lua` | `FRU\\ACR3 opti FRU.lua` | `FRU-REACTIONS-TODO.md` |
 | UWU LPDU | `uwu` / `1.0.2` | `OwOReactions\Draws LPDU.lua` | `UWU\Draws LPDU.lua` | `UWU-REACTIONS-TODO.md` |
