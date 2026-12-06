@@ -382,6 +382,281 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.necroCdCancelAt=Now()\nself.used=true",
+							name = "Mark cancelled",
+							uuid = "e2b71b78-509e-f6d6-af72-bcec28f7df43",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "AutoSim",
+				eventType = 17,
+				mechanicTime = 14.8,
+				name = "[Necro AutoSim] Countdown cancelled",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 700,
+				timerStartOffset = -45,
+				uuid = "a35cc738-25fd-2087-a346-81ace54b0a18",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7546,
+							conditions = 
+							{
+								
+								{
+									"8a7b05bf-5f9d-ce44-8ce9-bb8ab13308e4",
+									true,
+								},
+								
+								{
+									"7986943b-143a-4712-b8e7-bc80b72ab2bf",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "True North",
+							uuid = "742f13c4-6f3c-7ba9-9b3a-3b10d158a0ce",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 34646,
+							conditions = 
+							{
+								
+								{
+									"54709885-0cab-4293-8bd3-f1fa598f7c1c",
+									true,
+								},
+								
+								{
+									"aaef4a96-13d6-b28c-a18c-5daf6be032ae",
+									true,
+								},
+								
+								{
+									"65e380ac-47bc-7871-aaf7-38cc9a63f7f0",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Slither to Necron",
+							targetType = "Current Target",
+							uuid = "17daa470-416a-117c-9cb7-d1a1396e68fd",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							conditions = 
+							{
+								
+								{
+									"06e953b5-fcd5-dc02-9d30-e7c88bd6d2d5",
+									true,
+								},
+								
+								{
+									"aaef4a96-13d6-b28c-a18c-5daf6be032ae",
+									true,
+								},
+								
+								{
+									"65e380ac-47bc-7871-aaf7-38cc9a63f7f0",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Gyoten to Necron",
+							targetType = "Current Target",
+							uuid = "80117ab1-2b57-22f1-8180-8cd679b4857c",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t=TensorCore.mGetTarget()\nif t and t.pos then Player:SetFacing(t.pos.x,t.pos.y,t.pos.z) end\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"19e3b028-da10-f832-83ae-62f8e10375a9",
+									true,
+								},
+								
+								{
+									"aaef4a96-13d6-b28c-a18c-5daf6be032ae",
+									true,
+								},
+								
+								{
+									"65e380ac-47bc-7871-aaf7-38cc9a63f7f0",
+									true,
+								},
+							},
+							name = "Face Necron",
+							uuid = "2c68b221-1615-624b-ba27-51501c185ac3",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 24401,
+							conditions = 
+							{
+								
+								{
+									"19e3b028-da10-f832-83ae-62f8e10375a9",
+									true,
+								},
+								
+								{
+									"aaef4a96-13d6-b28c-a18c-5daf6be032ae",
+									true,
+								},
+								
+								{
+									"65e380ac-47bc-7871-aaf7-38cc9a63f7f0",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Hell's Ingress toward Necron",
+							uuid = "b88430ed-ccff-0404-9969-40fe13fc2716",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local j=Player.job\nreturn j==20 or j==22 or j==30 or j==34 or j==39 or j==41",
+							dequeueIfLuaFalse = true,
+							name = "Melee DPS",
+							uuid = "8a7b05bf-5f9d-ce44-8ce9-bb8ab13308e4",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local c=data.necroCdCancelAt\nif c and c>=eventArgs.timeQueued then return false end\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn left<=2000 and left>1000",
+							name = "Countdown 2s",
+							uuid = "7986943b-143a-4712-b8e7-bc80b72ab2bf",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local c=data.necroCdCancelAt\nif c and c>=eventArgs.timeQueued then return false end\nlocal left=eventArgs.timeQueued+eventArgs.time*1000-Now()\nreturn left<=500 and left>-100",
+							name = "Countdown 0.5s",
+							uuid = "aaef4a96-13d6-b28c-a18c-5daf6be032ae",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==14093 and t.targetable and t.attackable)",
+							name = "Necron targeted",
+							uuid = "65e380ac-47bc-7871-aaf7-38cc9a63f7f0",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==41",
+							name = "VPR",
+							uuid = "54709885-0cab-4293-8bd3-f1fa598f7c1c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==34",
+							name = "SAM",
+							uuid = "06e953b5-fcd5-dc02-9d30-e7c88bd6d2d5",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return Player.job==39",
+							name = "RPR",
+							uuid = "19e3b028-da10-f832-83ae-62f8e10375a9",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim",
+				eventType = 16,
+				mechanicTime = 14.8,
+				name = "[Necro AutoSim] Prepull True North and gap closer",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 700,
+				timerStartOffset = -45,
+				uuid = "863ada19-20a1-9f15-87ee-1dffd29aa2e7",
+				version = 2,
+			},
+		},
 	},
 	inheritedProfiles = 
 	{
