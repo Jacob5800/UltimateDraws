@@ -1569,6 +1569,95 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "26e95afb-fc88-e224-af03-4ff6a1f6a9e9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- The channel's own target is the boss itself (log: Target Pallas Athena); the hit target is the boss's current target (the tank).\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nlocal tid = boss and boss.targetid\nif not tid or tid == 0 or tid == eventArgs.entityID then return end\nlocal ms = (eventArgs.channelTimeMax or 1.5) * 1000 + 400\ndata.p12s_grasp = {target = tid, expires = Now() + ms}\nlocal t = TensorCore.mGetEntity(tid)\nTensorCore.timelineLogToFile(string.format('[P12S Grasp] spell=%d bossTarget=%s x=%s\\n', eventArgs.spellID, tostring(tid), tostring(t and t.pos.x)))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"572e8054-edb6-4e43-b398-2c67c18d8454",
+									true,
+								},
+							},
+							name = "Store Palladian Grasp target",
+							uuid = "21cec04c-724a-b941-9960-a046b83d3907",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s = eventArgs.spellID\nif eventArgs.entityContentID ~= 12382 or (s ~= 33562 and s ~= 33563) then return false end\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nreturn not not (e and e.targetable)",
+							dequeueIfLuaFalse = true,
+							name = "Pallas Athena Palladian Grasp",
+							uuid = "572e8054-edb6-4e43-b398-2c67c18d8454",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 1024.2,
+				name = "[P12S Draw] Palladian Grasp target",
+				timeRange = true,
+				timelineIndex = 89,
+				timerEndOffset = 6,
+				timerStartOffset = -10,
+				uuid = "623659ff-cee3-4a8e-a9ae-2dbd5e677025",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Palladian Grasp: half-arena cleave on the side of the targeted tank (BossMod: arena centre (100,95), rect 40x30, cleaved half = target's side of x=100).\n-- Unsafe half in red; the safe half is a subtractive base (occlusion base + invisible blocker on the same channel).\nlocal g = data.p12s_grasp\nif not g then return end\nif Now() > g.expires then data.p12s_grasp = nil return end\nlocal t = TensorCore.mGetEntity(g.target)\nif not t then return end\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == nil then return end\nlocal cx = t.pos.x < 100 and 90 or 110\nlocal ground = Argus2.RenderFlags.FLAG_WARP_TERRAIN + Argus2.RenderFlags.FLAG_RENDER_UI\nlocal baseFlags = ground + Argus2.RenderFlags.FLAG_OCCLUSION_BASE\nlocal cutFlags = ground + Argus2.RenderFlags.FLAG_OCCLUDE\nlocal base = TensorCore.getCachedFlatDrawer(0x3333CC33, 0x3333CC33, 0x3333CC33, 0x00000000, 0, channel, baseFlags)\nlocal cut = TensorCore.getCachedFlatDrawer(0x00000000, 0x00000000, 0x00000000, 0x00000000, 0, channel, cutFlags)\nbase:addCenteredRect(100, 0.05, 95, 30, 40, 0, false, baseFlags)\ncut:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, cutFlags)\nlocal hazard = TensorCore.getCachedFlatDrawer(0x2F4444FF, 0x2F4444FF, 0x2F4444FF, 0xCC4444FF, 1, 0, ground)\nhazard:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, ground)\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1024.2,
+				name = "[P12S Draw] Palladian Grasp half-arena",
+				timeRange = true,
+				timelineIndex = 89,
+				timerEndOffset = 8,
+				timerStartOffset = -10,
+				uuid = "1c3ec3d7-04da-4c18-858c-e5c323340540",
+				version = 2,
+			},
+		},
 	},
 	[92] = 
 	{
