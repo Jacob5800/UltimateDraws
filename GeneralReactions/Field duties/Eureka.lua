@@ -2180,7 +2180,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  local ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n    [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm' }\n  for id, label in pairs(ids) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  local ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n    [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n    [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop' }\n  for id, label in pairs(ids) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -2207,7 +2207,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nlocal ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n  [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm' }\nfor id, label in pairs(ids) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nlocal ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n  [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n  [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop' }\nfor id, label in pairs(ids) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
 						name = "Entry missing",
 						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
 						version = 3,
@@ -3774,6 +3774,53 @@ local tbl =
 			displayPath = "Eureka Hydatos",
 			name = "[Utility] Eureka - Chilling Glare face away",
 			uuid = "6766798c-438f-18c6-9997-6bf2a2b3af4a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Shapes from BossMod Daphne.cs.\nlocal d = TensorCore.getMoogleDrawer()\nlocal id, ent = eventArgs.spellID, eventArgs.entityID\nlocal ms = (eventArgs.channelTimeMax + 0.3) * 1000\nif id == 15029 then\n  -- Roiling Reach: cross, each arm 32y long and 7y wide.\n  for i = 0, 3 do\n    d:addTimedRectOnEnt(ms, ent, 32, 7, nil, 0, false, false, false, i * math.pi / 2)\n  end\nelseif id == 15025 then\n  -- Upburst: 8y circle on the tentacle.\n  d:addTimedCircleOnEnt(ms, ent, 8, 0, false)\nelseif id == 15027 then\n  -- Wallop: 50y line, 7y wide, from the tentacle.\n  d:addTimedRectOnEnt(ms, ent, 50, 7, nil, 0, false, false)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"b8e496c1-2796-7e31-975f-ebee3a6df9fd",
+								true,
+							},
+						},
+						name = "Draw by spell",
+						uuid = "7b523549-9116-1147-b527-70d97e98d0a3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15029 or id == 15025 or id == 15027)",
+						name = "Hydatos, Daphne cast",
+						uuid = "b8e496c1-2796-7e31-975f-ebee3a6df9fd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Hydatos] Daphne - Roiling Reach, Upburst, Wallop",
+			uuid = "1a2ce4a7-88fe-fd98-865b-53eb50d563e1",
 			version = 2,
 		},
 	},
