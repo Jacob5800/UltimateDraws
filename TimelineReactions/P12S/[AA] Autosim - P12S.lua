@@ -164,7 +164,7 @@ local tbl =
 									true,
 								},
 							},
-							name = "Select Athena for precast",
+							name = "Select boss for precast",
 							setTarget = true,
 							targetType = "Detection Target",
 							uuid = "d681edd7-0e6e-6dc9-bc9f-56042945212f",
@@ -200,8 +200,8 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local e=TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal p=TensorCore.mGetPlayer()\nreturn not not (e and p and e.contentid==12377 and e.attackable and e.targetable and e.hp.current>0 and TensorCore.getDistance2d(p.pos,e.pos)<=60+e.hitradius)",
-							name = "Athena in range",
+							conditionLua = "local e=TensorCore.mGetEntity(eventArgs.detectionTargetID)\nlocal p=TensorCore.mGetPlayer()\nreturn not not (e and p and (e.contentid==12377 or e.contentid==12382) and e.attackable and e.targetable and e.hp.current>0 and TensorCore.getDistance2d(p.pos,e.pos)<=60+e.hitradius)",
+							name = "Athena / Pallas Athena in range",
 							uuid = "2b04502c-e8f1-fe1f-9f44-9ba920f30a29",
 							version = 3,
 						},
@@ -427,8 +427,8 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==12377 and t.targetable and t.attackable)",
-							name = "Athena targeted",
+							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and (t.contentid==12377 or t.contentid==12382) and t.targetable and t.attackable)",
+							name = "Athena / Pallas Athena targeted",
 							uuid = "dcc2ee10-f595-6e47-a24c-5f8619676cd1",
 							version = 3,
 						},
