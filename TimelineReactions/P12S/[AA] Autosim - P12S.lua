@@ -580,7 +580,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Paradeigma II (Engravement of Souls): arrow to the first-priority number-mark waymark where this role drops its tower.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports 1 (then 2, 3; clockwise from A), DPS 4 (then 3, 2; counter-clockwise from A). Only the first priority is drawn.\n-- Hidden while you hold an Anthropos tether (ids 233/234/250/251) and once you have dropped a tower (Umbral/Astral Glow on you: you cannot soak);\n-- state is tracked by '[P12S Draw] Paradeigma II own tether' and '[P12S Draw] Paradeigma II tower dropped'.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when the mark is not placed.\nlocal e = data.p12s_eos\nif e and (e.tethered or e.dropped) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal mark = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and 1 or 4\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x, y, z, active = Argus.getWaymarkInfo(4 + mark)\nif not active then return end\nlocal target = {x = x, y = p.pos.y, z = z}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				execute = "-- Paradeigma II (Engravement of Souls): arrow to the first-priority number-mark waymark where this role drops its tower.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports 1 (then 2, 3; clockwise from A), DPS 4 (then 3, 2; counter-clockwise from A). Only the first priority is drawn.\n-- Hidden while you hold an Anthropos tether (ids 233/234/250/251), and for tower droppers: the 4 players without a tether once all 4 tethers are known\n-- ('dropper'), or once Umbral/Astral Glow lands on you ('dropped', fallback e.g. when a tethered player is dead). State: '[P12S Draw] Paradeigma II own tether' / 'tower dropped'.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when the mark is not placed.\nlocal e = data.p12s_eos\nif e and (e.tethered or e.dropper or e.dropped) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal mark = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and 1 or 4\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x, y, z, active = Argus.getWaymarkInfo(4 + mark)\nif not active then return end\nlocal target = {x = x, y = p.pos.y, z = z}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 65,
@@ -604,7 +604,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- tethered = true from the Anthropos tether until it resolves (removed); tower arrows stay hidden meanwhile.\nlocal t = eventArgs.newTetherID\nlocal on = t == 233 or t == 234 or t == 250 or t == 251\nlocal e = data.p12s_eos or {}\ne.tethered = on\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] own tether %s (tether %d)\\n', on and 'on' or 'resolved', t))\nself.used = true",
+							actionLua = "-- Tracks the Anthropos tethers: tethered = my own tether is on; once 4 players are tethered and I am not one of them, I am a tower dropper (dropper = true).\n-- A dead tethered player would leave fewer than 4 tethers; the Umbral/Astral Glow cast on me (tower dropped) still sets 'dropped' as a fallback.\nlocal p = TensorCore.mGetPlayer()\nlocal t = eventArgs.newTetherID\nlocal on = t == 233 or t == 234 or t == 250 or t == 251\nlocal e = data.p12s_eos or {}\ne.tethers = e.tethers or {}\nif on then\n    e.tethers[eventArgs.newTargetID] = true\n    if eventArgs.newTargetID == p.id then e.tethered = true end\nelseif eventArgs.oldTargetID == p.id then\n    e.tethered = false\nend\nlocal n = 0\nfor _ in pairs(e.tethers) do n = n + 1 end\nif n >= 4 and not e.tethers[p.id] then e.dropper = true end\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] tethers=%d tethered=%s dropper=%s\\n', n, tostring(e.tethered), tostring(e.dropper)))\nself.used = true",
 							conditions = 
 							{
 								
@@ -626,9 +626,9 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal function mine(t) return t == 233 or t == 234 or t == 250 or t == 251 end\nlocal gained = eventArgs.newTargetID == p.id and mine(eventArgs.newTetherID)\nlocal lost = eventArgs.oldTargetID == p.id and mine(eventArgs.oldTetherID) and eventArgs.newTetherID == 0\nreturn not not (gained or lost)",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal function mine(t) return t == 233 or t == 234 or t == 250 or t == 251 end\nlocal gained = eventArgs.sourceEntityContentID == 12378 and mine(eventArgs.newTetherID)\nlocal lost = eventArgs.oldTargetID == p.id and mine(eventArgs.oldTetherID) and eventArgs.newTetherID == 0\nreturn not not (gained or lost)",
 							dequeueIfLuaFalse = true,
-							name = "Anthropos tether on me",
+							name = "Anthropos tethers / my tether resolved",
 							uuid = "de6ac985-4c37-9378-98ff-2f50ff14020c",
 							version = 3,
 						},
