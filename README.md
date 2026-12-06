@@ -60,6 +60,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Eureka
 
+- Daphne (Hydatos): added draws for Roiling Reach (cross), Upburst and Wallop (tentacles), and hid Moogle's telegraphs for them. (06-12-2026)
 - Fixed a repeated forecast window error when the Spirit Dart L minimum target HP slider was visible. (06-12-2026)
 - Chilling Glare (Hydatos): you automatically face away during the cast and get control back once it resolves. (05-12-2026)
 - Provenance Watcher (Hydatos): Ice and Levin now draws its donut (safe within 11y of the boss). (05-12-2026)
