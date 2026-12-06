@@ -6766,6 +6766,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local cur = TensorCore.mGetTarget()\nif not (cur and cur.id == eventArgs.newTargetID) then Player:SetTarget(eventArgs.newTargetID) end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"c1595129-0b8b-cd75-a71a-583a66f6971b",
+								true,
+							},
+						},
+						name = "Switch target",
+						uuid = "77163e55-6557-3773-9d1e-665089779311",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Innocence ~287 s and ~301 s: Forgiven Venery (8268) tethers (88) a Forgiven Shame (8394)\nif eventArgs.sourceEntityContentID ~= 8268 or eventArgs.newTetherID ~= 88 or eventArgs.newTargetContentID ~= 8394 then return false end\nlocal p = TensorCore.mGetPlayer()\nif not (p and p.localmapid == 846 and p.incombat) then return false end\nlocal e = TensorCore.mGetEntity(eventArgs.newTargetID)\nreturn not not (e and e.alive and e.targetable and e.attackable)",
+						dequeueIfLuaFalse = true,
+						name = "Venery tethers a Shame",
+						uuid = "c1595129-0b8b-cd75-a71a-583a66f6971b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence",
+			eventType = 15,
+			name = "Target the tethered Forgiven Shame",
+			uuid = "69a15ee1-c176-2654-8590-48c346575e6a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Shadowbringers",
 			name = "Cinder Drift",
 			uuid = "eeef8111-6e26-a8a8-afc5-46aca82addc9",
