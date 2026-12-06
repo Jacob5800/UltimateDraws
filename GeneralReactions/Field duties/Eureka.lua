@@ -2180,7 +2180,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  local ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n    [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n    [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop' }\n  for id, label in pairs(ids) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  local source = 'Eureka Reactions (EU Ultimate)'\n  local ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n    [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n    [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop',\n    [15336] = 'Ripper Claw', [15341] = 'Big Ripper Claw', [15337] = 'Tail Smash', [15342] = 'Heavy Tail Smash', [15343] = 'Heavy Tail Swing', [15478] = 'Brutal Beast Charge', [14932] = 'Dunur Strike', [14934] = 'Hellclap' }\n  for id, label in pairs(ids) do\n    list[id] = { label = label, source = source }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -2207,7 +2207,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nlocal ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n  [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n  [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop' }\nfor id, label in pairs(ids) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nlocal source = 'Eureka Reactions (EU Ultimate)'\nlocal ids = { [13322] = 'Sadistic Attack', [13324] = 'Ravening Shadow', [13325] = 'Ravening Shadow', [13349] = 'Bloodburst', [13352] = 'Demonic Flame',\n  [14997] = 'Ice and Levin', [15006] = 'Chillstorm', [15000] = 'The Scarlet Whisper', [15001] = 'The Scarlet Price', [14992] = 'Euhedral Swat', [15344] = 'Pillar Pierce', [15346] = 'Pillar Impact', [15005] = 'Thunderstorm',\n  [15029] = 'Roiling Reach', [15025] = 'Upburst', [15027] = 'Wallop',\n  [15336] = 'Ripper Claw', [15341] = 'Big Ripper Claw', [15337] = 'Tail Smash', [15342] = 'Heavy Tail Smash', [15343] = 'Heavy Tail Swing', [15478] = 'Brutal Beast Charge', [14932] = 'Dunur Strike', [14934] = 'Hellclap' }\nfor id, label in pairs(ids) do\n  local entry = list[id]\n  if not entry or entry.label ~= label or entry.source ~= source then return true end\nend\nreturn false",
 						name = "Entry missing",
 						uuid = "54640460-6be4-ac36-aece-46609cac02ab",
 						version = 3,
@@ -3821,6 +3821,100 @@ local tbl =
 			eventType = 3,
 			name = "[Hydatos] Daphne - Roiling Reach, Upburst, Wallop",
 			uuid = "1a2ce4a7-88fe-fd98-865b-53eb50d563e1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Shapes from the game's action data; claw = front cone, tail = rear cone (checked in logs).\nlocal d = TensorCore.getMoogleDrawer()\nlocal id, ent = eventArgs.spellID, eventArgs.entityID\nlocal ms = (eventArgs.channelTimeMax + 0.3) * 1000\nlocal q = math.pi / 2\nif id == 15336 then\n  d:addTimedConeOnEnt(ms, ent, 10, q, nil, 0, false)              -- Ripper Claw\nelseif id == 15341 then\n  d:addTimedConeOnEnt(ms, ent, 16, q, nil, 0, false)              -- Big Ripper Claw\nelseif id == 15337 then\n  d:addTimedConeOnEnt(ms, ent, 12, q, nil, 0, false, false, math.pi) -- Tail Smash\nelseif id == 15342 then\n  d:addTimedConeOnEnt(ms, ent, 18, q, nil, 0, false, false, math.pi) -- Heavy Tail Smash\nelseif id == 15343 then\n  -- Heavy Tail Swing: 12y around Frostmane, plus its hitbox.\n  local e = TensorCore.mGetEntity(ent)\n  d:addTimedCircleOnEnt(ms, ent, 12 + ((e and e.hitradius) or 0), 0, false)\nelseif id == 14934 then\n  -- Hellclap (Goldemar): 5y circle on the targeted player.\n  d:addTimedCircleOnEnt(ms, eventArgs.targetID, 5, 0, false)\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"b3b5ec3e-4de2-5515-96ad-0250ff35d5d4",
+								true,
+							},
+						},
+						name = "Draw by spell",
+						uuid = "369c9fac-8c41-6467-b5bb-fdbf1ff8d925",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15336 or id == 15341 or id == 15337 or id == 15342 or id == 15343 or id == 14934)",
+						name = "Hydatos, Frostmane/Goldemar cast",
+						uuid = "b3b5ec3e-4de2-5515-96ad-0250ff35d5d4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Hydatos] Frostmane and Goldemar - cones and circles",
+			uuid = "b65c50d2-ff94-40f1-b21b-7c883c87592a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local d = TensorCore.getMoogleDrawer()\nlocal x, y, z = eventArgs.x, eventArgs.y, eventArgs.z\nif eventArgs.aoeID == 14932 then\n  -- Dunur Strike: 8y circle at the targeted spot, 4 s cast.\n  d:addTimedCircle(4300, x, y, z, 8, 0, false)\nelse\n  -- Brutal Beast Charge: 14y wide line from Frostmane to the targeted spot.\n  local boss\n  for _, e in pairs(TensorCore.entityList('contentid=8072') or {}) do\n    if e.alive and e.targetable then boss = e break end\n  end\n  if boss then\n    local p = boss.pos\n    local dx, dz = x - p.x, z - p.z\n    local len = math.sqrt(dx * dx + dz * dz)\n    d:addTimedRect(3800, p.x, p.y, p.z, len, 14, TensorCore.getHeadingToTarget(p, { x = x, y = y, z = z }), 0, false)\n  end\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"db8c4a34-d0e6-f70e-9e5b-3e24fd07cd7a",
+								true,
+							},
+						},
+						name = "Draw at the targeted spot",
+						uuid = "d03010d3-7aaa-7fdd-9004-eac82dea6384",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.aoeID\nreturn Player.localmapid == 827 and (id == 15478 or id == 14932)",
+						name = "Hydatos, charge or Dunur Strike",
+						uuid = "db8c4a34-d0e6-f70e-9e5b-3e24fd07cd7a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 18,
+			name = "[Hydatos] Frostmane charge and Goldemar Dunur Strike",
+			uuid = "0fdd6228-adfe-b83a-a3bb-717c11307d40",
 			version = 2,
 		},
 	},
