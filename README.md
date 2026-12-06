@@ -167,6 +167,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
+- highleveldungeons: during trash pulls, if you have no target, you now target the highest-level enemy in combat within 30y. (06-12-2026)
 - dungeon lol: on map 1279, Moogle Telegraphs no longer draws Brushfire, Whirling Gaol, Paranormal Activity, Violet Bolt, Fulgurous Howl or Electrowave. (03-12-2026)
 
 - highleveldungeons: added The Tam-Tara Deepcroft (Hard): hazard draws for the enemy ground attacks, AutoSim boss targeting and kill-time forecast for Liavinne, Spare Body and Avere Bravearm, a Moogle telegraph blacklist for Tantrum, and a Bard, Black Mage, Samurai and Reaper DoT blacklist for the short-lived adds. (02-12-2026)
