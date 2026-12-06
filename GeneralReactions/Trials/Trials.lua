@@ -6577,7 +6577,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used = true\nlocal b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\"}\nif b then for id,label in pairs(entries) do if b[id] == nil then b[id]={label=label,source=\"Trials Reactions\"} end end end",
+						actionLua = "self.used = true\nlocal b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\",[16054]=\"Reprobation\",[16055]=\"Reprobation\",[16056]=\"Reprobation\",[16075]=\"Reprobation\"}\nif b then for id,label in pairs(entries) do if b[id] == nil then b[id]={label=label,source=\"Trials Reactions\"} end end end",
 						conditions = 
 						{
 							
@@ -6599,7 +6599,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\"}\nif not b then return false end\nlocal p = TensorCore.mGetPlayer()\nif not (p ~= nil and p.localmapid == 846) then return false end\nfor id in pairs(entries) do if b[id] == nil then return true end end\nreturn false",
+						conditionLua = "local b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\",[16054]=\"Reprobation\",[16055]=\"Reprobation\",[16056]=\"Reprobation\",[16075]=\"Reprobation\"}\nif not b then return false end\nlocal p = TensorCore.mGetPlayer()\nif not (p ~= nil and p.localmapid == 846) then return false end\nfor id in pairs(entries) do if b[id] == nil then return true end end\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "50e26620-52bc-a8b2-b82f-270005875724",

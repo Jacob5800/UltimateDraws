@@ -335,7 +335,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in when still out of melee range (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
 
 ### Trials
-- Innocence: Forgiven Shame adds are now on the DoT blacklist too (BRD, BLM, SAM, RPR); they only live about 15-30 s. (06-12-2026)
+- Innocence: Forgiven Shame adds are now on the DoT blacklist too (BRD, BLM, SAM, RPR); they only live about 15-30 s. Reprobation Moogle telegraphs are hidden. (06-12-2026)
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
 - Added Castrum Fluminis (Tsukuyomi, normal mode): fan, blade, moonlight, cone, line stack and stack draws, boss targeting, combat helper setup and an AutoSim forecast. (30-11-2026)
 - The Icy Hands, Meteor and Comet Circle, Vapor Bubble, Scarlet Lady and Granite Gaol DoT blacklists now cover Bard, Black Mage, Samurai and Reaper, and The Navel (Hard) adds Bomb Boulders. (29-11-2026)
