@@ -307,6 +307,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Alliance raids
 
+- Syrcus Tower: Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone or Clockwork Wright. (06-12-2026)
+
 - San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
 
 - Rabanastre, Hashmal: AutoSim now knows when Black Mage and Samurai have to move (Jagged Edge puddles, Hammerfall, Falling Rock, Landwaster and the tower lanes), and Falling Rock spread circles follow each player until they drop. (01-12-2026)

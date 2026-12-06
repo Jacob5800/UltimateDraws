@@ -12303,6 +12303,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [2808] = \"[Syrcus Tower] Staff of Eldering\",\n    [2794] = \"[Syrcus Tower] Doga's Clone\",\n    [2793] = \"[Syrcus Tower] Unei's Clone\",\n    [2813] = \"[Syrcus Tower] Clockwork Wright\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 372 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = AllianceSyrcusDoT\n\n-- Restore the previous entries on leaving Syrcus Tower or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    AllianceSyrcusDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    AllianceSyrcusDoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2a273655-c1df-2907-a97e-c4099ff1e1ff",
+								true,
+							},
+						},
+						name = "Manage add blacklists",
+						uuid = "1c9c6ef5-ab05-f70a-97d8-b7a92c5bed11",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = AllianceSyrcusDoT\nlocal j = player.job\nlocal eligible = player.localmapid == 372 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Syrcus Tower job or owned cleanup",
+						uuid = "2a273655-c1df-2907-a97e-c4099ff1e1ff",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Syrcus Tower",
+			name = "[Syrcus Tower] Adds DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "c523c9c4-1e30-e494-9289-2625b9f6f1fd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "The World of Darkness",
 			uuid = "b2f0feab-3279-917f-80d9-f65212b3786c",
