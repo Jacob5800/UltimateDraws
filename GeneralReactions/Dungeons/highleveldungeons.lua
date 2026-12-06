@@ -7023,7 +7023,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local e=eventArgs\nreturn not e.friendly and (e.aoeID==33339 or e.aoeID==33340 or e.aoeID==33344 or e.aoeID==33342 or e.aoeID==33360 or e.aoeID==34713 or e.aoeID==33367 or e.aoeID==33365 or e.aoeID==33362 or e.aoeID==34321 or e.aoeID==34714 or e.aoeID==33363 or e.aoeID==33346 or e.aoeID==33348 or e.aoeID==33354 or e.aoeID==34551 or e.aoeID==33353 or e.aoeID==33351 or e.aoeID==33355 or e.aoeID==34436)",
+						conditionLua = "local e=eventArgs\n-- Waterspout (33342) is drawn on the targeted player by its own reaction.\nreturn not e.friendly and (e.aoeID==33339 or e.aoeID==33340 or e.aoeID==33344 or e.aoeID==33360 or e.aoeID==34713 or e.aoeID==33367 or e.aoeID==33365 or e.aoeID==33362 or e.aoeID==34321 or e.aoeID==34714 or e.aoeID==33363 or e.aoeID==33346 or e.aoeID==33348 or e.aoeID==33354 or e.aoeID==34551 or e.aoeID==33353 or e.aoeID==33351 or e.aoeID==33355 or e.aoeID==34436)",
 						dequeueIfLuaFalse = true,
 						name = "Relevant state",
 						uuid = "8c04f05f-7242-3f71-b790-aa6e9b468ea4",
