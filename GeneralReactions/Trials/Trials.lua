@@ -6528,6 +6528,55 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "self.used = true\nlocal player = TensorCore.mGetPlayer()\nif not player then return end\n\n-- Forgiven Shame adds live about 13-30 s (packs of 4 with each Forgiven Venery).\nlocal contentID = 8394\nlocal label = \"[Trials] Forgiven Shame\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 846 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\nlocal state = TrialsInnocenceShameDoT\n\n-- Restore the previous entry on leaving the duty or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\neligible = eligible and (api.isAutoSimCapable() and api.isAutoSimReady())\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    TrialsInnocenceShameDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            TrialsInnocenceShameDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"042be34c-3321-49d9-adea-94b806da6a27",
+								true,
+							},
+						},
+						name = "Forgiven Shame DoT blacklist (BRD / BLM / SAM / RPR)",
+						uuid = "f386804b-7900-f080-b8d1-958e066d127d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = TrialsInnocenceShameDoT\nlocal eligible = player.localmapid == 846 and (player.job == 23 or player.job == 25 or player.job == 34 or player.job == 39)\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state then\n    return not eligible or player.job ~= state.job\nend\nreturn eligible == true",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "042be34c-3321-49d9-adea-94b806da6a27",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Crown of the Immaculate/Innocence/AutoSim",
+			name = "Forgiven Shame DoT blacklist (BRD / BLM / SAM / RPR)",
+			throttleTime = 5000,
+			timeout = 2,
+			uuid = "a7ade3bb-7b3c-8e93-9d7f-685f08ae8f02",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "self.used = true\nlocal b = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal entries = {[16030]=\"Scold's Bridle\",[16060]=\"God Ray\",[16062]=\"God Ray\",[16063]=\"God Ray\",[16064]=\"God Ray\",[16071]=\"Beatific Vision\"}\nif b then for id,label in pairs(entries) do if b[id] == nil then b[id]={label=label,source=\"Trials Reactions\"} end end end",
 						conditions = 
 						{
