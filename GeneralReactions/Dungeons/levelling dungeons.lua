@@ -11648,6 +11648,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nblacklist[25338]={label='Thermal Suppression',source='Levelling Dungeons Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5c12c1e5-5db8-870f-9e1c-b6452513b27f",
+								true,
+							},
+							
+							{
+								"76845f40-94f8-6e44-93e2-5f9d476e663a",
+								true,
+							},
+						},
+						name = "Apply Tower of Babil blacklist",
+						uuid = "16cd5899-f82c-ada0-8036-a3904d9499ba",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 969,
+						name = "Tower of Babil map",
+						uuid = "5c12c1e5-5db8-870f-9e1c-b6452513b27f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal e=MoogleTelegraphs.Settings.aoeIDUserBlacklist[25338]\nreturn type(e)~='table' or e.label~='Thermal Suppression' or e.source~='Levelling Dungeons Reactions'",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "76845f40-94f8-6e44-93e2-5f9d476e663a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The Tower of Babil",
+			name = "[Utility] The Tower of Babil - Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "371cb0fb-e370-f304-a0e2-7d4716cefc05",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Shared dungeon controls",
 			uuid = "a131f32d-11ce-d456-9c09-de139e7e9045",
