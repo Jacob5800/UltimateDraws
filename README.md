@@ -330,6 +330,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 - New [AA] Autosim Necro profile for the Minstrel's Ballad: Necron's Embrace (timeline necron-ex): AutoSim forecast with an adjustable kill time (hard enrage about 658 s), downtime for the jail intermission, caster downtime for Cold Grip, End's Embrace and Grand Cross, party burst windows that skip the adds and jail and restart at P2 (adjustable strength), no DoTs on the hands for BRD, BLM, SAM and RPR, and automatic Necron targeting. Settings window out of combat. (06-12-2026)
 
+### EX7 Doomtrain
+
+- New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
+
 ### Trials
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
 - Added Castrum Fluminis (Tsukuyomi, normal mode): fan, blade, moonlight, cone, line stack and stack draws, boss targeting, combat helper setup and an AutoSim forecast. (30-11-2026)
