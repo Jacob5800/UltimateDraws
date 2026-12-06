@@ -14,6 +14,8 @@ TOP: LPDU
 
 TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua) 
 
+P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua) 
+
 ## Changelog
 
 ### Deep Dungeons
@@ -158,6 +160,10 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Perfect Alexander now draws the Ordained Capital Punishment shared tankbuster circle and the Ordained Punishment spread circle. (23-11-2026)
 
 - Plasma Shield in the Brute Justice and Cruise Chaser phase shows its open front side and calls to hit it from the front (not shown to tanks). (23-11-2026)
+
+### P12S
+
+- New AutoSim profile for phase 1 and 2: targets Athena and Pallas Athena at the start of each phase, with melee True North and a gap closer before the pull. (06-12-2026)
 
 ### Sil'dihn
 
