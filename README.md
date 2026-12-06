@@ -336,6 +336,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 - Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
 
 ### Normal raids
+- Anabaseios: The Ninth Circle (P9N): casters and healers now use Surecast automatically for the Archaic Rockbreaker and Beastly Roar knockbacks. (06-12-2026)
 - Added Anabaseios: The Ninth Circle (P9N, Kokytos): Swinging Kick cone draws after the Combinations, Comet Impact and Touchdown circles, a green hiding spot behind the comet that survives Ecliptic Meteor, Charybdis puddle draws, a stretch-tether callout for Gluttonous Rampage, Moogle telegraphs hidden for those big circles and Beastly Roar, plus boss targeting and an AutoSim forecast. (06-12-2026)
 - Wicked Thunder (M4N): the blast reset reactions no longer queue in other duties such as FRU; they now run only while an M4N blast is being tracked. (02-12-2026)
 - Added Eden's Verse: Refulgence (E8N) updates: Moogle telegraphs hidden for Absolute Zero and Diamond Frost, automatic turning away from Shining Armor's gaze, Holy meteor draws, automatic Arm's Length or Surecast for Heavenly Strike, automatic targeting of the Earthen, Aqueous and Electric Aethers (and back to Shiva afterwards), stun phases for the add-phase transition and the ending cutscene in the AutoSim forecast, and an Aether DoT blacklist for BRD, BLM, SAM and RPR. (02-12-2026)

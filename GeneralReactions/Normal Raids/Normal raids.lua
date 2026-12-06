@@ -7749,6 +7749,152 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos",
+			name = "Mitigations",
+			uuid = "1d5639ab-25a5-e744-93ed-0988a4251718",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"0431bb70-7ff9-56c8-b759-f71af29e9c35",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						uuid = "c08a5562-c8df-ae96-8834-3c0465d154b7",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"0431bb70-7ff9-56c8-b759-f71af29e9c35",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Surecast (ignore weave rules)",
+						uuid = "1c93fe30-2e13-ccff-a6e4-c7dd3fa3c356",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1147 and eventArgs.entityContentID==12369 and eventArgs.spellID==33064 and (p.job==6 or p.job==7 or p.job==24 or p.job==25 or p.job==26 or p.job==27 or p.job==28 or p.job==33 or p.job==35 or p.job==40 or p.job==42)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "0431bb70-7ff9-56c8-b759-f71af29e9c35",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Mitigations",
+			eventType = 2,
+			name = "P9N Archaic Rockbreaker - Surecast (casters and healers)",
+			timeout = 1.5,
+			uuid = "6cb9db09-5283-973f-89b6-9bfdc7448270",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"a383e551-72c5-c7f3-828b-47da3eaf6320",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						uuid = "dcc44e3d-e0a8-af9e-bd78-2789084a2858",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"a383e551-72c5-c7f3-828b-47da3eaf6320",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						name = "Surecast (ignore weave rules)",
+						uuid = "9a27562a-c0ac-942a-acf0-ed2648e7f0fd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1147 and eventArgs.entityContentID==12369 and eventArgs.spellID==33080 and (p.job==6 or p.job==7 or p.job==24 or p.job==25 or p.job==26 or p.job==27 or p.job==28 or p.job==33 or p.job==35 or p.job==40 or p.job==42)",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "a383e551-72c5-c7f3-828b-47da3eaf6320",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Mitigations",
+			eventType = 3,
+			name = "P9N Beastly Roar - Surecast (casters and healers)",
+			timeout = 3,
+			uuid = "c36fcad8-c084-1009-aab4-7698f422c352",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Dawntrail",
 			uuid = "c8612280-10f4-3998-9158-9a59ff0e79d9",
