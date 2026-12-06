@@ -7207,6 +7207,548 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Endwalker",
+			name = "Anabaseios: The Ninth Circle",
+			uuid = "2c37a0d9-18e5-2f13-9516-308122473954",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle",
+			name = "Kokytos",
+			uuid = "1930a1db-03b8-9bc3-9e2e-a918cc5cdf01",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[33077]='Comet Impact',[33160]='Ecliptic Meteor',[33094]='Touchdown',[33080]='Beastly Roar'}) do\n bl[id]={label=label,source='Normal Raids Reactions'}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9adc6004-baf4-77e8-92f0-5ede5cbcbba8",
+								true,
+							},
+							
+							{
+								"084b8b4a-cd6b-0e69-ac4f-f35654235ba9",
+								true,
+							},
+						},
+						name = "Apply P9N blacklist",
+						uuid = "753b2865-b73f-506a-a7af-79cbdbaa864c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1147,
+						name = "P9N map",
+						uuid = "9adc6004-baf4-77e8-92f0-5ede5cbcbba8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal want={[33077]='Comet Impact',[33160]='Ecliptic Meteor',[33094]='Touchdown',[33080]='Beastly Roar'}\nfor id,label in pairs(want) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "084b8b4a-cd6b-0e69-ac4f-f35654235ba9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos",
+			name = "[Utility] P9N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "692232b4-0b52-2b9e-a88d-60f28f9c2157",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos",
+			name = "AutoSim",
+			uuid = "82841a0e-1b4e-e1d5-850f-f39b9b90fb51",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"c8a4bcf8-47ba-4aa1-b492-7ff9b9bee7e7",
+								true,
+							},
+							
+							{
+								"4ea6a5c7-56cb-64cb-97f2-3e4d1965060b",
+								true,
+							},
+						},
+						name = "helper setup",
+						uuid = "c67533f0-ae03-3a71-9ef8-7d8f58779a9c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1147",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "4ea6a5c7-56cb-64cb-97f2-3e4d1965060b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c8a4bcf8-47ba-4aa1-b492-7ff9b9bee7e7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/AutoSim",
+			eventType = 11,
+			name = "P9N helper setup",
+			timeout = 30,
+			uuid = "8edefdf0-aad9-f099-8ea1-9358c728383f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=1147 then self.used=true return end\ndata.normalRaidsInitialTargets=data.normalRaidsInitialTargets or {}\nlocal states=data.normalRaidsInitialTargets\nlocal state=states['1147_12369'] or {}\nstates['1147_12369']=state\nlocal current=TensorCore.mGetTarget()\nif state.pending then\n if (current and current.id==state.pending) or Now()-state.requestedAt>=1500 then state.pending=nil end\n self.used=true\n return\nend\nif player.incombat or state.done then self.used=true return end\nlocal boss,nearest=nil,35*35\nfor _,c in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=12369}) or {}) do\n if c.alive and c.targetable and c.attackable and c.pos then\n  local dx,dy,dz=c.pos.x-player.pos.x,c.pos.y-player.pos.y,c.pos.z-player.pos.z\n  local dist=dx*dx+dy*dy+dz*dz\n  if dist<=nearest then boss,nearest=c,dist end\n end\nend\nif not boss then self.used=true return end\nstate.done=true\nif not (current and current.alive and current.targetable and current.attackable) then\n state.pending=boss.id\n state.requestedAt=Now()\n Player:SetTarget(boss.id)\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"b39fc0f4-ba16-19a2-bdf8-87fbe647d474",
+								true,
+							},
+							
+							{
+								"8ffb19a3-d0ae-bbd6-93bd-116bbd2c576c",
+								true,
+							},
+						},
+						name = "select Kokytos at encounter start",
+						uuid = "b301e144-864a-66eb-a714-4522f3cbdc1a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=1147 then return false end\nlocal states=data.normalRaidsInitialTargets\nlocal state=states and states['1147_12369']\nreturn (state~=nil and state.pending~=nil) or (not player.incombat and (not state or not state.done))",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "8ffb19a3-d0ae-bbd6-93bd-116bbd2c576c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "b39fc0f4-ba16-19a2-bdf8-87fbe647d474",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/AutoSim",
+			name = "P9N select Kokytos at encounter start",
+			throttleTime = 500,
+			uuid = "0c91480c-036c-3914-9ff2-4ada2aac0cc1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local api=TensorCore.API.TensorACR\nlocal ok,elapsed=pcall(api.getAutoSimTime)\nif ok and type(elapsed)=='number' and elapsed>=0 and elapsed<=60 then\n api.setAutoSimKillTime(343)\n api.clearAutoSimUncertainty()\n api.addAutoSimUncertainty(0,30)\n api.clearAutoSimPhases('FullDowntime')\n data.p9nForecastSet=true\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7008c965-a833-31e0-8ca3-a9864142901d",
+								true,
+							},
+							
+							{
+								"17df1bd9-1ed0-d7d7-aa65-0bdd994d24d9",
+								true,
+							},
+						},
+						name = "AutoSim baseline",
+						uuid = "ffd932b6-07e2-3f98-a279-09f06a5ae09c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1147 and eventArgs.entityContentID==12369 and eventArgs.spellID==33046 and not data.p9nForecastSet",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "7008c965-a833-31e0-8ca3-a9864142901d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "17df1bd9-1ed0-d7d7-aa65-0bdd994d24d9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/AutoSim",
+			eventType = 3,
+			name = "P9N AutoSim baseline",
+			uuid = "cb3508cd-f96d-bb7b-8429-e517d21b0a31",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos",
+			name = "Draws",
+			uuid = "5a66db8e-0c87-7f85-92ea-cf07637835e9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal id=e.spellID\nlocal ms=(e.channelTimeMax or 0)*1000\nlocal src=TensorCore.mGetEntity(e.entityID)\nif not src or not src.pos then self.used=true return end\nlocal red=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal x,y,z=src.pos.x,src.pos.y,src.pos.z\ndata.p9n=data.p9n or {comets={},broken={}}\nlocal s=data.p9n\nif id>=33095 and id<=33098 then\n -- Swinging Kick follows the in/out 2.8 s later (BossMod Combination); front for 33095/33096, rear for 33097/33098\n local h=src.pos.h+((id>=33097) and math.pi or 0)\n red:addTimedCone(ms+2800,x,y,z,40,math.pi,h,0,false,true)\nelseif id==33077 then\n -- Comet Impact: proximity damage, BossMod 15y falloff\n s.comets[e.entityID]=true;s.broken[e.entityID]=nil\n red:addTimedCircle(ms,x,y,z,15,0,false,true)\nelseif id==33094 then\n -- Touchdown: proximity from the centre, BossMod shows it in the last 5 s\n red:addTimedCircle(5000,100,y,100,15,math.max(0,ms-5000),false,true)\nelseif id==33083 then\n -- Ecliptic Meteor: hide behind the comet that did not break\n local safe=TensorCore.getStaticDrawer(0x8033FF33,2)\n local n=0\n for cid in pairs(s.comets) do\n  local c=TensorCore.mGetEntity(cid)\n  if c and c.pos and not s.broken[cid] then\n   local h=TensorCore.getHeadingToTarget({x=100,y=c.pos.y,z=100},c.pos)\n   safe:addTimedRect(ms+2000,c.pos.x+math.sin(h)*2.4,c.pos.y,c.pos.z+math.cos(h)*2.4,8,4,h,0,false,true)\n   n=n+1\n  end\n end\n if n>0 then TensorCore.addAlertText(4000,'HIDE BEHIND THE COMET',1,2,true,75) end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6425ada7-2175-8be3-b2a8-77d0d11692f2",
+								true,
+							},
+						},
+						name = "Draw",
+						uuid = "e7235572-a2bb-5f09-b981-ca0dea53e1cd",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1147 then return false end\nlocal id=eventArgs.spellID\nreturn (id>=33095 and id<=33098) or id==33077 or id==33094 or id==33083",
+						dequeueIfLuaFalse = true,
+						name = "Duty and mechanic",
+						uuid = "6425ada7-2175-8be3-b2a8-77d0d11692f2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Draws",
+			eventType = 3,
+			name = "P9N cast draws (kick, comets, touchdown, meteor)",
+			uuid = "24e0fbbe-eecd-14c8-81c9-936cacdcde33",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.p9n=data.p9n or {comets={},broken={}}\ndata.p9n.broken[eventArgs.entityID]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2841a551-a84d-6ba1-b9c1-14388a530985",
+								true,
+							},
+							
+							{
+								"5278ec18-19a9-9006-b08c-bf4e5bfb256c",
+								true,
+							},
+						},
+						name = "Mark comet broken",
+						uuid = "8e9db79a-c79d-a403-97ba-816bb09a7671",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						localmapid = 1147,
+						name = "P9N map",
+						uuid = "2841a551-a84d-6ba1-b9c1-14388a530985",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==12372 and eventArgs.index==14 and eventArgs.newAnimID==116",
+						dequeueIfLuaFalse = true,
+						name = "Comet overlay change",
+						uuid = "5278ec18-19a9-9006-b08c-bf4e5bfb256c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Draws",
+			eventType = 23,
+			name = "P9N capture breaking comets",
+			uuid = "1e6d4858-25a2-84be-ba40-e0cb15dcdc7f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "TensorCore.getStaticDrawer(0x603333FF,2):addTimedCircle(20000,eventArgs.x,eventArgs.y,eventArgs.z,6,0,false,true)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"de2b4d7d-3150-7d08-b881-9dbc94f7effd",
+								true,
+							},
+							
+							{
+								"dc2fe91e-524b-9100-955d-1c784c787c80",
+								true,
+							},
+						},
+						name = "Draw puddle",
+						uuid = "58925674-b9ef-da75-9ad9-5bdf5fd5c25e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						localmapid = 1147,
+						name = "P9N map",
+						uuid = "de2b4d7d-3150-7d08-b881-9dbc94f7effd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==2013313",
+						dequeueIfLuaFalse = true,
+						name = "Charybdis puddle",
+						uuid = "dc2fe91e-524b-9100-955d-1c784c787c80",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Draws",
+			eventType = 29,
+			name = "P9N Charybdis puddles",
+			uuid = "bf13b81a-79a6-f608-b054-642304dc99b0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "TensorCore.getStaticDrawer(0x603333FF,2):addTimedCircleOnEnt(7000,eventArgs.newTargetID,15,0,false,true)\nTensorCore.addAlertText(4000,'STRETCH TETHER - OUT OF RED',1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6573f937-ef04-73b1-9f00-5aa54aad463c",
+								true,
+							},
+							
+							{
+								"0317c73a-f171-9491-8dc2-0f8793773924",
+								true,
+							},
+						},
+						name = "Stretch hint",
+						uuid = "7d66282c-f693-2202-bd84-fe59c7fe4ea4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						localmapid = 1147,
+						name = "P9N map",
+						uuid = "6573f937-ef04-73b1-9f00-5aa54aad463c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and eventArgs.sourceEntityID==p.id and eventArgs.newTetherID==57 and eventArgs.newTargetContentID==12369",
+						dequeueIfLuaFalse = true,
+						name = "My tether too close",
+						uuid = "0317c73a-f171-9491-8dc2-0f8793773924",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Anabaseios: The Ninth Circle/Kokytos/Draws",
+			eventType = 15,
+			name = "P9N Gluttonous Rampage - stretch tether",
+			uuid = "e825de12-52db-6e86-8954-b16a1afdbf1b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Dawntrail",
 			uuid = "c8612280-10f4-3998-9158-9a59ff0e79d9",
