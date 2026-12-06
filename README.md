@@ -163,7 +163,7 @@ P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua)
 
 ### P12S
 
-- New AutoSim profile for phase 1 and 2: targets Athena and Pallas Athena at the start of each phase, with melee True North and a gap closer before the pull, and plans casters' movement before Missing Link and during The Classical Concepts in phase 2. New draws: an arrow to your spot for Geocentrism (phase 2, by role) and an arrow to your role's tower drop mark for Paradeigma II (phase 1; hidden while you hold a tether or after you dropped a tower). Palladian Grasp shows the cleaved half in red and the safe half in green, Classical Concepts draws an arrow to your safe spot, and a countdown shows when the Missing Link buff lands after Summon Darkness. (06-12-2026)
+- New AutoSim profile for phase 1 and 2: targets Athena and Pallas Athena at the start of each phase, with melee True North and a gap closer before the pull, and plans casters' movement before Missing Link and during The Classical Concepts in phase 2. New draws: an arrow to your spot for Geocentrism (phase 2, by role) and an arrow to your role's tower drop mark for Paradeigma II (phase 1; hidden while you hold a tether or after you dropped a tower). Palladian Grasp shows the cleaved half in red and the safe half in green, Classical Concepts draws an arrow to your safe spot, a countdown shows when the Missing Link buff lands after Summon Darkness, an arrow points supports and DPS to their safe side of Ultima Ray, Palladian Ray shows an arrow to your column spot with a MOVE callout once the cones lock in, and "On the Soul" is on the Moogle Telegraphs blacklist. (06-12-2026)
 
 ### Sil'dihn
 

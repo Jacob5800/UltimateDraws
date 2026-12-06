@@ -484,6 +484,57 @@ local tbl =
 			{
 				actions = 
 				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "MoogleTelegraphs.Settings.aoeIDUserBlacklist[33540] = {label = 'On the Soul', source = 'P12S Reactions (EU Savage)'}\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"f9cceb04-d9a1-7876-9f99-572ce1d2d82c",
+									true,
+								},
+							},
+							name = "Blacklist On the Soul",
+							uuid = "4c930b7b-935e-66c9-9c51-35e61e10f311",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal e = bl[33540]\nreturn not (type(e) == 'table' and e.label == 'On the Soul' and e.source == 'P12S Reactions (EU Savage)')",
+							name = "On the Soul entry missing",
+							uuid = "f9cceb04-d9a1-7876-9f99-572ce1d2d82c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				mechanicTime = 11.1,
+				name = "[Utility] P12S Moogle Telegraphs blacklist",
+				throttleTime = 5000,
+				timeRange = true,
+				timelineIndex = 2,
+				timerStartOffset = -120,
+				uuid = "b7ec31eb-a4cc-17d2-8b5f-38d792504653",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
 				},
 				conditions = 
 				{
@@ -1843,6 +1894,31 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Ultima Ray (3 Hemitheos lines through the small arena centre (100,90)): the safe spots are the two ends of the one axis with no line.\n-- Supports (T1,T2,H1,H2) take the N/W end, DPS (M1,M2,R1,R2) the S/E end. The Hemitheos are placed at about +51.9 s, ~4 s before the cast, so the pattern is known early.\n-- Axis 0 = N-S, 1 = NW-SE, 2 = E-W, 3 = NE-SW (undirected). NE-SW missing: supports NE, DPS SW (assumed, N before W). Stand radius 5.5; replay check pending.\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal g = data.p12s_ray\nif not g then\n    local axes, n = {}, 0\n    for _, e in pairs(TensorCore.entityList('contentid=12383')) do\n        local dx, dz = e.pos.x - 100, e.pos.z - 90\n        if dx * dx + dz * dz > 25 then\n            local a = math.atan2(math.sin(e.pos.h), math.cos(e.pos.h))\n            local ang = a % math.pi\n            local k = math.floor(ang / (math.pi / 4) + 0.5) % 4\n            if not axes[k] then axes[k] = true n = n + 1 end\n        end\n    end\n    if n < 3 then return end\n    local missing\n    for k = 0, 3 do if not axes[k] then missing = k end end\n    if missing == nil then return end\n    local s, c = 5.5, 3.9\n    local spots = {\n        [0] = {sup = {100, 90 - s}, dps = {100, 90 + s}},\n        [1] = {sup = {100 - c, 90 - c}, dps = {100 + c, 90 + c}},\n        [2] = {sup = {100 - s, 90}, dps = {100 + s, 90}},\n        [3] = {sup = {100 + c, 90 - c}, dps = {100 - c, 90 + c}},\n    }\n    g = {spots = spots[missing], missing = missing}\n    data.p12s_ray = g\n    TensorCore.timelineLogToFile(string.format('[P12S Ultima Ray] lines=%d missing axis=%d\\n', n, missing))\nend\nlocal sup = slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2'\nlocal spot = sup and g.spots.sup or g.spots.dps\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal target = {x = spot[1], y = p.pos.y, z = spot[2]}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist < 1.2 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1051.9,
+				name = "[P12S Draw] Ultima Ray group side arrow",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 11.5,
+				timerStartOffset = -1,
+				uuid = "15e5852d-639f-8a98-a2a3-80e30afbaa7c",
+				version = 2,
+			},
+		},
 	},
 	[94] = 
 	{
@@ -2022,7 +2098,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = false}\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 1 marker=%d column=%d\\n', m, col))\nself.used = true",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = false}\ndata.p12s_col = col\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 1 marker=%d column=%d\\n', m, col))\nself.used = true",
 							conditions = 
 							{
 								
@@ -2116,6 +2192,94 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "3004f369-4661-d704-9239-770474ca4940",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Palladian Ray: the baited cones (33572) have locked in; the rest follow 1.6 s later, so move away now.\nTensorCore.addAlertText(1500, 'MOVE', 1, 2, true, 75)\nTensorCore.timelineLogToFile('[P12S Palladian Ray] baited cones locked, move callout\\n')\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"01b77392-017f-1c3f-a9f9-b3fe1b5c2fb3",
+									true,
+								},
+							},
+							name = "Move callout",
+							uuid = "5b8fb6ce-3664-f877-a19f-57c3677539cb",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return not not (eventArgs.spellID == 33572)",
+							dequeueIfLuaFalse = true,
+							name = "Palladian Ray baited cones",
+							uuid = "01b77392-017f-1c3f-a9f9-b3fe1b5c2fb3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 2,
+				mechanicTime = 1133.4,
+				name = "[P12S Callout] Palladian Ray move (1)",
+				timeRange = true,
+				timelineIndex = 101,
+				timerEndOffset = 4,
+				timerStartOffset = -8,
+				uuid = "f5878ba5-0af6-9b9f-97c6-76f0bfd8945d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Palladian Ray: stand in your B/P/O/G column (x = 88, 96, 104, 112, from your Classical Concepts icon); Alpha north, Beta south.\n-- Row z values are ESTIMATED (north 88, south 96: between the shape rows 84/92/100); replay check pending. Without a detected Alpha/Beta both are drawn.\n-- Drawn until the baited cones lock in (about 132.7 s after P2 start); the MOVE callout follows.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 88 + col * 8\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1133.4,
+				name = "[P12S Draw] Palladian Ray 1 arrow to column spot",
+				timeRange = true,
+				timelineIndex = 101,
+				timerEndOffset = 0.3,
+				timerStartOffset = -6,
+				uuid = "f657c14e-544c-3a92-b5e0-aa0b321b1188",
+				version = 2,
+			},
 		},
 	},
 	[102] = 
@@ -2320,7 +2484,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = true}\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 2 marker=%d column=%d\\n', m, col))\nself.used = true",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = true}\ndata.p12s_col = col\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 2 marker=%d column=%d\\n', m, col))\nself.used = true",
 							conditions = 
 							{
 								
@@ -2400,6 +2564,94 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "84557113-b8da-d15e-bdae-d3b378cb10ed",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Palladian Ray: the baited cones (33572) have locked in; the rest follow 1.6 s later, so move away now.\nTensorCore.addAlertText(1500, 'MOVE', 1, 2, true, 75)\nTensorCore.timelineLogToFile('[P12S Palladian Ray] baited cones locked, move callout\\n')\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"7c9931d1-cdaf-0638-ac85-49715739f81d",
+									true,
+								},
+							},
+							name = "Move callout",
+							uuid = "35cdf1f9-3cd5-ba6e-91be-8aa760af4d3a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return not not (eventArgs.spellID == 33572)",
+							dequeueIfLuaFalse = true,
+							name = "Palladian Ray baited cones",
+							uuid = "7c9931d1-cdaf-0638-ac85-49715739f81d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 2,
+				mechanicTime = 1322.7,
+				name = "[P12S Callout] Palladian Ray move (2)",
+				timeRange = true,
+				timelineIndex = 126,
+				timerEndOffset = 4,
+				timerStartOffset = -8,
+				uuid = "9d6dcb9d-96e3-faf0-966b-3794941cee92",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Palladian Ray 2 (after Classical Concepts 2, inverted positions: (200 - x, 184 - z)): same logic as Palladian Ray 1; row z values estimated.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 200 - (88 + col * 8)\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = 184 - z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1322.7,
+				name = "[P12S Draw] Palladian Ray 2 arrow to column spot",
+				timeRange = true,
+				timelineIndex = 126,
+				timerEndOffset = 0.3,
+				timerStartOffset = -6,
+				uuid = "99d2d316-02d4-775c-8c5b-b1e0cb304aa4",
+				version = 2,
+			},
 		},
 	},
 	[128] = 
