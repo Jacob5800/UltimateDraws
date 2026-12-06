@@ -11589,7 +11589,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "LevellingDungeons.draw(eventArgs, {[25343]={[\"kind\"]=\"Rect\",[\"v\"]={20,20}},[24168]={[\"kind\"]=\"Rect\",[\"v\"]={60,8}},[25357]={[\"kind\"]=\"Rect\",[\"v\"]={40,5}},[25358]={[\"kind\"]=\"Circle\",[\"v\"]={3}},[25352]={[\"kind\"]=\"Circle\",[\"v\"]={6}},[25356]={[\"kind\"]=\"Circle\",[\"v\"]={3}}})\nself.used = true",
+						actionLua = "local L=LevellingDungeons\nlocal e=eventArgs\n-- Erupting Pain is a 6y circle on each targeted player: follow that player until it resolves.\nif e.aoeID==25352 and e.targetAttach and e.targetAttach~=0 then\n    if L.settings.draws and not e.friendly then\n        local ms=e.startTime+e.duration*1000-Now()\n        if ms>0 and ms<=30000 then\n            local id=TensorCore.getStaticDrawer(0x603333FF,2):addTimedCircleOnEnt(ms,e.targetAttach,6,0,false,true)\n            if id then L.state().draws[id]=Now()+ms end\n        end\n    end\nelse\n    L.draw(e, {[25343]={[\"kind\"]=\"Rect\",[\"v\"]={20,20}},[24168]={[\"kind\"]=\"Rect\",[\"v\"]={60,8}},[25357]={[\"kind\"]=\"Rect\",[\"v\"]={40,5}},[25358]={[\"kind\"]=\"Circle\",[\"v\"]={3}},[25352]={[\"kind\"]=\"Circle\",[\"v\"]={6}},[25356]={[\"kind\"]=\"Circle\",[\"v\"]={3}}})\nend\nself.used = true",
 						conditions = 
 						{
 							

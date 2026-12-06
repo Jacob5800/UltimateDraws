@@ -167,6 +167,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
+- levelling dungeons: in The Tower of Babil, the Erupting Pain circles now follow the targeted players until they go off. (06-12-2026)
 - levelling dungeons: in The Tower of Babil, offensive cooldowns are no longer held at the start of each trash pull. The final-pack and low-HP holds stay. Moogle Telegraphs no longer draws Thermal Suppression, Mega Graviton or Imperatum. The last trash pack before each boss is now recognised, so cooldowns stay off for that whole pack instead of switching back on. (06-12-2026)
 - The Aetherfont: Lyngbakr's Waterspout spreads now follow the targeted players, and Moogle Telegraphs no longer draws Body Slam, Upsweep, Waterspout, Arkas's Battle Cry, Octomammoth's Tidal Roar or Breathstroke. Octostroke, Saline Spit, Tidal Breath and Breathstroke now show the safe area as a green zone with the hits cut out. (06-12-2026)
 - highleveldungeons: during trash pulls, if you have no target, you now target the highest-level enemy in combat within 30y. (06-12-2026)
