@@ -326,6 +326,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### EX5 Necron
 
+- [AA] Autosim Necro: on a countdown, melee use True North at 2 s and dash in on Necron at 0.5 s (Viper Slither, Samurai Gyoten, Reaper Hell's Ingress after facing the boss). (06-12-2026)
+
 - New [AA] Autosim Necro profile for the Minstrel's Ballad: Necron's Embrace (timeline necron-ex): AutoSim forecast with an adjustable kill time (hard enrage about 658 s), downtime for the jail intermission, caster downtime for Cold Grip, End's Embrace and Grand Cross, party burst windows that skip the adds and jail and restart at P2 (adjustable strength), no DoTs on the hands for BRD, BLM, SAM and RPR, and automatic Necron targeting. Settings window out of combat. (06-12-2026)
 
 ### Trials
