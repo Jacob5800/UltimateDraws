@@ -332,7 +332,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### EX7 Doomtrain
 
-- New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
+- New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in when still out of melee range (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
 
 ### Trials
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)

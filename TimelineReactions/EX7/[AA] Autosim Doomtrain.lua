@@ -605,8 +605,8 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local t=TensorCore.mGetTarget()\nreturn not not (t and t.contentid==14284 and t.targetable and t.attackable)",
-							name = "Doomtrain targeted",
+							conditionLua = "-- only dash when not already in melee range (logs: melee start 2-8 y outside the train's hitbox)\nlocal t=TensorCore.mGetTarget()\nif not (t and t.contentid==14284 and t.targetable and t.attackable) then return false end\nreturn not not (t.distance2d and t.hitradius and t.distance2d-t.hitradius>3)",
+							name = "Doomtrain targeted, out of melee",
 							uuid = "37d0684d-6113-e73a-996e-f3ff0d52014f",
 							version = 3,
 						},
