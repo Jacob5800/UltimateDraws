@@ -99,6 +99,7 @@ Updated 20-10-2026. Live authoring destination: dsrreactions\lpdu strats, dsw 1.
 ## Pending EU replay observations
 - New 20-10 EU replay logs are populating. Compare actual coordinates/timing; historical placed waymarks may be NAUR and must not set destinations.
 - Verify actual draw rendering, steady text, countdown alignment, P1 four beam positions, P3 tower and bait transitions.
+- Revision 216 (06-12-2026): P2 Sanctity direction world text on the player (option sanctityDirText, default on, mirrored in Ultimate Settings; refreshed every 900 ms for 1000 ms). Not replayed: confirm it shows for the whole move and switches to INTO CLEARED ORBS.
 - Revision 215 (06-12-2026): P7 Exaflare subtractive safe area (option p7ExaSubtractive, default on, mirrored in Ultimate Settings) ported from Masado1170 DSR Draws (waves at first channel end +270 ms, offsets 0/1860/3720/5580/7330, 7y steps forward/left/right, r6; in/out cut from S.sword around the 28059 cast position). Not replayed: confirm wave timing/positions and in/out cut against a P7 replay.
 - Verify raw 2056 status count availability for P7; unknown counts intentionally do not produce guessed pre-hit arrows.
 - Verify gaze map-effect index/state mapping and ACR face-lock release in replay/live behavior. Isolated tests are not runtime proof.
