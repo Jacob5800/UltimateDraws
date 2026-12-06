@@ -1672,6 +1672,69 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "072ce43a-7026-ee7c-ac48-f7e588817442",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Summon Darkness channel (3.0 s) + 7.3 s: the Missing Link buff lands on the party (replays: first buff 58.5 s after pull start, 10.3 s after the channel starts at 48.2 s;\n-- tethers appear about 0.3 s earlier; one replay showed the buffs 0.4 s earlier).\nlocal ms = math.floor(((eventArgs.channelTimeMax or 3.0) + 7.3) * 1000)\nAnyoneCore.addWorldTextCountdown(ms, {x = 100, y = 1, z = 90}, 0xFFFFFFFF, true, 1.5)\nTensorCore.timelineLogToFile(string.format('[P12S Missing Link timer] countdown %d ms\\n', ms))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"52165d54-11e8-bd23-917b-01c57c955723",
+									true,
+								},
+							},
+							name = "Countdown to Missing Link buff",
+							uuid = "84dcb588-a4f8-90e6-82cd-beca138cd866",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "if eventArgs.entityContentID ~= 12382 or eventArgs.spellID ~= 33583 then return false end\nlocal e = TensorCore.mGetEntity(eventArgs.entityID)\nreturn not not (e and e.targetable)",
+							dequeueIfLuaFalse = true,
+							name = "Pallas Athena Summon Darkness",
+							uuid = "52165d54-11e8-bd23-917b-01c57c955723",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 3,
+				mechanicTime = 1051.9,
+				name = "[P12S Draw] Missing Link buff countdown",
+				timeRange = true,
+				timelineIndex = 92,
+				timerEndOffset = 3,
+				timerStartOffset = -6,
+				uuid = "a810c1d3-1c48-0402-a563-8ed8c569b952",
+				version = 2,
+			},
+		},
 	},
 	[94] = 
 	{
