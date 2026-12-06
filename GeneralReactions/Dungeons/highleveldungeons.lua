@@ -7066,7 +7066,136 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  for id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry', [33356] = 'Tidal Roar' }) do\n    list[id] = { label = label, source = 'High Level Dungeons Reactions' }\n  end\nend\nself.used = true\n",
+						actionLua = "local e=eventArgs\ndata.octoSub=data.octoSub or {list={}}\nlocal s=data.octoSub\nlocal ent=TensorCore.mGetEntity(e.entityID)\nif ent and ent.pos then s.bx,s.by,s.bz=ent.pos.x,ent.pos.y,ent.pos.z end\ns.list[#s.list+1]={id=e.aoeID,x=e.x,y=e.y,z=e.z,h=e.heading,expire=Now()+((e.duration or 5)+0.5)*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"695982c0-368d-707c-b563-c18f96912836",
+								true,
+							},
+							
+							{
+								"65023ce3-d5db-afeb-8d66-6c9c6a4668fb",
+								true,
+							},
+						},
+						name = "Store hazard",
+						uuid = "6f705f38-b64b-49c9-8b81-0877b7e06df2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						localmapid = 1126,
+						name = "Aetherfont map",
+						uuid = "695982c0-368d-707c-b563-c18f96912836",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==33348 or id==33351 or id==33353 or id==33354 or id==34551 or id==33344 or id==41360",
+						dequeueIfLuaFalse = true,
+						name = "Octomammoth/Lyngbakr hazard",
+						uuid = "65023ce3-d5db-afeb-8d66-6c9c6a4668fb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Aetherfont/Draws",
+			eventType = 18,
+			name = "[Draw] Octomammoth - subtractive hazard capture",
+			uuid = "26104a93-a160-771a-99e1-296f41fe740e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.octoSub\nif not s or not s.list then return end\nlocal now=Now()\nfor i=#s.list,1,-1 do if now>=s.list[i].expire then table.remove(s.list,i) end end\nif #s.list==0 or not s.bx then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif not channel then return end\nlocal flags=Argus2.RenderFlags\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\nsafe:addCircle(s.bx,s.by,s.bz,30,false,baseFlags)\nfor _,d in ipairs(s.list) do\n local id=d.id\n if id==33348 then mask:addCone(d.x,d.y,d.z,16,math.pi*2/3,d.h,false,maskFlags)\n elseif id==33354 or id==34551 then mask:addCone(d.x,d.y,d.z,35,math.pi,d.h,false,maskFlags)\n elseif id==33344 or id==41360 then mask:addCone(d.x,d.y,d.z,40,math.pi,d.h,false,maskFlags)\n elseif id==33351 then mask:addCircle(d.x,d.y,d.z,12,false,maskFlags)\n elseif id==33353 then mask:addCircle(d.x,d.y,d.z,8,false,maskFlags) end\nend",
+						conditions = 
+						{
+							
+							{
+								"1e830da3-99e2-7ec5-b2b6-233de5855ec7",
+								true,
+							},
+							
+							{
+								"308f3992-c161-602e-9c70-ea7ac8f1f00c",
+								true,
+							},
+						},
+						name = "Draw safe area",
+						uuid = "d31829c8-8eb5-6563-bd25-a4ae214c07d6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						localmapid = 1126,
+						name = "Aetherfont map",
+						uuid = "1e830da3-99e2-7ec5-b2b6-233de5855ec7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.octoSub\nreturn not not (s and s.list and #s.list>0)",
+						name = "Hazards active",
+						uuid = "308f3992-c161-602e-9c70-ea7ac8f1f00c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Aetherfont/Draws",
+			eventType = 12,
+			name = "[Draw] Octomammoth - subtractive safe area",
+			uuid = "25f8ca5a-1ac9-0a47-a9b1-13a5b7642bcc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  for id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry', [33356] = 'Tidal Roar', [34551] = 'Breathstroke' }) do\n    list[id] = { label = label, source = 'High Level Dungeons Reactions' }\n  end\nend\nself.used = true\n",
 						conditions = 
 						{
 							
@@ -7106,7 +7235,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nfor id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry', [33356] = 'Tidal Roar' }) do\n  local e = list[id]\n  if type(e) ~= 'table' or e.label ~= label or e.source ~= 'High Level Dungeons Reactions' then return true end\nend\nreturn false",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nfor id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout', [33364] = 'Battle Cry', [34605] = 'Battle Cry', [33356] = 'Tidal Roar', [34551] = 'Breathstroke' }) do\n  local e = list[id]\n  if type(e) ~= 'table' or e.label ~= label or e.source ~= 'High Level Dungeons Reactions' then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "e582b89b-9acf-ad42-9717-68eacec2981a",

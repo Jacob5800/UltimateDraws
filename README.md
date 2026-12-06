@@ -167,7 +167,7 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 ### Dungeons
 
-- The Aetherfont: Lyngbakr's Waterspout spreads now follow the targeted players, and Moogle Telegraphs no longer draws Body Slam, Upsweep, Waterspout, Arkas's Battle Cry or Octomammoth's Tidal Roar. (06-12-2026)
+- The Aetherfont: Lyngbakr's Waterspout spreads now follow the targeted players, and Moogle Telegraphs no longer draws Body Slam, Upsweep, Waterspout, Arkas's Battle Cry, Octomammoth's Tidal Roar or Breathstroke. Octostroke, Saline Spit, Tidal Breath and Breathstroke now show the safe area as a green zone with the hits cut out. (06-12-2026)
 - highleveldungeons: during trash pulls, if you have no target, you now target the highest-level enemy in combat within 30y. (06-12-2026)
 - dungeon lol: on map 1279, Moogle Telegraphs no longer draws Brushfire, Whirling Gaol, Paranormal Activity, Violet Bolt, Fulgurous Howl or Electrowave. (03-12-2026)
 
