@@ -7059,6 +7059,119 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif list then\n  for id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout' }) do\n    list[id] = { label = label, source = 'High Level Dungeons Reactions' }\n  end\nend\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"ad4ec0e9-7034-a9f1-8eb1-331d2a4297ba",
+								true,
+							},
+							
+							{
+								"e582b89b-9acf-ad42-9717-68eacec2981a",
+								true,
+							},
+						},
+						name = "Apply Aetherfont blacklist",
+						uuid = "03c41e14-55e9-0623-a194-32b662e6c1e2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1126,
+						name = "Aetherfont map",
+						uuid = "ad4ec0e9-7034-a9f1-8eb1-331d2a4297ba",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local list = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not list then return false end\nfor id, label in pairs({ [33335] = 'Body Slam', [33338] = 'Upsweep', [33342] = 'Waterspout' }) do\n  local e = list[id]\n  if type(e) ~= 'table' or e.label ~= label or e.source ~= 'High Level Dungeons Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "e582b89b-9acf-ad42-9717-68eacec2981a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Aetherfont",
+			name = "[Utility] The Aetherfont - Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "8bfd14f8-2143-e553-b745-0e2e24b34299",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Waterspout: 5y spread that follows the targeted player until it resolves.\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 0.3) * 1000, eventArgs.targetID, 5, 0, false)\nself.used = true\n",
+						conditions = 
+						{
+							
+							{
+								"179c8e88-dbed-1d5f-a599-bb721a7113e0",
+								true,
+							},
+						},
+						name = "Draw 5y circle on the target",
+						uuid = "fb3c9161-25fd-f096-9729-9e9c793605d9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Player.localmapid == 1126 and eventArgs.spellID == 33342",
+						name = "Aetherfont, Waterspout",
+						uuid = "179c8e88-dbed-1d5f-a599-bb721a7113e0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Aetherfont",
+			eventType = 3,
+			name = "[Aetherfont] Lyngbakr - Waterspout spreads on players",
+			uuid = "64f32428-bcb7-f4ce-be67-4c940fd0c13f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Endwalker",
 			name = "Lunar Subterrane",
 			uuid = "16ff5fb8-b9de-c1fc-b9bd-6463d9055974",
