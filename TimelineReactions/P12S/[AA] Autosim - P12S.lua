@@ -1830,6 +1830,94 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "b2879474-0abf-5b79-b401-bec482819b36",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = false}\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 1 marker=%d column=%d\\n', m, col))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"63c5eabe-986c-17f2-8c18-8ea7d5b75273",
+									true,
+								},
+							},
+							name = "Store column",
+							uuid = "f045870a-3cc3-b293-81b5-e3cbc39d75b6",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal m = eventArgs.markerID\nreturn not not (p and eventArgs.entityID == p.id and (m == 367 or m == 368 or m == 369 or m == 370))",
+							dequeueIfLuaFalse = true,
+							name = "My Classical Concepts icon",
+							uuid = "63c5eabe-986c-17f2-8c18-8ea7d5b75273",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 4,
+				mechanicTime = 1108.6,
+				name = "[P12S Draw] Classical Concepts 1 column",
+				timeRange = true,
+				timelineIndex = 99,
+				timerEndOffset = 10,
+				timerStartOffset = -4,
+				uuid = "2808a66d-ab89-4103-ad71-ff14ebe8d90e",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Classical Concepts safe spot (BossMod ClassicalConcepts): columns x=88,96,104,112 by icon (cross, square, circle, triangle); the hexagon of your column,\n-- linked to the neighbouring triangle (Alpha 3560) or square (Beta 3561) with the fewest neighbouring hexagons; safe spot = hexagon + (linked - hexagon) / 3.\n-- Without a detected debuff both spots are drawn. Replay check pending: the replay logs show no Alpha/Beta statuses.\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1108.6,
+				name = "[P12S Draw] Classical Concepts 1 arrow to safe spot",
+				timeRange = true,
+				timelineIndex = 99,
+				timerEndOffset = 14,
+				timerStartOffset = -2,
+				uuid = "315f813f-c62b-24a2-8a60-cc6e13a30069",
+				version = 2,
+			},
+		},
 	},
 	[100] = 
 	{
@@ -2039,6 +2127,94 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "77ce97b6-5824-13b7-be7c-d4251d5bfdc3",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = true}\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 2 marker=%d column=%d\\n', m, col))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"35bbd8c2-92e3-7d67-bd33-6ce294d7ff55",
+									true,
+								},
+							},
+							name = "Store column",
+							uuid = "db1a303e-2317-479f-a70f-eee4991cf31a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal m = eventArgs.markerID\nreturn not not (p and eventArgs.entityID == p.id and (m == 367 or m == 368 or m == 369 or m == 370))",
+							dequeueIfLuaFalse = true,
+							name = "My Classical Concepts icon",
+							uuid = "35bbd8c2-92e3-7d67-bd33-6ce294d7ff55",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 4,
+				mechanicTime = 1296.8,
+				name = "[P12S Draw] Classical Concepts 2 column",
+				timeRange = true,
+				timelineIndex = 124,
+				timerEndOffset = 10,
+				timerStartOffset = -4,
+				uuid = "cd5075fe-832c-9bc6-a6c5-47c083d1dc2c",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Classical Concepts 2 (inverted positions, BossMod: (200 - x, 184 - z)); same logic as Classical Concepts 1.\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1296.8,
+				name = "[P12S Draw] Classical Concepts 2 arrow to safe spot",
+				timeRange = true,
+				timelineIndex = 124,
+				timerEndOffset = 14,
+				timerStartOffset = -2,
+				uuid = "3b8806dc-120e-cdb6-a65a-4b286e77f022",
+				version = 2,
+			},
 		},
 	},
 	[126] = 
