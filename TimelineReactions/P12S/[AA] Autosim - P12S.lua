@@ -558,6 +558,41 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "8d183241-d6dc-9669-8412-e6708a7d8573",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Paradeigma II (Engravement of Souls): arrows to the number-mark waymarks where this role may drop its towers.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports drop on 1,2,3 (clockwise from A), DPS on 4,3,2 (counter-clockwise from A).\n-- Which of the candidates applies is not derived here (BossMod shows the real towers): first priority green, the rest yellow.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when a mark is not placed.\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal marks = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and {1, 2, 3} or {4, 3, 2}\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nfor i = 1, #marks do\n    local x, y, z, active = Argus.getWaymarkInfo(4 + marks[i])\n    if active then\n        local target = {x = x, y = p.pos.y, z = z}\n        local dist = TensorCore.getDistance2d(p.pos, target)\n        if dist > 1.5 then\n            local color = i == 1 and GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8) or GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\n            local drawer = TensorCore.getStaticDrawer(color, 2)\n            drawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n        end\n    end\nend\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 65,
+				name = "[P12S Draw] Paradeigma II tower drop marks",
+				timeRange = true,
+				timelineIndex = 11,
+				timerEndOffset = 13.5,
+				timerStartOffset = -1,
+				uuid = "4348117c-7d57-a71f-9acb-441abc11d4bb",
+				version = 2,
+			},
+		},
 	},
 	[12] = 
 	{
@@ -1575,6 +1610,94 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "012e2e42-507d-9070-a10b-d430219d8f23",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s = eventArgs.spellID\nlocal pattern = s == 33577 and 'V' or (s == 33578 and 'C' or 'H')\ndata.p12s_geo = {pattern = pattern, at = Now()}\nlocal R = AnyoneCore.Roster\nTensorCore.timelineLogToFile(string.format('[P12S Geocentrism] pattern=%s spell=%d slot=%s\\n', pattern, s, tostring(R and R.current() and R.mySlot())))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"e5c74414-54dd-1d71-b7eb-20e516cc3e5d",
+									true,
+								},
+							},
+							name = "Store Geocentrism pattern",
+							uuid = "6f2f0fc3-305b-7e9f-9fe7-da885d347e27",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s = eventArgs.spellID\nreturn not not (eventArgs.entityContentID == 12382 and (s == 33577 or s == 33578 or s == 33579))",
+							dequeueIfLuaFalse = true,
+							name = "Pallas Athena Geocentrism",
+							uuid = "e5c74414-54dd-1d71-b7eb-20e516cc3e5d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 3,
+				mechanicTime = 1084.2,
+				name = "[P12S Draw] Geocentrism pattern",
+				timeRange = true,
+				timelineIndex = 96,
+				timerEndOffset = 4,
+				timerStartOffset = -14,
+				uuid = "33ea5cb3-18dd-903c-9a47-344d3444234a",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Arrow from the player to their Geocentrism spot (Party Roster slot, boss-relative: boss at (100,80), small arena centre (100,90)).\n-- Spots are ESTIMATED from the strat screenshots (columns/rows between the Demi Parhelion circles); replay check pending.\nlocal g = data.p12s_geo\nif not g then return end\nif Now() - g.at > 7700 then data.p12s_geo = nil return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nlocal P = {\n    -- vertical lines (cast 33577): two columns between the lines\n    V = {T1 = {97.5, 84.5}, T2 = {102.5, 84.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R1 = {97.5, 95.5}, R2 = {102.5, 95.5}},\n    -- horizontal lines (cast 33579): two rows between the lines\n    H = {T1 = {95, 87.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, T2 = {105, 87.5}, R1 = {95, 92.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R2 = {105, 92.5}},\n    -- circle + donut (cast 33578): ring of radius 2.5 around the centre\n    C = {M1 = {99.06, 87.68}, M2 = {100.94, 87.68}, T1 = {97.9, 88.64}, T2 = {102.1, 88.64}, H1 = {97.71, 90.99}, H2 = {102.29, 90.99}, R1 = {99.1, 92.33}, R2 = {100.9, 92.33}},\n}\nlocal spot = P[g.pattern] and P[g.pattern][slot]\nif not spot then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal target = {x = spot[1], y = p.pos.y, z = spot[2]}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist < 1.2 then return end\nlocal heading = TensorCore.getHeadingToTarget(p.pos, target)\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, heading, dist - 1, 0.5, 1, 1, true)\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1084.2,
+				name = "[P12S Draw] Geocentrism arrow to spot",
+				timeRange = true,
+				timelineIndex = 96,
+				timerEndOffset = 4,
+				timerStartOffset = -10,
+				uuid = "4b37c1a6-d414-4d2f-a521-50f78c183cc8",
+				version = 2,
+			},
 		},
 	},
 	[97] = 
