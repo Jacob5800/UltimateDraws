@@ -79,7 +79,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "LevellingDungeons.update()\nself.used=true",
+						actionLua = "-- Tower of Babil last trash packs before each boss, measured from the 06-12-2026 runs.\n-- Lugae's pack is pulled at x~280 and fought at x~215, so it has two areas.\nlocal babil=LevellingDungeons.definitions[969]\nif babil and not babil.lastPacks0612 then\n    local barnabas={[10872]=true,[10873]=true,[10874]=true,[10875]=true,[10876]=true,[10877]=true,[10901]=true}\n    local lugae={[10884]=true,[10885]=true}\n    local anima={[10886]=true,[10887]=true,[10888]=true,[10889]=true,[10891]=true,[10892]=true}\n    babil.pools={\n        {ids=barnabas,x=-260,y=-180,z=140},\n        {ids=lugae,x=265,y=0,z=372},\n        {ids=lugae,x=225,y=0,z=372},\n        {ids=anima,x=15,y=490,z=-72},\n    }\n    babil.lastPacks0612=true\nend\nLevellingDungeons.update()\nself.used=true",
 						conditions = 
 						{
 							
@@ -11655,7 +11655,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nblacklist[25338]={label='Thermal Suppression',source='Levelling Dungeons Reactions'}\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nblacklist[25338]={label='Thermal Suppression',source='Levelling Dungeons Reactions'}\nblacklist[25344]={label='Mega Graviton',source='Levelling Dungeons Reactions'}\nblacklist[25353]={label='Imperatum',source='Levelling Dungeons Reactions'}\nself.used=true",
 						conditions = 
 						{
 							
@@ -11695,7 +11695,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal e=MoogleTelegraphs.Settings.aoeIDUserBlacklist[25338]\nreturn type(e)~='table' or e.label~='Thermal Suppression' or e.source~='Levelling Dungeons Reactions'",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal b=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[25338]='Thermal Suppression',[25344]='Mega Graviton',[25353]='Imperatum'}) do\n    local e=b[id]\n    if type(e)~='table' or e.label~=label or e.source~='Levelling Dungeons Reactions' then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "76845f40-94f8-6e44-93e2-5f9d476e663a",
