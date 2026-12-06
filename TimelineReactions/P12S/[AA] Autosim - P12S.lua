@@ -580,7 +580,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Paradeigma II (Engravement of Souls): arrows to the number-mark waymarks where this role may drop its towers.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports drop on 1,2,3 (clockwise from A), DPS on 4,3,2 (counter-clockwise from A).\n-- Which of the candidates applies is not derived here (BossMod shows the real towers): first priority green, the rest yellow.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when a mark is not placed.\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal marks = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and {1, 2, 3} or {4, 3, 2}\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nfor i = 1, #marks do\n    local x, y, z, active = Argus.getWaymarkInfo(4 + marks[i])\n    if active then\n        local target = {x = x, y = p.pos.y, z = z}\n        local dist = TensorCore.getDistance2d(p.pos, target)\n        if dist > 1.5 then\n            local color = i == 1 and GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8) or GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\n            local drawer = TensorCore.getStaticDrawer(color, 2)\n            drawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n        end\n    end\nend\n",
+				execute = "-- Paradeigma II (Engravement of Souls): arrow to the first-priority number-mark waymark where this role drops its tower.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports 1 (then 2, 3; clockwise from A), DPS 4 (then 3, 2; counter-clockwise from A). Only the first priority is drawn.\n-- Hidden while you hold an Anthropos tether (ids 233/234/250/251) and once you have dropped a tower (Umbral/Astral Glow on you: you cannot soak);\n-- state is tracked by '[P12S Draw] Paradeigma II own tether' and '[P12S Draw] Paradeigma II tower dropped'.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when the mark is not placed.\nlocal e = data.p12s_eos\nif e and (e.tethered or e.dropped) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal mark = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and 1 or 4\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x, y, z, active = Argus.getWaymarkInfo(4 + mark)\nif not active then return end\nlocal target = {x = x, y = p.pos.y, z = z}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 65,
@@ -590,6 +590,114 @@ local tbl =
 				timerEndOffset = 13.5,
 				timerStartOffset = -1,
 				uuid = "4348117c-7d57-a71f-9acb-441abc11d4bb",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- tethered = true from the Anthropos tether until it resolves (removed); tower arrows stay hidden meanwhile.\nlocal t = eventArgs.newTetherID\nlocal on = t == 233 or t == 234 or t == 250 or t == 251\nlocal e = data.p12s_eos or {}\ne.tethered = on\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] own tether %s (tether %d)\\n', on and 'on' or 'resolved', t))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"de6ac985-4c37-9378-98ff-2f50ff14020c",
+									true,
+								},
+							},
+							name = "Track own tether",
+							uuid = "79275952-a0fe-6b56-855e-a3122c490db4",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal function mine(t) return t == 233 or t == 234 or t == 250 or t == 251 end\nlocal gained = eventArgs.newTargetID == p.id and mine(eventArgs.newTetherID)\nlocal lost = eventArgs.oldTargetID == p.id and mine(eventArgs.oldTetherID) and eventArgs.newTetherID == 0\nreturn not not (gained or lost)",
+							dequeueIfLuaFalse = true,
+							name = "Anthropos tether on me",
+							uuid = "de6ac985-4c37-9378-98ff-2f50ff14020c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 15,
+				loop = true,
+				mechanicTime = 65,
+				name = "[P12S Draw] Paradeigma II own tether",
+				timeRange = true,
+				timelineIndex = 11,
+				timerEndOffset = 14,
+				timerStartOffset = -3,
+				uuid = "e5b7694b-9f9a-d46c-a3ec-eda028d03581",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- A player who dropped a tower cannot soak: tower arrows stay hidden afterwards.\nlocal e = data.p12s_eos or {}\ne.dropped = true\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] tower dropped spell=%d\\n', eventArgs.spellID))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"3108117a-5882-1b5a-9ec7-4a6a6fe48415",
+									true,
+								},
+							},
+							name = "Remember own tower drop",
+							uuid = "19e9b2fc-f49e-37b0-9713-bfb754f2a9c8",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal s = eventArgs.spellID\nreturn not not (p and (s == 33548 or s == 33549) and eventArgs.targetID == p.id)",
+							dequeueIfLuaFalse = true,
+							name = "My tower drop (Umbral/Astral Glow on me)",
+							uuid = "3108117a-5882-1b5a-9ec7-4a6a6fe48415",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 65,
+				name = "[P12S Draw] Paradeigma II tower dropped",
+				timeRange = true,
+				timelineIndex = 11,
+				timerEndOffset = 14,
+				timerStartOffset = -3,
+				uuid = "af5ab6a4-1f42-9bcd-aaf6-e783060e01ea",
 				version = 2,
 			},
 		},
