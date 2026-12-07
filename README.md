@@ -16,6 +16,8 @@ TEA: [AA AutoSim](TimelineReactions/TEA/%5BAA%5D%20Autosim%20-%20TEA.lua)
 
 P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua) 
 
+P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua) 
+
 ## Changelog
 
 ### Deep Dungeons
@@ -160,6 +162,10 @@ P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua)
 - Perfect Alexander now draws the Ordained Capital Punishment shared tankbuster circle and the Ordained Punishment spread circle. (23-11-2026)
 
 - Plasma Shield in the Brute Justice and Cruise Chaser phase shows its open front side and calls to hit it from the front (not shown to tanks). (23-11-2026)
+
+### P8S
+
+- New AutoSim profile for the whole fight (both halves): targets Hephaistos at the start of each half, with melee True North and a gap closer before the pull. The AutoSim-only parts (target selection, helper disabling, True North and gap closer) only run on ACRs with AutoSim. New draws and callouts for everyone: your Into the Shadows cone preview, an automatic look-away from the two gorgon pairs, red circles that follow the tanks for Tyrant's Unholy Darkness, and Natural Alignment guidance with a stack/spread callout, a spread circle, an arrow to the middle for the stack, and callouts after each part resolves. Fire and Ice guidance uses fixed spots chosen with an EU/NA data centre toggle in the "[AA] Autosim P8S" window (NA: DPS west, alignment targets in the middle, tanks together east, all in the free lane between the End of Days clones). Tyrant's Flare calls "Stack together for puddle" and then "MOVE". Gorgon DoT blacklist for Bard, Black Mage, Samurai and Reaper, and Genesis of Flame, Aioniopyr and the other P8S telegraphs are on the Moogle Telegraphs blacklist. (07-12-2026)
 
 ### P12S
 
