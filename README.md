@@ -374,6 +374,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 - New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in when still out of melee range (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
 
+### EX8 Enuo
+
+- HectorEU: Samurai and Viper dash in at the start, Viper mitigation for Meteorain, Deep Freeze, Lightless World and Almagest, cooldowns held at 230 and released at 490, and drift holds through both Vacuums. (08-12-2026)
+
 ### Trials
 - Innocence: Forgiven Shame adds are now on the DoT blacklist too (BRD, BLM, SAM, RPR); they only live about 15-30 s. Reprobation Moogle telegraphs are hidden, and when Forgiven Venery tethers a Forgiven Shame (around 4:47 and 5:01) your target switches to that Shame. (06-12-2026)
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
