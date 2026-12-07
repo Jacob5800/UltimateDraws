@@ -163,6 +163,8 @@ P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua)
 
 ### P12S
 
+- Black Mages use Aetherial Manipulation during the Gaiaochos cast to dash to a party member standing in the safe circle, and the Geocentrism arrow now also puts a small green circle on your spot. (07-12-2026)
+
 - Paradeigma II tower holders now get an arrow to an intercardinal spot next to the tethered player of the opposite element (supports from North clockwise, DPS from North-West counter-clockwise), and tethered players get an arrow across the boss to stretch their tether. (07-12-2026)
 
 - Palladian Grasp's unsafe and safe areas stay on until the hit lands. Your Alpha or Beta is remembered when you gain it, so the Classical Concepts and Palladian Ray arrows keep showing one green spot after the debuff is gone. "Ultima" is on the Moogle Telegraphs blacklist, and the P12S draws reset on a wipe. (07-12-2026)
