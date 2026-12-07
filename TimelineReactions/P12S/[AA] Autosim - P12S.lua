@@ -2137,6 +2137,107 @@ local tbl =
 			},
 		},
 	},
+	[91] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "ea9d6077-36f9-9f81-add5-5f5aa0656e48",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local id = data.p12s_am\nif id then Player:SetTarget(id) end\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"443bf130-6baf-dfa4-be32-3b8b5a668953",
+									true,
+								},
+							},
+							name = "Target safe party member",
+							uuid = "c3ed5e7d-7e80-e7b7-be34-533a1c4e6b8c",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionID = 29660,
+							conditions = 
+							{
+								
+								{
+									"443bf130-6baf-dfa4-be32-3b8b5a668953",
+									true,
+								},
+								
+								{
+									"926b0210-5d07-795f-909f-bf883cc8eca8",
+									true,
+								},
+							},
+							ignoreWeaveRules = true,
+							name = "Aetherial Manipulation",
+							targetType = "Current Target",
+							uuid = "6425964d-041a-5cde-8649-dec307e5afca",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Gaiaochos: the donut (range 7-30 around the small arena centre (100,90)) is known from the cast start; BLM outside the safe circle dashes to a living party member standing inside it.\nif Player.job ~= 25 then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p then return false end\nlocal function cd(e) local dx, dz = e.pos.x - 100, e.pos.z - 90 return math.sqrt(dx * dx + dz * dz) end\nif cd(p) <= 6.5 then return false end\nlocal best, bd\nfor _, e in pairs(TensorCore.getEntityGroupList('Party')) do\n    if e.id ~= p.id and e.alive ~= false then\n        local d = cd(e)\n        if d <= 5.5 and TensorCore.getDistance2d(p.pos, e.pos) <= 27 and (not bd or d < bd) then best, bd = e.id, d end\n    end\nend\nif not best then return false end\ndata.p12s_am = best\nreturn true",
+							name = "BLM outside safe circle, party member inside",
+							uuid = "443bf130-6baf-dfa4-be32-3b8b5a668953",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local t = TensorCore.mGetTarget()\nreturn not not (t and data.p12s_am and t.id == data.p12s_am)",
+							name = "Safe party member targeted",
+							uuid = "926b0210-5d07-795f-909f-bf883cc8eca8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				mechanicTime = 1040.8,
+				name = "[P12S] Gaiaochos Aetherial Manipulation to safe party member",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 91,
+				timerEndOffset = -0.5,
+				timerStartOffset = -6.8,
+				uuid = "5c320880-edcb-8783-8138-708d6708130e",
+				version = 2,
+			},
+		},
+	},
 	[92] = 
 	{
 		
@@ -2341,7 +2442,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Arrow from the player to their Geocentrism spot (Party Roster slot, boss-relative: boss at (100,80), small arena centre (100,90)).\n-- Spots are ESTIMATED from the strat screenshots (columns/rows between the Demi Parhelion circles); replay check pending.\nlocal g = data.p12s_geo\nif not g then return end\nif Now() - g.at > 7700 then data.p12s_geo = nil return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nlocal P = {\n    -- vertical lines (cast 33577): two columns between the lines\n    V = {T1 = {97.5, 84.5}, T2 = {102.5, 84.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R1 = {97.5, 95.5}, R2 = {102.5, 95.5}},\n    -- horizontal lines (cast 33579): two rows between the lines\n    H = {T1 = {95, 87.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, T2 = {105, 87.5}, R1 = {95, 92.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R2 = {105, 92.5}},\n    -- circle + donut (cast 33578): ring of radius 2.5 around the centre\n    C = {M1 = {99.06, 87.68}, M2 = {100.94, 87.68}, T1 = {97.9, 88.64}, T2 = {102.1, 88.64}, H1 = {97.71, 90.99}, H2 = {102.29, 90.99}, R1 = {99.1, 92.33}, R2 = {100.9, 92.33}},\n}\nlocal spot = P[g.pattern] and P[g.pattern][slot]\nif not spot then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal target = {x = spot[1], y = p.pos.y, z = spot[2]}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist < 1.2 then return end\nlocal heading = TensorCore.getHeadingToTarget(p.pos, target)\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, heading, dist - 1, 0.5, 1, 1, true)\n",
+				execute = "-- Arrow from the player to their Geocentrism spot (Party Roster slot, boss-relative: boss at (100,80), small arena centre (100,90)), with a small green circle on the spot itself.\n-- Spots are ESTIMATED from the strat screenshots (columns/rows between the Demi Parhelion circles); replay check pending.\nlocal g = data.p12s_geo\nif not g then return end\nif Now() - g.at > 7700 then data.p12s_geo = nil return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nlocal P = {\n    -- vertical lines (cast 33577): two columns between the lines\n    V = {T1 = {97.5, 84.5}, T2 = {102.5, 84.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R1 = {97.5, 95.5}, R2 = {102.5, 95.5}},\n    -- horizontal lines (cast 33579): two rows between the lines\n    H = {T1 = {95, 87.5}, M1 = {97.5, 87.5}, M2 = {102.5, 87.5}, T2 = {105, 87.5}, R1 = {95, 92.5}, H1 = {97.5, 92.5}, H2 = {102.5, 92.5}, R2 = {105, 92.5}},\n    -- circle + donut (cast 33578): ring of radius 2.5 around the centre\n    C = {M1 = {99.06, 87.68}, M2 = {100.94, 87.68}, T1 = {97.9, 88.64}, T2 = {102.1, 88.64}, H1 = {97.71, 90.99}, H2 = {102.29, 90.99}, R1 = {99.1, 92.33}, R2 = {100.9, 92.33}},\n}\nlocal spot = P[g.pattern] and P[g.pattern][slot]\nif not spot then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nTensorCore.getStaticFlatDrawer(green, 1):addCircle(spot[1], p.pos.y, spot[2], 0.5, false)\nlocal target = {x = spot[1], y = p.pos.y, z = spot[2]}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist < 1.2 then return end\nlocal heading = TensorCore.getHeadingToTarget(p.pos, target)\nlocal drawer = TensorCore.getStaticDrawer(green, 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, heading, dist - 1, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1084.2,
