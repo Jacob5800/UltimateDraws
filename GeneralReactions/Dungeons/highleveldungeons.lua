@@ -4289,6 +4289,280 @@ local tbl =
 		data = 
 		{
 			displayPath = "Heavensward",
+			name = "The Fractal Continuum",
+			uuid = "cb79bc47-c627-94ae-b5f7-e4dd73176ef7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/The Fractal Continuum",
+			name = "AutoSim",
+			uuid = "88e101a4-ea75-ddb6-8493-1e66ee2f1bbb",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nend\ndata.fractalSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"36689228-174a-bfcd-8935-d26feb2eaf23",
+								true,
+							},
+							
+							{
+								"7bbb2bc9-8fda-2803-98b0-289625927e5d",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "25155aa0-d471-c7e4-b9e3-76782a52a6c9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==430 and not data.fractalSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Duty setup due",
+						uuid = "7bbb2bc9-8fda-2803-98b0-289625927e5d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "36689228-174a-bfcd-8935-d26feb2eaf23",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Fractal Continuum/AutoSim",
+			name = "[Fractal Continuum] Disable combat helpers",
+			throttleTime = 1000,
+			timeout = 1,
+			uuid = "027ce62d-b247-a837-af4d-9657b8123ad2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal plan=data.fractalPlan\nif not plan then self.used=true return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(plan.kill)\napi.addAutoSimUncertainty(0,20)\ndata.fractalForecast=data.fractalForecast or {}\ndata.fractalForecast[plan.cid]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4d542648-3a93-91fe-b3e4-e200f37eba52",
+								true,
+							},
+							
+							{
+								"c5898ca7-f4a7-69c2-8a80-aa1716808f90",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "f4a7b592-547e-d3d1-bb2a-6bb43088a390",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=430 or not p.incombat then return false end\nlocal t=TensorCore.mGetTarget()\n-- Phantom Ray, Minotaur, The Curator (sampled 07-12-2026 pulls)\nlocal kill={[3428]=85,[3429]=95,[3434]=100}\nif not t or not kill[t.contentid] or (data.fractalForecast and data.fractalForecast[t.contentid]) then return false end\nlocal s=TensorCore.API.TensorACR.getAutoSimTime()\nif type(s)~=\"number\" or s<0 or s>60 then return false end\ndata.fractalPlan={cid=t.contentid,kill=kill[t.contentid]}\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "New boss engaged",
+						uuid = "c5898ca7-f4a7-69c2-8a80-aa1716808f90",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4d542648-3a93-91fe-b3e4-e200f37eba52",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Fractal Continuum/AutoSim",
+			name = "[Fractal Continuum] Set boss forecast",
+			throttleTime = 500,
+			timeout = 1,
+			uuid = "72710e7d-4e52-3db2-af89-80d10e43e9c2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not data.fractalPick then self.used=true return end\ngStartCombat=false\nPlayer:SetTarget(data.fractalPick)\ndata.fractalTargets=data.fractalTargets or {}\ndata.fractalTargets[data.fractalPick]=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4472da4b-06af-4dc1-a94e-5663e0fb2aa7",
+								true,
+							},
+							
+							{
+								"b0909e34-bb4e-7fed-bcf2-54f5c204da76",
+								true,
+							},
+						},
+						name = "Select boss",
+						uuid = "f0c72bf2-ccd7-66f0-8d21-6c954898c71e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=430 or not p.alive or p.incombat or not p.pos or ActionList:IsCasting() then return false end\nlocal current=TensorCore.mGetTarget()\nif current and current.alive and current.targetable and current.attackable then return false end\nfor _,cid in ipairs({3428,3429,3434}) do\n    for _,boss in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=cid}) or {}) do\n        if boss.alive and boss.attackable and boss.targetable and boss.pos and not (data.fractalTargets and data.fractalTargets[boss.id]) then\n            local dx,dy,dz=boss.pos.x-p.pos.x,boss.pos.y-p.pos.y,boss.pos.z-p.pos.z\n            if dx*dx+dy*dy+dz*dz<=35*35 then data.fractalPick=boss.id return true end\n        end\n    end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Unselected boss nearby",
+						uuid = "b0909e34-bb4e-7fed-bcf2-54f5c204da76",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4472da4b-06af-4dc1-a94e-5663e0fb2aa7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Fractal Continuum/AutoSim",
+			name = "[Fractal Continuum] Target boss before pull",
+			throttleTime = 750,
+			timeout = 1,
+			uuid = "63850c28-ec75-2a6f-96a2-04a46c923cca",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/The Fractal Continuum",
+			name = "Draws",
+			uuid = "1f0b8f61-d2f1-5458-8f90-b1144a825d67",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\n-- cones: full angle in degrees (game Omen fan090/fan120; Minotaur swipes have no omen, sized from log hits)\nlocal cones={[720]=90,[2706]=120,[3027]=90,[3965]=90,[3969]=120,[3971]=90,[4556]=120}\n-- rects: Rive, Exhaust, Shred, Auto-cannons; everything else is a circle\nlocal rects={[1135]=true,[1427]=true,[2705]=true,[3988]=true}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getMoogleFlatDrawer()\n    if cones[e.aoeID] then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID]),e.heading,0,false,true)\n    elseif rects[e.aoeID] then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"cd3fda66-5fd9-116f-b9a2-e4fea366d16d",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "7c8a4bfb-a9b3-07e4-8598-adc82fd2d30b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=430 then return false end\nlocal ids={[720]=true,[1135]=true,[1427]=true,[2144]=true,[2705]=true,[2706]=true,[3027]=true,[3028]=true,[3965]=true,[3968]=true,[3969]=true,[3970]=true,[3971]=true,[3975]=true,[3987]=true,[3988]=true,[4555]=true,[4556]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "cd3fda66-5fd9-116f-b9a2-e4fea366d16d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Fractal Continuum/Draws",
+			eventType = 18,
+			name = "[Fractal Continuum] Hazard draws",
+			timeout = 1,
+			uuid = "6ec62df1-07fa-23f6-b013-d8825cfe99ff",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward",
 			name = "The Antitower",
 			uuid = "922ce194-8bbb-880d-a8e7-8ec2db76ef46",
 		},
