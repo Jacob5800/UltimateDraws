@@ -4503,6 +4503,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal id,label=3435,'[Dungeon add] Clockwork Alarum'\nlocal s=FractalAlarumDoT\nif s then\n    -- Duty left or job changed: restore only the entry this reaction owns.\n    local saved=s.saved\n    if saved then\n        local e=saved.entry\n        if e.enabled and e.allowIfTarget==false and e.allowSmartDoT==false then\n            if saved.created then\n                e.enabled=false\n                if p.job==s.job and api.getBlacklistEntry(id) then\n                    local current=api.addBlacklistEntry(id)\n                    if current==e and current.name==label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled=saved.enabled\n                e.allowIfTarget=saved.allowIfTarget\n                e.allowSmartDoT=saved.allowSmartDoT\n            end\n        end\n    end\n    FractalAlarumDoT=nil\n    self.used=true\n    return\nend\n-- Recorded before the attempt so an unsupported ACR is not retried every update.\ns={job=p.job}\nFractalAlarumDoT=s\nlocal supported,exists=pcall(api.getBlacklistEntry,id)\nif supported then\n    local ok,e=pcall(api.addBlacklistEntry,id,label)\n    if ok and e then\n        s.saved={entry=e,created=not exists,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\n        e.enabled=true\n        e.allowIfTarget=false\n        e.allowSmartDoT=false\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"9844e9cf-0570-df0e-a2d1-c9f5678223d2",
+								true,
+							},
+						},
+						name = "Apply or restore Alarum blacklist",
+						uuid = "2a5ceeb6-8972-4736-9d44-653349e11cb8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal s=FractalAlarumDoT\nlocal j=p.job\nlocal want=p.localmapid==430 and (j==23 or j==25 or j==34 or j==39)\nif s then return (not want) or s.job~=j end\nreturn want",
+						dequeueIfLuaFalse = true,
+						name = "Fractal Continuum on a DoT job, or owned cleanup",
+						uuid = "9844e9cf-0570-df0e-a2d1-c9f5678223d2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Heavensward/The Fractal Continuum/AutoSim",
+			name = "[Fractal Continuum] Clockwork Alarum DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 1000,
+			uuid = "c843df4d-680e-31a9-9c55-23a174ff91cc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Heavensward/The Fractal Continuum",
 			name = "Draws",
 			uuid = "1f0b8f61-d2f1-5458-8f90-b1144a825d67",
