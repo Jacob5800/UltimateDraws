@@ -13,6 +13,61 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\extremes\\enuo\\main",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							actionID = 7492,
+							targetType = "Current Target",
+							uuid = "fdf18963-b11c-0f52-9088-2d86e37f2442",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				mechanicTime = 9.2,
+				name = "Samurai Dash at Start",
+				timelineIndex = 1,
+				uuid = "42f487ee-7c1e-87f0-8a02-e258b97c7454",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorViper3_Hotbar_Slither",
+							uuid = "5f040df5-9e22-32d8-8b83-3bbaefe3a016",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				mechanicTime = 9.2,
+				name = "Slither at Start",
+				timelineIndex = 1,
+				uuid = "7e37d9a1-8dc3-4b4e-b600-4110f9a87027",
+				version = 2,
+			},
+		},
 	},
 	
 	{
@@ -59,6 +114,66 @@ local tbl =
 				timerEndOffset = 15.800000190735,
 				timerStartOffset = -14.199999809265,
 				uuid = "6ff95283-48be-3ac5-ad81-d5f08febcc65",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Opti",
+				uuid = "55aacaca-7e31-29a0-a4ae-4ec75149c46c",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"fdf55920-0741-235f-adbf-6d11c4a4e40b",
+									true,
+								},
+							},
+							gVar = "ACR_TensorViper3_Hotbar_Feint",
+							uuid = "ecbf9940-70a9-f716-8b78-5a32667c838f",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "VIPER",
+							name = "Is Viper",
+							uuid = "fdf55920-0741-235f-adbf-6d11c4a4e40b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 14.2,
+				name = "Viper Mit - Meteorain",
+				timelineIndex = 2,
+				timerOffset = -2,
+				uuid = "0dc13c41-1aad-d7d8-b952-4b273207f916",
 				version = 2,
 			},
 		},
@@ -1422,6 +1537,112 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorDrift_SlidecastForceHold = true\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"a6779fb2-7613-6f9c-bd2f-5b27053f6527",
+									true,
+								},
+							},
+							name = "Enable drift slidecast hold",
+							uuid = "6c58ab99-0e6b-8a22-a63a-92d09afc4bb7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 49994,
+							name = "Enuo Vacuum begins",
+							uuid = "a6779fb2-7613-6f9c-bd2f-5b27053f6527",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Draws",
+				eventType = 3,
+				mechanicTime = 115.7,
+				name = "[Jacob] Drift hold - Vacuum 1 enable",
+				timeRange = true,
+				timelineIndex = 16,
+				timerEndOffset = 3,
+				timerStartOffset = -10,
+				uuid = "38904dad-4e9d-3ad6-b50a-e07ddd306639",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorDrift_SlidecastForceHold = false\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"ef5df809-6bb2-a561-9ac0-94b21bea179b",
+									true,
+								},
+							},
+							name = "Release drift slidecast hold",
+							uuid = "f6fa791e-271c-1f77-bf23-cc6da2533d44",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 50001,
+							name = "Void Vacuum resolves",
+							uuid = "ef5df809-6bb2-a561-9ac0-94b21bea179b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Draws",
+				eventType = 2,
+				mechanicTime = 115.7,
+				name = "[Jacob] Drift hold - Vacuum 1 release",
+				timeRange = true,
+				timelineIndex = 16,
+				timerEndOffset = 3,
+				timerStartOffset = -10,
+				uuid = "6edd859a-eea7-a498-a947-233cb20cfb92",
+				version = 2,
+			},
+		},
 	},
 	[18] = 
 	{
@@ -1674,6 +1895,66 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -10,
 				uuid = "d42e5275-3758-e869-83bb-348426abd2f1",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Opti",
+				uuid = "5d649ed7-4970-adda-9a24-5a09add11827",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"b9e4d829-3d33-e0ee-a921-43eb5259941c",
+									true,
+								},
+							},
+							gVar = "ACR_TensorViper3_Hotbar_Feint",
+							uuid = "469ede45-3275-3e12-9a34-a422a2d5130e",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "VIPER",
+							name = "Is Viper",
+							uuid = "b9e4d829-3d33-e0ee-a921-43eb5259941c",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 134.1,
+				name = "Viper Mit - Deep Freeze",
+				timelineIndex = 19,
+				timerOffset = -3,
+				uuid = "4f4c55d7-1386-1ee5-bdf2-9cb2df2a04bf",
 				version = 2,
 			},
 		},
@@ -2411,6 +2692,49 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[35] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Opti",
+				uuid = "bcc6b771-1218-a23d-819f-044bbd2823f4",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorViper3_CD",
+							gVarValue = 2,
+							uuid = "1d578021-d9ce-4493-b8bd-28f6f627e6c7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 302.5,
+				name = "Hold CDs at 230",
+				timelineIndex = 35,
+				timerOffset = -72.5,
+				uuid = "82a16f76-5c2e-b12c-91df-3b31c734660b",
+				version = 2,
+			},
+		},
+	},
 	[42] = 
 	{
 		
@@ -2958,6 +3282,35 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							gVar = "ACR_TensorViper3_CD",
+							uuid = "aa986c01-4c37-4af0-a511-589ed442d87c",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 494.7,
+				name = "Enable CDs at 490",
+				timelineIndex = 42,
+				timerOffset = -4.7,
+				uuid = "741d644e-fc15-cc5f-b3d1-3a7bd57adf88",
+				version = 2,
+			},
+		},
 	},
 	[43] = 
 	{
@@ -2971,6 +3324,65 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\extremes\\enuo\\main",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Opti",
+				uuid = "379962ac-0562-7701-a0ca-5e8260175e7d",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"bb923133-a02b-2345-935f-fe0b7074c092",
+									true,
+								},
+							},
+							gVar = "ACR_TensorViper3_Hotbar_Feint",
+							uuid = "70892c19-c52c-dd15-b4ee-d630e2f2bb02",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "VIPER",
+							name = "Is Viper",
+							uuid = "bb923133-a02b-2345-935f-fe0b7074c092",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 505.7,
+				name = "Viper Mit - Lightless World",
+				timelineIndex = 43,
+				uuid = "467ce6c7-7e0a-f21e-91c8-54bef635fb4b",
+				version = 2,
+			},
 		},
 	},
 	[47] = 
@@ -3780,6 +4192,122 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\extremes\\enuo\\main",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Draws",
+				uuid = "b5c4fc31-32f6-2348-8238-69062ce8c946",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorDrift_SlidecastForceHold = true\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"c4111bcc-2e7c-cf44-9fdc-46ebe27e7d2b",
+									true,
+								},
+							},
+							name = "Enable drift slidecast hold",
+							uuid = "9a145826-cb22-eb98-84a1-ef112a90d834",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 49994,
+							name = "Enuo Vacuum begins",
+							uuid = "c4111bcc-2e7c-cf44-9fdc-46ebe27e7d2b",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Draws",
+				eventType = 3,
+				mechanicTime = 612.1,
+				name = "[Jacob] Drift hold - Vacuum 2 enable",
+				timeRange = true,
+				timelineIndex = 59,
+				timerEndOffset = 3,
+				timerStartOffset = -10,
+				uuid = "f644ce7e-690f-6a6e-beaa-0b3f19b910ed",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "TensorDrift_SlidecastForceHold = false\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"5b73d4f2-6e3e-0ec7-9f53-b1f777cf2cb8",
+									true,
+								},
+							},
+							name = "Release drift slidecast hold",
+							uuid = "cbdf12dd-e39e-e737-8aad-ed82e1d8d056",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Event",
+							eventArgType = 2,
+							eventSpellID = 50001,
+							name = "Void Vacuum resolves",
+							uuid = "5b73d4f2-6e3e-0ec7-9f53-b1f777cf2cb8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Draws",
+				eventType = 2,
+				mechanicTime = 612.1,
+				name = "[Jacob] Drift hold - Vacuum 2 release",
+				timeRange = true,
+				timelineIndex = 59,
+				timerEndOffset = 3,
+				timerStartOffset = -10,
+				uuid = "9d83acec-983f-21c4-b0c8-0e8f88c4cbd0",
+				version = 2,
+			},
+		},
 	},
 	[60] = 
 	{
@@ -4075,6 +4603,66 @@ local tbl =
 			},
 			inheritanceRoot = "store\\anyone\\extremes\\enuo\\main",
 			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Jacob Opti",
+				uuid = "92c4427f-9bb8-cda2-aee0-9a82b294ec10",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"f779db42-6e63-8c8b-801a-a053816c29ce",
+									true,
+								},
+							},
+							gVar = "ACR_TensorViper3_Hotbar_Feint",
+							uuid = "00d00700-4125-aae4-bd4b-ef72e7c31e5a",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "VIPER",
+							name = "Is Viper",
+							uuid = "f779db42-6e63-8c8b-801a-a053816c29ce",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Opti",
+				mechanicTime = 664.2,
+				name = "Viper Mit - Almagest",
+				timelineIndex = 64,
+				timerOffset = -2,
+				uuid = "f02bda3b-676e-2a86-8e95-d0d03bec9977",
+				version = 2,
+			},
 		},
 	},
 	[66] = 
