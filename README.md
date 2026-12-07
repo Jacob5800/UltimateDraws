@@ -79,6 +79,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- AA AutoSim: cancelling and restarting the countdown no longer leaves AutoSim without the UWU fight plan, which could stop all reactions when the Ifrit nails spawn. The Titan triple gaol cleanup no longer errors after a countdown cancel. (07-12-2026)
 - LPDU draws: Moogle Telegraphs no longer draws Aerial Blast or Hellfire. The Searing Wind circle disappears as soon as the debuff ends early (end of Ifrit, start of Titan). The Landslide gap spot for jailed players is now purple. The Flaming Crush stack around 405 gets a green circle on the marked player. At 970 tanks get a reminder to move into position. (05-12-2026)
 - LPDU draws: Wicked Wheel shows a red circle around Garuda while she casts it; every Searing Wind player gets a red circle, with a lighter fill when it's you. (04-12-2026)
 - LPDU draws:

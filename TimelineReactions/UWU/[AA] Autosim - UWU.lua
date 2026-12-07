@@ -1158,6 +1158,7 @@ local tbl =
 				},
 				displayPath = "AutoSim/Setup and cleanup",
 				eventType = 3,
+				loop = true,
 				mechanicTime = 9,
 				name = "[UWU] Configure on first Slipstream",
 				timeRange = true,
@@ -2029,6 +2030,7 @@ local tbl =
 				},
 				displayPath = "AutoSim/Setup and cleanup",
 				eventType = 16,
+				loop = true,
 				mechanicTime = 9,
 				name = "[UWU] Configure phase forecast",
 				timeRange = true,
@@ -8301,7 +8303,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local G=data.uwuBLMTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n _G.UWU_BLM_TemporaryState.gaols=nil\n G.done=true\nend\nself.used=true",
+							actionLua = "local G=data.uwuBLMTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n if _G.UWU_BLM_TemporaryState then _G.UWU_BLM_TemporaryState.gaols=nil end\n G.done=true\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -8340,7 +8342,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local G=data.uwuBRDTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n if TensorCore.API.TensorACR.deleteBlacklistEntry then TensorCore.API.TensorACR.deleteBlacklistEntry(1804) end\n if TensorCore.API.TensorACR.saveDotBlacklist then TensorCore.API.TensorACR.saveDotBlacklist() end\n _G.UWU_BRD_TemporaryState.gaols=nil\n G.done=true\nend\nself.used=true",
+							actionLua = "local G=data.uwuBRDTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n if TensorCore.API.TensorACR.deleteBlacklistEntry then TensorCore.API.TensorACR.deleteBlacklistEntry(1804) end\n if TensorCore.API.TensorACR.saveDotBlacklist then TensorCore.API.TensorACR.saveDotBlacklist() end\n if _G.UWU_BRD_TemporaryState then _G.UWU_BRD_TemporaryState.gaols=nil end\n G.done=true\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -8379,7 +8381,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local G=data.uwuRPRTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n if TensorCore.API.TensorACR.deleteBlacklistEntry then TensorCore.API.TensorACR.deleteBlacklistEntry(1804) end\n if TensorCore.API.TensorACR.saveDotBlacklist then TensorCore.API.TensorACR.saveDotBlacklist() end\n _G.UWU_RPR_TemporaryState.gaols=nil\n G.done=true\nend\nself.used=true",
+							actionLua = "local G=data.uwuRPRTripleGaols\nlocal id=eventArgs.entityID\nG.ids[id]=eventArgs.isTargetable\nlocal S=data.uwuAutoSim\nif eventArgs.isTargetable and S and S.gaolForecast then\n local e=TensorCore.mGetEntity(id)\n local p=TensorCore.mGetPlayer()\n if e and p then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  local distance=dx*dx+dz*dz\n  if distance<=4 and (not S.gaolEntityDistance or distance<S.gaolEntityDistance) then\n   S.gaolEntityID=id;S.gaolEntityDistance=distance;S.gaolEntityObserved=true\n  end\n end\nend\n\nlocal count,up=0,0\nfor _,alive in pairs(G.ids) do count=count+1;if alive then up=up+1 end end\nif count>=3 and up==0 then\n TensorCore.API.TensorACR.deleteAOEBlacklistEntry(1804)\n if TensorCore.API.TensorACR.deleteBlacklistEntry then TensorCore.API.TensorACR.deleteBlacklistEntry(1804) end\n if TensorCore.API.TensorACR.saveDotBlacklist then TensorCore.API.TensorACR.saveDotBlacklist() end\n if _G.UWU_RPR_TemporaryState then _G.UWU_RPR_TemporaryState.gaols=nil end\n G.done=true\nend\nself.used=true",
 							conditions = 
 							{
 								
