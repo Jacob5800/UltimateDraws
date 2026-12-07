@@ -489,7 +489,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
+							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -511,7 +511,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
+							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
 							name = "Blacklist entry missing",
 							uuid = "f9cceb04-d9a1-7876-9f99-572ce1d2d82c",
 							version = 3,
@@ -550,6 +550,41 @@ local tbl =
 				timerEndOffset = 1000,
 				timerStartOffset = -120,
 				uuid = "180db638-a891-a18d-bb6e-29b3850b1174",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "015211d0-1208-aac4-b84f-f3d1401a65c9",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 9,
+				execute = "-- Wipe/reset: drop all per-pull P12S draw state so nothing from the previous attempt (tethers, tower holder, Alpha/Beta, columns, cones, Grasp side) leaks into the next one.\ndata.p12s_eos = nil\ndata.p12s_trinity = nil\ndata.p12s_grasp = nil\ndata.p12s_geo = nil\ndata.p12s_ray = nil\ndata.p12s_cc = nil\ndata.p12s_col = nil\ndata.p12s_ab = nil\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 11.1,
+				name = "[P12S Draw] Clear mechanic state on wipe",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1500,
+				timerStartOffset = -120,
+				uuid = "68b712ef-9f79-9181-8338-0b86405f3423",
 				version = 2,
 			},
 		},
@@ -1934,6 +1969,70 @@ local tbl =
 				version = 2,
 			},
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "a0700d79-c2c9-9035-bb12-87f755f64cf2",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Alpha (3560) / Beta (3561) is remembered when it is gained so the Classical Concepts and Palladian Ray arrows still know it after the debuff is gone.\ndata.p12s_ab = eventArgs.buffID == 3560 and 'alpha' or 'beta'\nTensorCore.timelineLogToFile(string.format('[P12S Alpha/Beta] gained %s\\n', data.p12s_ab))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"b2d13070-0933-d75a-a59b-6828e4476fc1",
+									true,
+								},
+							},
+							name = "Remember Alpha/Beta",
+							uuid = "7f1acbb3-befd-e1b9-9962-07f07ede3ca7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local b = eventArgs.buffID\nif b ~= 3560 and b ~= 3561 then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn not not (p and eventArgs.entityID == p.id)",
+							dequeueIfLuaFalse = true,
+							name = "My Alpha/Beta debuff",
+							uuid = "b2d13070-0933-d75a-a59b-6828e4476fc1",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 8,
+				loop = true,
+				mechanicTime = 1012.1,
+				name = "[P12S Draw] Alpha/Beta snapshot",
+				timeRange = true,
+				timelineIndex = 88,
+				timerEndOffset = 400,
+				timerStartOffset = -10,
+				uuid = "dc93f5d8-9079-aa74-96e4-39bcaa651725",
+				version = 2,
+			},
+		},
 	},
 	[89] = 
 	{
@@ -1969,7 +2068,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- The channel's own target is the boss itself (log: Target Pallas Athena); the hit target is the boss's current target (the tank).\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nlocal tid = boss and boss.targetid\nif not tid or tid == 0 or tid == eventArgs.entityID then return end\nlocal ms = (eventArgs.channelTimeMax or 1.5) * 1000 + 400\ndata.p12s_grasp = {target = tid, expires = Now() + ms}\nlocal t = TensorCore.mGetEntity(tid)\nTensorCore.timelineLogToFile(string.format('[P12S Grasp] spell=%d bossTarget=%s x=%s\\n', eventArgs.spellID, tostring(tid), tostring(t and t.pos.x)))\nself.used = true",
+							actionLua = "-- The channel's own target is the boss itself (log: Target Pallas Athena); the hit target is the boss's current target (the tank).\n-- The cleaved side is fixed when the channel starts and kept until just after the damage (cast event +0.3 s, damage +0.5 s after the channel ends), like BossMod.\nlocal boss = TensorCore.mGetEntity(eventArgs.entityID)\nlocal tid = boss and boss.targetid\nif not tid or tid == 0 or tid == eventArgs.entityID then return end\nlocal t = TensorCore.mGetEntity(tid)\nif not t then return end\nlocal cx = t.pos.x < 100 and 90 or 110\nlocal ms = (eventArgs.channelTimeMax or 1.5) * 1000 + 1000\ndata.p12s_grasp = {target = tid, cx = cx, expires = Now() + ms}\nTensorCore.timelineLogToFile(string.format('[P12S Grasp] spell=%d bossTarget=%s x=%s cx=%s\\n', eventArgs.spellID, tostring(tid), tostring(t.pos.x), tostring(cx)))\nself.used = true",
 							conditions = 
 							{
 								
@@ -2024,14 +2123,14 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Palladian Grasp: half-arena cleave on the side of the targeted tank (BossMod: arena centre (100,95), rect 40x30, cleaved half = target's side of x=100).\n-- Unsafe half in red; the safe half is a subtractive base (occlusion base + invisible blocker on the same channel).\nlocal g = data.p12s_grasp\nif not g then return end\nif Now() > g.expires then data.p12s_grasp = nil return end\nlocal t = TensorCore.mGetEntity(g.target)\nif not t then return end\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == nil then return end\nlocal cx = t.pos.x < 100 and 90 or 110\nlocal ground = Argus2.RenderFlags.FLAG_WARP_TERRAIN + Argus2.RenderFlags.FLAG_RENDER_UI\nlocal baseFlags = ground + Argus2.RenderFlags.FLAG_OCCLUSION_BASE\nlocal cutFlags = ground + Argus2.RenderFlags.FLAG_OCCLUDE\nlocal base = TensorCore.getCachedFlatDrawer(0x3333CC33, 0x3333CC33, 0x3333CC33, 0x00000000, 0, channel, baseFlags)\nlocal cut = TensorCore.getCachedFlatDrawer(0x00000000, 0x00000000, 0x00000000, 0x00000000, 0, channel, cutFlags)\nbase:addCenteredRect(100, 0.05, 95, 30, 40, 0, false, baseFlags)\ncut:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, cutFlags)\nlocal hazard = TensorCore.getCachedFlatDrawer(0x2F4444FF, 0x2F4444FF, 0x2F4444FF, 0xCC4444FF, 1, 0, ground)\nhazard:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, ground)\n",
+				execute = "-- Palladian Grasp: half-arena cleave on the side of the targeted tank (BossMod: arena centre (100,95), rect 40x30, cleaved half = target's side of x=100).\n-- Unsafe half in red; the safe half is a subtractive base (occlusion base + invisible blocker on the same channel). The side (g.cx) is fixed when the channel starts.\nlocal g = data.p12s_grasp\nif not g then return end\nif Now() > g.expires then data.p12s_grasp = nil return end\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == nil then return end\nlocal cx = g.cx\nlocal ground = Argus2.RenderFlags.FLAG_WARP_TERRAIN + Argus2.RenderFlags.FLAG_RENDER_UI\nlocal baseFlags = ground + Argus2.RenderFlags.FLAG_OCCLUSION_BASE\nlocal cutFlags = ground + Argus2.RenderFlags.FLAG_OCCLUDE\nlocal base = TensorCore.getCachedFlatDrawer(0x3333CC33, 0x3333CC33, 0x3333CC33, 0x00000000, 0, channel, baseFlags)\nlocal cut = TensorCore.getCachedFlatDrawer(0x00000000, 0x00000000, 0x00000000, 0x00000000, 0, channel, cutFlags)\nbase:addCenteredRect(100, 0.05, 95, 30, 40, 0, false, baseFlags)\ncut:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, cutFlags)\nlocal hazard = TensorCore.getCachedFlatDrawer(0x2F4444FF, 0x2F4444FF, 0x2F4444FF, 0xCC4444FF, 1, 0, ground)\nhazard:addCenteredRect(cx, 0.05, 95, 30, 20, 0, false, ground)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1024.2,
 				name = "[P12S Draw] Palladian Grasp half-arena",
 				timeRange = true,
 				timelineIndex = 89,
-				timerEndOffset = 8,
+				timerEndOffset = 9,
 				timerStartOffset = -10,
 				uuid = "1c3ec3d7-04da-4c18-858c-e5c323340540",
 				version = 2,
@@ -2372,7 +2471,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Classical Concepts safe spot (BossMod ClassicalConcepts): columns x=88,96,104,112 by icon (cross, square, circle, triangle); the hexagon of your column,\n-- linked to the neighbouring triangle (Alpha 3560) or square (Beta 3561) with the fewest neighbouring hexagons; safe spot = hexagon + (linked - hexagon) / 3.\n-- Without a detected debuff both spots are drawn. Replay check pending: the replay logs show no Alpha/Beta statuses.\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
+				execute = "-- Classical Concepts safe spot (BossMod ClassicalConcepts): columns x=88,96,104,112 by icon (cross, square, circle, triangle); the hexagon of your column,\n-- linked to the neighbouring triangle (Alpha 3560) or square (Beta 3561) with the fewest neighbouring hexagons; safe spot = hexagon + (linked - hexagon) / 3.\n-- Alpha/Beta comes from the snapshot taken when the debuff was gained ('[P12S Draw] Alpha/Beta snapshot'), else the live buff; without either both spots are drawn.\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal ab = data.p12s_ab\nlocal alpha = ab == 'alpha' or TensorCore.hasBuff(p, 3560)\nlocal beta = ab == 'beta' or TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1108.6,
@@ -2488,7 +2587,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Palladian Ray: stand in your B/P/O/G column (x = 88, 96, 104, 112, from your Classical Concepts icon); Alpha north, Beta south.\n-- Row z values are ESTIMATED (north 88, south 96: between the shape rows 84/92/100); replay check pending. Without a detected Alpha/Beta both are drawn.\n-- Drawn until the baited cones lock in (about 132.7 s after P2 start); the MOVE callout follows.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 88 + col * 8\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
+				execute = "-- Palladian Ray: stand in your B/P/O/G column (x = 88, 96, 104, 112, from your Classical Concepts icon); Alpha north, Beta south.\n-- Alpha/Beta comes from the snapshot taken when the debuff was gained ('[P12S Draw] Alpha/Beta snapshot'), falling back to the live buff.\n-- Row z values are ESTIMATED (north 88, south 96: between the shape rows 84/92/100); replay check pending. Without a detected Alpha/Beta both are drawn.\n-- Drawn until the baited cones lock in (about 132.7 s after P2 start); the MOVE callout follows.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 88 + col * 8\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal ab = data.p12s_ab\nlocal alpha = ab == 'alpha' or TensorCore.hasBuff(p, 3560)\nlocal beta = ab == 'beta' or TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1133.4,
@@ -2758,7 +2857,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Classical Concepts 2 (inverted positions, BossMod: (200 - x, 184 - z)); same logic as Classical Concepts 1.\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
+				execute = "-- Classical Concepts 2 (inverted positions, BossMod: (200 - x, 184 - z)); same logic as Classical Concepts 1 (Alpha/Beta from the snapshot, else the live buff).\nlocal cc = data.p12s_cc\nif not cc then return end\nif Now() - cc.at > 11000 then data.p12s_cc = nil return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nif not cc.spots then\n    local function list(cid) local t = {} for _, e in pairs(TensorCore.entityList('contentid=' .. cid)) do t[#t + 1] = {x = e.pos.x, z = e.pos.z} end return t end\n    local W, F, E = list(12385), list(12384), list(12386)\n    if #W < 4 or #F < 4 or #E < 4 then return end\n    local function adj(a, b) return math.abs(math.abs(a.x - b.x) + math.abs(a.z - b.z) - 8) <= 1 end\n    local function nh(s) local c = 0 for _, h in ipairs(W) do if adj(h, s) then c = c + 1 end end return c end\n    local hexa\n    for _, h in ipairs(W) do if math.abs(h.x - (88 + cc.col * 8)) <= 1 then hexa = h break end end\n    if not hexa then return end\n    local function linked(l) local best, bn = nil, 99 for _, s in ipairs(l) do if adj(s, hexa) then local n = nh(s) if n < bn then best, bn = s, n end end end return best end\n    local function spot(l)\n        if not l then return nil end\n        local hx, hz, lx, lz = hexa.x, hexa.z, l.x, l.z\n        if cc.invert then hx, hz, lx, lz = 200 - hx, 184 - hz, 200 - lx, 184 - lz end\n        return {x = hx + (lx - hx) / 3, z = hz + (lz - hz) / 3}\n    end\n    cc.spots = {alpha = spot(linked(F)), beta = spot(linked(E))}\n    TensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] column=%d alpha=%s beta=%s\\n', cc.col, cc.spots.alpha and string.format('%.1f,%.1f', cc.spots.alpha.x, cc.spots.alpha.z) or 'nil', cc.spots.beta and string.format('%.1f,%.1f', cc.spots.beta.x, cc.spots.beta.z) or 'nil'))\nend\nlocal ab = data.p12s_ab\nlocal alpha = ab == 'alpha' or TensorCore.hasBuff(p, 3560)\nlocal beta = ab == 'beta' or TensorCore.hasBuff(p, 3561)\nlocal function arrow(s, color)\n    if not s then return end\n    local target = {x = s.x, y = p.pos.y, z = s.z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nif alpha then arrow(cc.spots.alpha, green)\nelseif beta then arrow(cc.spots.beta, green)\nelse arrow(cc.spots.alpha, yellow) arrow(cc.spots.beta, yellow) end\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1296.8,
@@ -2860,7 +2959,7 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Palladian Ray 2 (after Classical Concepts 2, inverted positions: (200 - x, 184 - z)): same logic as Palladian Ray 1; row z values estimated.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 200 - (88 + col * 8)\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = 184 - z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal alpha, beta = TensorCore.hasBuff(p, 3560), TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
+				execute = "-- Palladian Ray 2 (after Classical Concepts 2, inverted positions: (200 - x, 184 - z)): same logic as Palladian Ray 1 (Alpha/Beta from the snapshot, else the live buff); row z values estimated.\nlocal col = data.p12s_col\nif not col then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x = 200 - (88 + col * 8)\nlocal function arrow(z, color)\n    local target = {x = x, y = p.pos.y, z = 184 - z}\n    local dist = TensorCore.getDistance2d(p.pos, target)\n    if dist < 1.2 then return end\n    TensorCore.getStaticDrawer(color, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\nend\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal yellow = GUI:ColorConvertFloat4ToU32(1, 0.9, 0.2, 0.6)\nlocal ab = data.p12s_ab\nlocal alpha = ab == 'alpha' or TensorCore.hasBuff(p, 3560)\nlocal beta = ab == 'beta' or TensorCore.hasBuff(p, 3561)\nif alpha then arrow(88, green)\nelseif beta then arrow(96, green)\nelse arrow(88, yellow) arrow(96, yellow) end\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1322.7,
