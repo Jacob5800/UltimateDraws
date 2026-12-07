@@ -489,7 +489,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
+							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -511,7 +511,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
+							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
 							name = "Blacklist entry missing",
 							uuid = "f9cceb04-d9a1-7876-9f99-572ce1d2d82c",
 							version = 3,
@@ -581,6 +581,203 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\savage3\\p12s",
 			objectType = "folder",
 		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws",
+				uuid = "9bbfa58a-09e4-34e5-b2df-5f9b651f250e",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- BossMod TrinityOfSouls: first 180-degree cone = boss heading at cast start +90 deg (left hand 33506/33512) or -90 deg (right hand 33505/33511). 33511/33512 = inverted order (middle hit mirrored).\nlocal s = eventArgs.spellID\nlocal b = TensorCore.mGetEntity(eventArgs.entityID)\nif b then\n    local off = (s == 33505 or s == 33511) and -math.pi / 2 or math.pi / 2\n    data.p12s_trinity = {boss = eventArgs.entityID, invert = (s == 33511 or s == 33512), casts = 0, aoes = {{x = b.pos.x, z = b.pos.z, h = b.pos.h + off}}}\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"9a65fcb9-15d7-c7bc-914c-816ec4ac59a9",
+									true,
+								},
+							},
+							name = "Store first cone",
+							uuid = "cd018aa1-2fc4-601b-a496-28b2eacdb491",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s = eventArgs.spellID\nreturn s == 33505 or s == 33506 or s == 33511 or s == 33512",
+							dequeueIfLuaFalse = true,
+							name = "Trinity of Souls cast",
+							uuid = "9a65fcb9-15d7-c7bc-914c-816ec4ac59a9",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 36.7,
+				name = "[P12S Draw] Trinity of Souls first cone",
+				timeRange = true,
+				timelineIndex = 5,
+				timerEndOffset = 7,
+				timerStartOffset = -12,
+				uuid = "4dfadc66-68cf-81cf-8f72-edd70f0a34e2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Wing icons 423/424 = middle hit left/right, 431/433 = last hit left, 432/434 = last hit right. Cone = boss heading now +-90 deg; the middle hit is mirrored when the order is inverted.\nlocal t = data.p12s_trinity\nlocal m = eventArgs.markerID\nlocal b = t and TensorCore.mGetEntity(t.boss)\nif b and #t.aoes < 3 then\n    local mid = m == 423 or m == 424\n    local left = m == 423 or m == 431 or m == 433\n    local off = left and math.pi / 2 or -math.pi / 2\n    if mid and t.invert then off = -off end\n    t.aoes[#t.aoes + 1] = {x = b.pos.x, z = b.pos.z, h = b.pos.h + off}\n    if #t.aoes == 3 then\n        local function same(a, c) local d = (a - c + math.pi) % (2 * math.pi) - math.pi return math.abs(d) < 0.1 end\n        local m1 = not same(t.aoes[1].h, t.aoes[2].h)\n        local m2 = not same(t.aoes[2].h, t.aoes[3].h)\n        local txt = (m1 and m2) and 'Trinity: move twice' or (m1 and 'Trinity: move after first') or (m2 and 'Trinity: move before last') or 'Trinity: stay'\n        TensorCore.addAlertText(4000, txt, 1, 2, true, 75)\n    end\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"376020e1-b585-d877-98c9-7fff66cc31a8",
+									true,
+								},
+							},
+							name = "Add middle/last cone",
+							uuid = "3c18d5d5-c67d-486d-8618-f7c9afab1579",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local m = eventArgs.markerID\nreturn not not (data.p12s_trinity and (m == 423 or m == 424 or (m >= 431 and m <= 434)))",
+							dequeueIfLuaFalse = true,
+							name = "Middle/last wing icon",
+							uuid = "376020e1-b585-d877-98c9-7fff66cc31a8",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 4,
+				loop = true,
+				mechanicTime = 36.7,
+				name = "[P12S Draw] Trinity of Souls wing icons",
+				timeRange = true,
+				timelineIndex = 5,
+				timerEndOffset = 7,
+				timerStartOffset = -12,
+				uuid = "44ff2a70-abce-59fa-84d9-b88e76a46d7a",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local t = data.p12s_trinity\nif t then\n    table.remove(t.aoes, 1)\n    t.casts = t.casts + 1\n    if t.casts >= 3 then data.p12s_trinity = nil end\nend\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"6012802f-39e2-89f5-82d4-4a83c3d105d2",
+									true,
+								},
+							},
+							name = "Cone resolved",
+							uuid = "bad5809b-79ec-ee8a-9b42-907934f5fcab",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s = eventArgs.spellID\nreturn not not (data.p12s_trinity and eventArgs.entityContentID == 12377 and s >= 33505 and s <= 33516)",
+							dequeueIfLuaFalse = true,
+							name = "Athena Trinity hit",
+							uuid = "6012802f-39e2-89f5-82d4-4a83c3d105d2",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 2,
+				loop = true,
+				mechanicTime = 36.7,
+				name = "[P12S Draw] Trinity of Souls hit",
+				timeRange = true,
+				timelineIndex = 5,
+				timerEndOffset = 8,
+				timerStartOffset = -12,
+				uuid = "c0b89d54-f0f6-661c-95b9-794a40f8c838",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Trinity of Souls: the pending 180-degree cone (BossMod geometry) in red, the rest of the arena as a subtractive safe area (occlusion base + blocker on the same channel).\nlocal t = data.p12s_trinity\nlocal a = t and t.aoes[1]\nif not a then return end\nlocal channel = Argus2.getNextUnusedChannel(true)\nif channel == nil then return end\nlocal cx = a.x + math.sin(a.h) * 20\nlocal cz = a.z + math.cos(a.h) * 20\nlocal ground = Argus2.RenderFlags.FLAG_WARP_TERRAIN + Argus2.RenderFlags.FLAG_RENDER_UI\nlocal baseFlags = ground + Argus2.RenderFlags.FLAG_OCCLUSION_BASE\nlocal cutFlags = ground + Argus2.RenderFlags.FLAG_OCCLUDE\nlocal base = TensorCore.getCachedFlatDrawer(0x3333CC33, 0x3333CC33, 0x3333CC33, 0x00000000, 0, channel, baseFlags)\nlocal cut = TensorCore.getCachedFlatDrawer(0x00000000, 0x00000000, 0x00000000, 0x00000000, 0, channel, cutFlags)\nbase:addCenteredRect(a.x, 0.05, a.z, 40, 40, 0, false, baseFlags)\ncut:addCenteredRect(cx, 0.05, cz, 40, 40, a.h, false, cutFlags)\nlocal hazard = TensorCore.getCachedFlatDrawer(0x2F4444FF, 0x2F4444FF, 0x2F4444FF, 0xCC4444FF, 1, 0, ground)\nhazard:addCenteredRect(cx, 0.05, cz, 40, 40, a.h, false, ground)\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 36.7,
+				name = "[P12S Draw] Trinity of Souls safe half",
+				timeRange = true,
+				timelineIndex = 5,
+				timerEndOffset = 8,
+				timerStartOffset = -12,
+				uuid = "d3f9962e-95fb-7a16-8baa-9f28fdfd2721",
+				version = 2,
+			},
+		},
 	},
 	[8] = 
 	{
@@ -631,15 +828,14 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Paradeigma II (Engravement of Souls): arrow to the first-priority number-mark waymark where this role drops its tower.\n-- RaidPlan 3dAPviff43oX-duC step 1: supports 1 (then 2, 3; clockwise from A), DPS 4 (then 3, 2; counter-clockwise from A). Only the first priority is drawn.\n-- Hidden while you hold an Anthropos tether (ids 233/234/250/251), and for tower droppers: the 4 players without a tether once all 4 tethers are known\n-- ('dropper'), or once Umbral/Astral Glow lands on you ('dropped', fallback e.g. when a tethered player is dead). State: '[P12S Draw] Paradeigma II own tether' / 'tower dropped'.\n-- Waymark IDs 1-8 = A,B,C,D,1,2,3,4, so number mark n = id 4 + n. Nothing is drawn when the mark is not placed.\nlocal e = data.p12s_eos\nif e and (e.tethered or e.dropper or e.dropped) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal mark = (slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2') and 1 or 4\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal x, y, z, active = Argus.getWaymarkInfo(4 + mark)\nif not active then return end\nlocal target = {x = x, y = p.pos.y, z = z}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				execute = "-- Paradeigma II (Engravement of Souls): a tower holder (Umbralbright 3579 = light tower, Astralbright 3580 = dark tower) drops it next to a tethered player of the OPPOSITE colour\n-- (dark tower -> light tether 233/250, light tower -> dark tether 234/251). Priority from North: supports (T/H) clockwise from N, DPS counter-clockwise from NW.\n-- Bearing is taken from the tether's Anthropos (stable) around the arena centre (100,100); the arrow points at the chosen tethered player.\n-- Shown from the moment the 4 tethers are known until Umbral/Astral Glow lands on me; hidden for tethered players. State: '[P12S Draw] Paradeigma II own tether' / 'tower dropped'.\nlocal e = data.p12s_eos\nif not (e and e.dropper) or e.dropped or e.tethered or not e.tethers then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal darkTower = TensorCore.hasBuff(p, 3580)\nif not darkTower and not TensorCore.hasBuff(p, 3579) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal support = slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2'\nlocal best, bestKey\nfor id, info in pairs(e.tethers) do\n    if info.light == darkTower then\n        local src = TensorCore.mGetEntity(info.src)\n        local pl = TensorCore.mGetEntity(id)\n        if src and pl then\n            local bearing = math.deg(math.atan2(src.pos.x - 100, -(src.pos.z - 100))) % 360\n            local key = support and bearing or ((315 - bearing) % 360)\n            if not bestKey or key < bestKey then best, bestKey = pl, key end\n        end\n    end\nend\nif not best then return end\nlocal target = {x = best.pos.x, y = p.pos.y, z = best.pos.z}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 4 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 3, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 65,
-				name = "[P12S Draw] Paradeigma II tower drop marks",
+				name = "[P12S Draw] Paradeigma II tower drop partner",
 				timeRange = true,
 				timelineIndex = 11,
-				timerEndOffset = 13.5,
-				timerStartOffset = -1,
+				timerEndOffset = 11.5,
 				uuid = "4348117c-7d57-a71f-9acb-441abc11d4bb",
 				version = 2,
 			},
@@ -655,7 +851,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Tracks the Anthropos tethers: tethered = my own tether is on; once 4 players are tethered and I am not one of them, I am a tower dropper (dropper = true).\n-- A dead tethered player would leave fewer than 4 tethers; the Umbral/Astral Glow cast on me (tower dropped) still sets 'dropped' as a fallback.\nlocal p = TensorCore.mGetPlayer()\nlocal t = eventArgs.newTetherID\nlocal on = t == 233 or t == 234 or t == 250 or t == 251\nlocal e = data.p12s_eos or {}\ne.tethers = e.tethers or {}\nif on then\n    e.tethers[eventArgs.newTargetID] = true\n    if eventArgs.newTargetID == p.id then e.tethered = true end\nelseif eventArgs.oldTargetID == p.id then\n    e.tethered = false\nend\nlocal n = 0\nfor _ in pairs(e.tethers) do n = n + 1 end\nif n >= 4 and not e.tethers[p.id] then e.dropper = true end\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] tethers=%d tethered=%s dropper=%s\\n', n, tostring(e.tethered), tostring(e.dropper)))\nself.used = true",
+							actionLua = "-- Tracks the Anthropos tethers: tethers[target] = {light = light tether (233/250), src = Anthropos entity}; tethered = my own tether is on (stretched = it is the long 250/251 version, mySrc = my Anthropos);\n-- once 4 players are tethered and I am not one of them, I am a tower dropper (dropper = true).\n-- A dead tethered player would leave fewer than 4 tethers; the Umbral/Astral Glow cast on me (tower dropped) still sets 'dropped' as a fallback.\nlocal p = TensorCore.mGetPlayer()\nlocal t = eventArgs.newTetherID\nlocal on = t == 233 or t == 234 or t == 250 or t == 251\nlocal e = data.p12s_eos or {}\ne.tethers = e.tethers or {}\nif on then\n    e.tethers[eventArgs.newTargetID] = {light = (t == 233 or t == 250), src = eventArgs.sourceEntityID}\n    if eventArgs.newTargetID == p.id then\n        e.tethered = true\n        e.stretched = (t == 250 or t == 251)\n        e.mySrc = eventArgs.sourceEntityID\n    end\nelseif eventArgs.oldTargetID == p.id then\n    e.tethered = false\nend\nlocal n = 0\nfor _ in pairs(e.tethers) do n = n + 1 end\nif n >= 4 and not e.tethers[p.id] then e.dropper = true end\ndata.p12s_eos = e\nTensorCore.timelineLogToFile(string.format('[P12S Paradeigma II] tethers=%d tethered=%s stretched=%s dropper=%s\\n', n, tostring(e.tethered), tostring(e.stretched), tostring(e.dropper)))\nself.used = true",
 							conditions = 
 							{
 								
@@ -749,6 +945,30 @@ local tbl =
 				timerEndOffset = 14,
 				timerStartOffset = -3,
 				uuid = "af5ab6a4-1f42-9bcd-aaf6-e783060e01ea",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws",
+				eventType = 12,
+				execute = "-- Paradeigma II: a tethered player runs across the boss to the opposite side of their Anthropos, at max melee range, until the tether turns into the long (250/251) version.\n-- Afterwards they step into the opposite-colour tower dropped next to them (BossMod marks it).\nlocal e = data.p12s_eos\nif not (e and e.tethered and e.mySrc) or e.stretched then return end\nlocal src = TensorCore.mGetEntity(e.mySrc)\nlocal p = TensorCore.mGetPlayer()\nif not src or not p then return end\nlocal dx, dz = src.pos.x - 100, src.pos.z - 100\nlocal len = math.sqrt(dx * dx + dz * dz)\nif len < 1 then return end\nlocal target = {x = 100 - dx / len * 13, y = p.pos.y, z = 100 - dz / len * 13}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 65,
+				name = "[P12S Draw] Paradeigma II tether stretch",
+				timeRange = true,
+				timelineIndex = 11,
+				timerEndOffset = 10.5,
+				uuid = "635b1881-9506-2287-8e6e-f942d3d5f6d2",
 				version = 2,
 			},
 		},
