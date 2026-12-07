@@ -2109,6 +2109,113 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Heavensward",
+			name = "Alexander - The Eyes of the Creator",
+			uuid = "9b0dd40f-7500-730f-855c-f079a6ad8ed9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator",
+			name = "Refurbisher 0",
+			uuid = "8f212380-8b91-3763-ae15-1e4d762f5202",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator/Refurbisher 0",
+			execute = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=580 then return end\nlocal settings=MoogleTelegraphs and MoogleTelegraphs.Settings\nlocal blacklist=settings and settings.aoeIDUserBlacklist\nif blacklist and not blacklist[6924] then\n    blacklist[6924]={label=\"Stockpile\",source=\"Normal Raids Reactions\"}\nend",
+			executeType = 2,
+			name = "[Utility] A9N Moogle Telegraphs - Stockpile",
+			throttleTime = 1000,
+			uuid = "82a365d2-5295-cfe0-a937-328d9d08fa72",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator/Refurbisher 0",
+			name = "AutoSim",
+			uuid = "03eb5e0b-a321-2ee5-a586-a658a0d3332d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator/Refurbisher 0/AutoSim",
+			execute = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=580 then return end\nlocal api=TensorCore.API.TensorACR\nif api.isAutoSimCapable()~=true or api.isAutoSimReady()~=true then return end\nif player.incombat or data.a9nTargeted then return end\ngStartCombat=false\nlocal settings=AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled=false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled=false end\nlocal current=TensorCore.mGetEntity(player.targetid or 0)\nif current and current.alive and current.targetable and current.attackable then\n    data.a9nTargeted=true\n    return\nend\nfor _,boss in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=5170}) or {}) do\n    if boss.alive and boss.targetable and boss.attackable and boss.pos then\n        local dx=player.pos.x-boss.pos.x\n        local dy=player.pos.y-boss.pos.y\n        local dz=player.pos.z-boss.pos.z\n        if dx*dx+dy*dy+dz*dz<=35*35 then\n            Player:SetTarget(boss.id)\n            data.a9nTargeted=true\n            return\n        end\n    end\nend",
+			executeType = 2,
+			name = "A9N helper setup and initial boss target",
+			throttleTime = 400,
+			uuid = "dcd9786d-3a05-bd26-847e-9fd4b22f8e79",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator/Refurbisher 0/AutoSim",
+			eventType = 3,
+			execute = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=580 then return end\nlocal api=TensorCore.API.TensorACR\nif api.isAutoSimCapable()~=true or api.isAutoSimReady()~=true then return end\nif eventArgs.entityContentID~=5170 or eventArgs.spellID~=6924 or data.a9nForecastSet then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.clearAutoSimPhases(\"CasterDowntime\")\napi.addAutoSimPhase(\"CasterDowntime\",141.1,144.2,1)\napi.setAutoSimKillTime(274.3)\ndata.a9nForecastSet=true",
+			executeType = 2,
+			name = "A9N AutoSim baseline",
+			throttleTime = 400,
+			uuid = "3d6ebc43-c96d-fac9-b8fa-099b3c985ef8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Eyes of the Creator/Refurbisher 0",
+			execute = "local player = TensorCore.mGetPlayer()\nif not player then return end\n\nlocal ids = { [5171] = \"Panzer Doll Scrap\", [5172] = \"Gobtank Scrap\" }\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 580 and (j == 23 or j == 25 or j == 34)\nlocal state = NormalA9NScrapDoT\n\n-- Restore previous entries on leaving the raid or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    for contentID, s in pairs(state.entries or {}) do\n        local label = \"[Normal raids] \" .. ids[contentID]\n        local entry = s.entry\n        if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if s.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == label then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = s.enabled\n                entry.allowIfTarget = s.allowIfTarget\n                entry.allowSmartDoT = s.allowSmartDoT\n            end\n        end\n    end\n    NormalA9NScrapDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalA9NScrapDoT = { job = j, entries = {} }\n    for contentID, name in pairs(ids) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, \"[Normal raids] \" .. name)\n            if ok and entry then\n                NormalA9NScrapDoT.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\n",
+			executeType = 2,
+			name = "[Utility] A9N scrap DoT blacklist (BLM/BRD/SAM)",
+			throttleTime = 500,
+			uuid = "27d6a5e3-b451-c453-bb67-d880e1357344",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Stormblood",
 			uuid = "4e25fd6a-210a-a303-98b7-ae3692efc10a",
