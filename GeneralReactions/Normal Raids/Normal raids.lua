@@ -1611,6 +1611,121 @@ local tbl =
 		data = 
 		{
 			displayPath = "Heavensward",
+			name = "Alexander - The Arm of the Son",
+			uuid = "b8055bf6-bee1-0193-a0f2-422729117065",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Son",
+			name = "Quickthinx Allthoughts",
+			uuid = "3ded83df-bbd5-320d-88b9-c6b7f1ce9682",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts",
+			name = "AutoSim",
+			uuid = "e3d963dc-0338-e7b3-8533-7446fe7f4c47",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts/AutoSim",
+			execute = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=522 then return end\nif not p.incombat then data.a7nForecast=nil;return end\nif data.a7nForecast then return end\nlocal api=TensorCore.API.TensorACR\nif api.isAutoSimCapable()~=true or api.isAutoSimReady()~=true then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(240.8)\napi.addAutoSimPhase(\"FullDowntime\",25.5,33.3,1)\napi.addAutoSimPhase(\"FullDowntime\",138.2,141.4,1)\napi.addAutoSimPhase(\"FullDowntime\",200.6,207.3,1)\ndata.a7nForecast=true",
+			executeType = 2,
+			name = "A7N AutoSim baseline",
+			uuid = "4b287635-3e17-9fe0-854e-8687530b1104",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts/AutoSim",
+			execute = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=522 then return end\nlocal api=TensorCore.API.TensorACR\nif api.isAutoSimCapable()~=true or api.isAutoSimReady()~=true then return end\nlocal state=data.a7nTargeting\nif not state then state={};data.a7nTargeting=state end\nif not p.incombat and not state.setup then\n    gStartCombat=false\n    local settings=AnyoneCore and AnyoneCore.Settings\n    if settings and settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings and settings.PrepullHelper then settings.PrepullHelper.enabled=false end\n    state.setup=true\nend\nlocal current=p.targetid or 0\nlocal function report(reason,wanted)\n    local key=reason..\":\"..current..\":\"..wanted\n    if key~=state.last then\n        d(\"[A7N targeting] \"..reason..\" current=\"..current..\" intended=\"..wanted)\n        state.last=key\n    end\nend\nif state.pending and current==state.pending then report(\"confirmed\",current);state.pending=nil end\nlocal target=current~=0 and TensorCore.mGetEntity(current)\nif target and target.targetable and target.attackable and target.alive then return end\nlocal function find(contentID)\n    for _,e in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=contentID}) or {}) do\n        if e.alive and e.targetable and e.attackable and e.pos then\n            local dx,dy,dz=e.pos.x-p.pos.x,e.pos.y-p.pos.y,e.pos.z-p.pos.z\n            if dx*dx+dy*dy+dz*dz<=35*35 then return e end\n        end\n    end\nend\nlocal wanted=find(3376)\nif p.incombat and not wanted then wanted=find(4695) or find(3746) or find(3774) or find(4692) end\nif not wanted then report(\"waiting for encounter target in range\",0);return end\nif p.castinginfo and (p.castinginfo.channelingid or 0)>0 then report(\"waiting for active cast\",wanted.id);return end\nlocal now=Now()\nif state.pending==wanted.id and now-state.requestedAt<1000 then return end\nif not p.incombat then gStartCombat=false end\nPlayer:SetTarget(wanted.id)\nstate.pending=wanted.id\nstate.requestedAt=now\nreport(\"requested target\",wanted.id)",
+			executeType = 2,
+			name = "A7N helper setup and encounter targeting",
+			throttleTime = 350,
+			uuid = "ee26cb7c-39f4-5f98-8942-163f360ec08a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts",
+			name = "Draws",
+			uuid = "870bb94b-e0ac-c98c-a945-cf8de7efd3cf",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts/Draws",
+			eventType = 18,
+			execute = "local e=eventArgs\nlocal id=e.aoeID\nif id~=5614 and id~=5566 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=522 then return end\nlocal remaining=math.floor(e.startTime+e.duration*1000-Now())\nif remaining<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nif id==5614 then\n    drawer:addTimedRect(remaining,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n    drawer:addTimedCircle(remaining,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend",
+			executeType = 2,
+			name = "A7N Sizzlebeam and Zoomdoom",
+			uuid = "21fe62e3-0efa-b0e4-8779-12809f527924",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Son/Quickthinx Allthoughts",
+			execute = "local player = TensorCore.mGetPlayer()\nif not player then return end\n\nlocal ids = { [3774] = \"Panzer Doll\", [3746] = \"Sturm Doll\" }\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 522 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = NormalA7NDollDoT\n\n-- Restore previous entries on leaving the raid or changing jobs.\neligible = eligible and (TensorCore.API.TensorACR.isAutoSimCapable() and TensorCore.API.TensorACR.isAutoSimReady())\nif state and (not eligible or state.job ~= j) then\n    for contentID, s in pairs(state.entries or {}) do\n        local label = \"[Normal raids] \" .. ids[contentID]\n        local entry = s.entry\n        if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if s.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == label then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = s.enabled\n                entry.allowIfTarget = s.allowIfTarget\n                entry.allowSmartDoT = s.allowSmartDoT\n            end\n        end\n    end\n    NormalA7NDollDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- Recorded before the attempt so an unsupported ACR is not retried every update.\n    NormalA7NDollDoT = { job = j, entries = {} }\n    for contentID, name in pairs(ids) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, \"[Normal raids] \" .. name)\n            if ok and entry then\n                NormalA7NDollDoT.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\n",
+			executeType = 2,
+			name = "[Utility] A7N doll DoT blacklist (BLM/BRD/SAM/RPR)",
+			throttleTime = 500,
+			uuid = "e569d72c-e316-68bd-851c-8ec69ed6d15e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward",
 			name = "Alexander - The Burden of the Son",
 			uuid = "861fafdf-f772-bd9a-9dc0-e2c6f635553e",
 		},
