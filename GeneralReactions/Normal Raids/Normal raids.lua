@@ -2216,6 +2216,103 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Heavensward",
+			name = "Alexander - The Breath of the Creator",
+			uuid = "3923e1be-decc-e9c1-8a51-7806be40a769",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Breath of the Creator",
+			name = "Lamebrix Strikebocks",
+			uuid = "c70da973-6a8a-c0a7-b631-3ae695ac7bc0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Breath of the Creator/Lamebrix Strikebocks",
+			name = "AutoSim",
+			uuid = "839c7235-0957-677b-b752-128d3d25e1af",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Breath of the Creator/Lamebrix Strikebocks/AutoSim",
+			execute = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=581 then return end\nif not player.incombat then data.a10nForecast=nil;return end\nif data.a10nForecast then return end\nlocal api=TensorCore.API.TensorACR\nif api.isAutoSimCapable()~=true or api.isAutoSimReady()~=true then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(186.3)\napi.addAutoSimPhase(\"FullDowntime\",52.8,58.3,1)\napi.addAutoSimPhase(\"FullDowntime\",91.3,92.0,1)\ndata.a10nForecast=true",
+			executeType = 2,
+			name = "A10N AutoSim baseline",
+			throttleTime = 250,
+			uuid = "f6cd45a7-6de2-a400-829f-a6de11e23d49",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Breath of the Creator/Lamebrix Strikebocks/AutoSim",
+			execute = "local player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=581 then return end\nlocal state=data.a10nTargeting\nif not state then state={};data.a10nTargeting=state end\nlocal api=TensorCore.API.TensorACR\nlocal autoSimReady=api.isAutoSimCapable()==true and api.isAutoSimReady()==true\nif autoSimReady and not state.setup then\n    gStartCombat=false\n    local settings=AnyoneCore and AnyoneCore.Settings\n    if settings and settings.DutyHelper then settings.DutyHelper.enabled=false end\n    if settings and settings.PrepullHelper then settings.PrepullHelper.enabled=false end\n    state.setup=true\nend\nlocal function find(contentID)\n    for _,entity in pairs(TensorCore.getEntityGroupList(\"ContentID\",{contentid=contentID}) or {}) do\n        if entity.alive and entity.targetable and entity.attackable and entity.pos then return entity end\n    end\nend\nlocal current=player.targetid or 0\nlocal function report(reason,wanted)\n    local key=reason..\":\"..current..\":\"..wanted\n    if key~=state.last then\n        d(\"[A10N targeting] \"..reason..\" current=\"..current..\" intended=\"..wanted)\n        state.last=key\n    end\nend\nif state.pending and current==state.pending then\n    report(\"confirmed\",current)\n    state.pending=nil\nend\nlocal press=player.incombat and find(5182)\nif press then state.returnToBoss=true end\nlocal returning=player.incombat and state.returnToBoss\nif not player.incombat then state.returnToBoss=nil end\nif not press and not returning and (player.incombat or not autoSimReady or state.openerDone) then return end\nlocal wanted=press or find(5180)\nif not wanted then report(\"waiting for targetable encounter actor\",0);return end\nif current==wanted.id then\n    if not press then state.returnToBoss=nil;state.openerDone=true end\n    return\nend\nif not player.incombat and current~=0 then return end\nlocal dx,dy,dz=wanted.pos.x-player.pos.x,wanted.pos.y-player.pos.y,wanted.pos.z-player.pos.z\nif dx*dx+dy*dy+dz*dz>35*35 then report(\"waiting for range\",wanted.id);return end\nif player.castinginfo and (player.castinginfo.channelingid or 0)>0 then report(\"waiting for cast\",wanted.id);return end\nlocal now=Now()\nif state.pending==wanted.id and now-state.requestedAt<1000 then return end\nif not player.incombat then gStartCombat=false end\nPlayer:SetTarget(wanted.id)\nstate.pending=wanted.id\nstate.requestedAt=now\nreport(\"requested target\",wanted.id)",
+			executeType = 2,
+			name = "A10N helper setup and Gobpress targeting",
+			throttleTime = 250,
+			uuid = "3237ab3a-27ff-af4f-a30a-fa3ce818a09f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Breath of the Creator/Lamebrix Strikebocks",
+			name = "Draws",
+			uuid = "67a5b9e6-d34d-637e-a50a-7eb98b8c3be9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Breath of the Creator/Lamebrix Strikebocks/Draws",
+			eventType = 18,
+			execute = "local e=eventArgs\nlocal id=e.aoeID\nif id~=6866 and id~=6836 then return end\nlocal player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=581 then return end\nlocal remaining=math.floor(e.startTime+e.duration*1000-Now())\nif remaining<=0 then return end\nlocal delay=id==6836 and math.max(0,remaining-5000) or 0\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\ndrawer:addTimedRect(remaining-delay,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,delay,false,true)",
+			executeType = 2,
+			name = "A10N Hand Cannon and Steam Roller lanes",
+			uuid = "c8add9d1-5ef6-4a34-908b-dedd6b43eb2f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Stormblood",
 			uuid = "4e25fd6a-210a-a303-98b7-ae3692efc10a",
