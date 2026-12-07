@@ -193,6 +193,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- dungeon lol: added The Porta Decumana. Moogle Telegraphs no longer draws Hellfire, and casters and healers use Surecast against Titan's Landslide and Ifrit's Vulcan Burst knockbacks. AutoSim forecasts both fights, with downtime for the cutscenes and, for casters and healers, movement for the dodgeable ground attacks. (07-12-2026)
 - highleveldungeons: added Brayflox's Longstop (Hard). It draws the boss attacks, including Illuminati Commander's bomb lines, Magitek Vangob's Drill Cannons and a 12y blast circle that follows each of Gobmachine G-VI's rolling bombs. AutoSim targets each boss and estimates its kill time, and it plans for Gobmachine's two untargetable bomb phases. Bard, Black Mage, Samurai and Reaper no longer DoT Illuminati Gliders during the Magitek Vangob fight, or Illuminati Snipers and the Gobmachine bombs. With AutoSim, you target the nearest bomb within 15y so your attacks push it away, and switch when another bomb comes closer. The no-target trash fallback never picks a bomb. (06-12-2026)
 - levelling dungeons: fixed the last-pack cooldown hold and boss guides that read saved fight state, which stopped working after the first combat. In The Tower of Babil, the Barnabas magnet guide now shows where to stand with an arrow and a CLOSE or OUT label on you until the magnet resolves. (06-12-2026)
 - levelling dungeons: in The Tower of Babil, the Erupting Pain circles now follow the targeted players until they go off. (06-12-2026)
