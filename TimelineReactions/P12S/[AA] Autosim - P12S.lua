@@ -489,7 +489,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
+							actionLua = "local want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima', [34550] = 'Ultima', [34720] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    MoogleTelegraphs.Settings.aoeIDUserBlacklist[id] = {label = label, source = 'P12S Reactions (EU Savage)'}\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -511,7 +511,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
+							conditionLua = "local bl = MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif type(bl) ~= 'table' then return false end\nlocal want = {[33540] = 'On the Soul', [33585] = 'The Classical Concepts', [34434] = 'Ultima', [34550] = 'Ultima', [34720] = 'Ultima'}\nfor id = 33505, 33516 do want[id] = 'Trinity of Souls' end\nfor id, label in pairs(want) do\n    local e = bl[id]\n    if not (type(e) == 'table' and e.label == label and e.source == 'P12S Reactions (EU Savage)') then return true end\nend\nreturn false",
 							name = "Blacklist entry missing",
 							uuid = "f9cceb04-d9a1-7876-9f99-572ce1d2d82c",
 							version = 3,
@@ -863,11 +863,11 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Paradeigma II (Engravement of Souls), Hector's guide (5gAz-1cIKOE, 6:05-6:46): a tower holder (Umbralbright 3579 = light tower, Astralbright 3580 = dark tower) drops it next to a tethered player of the OPPOSITE element\n-- (dark tower -> light tether 233/250, light tower -> dark tether 234/251); one player per intercardinal. Priority by where the tethered players stand: supports look North then clockwise, DPS look North-West then counter-clockwise.\n-- A tethered player stretches max melee directly opposite their Anthropos, so their position bearing = the Anthropos bearing + 180 (bearing = clockwise from North around the arena centre (100,100)).\n-- The arrow guides to one of the two intercardinal spots next to that player (the nearer to you): the waymark 1-4 positions (110,90) (110,110) (90,110) (90,90), radius 14.14.\n-- Shown until Umbral/Astral Glow lands on me; hidden for tethered players.\nlocal e = data.p12s_eos\nif not (e and e.dropper) or e.dropped or e.tethered or not e.tethers then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal darkTower = TensorCore.hasBuff(p, 3580)\nif not darkTower and not TensorCore.hasBuff(p, 3579) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal support = slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2'\nlocal bestBearing, bestKey\nfor id, info in pairs(e.tethers) do\n    if info.light == darkTower then\n        local src = TensorCore.mGetEntity(info.src)\n        if src then\n            local bearing = (math.deg(math.atan2(src.pos.x - 100, -(src.pos.z - 100))) + 180) % 360\n            local key = support and bearing or ((315 - bearing) % 360)\n            if not bestKey or key < bestKey then bestBearing, bestKey = bearing, key end\n        end\n    end\nend\nif not bestBearing then return end\nlocal function spot(b)\n    local r = 14.14\n    local rad = math.rad(b)\n    return {x = 100 + r * math.sin(rad), y = p.pos.y, z = 100 - r * math.cos(rad)}\nend\nlocal a = spot((bestBearing + 45) % 360)\nlocal b = spot((bestBearing - 45) % 360)\nlocal target = TensorCore.getDistance2d(p.pos, a) <= TensorCore.getDistance2d(p.pos, b) and a or b\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				execute = "-- Paradeigma II (Engravement of Souls), BossMod's selection: a tower holder (Umbralbright 3579 = light tower, Astralbright 3580 = dark tower) drops it next to a tethered player of the OPPOSITE element\n-- (dark tower -> light tether 233/250, light tower -> dark tether 234/251). Candidate spots are scanned in order: supports clockwise from NE (NE, SE, SW, NW), DPS the reverse from NW (NW, SW, SE, NE).\n-- Each tethered player ends up at the Anthropos position + 40 in the Anthropos' facing (across the boss). The first candidate (BossMod: centre +-7) whose NEAREST expected tethered player is of the opposite element is the spot.\n-- It is drawn at the number waymark positions 1-4 (centre +-10): NE (110,90), SE (110,110), SW (90,110), NW (90,90). Shown until Umbral/Astral Glow lands on me; hidden for tethered players.\nlocal e = data.p12s_eos\nif not (e and e.dropper) or e.dropped or e.tethered or not e.tethers then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal darkTower = TensorCore.hasBuff(p, 3580)\nif not darkTower and not TensorCore.hasBuff(p, 3579) then return end\nlocal R = AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then return end\nlocal slot = R.mySlot()\nif not slot then return end\nlocal support = slot == 'T1' or slot == 'T2' or slot == 'H1' or slot == 'H2'\nlocal exp = {}\nfor id, info in pairs(e.tethers) do\n    local src = TensorCore.mGetEntity(info.src)\n    if src then exp[#exp + 1] = {x = src.pos.x + 40 * math.sin(src.pos.h), z = src.pos.z + 40 * math.cos(src.pos.h), light = info.light} end\nend\nif #exp < 4 then return end\nlocal dirs = support and {{1, -1}, {1, 1}, {-1, 1}, {-1, -1}} or {{-1, -1}, {-1, 1}, {1, 1}, {1, -1}}\nlocal target\nfor _, d in ipairs(dirs) do\n    local mx, mz = 100 + 7 * d[1], 100 + 7 * d[2]\n    local nearest, nd\n    for _, t in ipairs(exp) do\n        local dd = (t.x - mx) ^ 2 + (t.z - mz) ^ 2\n        if not nd or dd < nd then nearest, nd = t, dd end\n    end\n    if nearest.light == darkTower then target = {x = 100 + 10 * d[1], y = p.pos.y, z = 100 + 10 * d[2]} break end\nend\nif not target then return end\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 65,
-				name = "[P12S Draw] Paradeigma II tower drop intercardinal",
+				name = "[P12S Draw] Paradeigma II tower drop (BossMod spot)",
 				timeRange = true,
 				timelineIndex = 11,
 				timerEndOffset = 11.5,
@@ -995,14 +995,14 @@ local tbl =
 				},
 				displayPath = "Draws",
 				eventType = 12,
-				execute = "-- Paradeigma II: a tethered player runs across the boss to the opposite side of their Anthropos, at max melee range, until the tether turns into the long (250/251) version.\n-- Afterwards they step into the opposite-colour tower dropped next to them (BossMod marks it).\nlocal e = data.p12s_eos\nif not (e and e.tethered and e.mySrc) or e.stretched then return end\nlocal src = TensorCore.mGetEntity(e.mySrc)\nlocal p = TensorCore.mGetPlayer()\nif not src or not p then return end\nlocal dx, dz = src.pos.x - 100, src.pos.z - 100\nlocal len = math.sqrt(dx * dx + dz * dz)\nif len < 1 then return end\nlocal target = {x = 100 - dx / len * 13, y = p.pos.y, z = 100 - dz / len * 13}\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nlocal drawer = TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8), 2)\ndrawer:addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
+				execute = "-- Paradeigma II, tethered player. 1) Until the tether turns long (250/251): run across the boss to the opposite side of your Anthropos, max melee range.\n-- 2) Then, until Umbral/Astral Glow drops the towers (+75.9 s): arrow to the nearest tower holder with the tower you must soak, before the tower exists.\n--    A dark tether (234/251, Astral tilt) soaks a LIGHT tower (Umbralbright 3579 holder), a light tether (233/250, Umbral tilt) soaks a DARK tower (Astralbright 3580 holder).\n--    Tower holders = party members without a tether; the tower drops where they stand, and BossMod marks the real tower afterwards.\nlocal e = data.p12s_eos\nif not (e and e.mySrc) then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal green = GUI:ColorConvertFloat4ToU32(0.2, 1, 0.5, 0.8)\nlocal target\nif e.tethered and not e.stretched then\n    local src = TensorCore.mGetEntity(e.mySrc)\n    if not src then return end\n    local dx, dz = src.pos.x - 100, src.pos.z - 100\n    local len = math.sqrt(dx * dx + dz * dz)\n    if len < 1 then return end\n    target = {x = 100 - dx / len * 13, y = p.pos.y, z = 100 - dz / len * 13}\nelse\n    local mine = e.tethers and e.tethers[p.id]\n    if not mine then return end\n    local buff = mine.light and 3580 or 3579\n    local best, bd\n    for _, m in pairs(TensorCore.getEntityGroupList('Party')) do\n        if m.id ~= p.id and not e.tethers[m.id] and m.alive ~= false and TensorCore.hasBuff(m, buff) then\n            local d = TensorCore.getDistance2d(p.pos, m.pos)\n            if not bd or d < bd then best, bd = m, d end\n        end\n    end\n    if not best then return end\n    target = {x = best.pos.x, y = p.pos.y, z = best.pos.z}\nend\nlocal dist = TensorCore.getDistance2d(p.pos, target)\nif dist <= 1.5 then return end\nTensorCore.getStaticDrawer(green, 2):addArrow(p.pos.x, p.pos.y, p.pos.z, TensorCore.getHeadingToTarget(p.pos, target), dist - 1, 0.5, 1, 1, true)\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 65,
-				name = "[P12S Draw] Paradeigma II tether stretch",
+				name = "[P12S Draw] Paradeigma II tether stretch and tower",
 				timeRange = true,
 				timelineIndex = 11,
-				timerEndOffset = 10.5,
+				timerEndOffset = 11.5,
 				uuid = "635b1881-9506-2287-8e6e-f942d3d5f6d2",
 				version = 2,
 			},
@@ -1979,60 +1979,6 @@ local tbl =
 			},
 			objectType = "folder",
 		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-					
-					{
-						data = 
-						{
-							aType = "Lua",
-							actionLua = "-- Alpha (3560) / Beta (3561) is remembered when it is gained so the Classical Concepts and Palladian Ray arrows still know it after the debuff is gone.\ndata.p12s_ab = eventArgs.buffID == 3560 and 'alpha' or 'beta'\nTensorCore.timelineLogToFile(string.format('[P12S Alpha/Beta] gained %s\\n', data.p12s_ab))\nself.used = true",
-							conditions = 
-							{
-								
-								{
-									"b2d13070-0933-d75a-a59b-6828e4476fc1",
-									true,
-								},
-							},
-							name = "Remember Alpha/Beta",
-							uuid = "7f1acbb3-befd-e1b9-9962-07f07ede3ca7",
-							version = 2.1,
-						},
-					},
-				},
-				conditions = 
-				{
-					
-					{
-						data = 
-						{
-							category = "Lua",
-							conditionLua = "local b = eventArgs.buffID\nif b ~= 3560 and b ~= 3561 then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn not not (p and eventArgs.entityID == p.id)",
-							dequeueIfLuaFalse = true,
-							name = "My Alpha/Beta debuff",
-							uuid = "b2d13070-0933-d75a-a59b-6828e4476fc1",
-							version = 3,
-						},
-					},
-				},
-				displayPath = "Draws",
-				eventType = 8,
-				loop = true,
-				mechanicTime = 1012.1,
-				name = "[P12S Draw] Alpha/Beta snapshot",
-				timeRange = true,
-				timelineIndex = 88,
-				timerEndOffset = 400,
-				timerStartOffset = -10,
-				uuid = "dc93f5d8-9079-aa74-96e4-39bcaa651725",
-				version = 2,
-			},
-		},
 	},
 	[89] = 
 	{
@@ -2518,7 +2464,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = false}\ndata.p12s_col = col\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 1 marker=%d column=%d\\n', m, col))\nself.used = true",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = false}\ndata.p12s_col = col\ndata.p12s_ab = nil\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 1 marker=%d column=%d\\n', m, col))\nself.used = true",
 							conditions = 
 							{
 								
@@ -2582,6 +2528,60 @@ local tbl =
 				timerEndOffset = 14,
 				timerStartOffset = -2,
 				uuid = "315f813f-c62b-24a2-8a60-cc6e13a30069",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Classical Concepts: each player is tethered to a Concept shape; Concept of Fire (12384) = Alpha, Concept of Earth (12386) = Beta. The tether is gone before Palladian Ray, so remember it.\ndata.p12s_ab = eventArgs.sourceEntityContentID == 12384 and 'alpha' or 'beta'\nTensorCore.timelineLogToFile(string.format('[P12S Alpha/Beta] tether from %d = %s\\n', eventArgs.sourceEntityContentID, data.p12s_ab))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"fad7d398-0976-7b76-840b-8f6f2ed22844",
+									true,
+								},
+							},
+							name = "Remember Alpha/Beta",
+							uuid = "337ca394-e65c-15c3-b7bb-1d71c0282d6b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal c = eventArgs.sourceEntityContentID\nreturn not not (p and eventArgs.newTargetID == p.id and (c == 12384 or c == 12386))",
+							dequeueIfLuaFalse = true,
+							name = "Concept shape tethered to me",
+							uuid = "fad7d398-0976-7b76-840b-8f6f2ed22844",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 15,
+				loop = true,
+				mechanicTime = 1108.6,
+				name = "[P12S Draw] Classical Concepts 1 Alpha/Beta tether",
+				timeRange = true,
+				timelineIndex = 99,
+				timerEndOffset = 22,
+				timerStartOffset = -3,
+				uuid = "184add30-5eae-f0c1-b5d7-689a2ff8cc22",
 				version = 2,
 			},
 		},
@@ -2904,7 +2904,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = true}\ndata.p12s_col = col\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 2 marker=%d column=%d\\n', m, col))\nself.used = true",
+							actionLua = "local m = eventArgs.markerID\nlocal col = m == 370 and 0 or (m == 369 and 1 or (m == 367 and 2 or 3))\ndata.p12s_cc = {col = col, at = Now(), invert = true}\ndata.p12s_col = col\ndata.p12s_ab = nil\nTensorCore.timelineLogToFile(string.format('[P12S ClassicalConcepts] 2 marker=%d column=%d\\n', m, col))\nself.used = true",
 							conditions = 
 							{
 								
@@ -2968,6 +2968,60 @@ local tbl =
 				timerEndOffset = 14,
 				timerStartOffset = -2,
 				uuid = "3b8806dc-120e-cdb6-a65a-4b286e77f022",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.p12s_ab = eventArgs.sourceEntityContentID == 12384 and 'alpha' or 'beta'\nTensorCore.timelineLogToFile(string.format('[P12S Alpha/Beta] tether from %d = %s\\n', eventArgs.sourceEntityContentID, data.p12s_ab))\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"f9207390-cca5-69bd-82e2-004d2efccf1d",
+									true,
+								},
+							},
+							name = "Remember Alpha/Beta",
+							uuid = "b14c86c3-592e-973a-b1dc-01f51bf8056b",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal c = eventArgs.sourceEntityContentID\nreturn not not (p and eventArgs.newTargetID == p.id and (c == 12384 or c == 12386))",
+							dequeueIfLuaFalse = true,
+							name = "Concept shape tethered to me",
+							uuid = "f9207390-cca5-69bd-82e2-004d2efccf1d",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Draws",
+				eventType = 15,
+				loop = true,
+				mechanicTime = 1296.8,
+				name = "[P12S Draw] Classical Concepts 2 Alpha/Beta tether",
+				timeRange = true,
+				timelineIndex = 124,
+				timerEndOffset = 22,
+				timerStartOffset = -3,
+				uuid = "f1f95130-54d8-166c-aa12-b1dacf35d658",
 				version = 2,
 			},
 		},
