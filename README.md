@@ -387,6 +387,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
 
 ### Normal raids
+- Added Alexander - The Eyes of the Creator (A9N): Stockpile is hidden in Moogle Telegraphs, AutoSim forecasts Refurbisher 0 with caster downtime for Scrapline, and BLM, BRD and SAM skip DoTs on Panzer Doll Scrap and Gobtank Scrap. (07-12-2026)
 - Added Alexander - The Arm of the Father (A3N): Protean Wave cone previews, Sluice ground puddle draws, and a Living Liquid AutoSim forecast. (07-12-2026)
 - Anabaseios: The Ninth Circle (P9N): casters and healers now use Surecast automatically for the Archaic Rockbreaker and Beastly Roar knockbacks. (06-12-2026)
 - Added Anabaseios: The Ninth Circle (P9N, Kokytos): Swinging Kick cone draws after the Combinations, Comet Impact and Touchdown circles, a green hiding spot behind the comet that survives Ecliptic Meteor, Charybdis puddle draws, a stretch-tether callout for Gluttonous Rampage, Moogle telegraphs hidden for those big circles and Beastly Roar, plus boss targeting and an AutoSim forecast. (06-12-2026)
@@ -396,5 +397,4 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Wicked Thunder: hide the Wrath of Zeus AoE, highlight safe floor for each Threefold and Fourfold Blast hit, and preview Stampeding Thunder earlier. (02-12-2026)
 - Added Abyssos: The Eighth Circle (P8N): Moogle telegraphs hidden for Genesis of Flame, Gorgoneion and Ektothermos, automatic turning away from the Gorgons' petrifying gaze, a "kill the gorgons" alert, attack draws (Scorching Fang, Sun's Pinion, Torch Flame, Chthonic Vent, Gorgospit), automatic Surecast or Arm's Length for the Blazing Footfalls knockbacks, boss targeting, helper setup, an AutoSim kill-time estimate and a Gorgon DoT blacklist for BRD, BLM, SAM and RPR. (02-12-2026)
 - Added Alexander - The Fist of the Father: Photon Spaser line and Resin Bomb circle draws, boss targeting, helper setup and an AutoSim kill-time estimate. (30-11-2026)
-- Added Alexander - The Burden of the Son: automatic Arm's Length for Brute Justice's Transform knockback (physical jobs), hazard draws, boss targeting, helper setup, an AutoSim estimate and a Steam Regulator DoT blacklist for BRD, BLM, SAM and RPR. (30-11-2026)
 
