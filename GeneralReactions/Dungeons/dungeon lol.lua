@@ -10922,6 +10922,561 @@ local tbl =
 			uuid = "8f009733-c3b2-b5ed-ab50-b49a6d886efa",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Porta Decumana",
+			uuid = "572e0479-599f-6bac-9df4-4c842316c61b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local b=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nb[29002]={label='Hellfire',source='Dungeon lol Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f381674f-273c-799a-92c4-7abf3fab8313",
+								true,
+							},
+							
+							{
+								"411f12cb-8e1a-c0f2-9d07-9ef90785936a",
+								true,
+							},
+						},
+						name = "Apply blacklist",
+						uuid = "6f8ed4d5-15cc-43a7-817d-9a15e3388e1d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Map 1048",
+						uuid = "f381674f-273c-799a-92c4-7abf3fab8313",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local M=MoogleTelegraphs\nlocal b=M and M.Settings and M.Settings.aoeIDUserBlacklist\nif not b then return false end\nlocal e=b[29002]\nif type(e)~='table' or e.label~='Hellfire' or e.source~='Dungeon lol Reactions' then return true end\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "411f12cb-8e1a-c0f2-9d07-9ef90785936a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana",
+			name = "[Utility] Porta Decumana (map 1048) - Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "257617f7-c478-f9a3-aa4c-d69ebc493884",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"331edef6-0c25-1293-b1a7-4ae0d168db65",
+								true,
+							},
+							
+							{
+								"c71926d8-203e-1e20-8d06-d16b35919076",
+								true,
+							},
+							
+							{
+								"1ac522ce-9f47-ccc7-a238-01c35c5d1c8f",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						name = "Request Surecast",
+						uuid = "a0693d4d-f932-f038-adf3-a1993ec948ac",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Map 1048",
+						uuid = "331edef6-0c25-1293-b1a7-4ae0d168db65",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 29000,
+						name = "Landslide",
+						uuid = "c71926d8-203e-1e20-8d06-d16b35919076",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2140,
+						name = "Ultima Titan",
+						uuid = "1ac522ce-9f47-ccc7-a238-01c35c5d1c8f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana",
+			eventType = 3,
+			name = "[Porta Decumana] Surecast - Landslide knockback",
+			timeout = 12,
+			uuid = "25398a89-def2-fe62-87e5-aac256dd5740",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"a1f09931-5c8d-f6a7-ab5e-af688262a0c2",
+								true,
+							},
+							
+							{
+								"d8fa10a5-edce-38d6-8043-d9fa6d452da4",
+								true,
+							},
+							
+							{
+								"9306b289-99c8-8254-96b9-d355cec78bf8",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						name = "Request Surecast",
+						uuid = "9f85114f-ed8d-8d8c-80a0-483fd1ce7603",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Map 1048",
+						uuid = "a1f09931-5c8d-f6a7-ab5e-af688262a0c2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 29003,
+						name = "Vulcan Burst",
+						uuid = "d8fa10a5-edce-38d6-8043-d9fa6d452da4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2139,
+						name = "Ultima Ifrit",
+						uuid = "9306b289-99c8-8254-96b9-d355cec78bf8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana",
+			eventType = 3,
+			name = "[Porta Decumana] Surecast - Vulcan Burst knockback",
+			timeout = 12,
+			uuid = "cdfa8583-542d-5b32-831c-7de979de0fd9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Porta Decumana",
+			name = "AutoSim",
+			uuid = "79867be4-3043-b279-8b79-d38debb16551",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1048 or not p.incombat then self.used=true return end\nlocal A=TensorCore.API.TensorACR\nlocal ok,t=pcall(A.getAutoSimTime)\nif not ok or type(t)~=\"number\" or t<0 then return end -- readiness wait, not completion\nif data.porta_autosim then self.used=true return end\nlocal j=p.job\nlocal isCaster=j==25 or j==27 or j==35 or j==42 or j==36 or j==24 or j==28 or j==33 or j==40\nlocal S={boss=nil,origin=0,counts={},phases={},phaseCount=0}\ndata.porta_autosim=S\n-- A = primals fight, B = Ultima Weapon finale. Times are combat-clock seconds from the 07-12-2026 logs.\n-- downtime = cutscenes (floor change 105/106 until floor change 2).\n-- movement = last ~1.7 s before each avoidable ground AoE lands (Landslide, Weight of the Land, Radiant Plume,\n-- Magitek Ray, Homing Ray, Laser Focus); raidwides, knockbacks and tank cleaves are not movement.\nS.definitions={\n A={kill=327,downtime={{79.5,94.7},{186.3,199.5},{293.5,305.7}},\n  movement={{34.2,35.7},{39.0,40.5},{48.2,49.7},{52.3,53.8},{239.3,240.8},{243.7,245.2},{260.0,261.5}},\n  anchors={[28977]={10.532},[28981]={38.016},[28987]={65.547},[29435]={75.672},[28976]={120.485},[28979]={133.641},[28984]={172.235},[28510]={181.375},[28978]={223.11},[28990]={283.61}}},\n B={kill=279.8,downtime={{249.0,261.0}},\n  movement={{16.9,18.4},{19.3,20.8},{21.6,23.1},{30.8,32.3},{74.8,76.3},{139.0,140.5},{147.8,149.3},{171.0,172.5},{173.4,174.9},{175.8,177.3}},\n  anchors={[29023]={8.188},[29015]={53.5},[29024]={230.938}}}\n}\n\nfunction S.add(kind,a,b)\n if b<=a or a>=1200 then return end\n b=math.min(b,1200)\n local id=A.addAutoSimPhase(kind,a,b,1)\n if id then S.phaseCount=S.phaseCount+1;S.phases[S.phaseCount]={id=id,kind=kind,a=a,b=b} end\nend\n\nfunction S.start(def,origin,now)\n S.boss=def;S.origin=origin\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.setAutoSimKillTime(math.min(1200,origin+def.kill))\n A.addAutoSimUncertainty(now,10)\n for i=1,#def.downtime do\n  local w=def.downtime[i]\n  if origin+w[2]>now then S.add(\"FullDowntime\",math.max(origin+w[1],now),origin+w[2]) end\n end\n if isCaster then\n  for i=1,#def.movement do\n   local w=def.movement[i]\n   if origin+w[2]>now then S.add(\"CasterDowntime\",math.max(origin+w[1],now),origin+w[2]) end\n  end\n end\nend\n\nfunction S.channel(args)\n local aid=args.spellID\n local def=S.boss\n if not def then\n  for _,d in pairs(S.definitions) do if d.anchors[aid] then def=d break end end\n end\n if not def then return end\n local anchors=def.anchors[aid]\n if not anchors then return end\n local valid,now=pcall(A.getAutoSimTime)\n if not valid or type(now)~=\"number\" or now<0 or now>=1200 then return end\n local n=(S.counts[aid] or 0)+1\n local expected=anchors[n]\n if not expected then return end\n if not S.boss and math.abs(now-expected)>2 then return end\n S.counts[aid]=n\n if not S.boss then S.start(def,now-expected,now) end\n local candidate=now-expected\n if math.abs(candidate-S.origin)>2 then return end\n local shift=candidate-S.origin\n if math.abs(shift)<0.15 then return end\n local ends={FullDowntime=now,CasterDowntime=now}\n for i=1,S.phaseCount do\n  local ph=S.phases[i]\n  if ph.id and ph.a>now+0.05 then A.removeAutoSimPhase(ph.id);ph.id=nil;ph.pending=true\n  elseif ph.id and ph.a<=now+0.05 and ph.b>now then ends[ph.kind]=math.max(ends[ph.kind],ph.b) end\n end\n for i=1,S.phaseCount do\n  local ph=S.phases[i]\n  if ph.pending then\n   ph.pending=false\n   local a,b=math.max(ph.a+shift,ends[ph.kind],now+0.05),ph.b+shift\n   if b>a then ph.id=A.addAutoSimPhase(ph.kind,a,b,1);ph.a=a;ph.b=b;ends[ph.kind]=b end\n  end\n end\n A.setAutoSimKillTime(math.min(1200,candidate+def.kill))\n S.origin=candidate\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f253a809-4b50-d7cb-be40-3b890b0bdeea",
+								true,
+							},
+							
+							{
+								"9ed09f54-62a8-d63e-be8d-cc21ba72c04a",
+								true,
+							},
+							
+							{
+								"26e5514a-e23f-4e78-84d1-c451e8092b41",
+								true,
+							},
+							
+							{
+								"89d17183-e485-2bfa-a73c-ffa61e3e556a",
+								true,
+							},
+						},
+						name = "Set up this combat",
+						uuid = "0768ff82-fb51-ad38-970f-ad49da2d41d0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Porta Decumana (1048)",
+						uuid = "f253a809-4b50-d7cb-be40-3b890b0bdeea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "9ed09f54-62a8-d63e-be8d-cc21ba72c04a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "26e5514a-e23f-4e78-84d1-c451e8092b41",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.porta_autosim == nil",
+						name = "Setup not completed",
+						uuid = "89d17183-e485-2bfa-a73c-ffa61e3e556a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana/AutoSim",
+			name = "[Porta Decumana AutoSim] Set up this combat",
+			timeout = 2,
+			uuid = "08e9266b-3389-7fb6-b0ce-a8218e234888",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=data.porta_autosim\nif s then s.channel(eventArgs) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e128df08-c42d-3785-98c6-8871e64bab84",
+								true,
+							},
+							
+							{
+								"6afa5ca1-9e33-c9b5-89cf-aff13500db78",
+								true,
+							},
+							
+							{
+								"5f5308b5-506b-1f29-8de5-98575f12db93",
+								true,
+							},
+							
+							{
+								"671a6cb5-a1c9-a0d9-ace0-6ac7af53ba5d",
+								true,
+							},
+							
+							{
+								"c82de3f1-6c39-9b5a-be77-b6bbb3a725f8",
+								true,
+							},
+						},
+						name = "Ultima Weapon cast anchors",
+						uuid = "495a4a4e-1b46-e34b-9ac3-aa86a6f4b35a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Porta Decumana (1048)",
+						uuid = "e128df08-c42d-3785-98c6-8871e64bab84",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "6afa5ca1-9e33-c9b5-89cf-aff13500db78",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2137,
+						name = "The Ultima Weapon",
+						uuid = "5f5308b5-506b-1f29-8de5-98575f12db93",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.porta_autosim ~= nil",
+						name = "Forecast ready",
+						uuid = "671a6cb5-a1c9-a0d9-ace0-6ac7af53ba5d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "c82de3f1-6c39-9b5a-be77-b6bbb3a725f8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana/AutoSim",
+			eventType = 3,
+			name = "[Porta Decumana AutoSim] Ultima Weapon cast anchors",
+			timeout = 2,
+			uuid = "c263292e-60af-3c37-9a80-e49c31070bbd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.porta_autosim=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"aa0112a5-6e94-0298-88c0-ca104d637a1b",
+								true,
+							},
+							
+							{
+								"dc887967-4609-4cc9-af0d-2dcdb66a6c3d",
+								true,
+							},
+							
+							{
+								"f74e5e94-7f99-22f0-a96e-878d49fc7aa9",
+								true,
+							},
+						},
+						name = "Reset between combats",
+						uuid = "02d3dcac-c19e-4e5c-85c6-04a394695be8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1048,
+						name = "Porta Decumana (1048)",
+						uuid = "aa0112a5-6e94-0298-88c0-ca104d637a1b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						inCombatType = 2,
+						name = "Out of combat",
+						uuid = "dc887967-4609-4cc9-af0d-2dcdb66a6c3d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.porta_autosim ~= nil",
+						name = "Has combat state",
+						uuid = "f74e5e94-7f99-22f0-a96e-878d49fc7aa9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Porta Decumana/AutoSim",
+			name = "[Porta Decumana AutoSim] Reset between combats",
+			timeout = 2,
+			uuid = "a6f7758e-bcfb-92ac-8a16-e8f893e8bb7f",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
