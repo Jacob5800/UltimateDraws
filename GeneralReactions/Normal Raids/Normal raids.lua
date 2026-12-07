@@ -496,6 +496,83 @@ local tbl =
 		data = 
 		{
 			displayPath = "Heavensward",
+			name = "Alexander - The Arm of the Father",
+			uuid = "6a7f0ac6-5a73-6198-aecc-55a1dfff9909",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Father",
+			name = "Living Liquid",
+			uuid = "408ae8d4-1f38-53ad-b9f7-cc26b2ecaf52",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Father/Living Liquid",
+			name = "AutoSim",
+			uuid = "0a0f88d6-0b05-24ed-908d-592c23b801b9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Father/Living Liquid/AutoSim",
+			execute = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=444 then return end\nif not p.incombat then data.a3nSetup=nil;return end\nif data.a3nSetup then return end\nlocal api=TensorCore.API.TensorACR\nif not api.isAutoSimCapable() or not api.isAutoSimReady() then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases(\"FullDowntime\")\napi.setAutoSimKillTime(191.1)\napi.addAutoSimPhase(\"FullDowntime\",56.5,63.6,1)\napi.addAutoSimPhase(\"FullDowntime\",115.7,123.9,1)\ndata.a3nSetup=true",
+			executeType = 2,
+			name = "A3N Living Liquid AutoSim",
+			uuid = "d2a36b2b-3fd3-a365-8319-561c3943cc52",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward/Alexander - The Arm of the Father/Living Liquid",
+			name = "Draws",
+			uuid = "e29fa0cf-27d1-cc64-854f-ebd06328db3e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Heavensward/Alexander - The Arm of the Father/Living Liquid/Draws",
+			eventType = 18,
+			execute = "local e=eventArgs\nlocal id=e.aoeID\nif id~=4848 and id~=4849 and id~=4852 then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=444 then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x803333FF,2,0,2)\nif id==4852 then\n    drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nelse\n    drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(30),e.heading,0,false,true)\nend",
+			executeType = 2,
+			name = "A3N Protean Wave and Sluice puddles",
+			uuid = "c08220ca-fef4-fcda-b8ed-548690d1e3d2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Heavensward",
 			name = "Alexander - The Burden of the Father",
 			uuid = "d5e657b4-bb23-2f14-a31d-01d9cbe8b27a",
 		},
