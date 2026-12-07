@@ -163,6 +163,8 @@ P12S: [AA AutoSim](TimelineReactions/P12S/%5BAA%5D%20Autosim%20-%20P12S.lua)
 
 ### P12S
 
+- Paradeigma II tower holders now follow BossMod's spot selection, drawn on the number waymark positions, and tethered players get an arrow to the tower holder whose tower they soak before the towers drop. Alpha and Beta for Classical Concepts and Palladian Ray are now read from the Concept shape tether, and the phase 2 Ultima that was still showing its telegraph is on the Moogle Telegraphs blacklist. (07-12-2026)
+
 - Black Mages use Aetherial Manipulation during the Gaiaochos cast to dash to a party member standing in the safe circle, and the Geocentrism arrow now also puts a small green circle on your spot. (07-12-2026)
 
 - Paradeigma II tower holders now get an arrow to an intercardinal spot next to the tethered player of the opposite element (supports from North clockwise, DPS from North-West counter-clockwise), and tethered players get an arrow across the boss to stretch their tether. (07-12-2026)
