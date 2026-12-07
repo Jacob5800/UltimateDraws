@@ -121,6 +121,59 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Looming Shadow 14752, Uncast Shadow 14753, Beacon in the Dark 14754: short-lived adds.\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal ids={14752,14753,14754}\nlocal label='[Jacob] Enuo shadow adds'\nlocal eligible=p.job==23 or p.job==25 or p.job==34 or p.job==39\nlocal st=EnuoShadowDoT\nif st and (not eligible or st.job~=p.job) then\n for id,s in pairs(st.entries or {}) do\n  local e=s.entry\n  if e and e.enabled and e.allowIfTarget==false and e.allowSmartDoT==false then\n   if s.created then\n    e.enabled=false\n    if p.job==st.job and api.getBlacklistEntry(id) then\n     local cur=api.addBlacklistEntry(id)\n     if cur==e and cur.name==label then api.deleteBlacklistEntry(id) end\n    end\n   else e.enabled=s.enabled;e.allowIfTarget=s.allowIfTarget;e.allowSmartDoT=s.allowSmartDoT end\n  end\n end\n EnuoShadowDoT=nil;st=nil\nend\nif eligible and not st then\n -- recorded before the attempt so an unsupported ACR is not retried every update\n EnuoShadowDoT={job=p.job,entries={}}\n for _,id in ipairs(ids) do\n  local supported,exists=pcall(api.getBlacklistEntry,id)\n  if supported then\n   local ok,e=pcall(api.addBlacklistEntry,id,label)\n   if ok and e then\n    EnuoShadowDoT.entries[id]={entry=e,created=not exists,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\n    e.enabled=true;e.allowIfTarget=false;e.allowSmartDoT=false\n   end\n  end\n end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"1f245f40-f3bd-1de3-9499-6dac221c05b3",
+									true,
+								},
+							},
+							name = "Apply/restore Shadow adds blacklist",
+							uuid = "ab977f34-7034-d7fa-b641-224f6387609f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal eligible=p.job==23 or p.job==25 or p.job==34 or p.job==39\nlocal st=EnuoShadowDoT\nif st then return not eligible or st.job~=p.job end\nreturn eligible",
+							name = "work pending",
+							uuid = "1f245f40-f3bd-1de3-9499-6dac221c05b3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "Jacob Draws",
+				loop = true,
+				mechanicTime = 14.2,
+				name = "[Jacob] Shadow adds DoT blacklist",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 900,
+				timerStartOffset = -60,
+				uuid = "98d50656-8971-c481-baf6-88e2d18596d9",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "",
 				name = "Jacob Opti",
 				uuid = "55aacaca-7e31-29a0-a4ae-4ec75149c46c",
@@ -2464,7 +2517,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "self.used=true\nlocal now=Now()\nlocal s=data.enuoTowerGuide\nif not s or now>=s.expires then s={marks={},towers={},expires=now+9000,cones=true} data.enuoTowerGuide=s end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e then return end\ns.towers[e.id]={id=e.id,x=e.pos.x,y=e.pos.y,z=e.pos.z,expires=now+eventArgs.channelTimeMax*1000}\nself.used=true",
+							actionLua = "self.used=true\nlocal now=Now()\nlocal s=data.enuoTowerGuide\nif not s or now>=s.expires then s={marks={},towers={},expires=now+9000,cones=true} data.enuoTowerGuide=s end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e then return end\nlocal ms=eventArgs.channelTimeMax*1000\nif not s.towers[e.id] then\n AnyoneCore.addWorldTextCountdown(ms,{x=e.pos.x,y=e.pos.y+1,z=e.pos.z},0xFFFFFFFF,true,1.5)\nend\ns.towers[e.id]={id=e.id,x=e.pos.x,y=e.pos.y,z=e.pos.z,expires=now+ms}\nself.used=true",
 							conditions = 
 							{
 								
