@@ -5471,6 +5471,646 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
+			name = "Dohn Mheg",
+			uuid = "978bd0c8-f240-72af-90a1-76f78c739689",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg",
+			name = "Aenc Thon, Lord of the Lingering Gaze",
+			uuid = "7b7bcfac-4fe4-e5bd-8a45-4dd8b475d39a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lingering Gaze",
+			name = "AutoSim",
+			uuid = "68353e0a-94c9-dcf4-871a-87787941ba98",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "LevellingDungeons.boss(eventArgs,8141)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"21bebe66-ad47-b529-8b75-2eb27f759fe9",
+								true,
+							},
+							
+							{
+								"3a25a4d0-a48c-061b-a02c-d8f1b7cae150",
+								true,
+							},
+							
+							{
+								"d6ec9559-fae8-87b2-9469-787155be63af",
+								true,
+							},
+						},
+						name = "Boss forecast and initial target",
+						uuid = "332382f9-647a-4b30-94b0-49f57465e5df",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "21bebe66-ad47-b529-8b75-2eb27f759fe9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.definitions[821] ~= nil and eventArgs.entityContentID == 8141 and (eventArgs.spellID == 8857)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "d6ec9559-fae8-87b2-9469-787155be63af",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3a25a4d0-a48c-061b-a02c-d8f1b7cae150",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lingering Gaze/AutoSim",
+			eventType = 3,
+			name = "Boss forecast and initial target",
+			uuid = "eebc9365-11c4-ee55-9927-21a2682c7cea",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lingering Gaze",
+			name = "Draws",
+			uuid = "361ef779-a2d2-87f2-a3f0-3b1ebedd38ce",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "LevellingDungeons.draw(eventArgs,{[8893]={name=\"Hydrofall\",kind=\"Circle\",v={6}},[8852]={name=\"LaughingLeap\",kind=\"Circle\",v={4}}})\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f16835b4-8fee-9df1-abd8-1a3ed8ee4105",
+								true,
+							},
+							
+							{
+								"56e4e582-dfa6-f084-b5c1-4d0c6ef1061d",
+								true,
+							},
+						},
+						name = "Incoming attacks",
+						uuid = "e8743ea4-80a5-7443-9de7-7e14293f0615",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "f16835b4-8fee-9df1-abd8-1a3ed8ee4105",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.settings.draws and (eventArgs.aoeID == 8893 or eventArgs.aoeID == 8852)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "56e4e582-dfa6-f084-b5c1-4d0c6ef1061d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lingering Gaze/Draws",
+			eventType = 18,
+			name = "Incoming attacks",
+			uuid = "3bd0b63e-d361-3355-851a-2a84d171e004",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg",
+			name = "Griaule",
+			uuid = "04072b32-9abe-bb53-a175-e55711633559",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Griaule",
+			name = "AutoSim",
+			uuid = "bcda3f31-cc8c-1bab-b2ba-18cd95186041",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "LevellingDungeons.boss(eventArgs,8143)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f14a4be2-20c7-3ba9-b166-ec957aca36bf",
+								true,
+							},
+							
+							{
+								"4aa59f79-28b6-995e-95b8-67b15b7312f9",
+								true,
+							},
+							
+							{
+								"c4f7bc4d-9feb-7e23-880d-19daf73fca38",
+								true,
+							},
+						},
+						name = "Boss forecast and initial target",
+						uuid = "c301732a-3c2b-74a5-b8b0-19643df78a80",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "f14a4be2-20c7-3ba9-b166-ec957aca36bf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.definitions[821] ~= nil and eventArgs.entityContentID == 8143 and (eventArgs.spellID == 8906)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "c4f7bc4d-9feb-7e23-880d-19daf73fca38",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "4aa59f79-28b6-995e-95b8-67b15b7312f9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Griaule/AutoSim",
+			eventType = 3,
+			name = "Boss forecast and initial target",
+			uuid = "ccd29cd4-2e3f-24ea-9275-d740e64d1b12",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal api=TensorCore.API.TensorACR\nlocal id,label=8145,'[Dungeon add] Painted Root'\nlocal s=DohnMhegRootDoT\nif s then\n    -- Duty left or job changed: restore only the entry this reaction owns.\n    local saved=s.saved\n    if saved then\n        local e=saved.entry\n        if e.enabled and e.allowIfTarget==false and e.allowSmartDoT==false then\n            if saved.created then\n                e.enabled=false\n                if p.job==s.job and api.getBlacklistEntry(id) then\n                    local current=api.addBlacklistEntry(id)\n                    if current==e and current.name==label then api.deleteBlacklistEntry(id) end\n                end\n            else\n                e.enabled=saved.enabled\n                e.allowIfTarget=saved.allowIfTarget\n                e.allowSmartDoT=saved.allowSmartDoT\n            end\n        end\n    end\n    DohnMhegRootDoT=nil\n    self.used=true\n    return\nend\n-- Recorded before the attempt so an unsupported ACR is not retried every update.\ns={job=p.job}\nDohnMhegRootDoT=s\nlocal supported,exists=pcall(api.getBlacklistEntry,id)\nif supported then\n    local ok,e=pcall(api.addBlacklistEntry,id,label)\n    if ok and e then\n        s.saved={entry=e,created=not exists,enabled=e.enabled,allowIfTarget=e.allowIfTarget,allowSmartDoT=e.allowSmartDoT}\n        e.enabled=true\n        e.allowIfTarget=false\n        e.allowSmartDoT=false\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"a40316ef-b200-98ae-9002-a853e0cfe1fc",
+								true,
+							},
+						},
+						name = "Apply or restore Painted Root blacklist",
+						uuid = "e33c2241-0569-d36e-a310-3df4054a134a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal s=DohnMhegRootDoT\nlocal j=p.job\nlocal want=p.localmapid==821 and (j==23 or j==25 or j==34 or j==39)\nif s then return (not want) or s.job~=j end\nreturn want",
+						dequeueIfLuaFalse = true,
+						name = "Dohn Mheg on a DoT job, or owned cleanup",
+						uuid = "a40316ef-b200-98ae-9002-a853e0cfe1fc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Griaule/AutoSim",
+			name = "Painted Root DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 1000,
+			uuid = "5374eabb-b1fd-5180-bed4-f56a61ae7397",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Griaule",
+			name = "Draws",
+			uuid = "d0a317c0-5dfc-3058-b055-0df3a7cd49db",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Swinge: BossMod 50+R, 60-degree cone; the log reports 53-54y including hitbox.\nLevellingDungeons.draw(eventArgs,{[8906]={name=\"Swinge\",kind=\"Cone\",v={eventArgs.aoeLength,60}}})\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"320ed887-ef74-264a-9040-086b13ed62a3",
+								true,
+							},
+							
+							{
+								"da2dbebf-a7af-55cc-9d22-103d11548acd",
+								true,
+							},
+						},
+						name = "Incoming attacks",
+						uuid = "1ca96e55-3ecf-bc67-a6d8-dc47e59a6969",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "320ed887-ef74-264a-9040-086b13ed62a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.settings.draws and (eventArgs.aoeID == 8906)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "da2dbebf-a7af-55cc-9d22-103d11548acd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Griaule/Draws",
+			eventType = 18,
+			name = "Incoming attacks",
+			uuid = "f655de7a-cfef-2adb-8818-1eea21aa2b46",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg",
+			name = "Aenc Thon, Lord of the Lengthsome Gait",
+			uuid = "914e9902-f1d0-2226-920a-13d997eee4b0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lengthsome Gait",
+			name = "AutoSim",
+			uuid = "6836e4ac-3eb0-f41e-ad42-cf0d78ff6374",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "LevellingDungeons.boss(eventArgs,8146)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"dd16edc4-91f2-a10f-ad98-26a0becab695",
+								true,
+							},
+							
+							{
+								"42e717b9-5e07-e7d6-8e5d-3ef1e1ac7815",
+								true,
+							},
+							
+							{
+								"60ff65e1-5c7e-5cf7-b180-896691c66406",
+								true,
+							},
+						},
+						name = "Boss forecast and initial target",
+						uuid = "91e936a1-a8f4-57d4-b93b-3e684ba133ca",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "dd16edc4-91f2-a10f-ad98-26a0becab695",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.definitions[821] ~= nil and eventArgs.entityContentID == 8146 and (eventArgs.spellID == 13732)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "60ff65e1-5c7e-5cf7-b180-896691c66406",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "42e717b9-5e07-e7d6-8e5d-3ef1e1ac7815",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lengthsome Gait/AutoSim",
+			eventType = 3,
+			name = "Boss forecast and initial target",
+			uuid = "b1d12b5e-c3eb-247e-9263-bb9276967db3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lengthsome Gait",
+			name = "Draws",
+			uuid = "84757065-679a-3847-b225-1da2a9c85bac",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "LevellingDungeons.draw(eventArgs,{[13551]={name=\"ToadChoir\",kind=\"Cone\",v={19.5,150}},[13547]={name=\"CorrosiveBile\",kind=\"Cone\",v={eventArgs.aoeLength,120}},[13550]={name=\"BileBombardment\",kind=\"Circle\",v={8}}})\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"dfe847fe-238d-c2b0-81ad-07b501157553",
+								true,
+							},
+							
+							{
+								"7ba0484c-4ff3-9d21-8d60-c9eafa8898fd",
+								true,
+							},
+						},
+						name = "Incoming attacks",
+						uuid = "2c13b47e-6318-867d-917a-b04a7b6201a5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 821,
+						name = "Duty 821",
+						uuid = "dfe847fe-238d-c2b0-81ad-07b501157553",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons ~= nil and LevellingDungeons.settings.draws and (eventArgs.aoeID == 13551 or eventArgs.aoeID == 13547 or eventArgs.aoeID == 13550)",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "7ba0484c-4ff3-9d21-8d60-c9eafa8898fd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg/Aenc Thon, Lord of the Lengthsome Gait/Draws",
+			eventType = 18,
+			name = "Incoming attacks",
+			uuid = "23b23abf-879c-eee2-8583-6c8f4a636870",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Added beside the shared helper so a helper version bump re-registers it.\n-- Anchors: first boss cast after engage; kill: 07-12-2026 pulls (821-1, 821-2).\nLevellingDungeons.definitions[821]={name=\"Dohn Mheg\",sync=73,bosses={\n    [8141]={name=\"Aenc Thon, Lord of the Lingering Gaze\",anchors={[8857]=7.14},kill=134.7,movement={},center={0,30},downtime={}},\n    [8143]={name=\"Griaule\",anchors={[8906]=13.53},kill=134.8,movement={},center={7.17,-339.12},downtime={}},\n    [8146]={name=\"Aenc Thon, Lord of the Lengthsome Gait\",anchors={[13732]=6.13},kill=187.4,movement={},center={-128.5,-244},downtime={}},\n},pools={}}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d36ba975-a505-546a-a402-130488aa5fb5",
+								true,
+							},
+						},
+						name = "Register Dohn Mheg definitions",
+						uuid = "3e36ac7a-b693-f45f-aeff-0477e38c6c00",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return LevellingDungeons~=nil and type(LevellingDungeons.definitions)=='table' and LevellingDungeons.definitions[821]==nil",
+						dequeueIfLuaFalse = true,
+						name = "Helpers ready, Dohn Mheg missing",
+						uuid = "d36ba975-a505-546a-a402-130488aa5fb5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dohn Mheg",
+			name = "Register Dohn Mheg definitions",
+			throttleTime = 1000,
+			uuid = "a07bd4cb-fec4-b42a-a72e-f16415b93ca4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
 			name = "The Aery",
 			uuid = "8bd808eb-c163-0fe8-8b4c-0b378e6a91fd",
 		},
