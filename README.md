@@ -200,6 +200,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- levelling dungeons: in Ktisis Hyperboreia, Lyssa's Punishing Slice and landing spot are now drawn as soon as the boss leaves. (08-12-2026)
 - highleveldungeons: added The Grand Cosmos: attack draws (including Lugus's cleaves and crosses, broom circles and green furniture while you have Mortal Flame), marker callouts, boss targeting, AutoSim boss timing, Arm's Length for Ireful Wind, and trash targeting. (08-12-2026)
 - levelling dungeons: added Dohn Mheg. It draws Aenc Thon's Hydrofall and Laughing Leap, Griaule's Swinge, and the second Aenc Thon's Toad Choir, Corrosive Bile and Bile Bombardment. AutoSim targets each boss when its first attack starts and estimates its kill time. Bard, Black Mage, Samurai and Reaper no longer DoT Griaule's short-lived Painted Roots. (07-12-2026)
 - highleveldungeons: added The Fractal Continuum. It draws the boss and trash attacks, including Phantom Ray's Double Sever and Atmospheric Compression, and the Minotaur's 11-tonze Swipe, 10-tonze Slash and 111-tonze Swing, which have no in-game telegraph. AutoSim targets Phantom Ray, the Minotaur and The Curator before the pull and estimates each boss's kill time. Bard, Black Mage, Samurai and Reaper no longer DoT The Curator's short-lived Clockwork Alarums. (07-12-2026)
@@ -209,7 +210,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - levelling dungeons: in The Tower of Babil, the Erupting Pain circles now follow the targeted players until they go off. (06-12-2026)
 - levelling dungeons: in The Tower of Babil, offensive cooldowns are no longer held at the start of each trash pull. The final-pack and low-HP holds stay. Moogle Telegraphs no longer draws Thermal Suppression, Mega Graviton or Imperatum. The last trash pack before each boss is now recognised, so cooldowns stay off for that whole pack instead of switching back on. (06-12-2026)
 - The Aetherfont: Lyngbakr's Waterspout spreads now follow the targeted players, and Moogle Telegraphs no longer draws Body Slam, Upsweep, Waterspout, Arkas's Battle Cry, Octomammoth's Tidal Roar or Breathstroke. Octostroke, Saline Spit, Tidal Breath and Breathstroke now show the safe area as a green zone with the hits cut out. (06-12-2026)
-- highleveldungeons: during trash pulls, if you have no target, you now target the highest-level enemy in combat within 30y. (06-12-2026)
 
 ### DSR
 

@@ -4570,6 +4570,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- directions in degrees by map effect (index, value); verified against four logged casts\nlocal dirs={[0]={[1]=0,[16]=60,[128]=120},[1]={[1]=300,[16]=180,[128]=240}}\nlocal deg=dirs[eventArgs.a1] and dirs[eventArgs.a1][eventArgs.a2]\nlocal p=TensorCore.mGetPlayer()\nif not deg or not p or not p.pos or math.abs(p.pos.x+144)>30 or math.abs(p.pos.z-49)>30 then return end\nlocal h=math.rad(deg)\nif h>math.pi then h=h-2*math.pi end\nlocal x,z=-144-math.sin(h)*12.5,49-math.cos(h)*12.5\ndata.lyssaSlices=(data.lyssaSlices or 0)+1\n-- first slice lands about 13 s after the effect, later ones about 16 s\nlocal ms=data.lyssaSlices==1 and 13200 or 16000\nTensorCore.getMoogleFlatDrawer():addTimedRect(ms,x,p.pos.y,z,50,50,h)\nTensorCore.getStaticDrawer(0xA000FFFF):addTimedCircle(ms,x,p.pos.y,z,2)",
+						conditions = 
+						{
+							
+							{
+								"9f1a5093-2c67-e143-9dc6-2c9e7f1ff8c3",
+								true,
+							},
+							
+							{
+								"bf1c6174-77a0-e7d1-9307-8e436b4b32df",
+								true,
+							},
+						},
+						name = "Draw cleave and landing spot",
+						uuid = "fd6d8d5e-a6ea-c900-bce9-7ea7aeacc1e9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 974,
+						name = "Duty 974",
+						uuid = "9f1a5093-2c67-e143-9dc6-2c9e7f1ff8c3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local i,v,w=eventArgs.a1,eventArgs.a2,eventArgs.a3\nreturn not not (LevellingDungeons and LevellingDungeons.settings.draws and (i==0 or i==1) and (v==1 or v==16 or v==128) and w==v*2)",
+						dequeueIfLuaFalse = true,
+						name = "Lyssa landing map effect",
+						uuid = "bf1c6174-77a0-e7d1-9307-8e436b4b32df",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Ktisis Hyperboreia/Lyssa/Draws",
+			eventType = 14,
+			name = "Punishing Slice - early landing and cleave",
+			uuid = "16a635c2-7ccb-67c0-afd8-6543245ed0db",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Ktisis Hyperboreia",
 			name = "Ladon Lord",
 			uuid = "c3b901ee-c0bd-f0d3-b412-ea31c311768f",
