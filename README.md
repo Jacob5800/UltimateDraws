@@ -64,6 +64,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Eureka
 
+- NM AutoSim (Pyros, Hydatos): with an AutoSim ACR, the NM's kill time is now estimated live from how fast its HP drops, so cooldowns are planned for the actual fight length. (08-12-2026)
 - Frostmane and King Goldemar (Hydatos): added draws for the claw and tail cones, Heavy Tail Swing, Brutal Beast Charge, Dunur Strike and Hellclap, and hid Moogle's telegraphs for them. (06-12-2026)
 - Daphne (Hydatos): added draws for Roiling Reach (cross), Upburst and Wallop (tentacles), and hid Moogle's telegraphs for them. (06-12-2026)
 - Fixed a repeated forecast window error when the Spirit Dart L minimum target HP slider was visible. (06-12-2026)
@@ -73,9 +74,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Spirit Dart L (Pyros, Hydatos): a new toggle in the forecast window casts it on your target when the target doesn't already have Spirit Dart. Targets below a max-HP threshold (500k minimum, adjustable upward) are skipped. (05-12-2026)
 - Demonic Flame: hid Moogle's telegraph. (05-12-2026)
 - Flauros (Pyros): you automatically face away during Erratic Blaster and get control back once it resolves. (05-12-2026)
-- Regen L (Pyros, Hydatos): the toggle now also casts Regen L on party members below 50% HP within 30y, after yourself below 70%. (05-12-2026)
-- Ying-Yang: hid Moogle's telegraph for Bloodburst. (04-12-2026)
-- Pyros: added draws for Skoll's The Storm Within (10y circle around Skoll) and The Storm Without (donut, safe close to Skoll). (04-12-2026)
 
 ### UWU
 
