@@ -26,6 +26,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### General profiles
 
+- New "Fight Timer" general profile, inherited by the Trials, Normal raids, Alliance raid, dungeon and Ultimate Settings profiles: echoes the clear time, wipe time and your best time per duty in chat (also written to the fight log). In UCOB, UWU, TEA, DSR, TOP, FRU and DMU it also shows phase splits and your best time for each phase. Put "Fight Timer.lua" in your GeneralReactions folder next to the other profiles. (08-12-2026)
+
 - New "Ultimate Settings" general profile: opens one window, outside combat, to change the UWU, UCOB, TEA, DSR, TOP and FRU (LPDU draws, AutoSim) settings in town. Changes are saved and used on your next pull. (03-12-2026)
 
 - On ACRs without AutoSim, the AutoSim settings windows, AutoSim-folder DoT blacklists and potion toggles, and the shared dungeon cooldown pooling in the dungeon profile are now inactive too. (30-11-2026)
