@@ -7001,7 +7001,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							displayPath = "Draws - Ifrit",
 							name = "Searing Wind",
@@ -7071,7 +7071,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "-- Searing Wind (1578): 14y AoE pulsing on the debuffed player (BossMod UWU); lighter fill on yourself\n-- the draw id is kept so [Draw][LPDU][Ifrit] Searing Wind early cleanup can remove it when the buff drops early\nlocal ms = (tonumber(eventArgs.buffDuration) or 21) * 1000\nlocal p = TensorCore.mGetPlayer()\nlocal mine = p and p.id == eventArgs.entityID\nlocal dr\nif mine then\n  dr = TensorCore.getCachedDrawer(0x180000FF, 0x180000FF, 0x180000FF, 0xFF0000FF, 2)\nelse\n  dr = TensorCore.getCachedDrawer(0x500000FF, 0x500000FF, 0x500000FF, 0xFF0000FF, 2)\nend\nif dr then\n  data.uwuSearingDraws = data.uwuSearingDraws or {}\n  local old = data.uwuSearingDraws[eventArgs.entityID]\n  if old then Argus.deleteTimedShape(old) end\n  data.uwuSearingDraws[eventArgs.entityID] = dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 14, 0, false, true)\nend\nself.used = true",
+							actionLua = "-- Searing Wind (1578): 14y AoE pulsing on the debuffed player (BossMod UWU); lighter fill on yourself\n-- the draw id is kept so [Draw][LPDU][Ifrit] Searing Wind early cleanup can remove it when the buff drops early\n-- OnBuffChange can report a negative duration on Gain; fall back to the 21 s debuff\nlocal dur = tonumber(eventArgs.buffDuration)\nif not dur or dur <= 0 then dur = 21 end\nlocal ms = dur * 1000\nlocal p = TensorCore.mGetPlayer()\nlocal mine = p and p.id == eventArgs.entityID\nlocal dr\nif mine then\n  dr = TensorCore.getCachedDrawer(0x180000FF, 0x180000FF, 0x180000FF, 0xFF0000FF, 2)\nelse\n  dr = TensorCore.getCachedDrawer(0x500000FF, 0x500000FF, 0x500000FF, 0xFF0000FF, 2)\nend\nif dr then\n  data.uwuSearingDraws = data.uwuSearingDraws or {}\n  local old = data.uwuSearingDraws[eventArgs.entityID]\n  if old then Argus.deleteTimedShape(old) end\n  data.uwuSearingDraws[eventArgs.entityID] = dr:addTimedCircleOnEnt(ms, eventArgs.entityID, 14, 0, false, true)\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -7093,7 +7093,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Searing Wind from Ifrit",
 							uuid = "4de4d3e7-a283-2c21-9395-36475a1dc3e8",
@@ -7607,7 +7607,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Post-Nails Searing Wind",
 							uuid = "9f4c33c5-ec51-1a79-8e4b-f07a789cbf40",
@@ -7670,7 +7670,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Searing Wind",
 							uuid = "4306a399-6af0-7947-be24-fa58b93580cf",
@@ -7768,7 +7768,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							displayPath = "Draws - Ifrit",
 							name = "Searing Wind from Ifrit",
@@ -8192,7 +8192,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Second Searing Wind",
 							uuid = "365abf6d-0538-ed18-b2b2-12cfbf8596eb",
@@ -8269,7 +8269,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Second Searing Wind",
 							uuid = "1b70b93e-b353-aecf-8619-b7c5aac59986",
@@ -18390,7 +18390,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player and player.id==eventArgs.entityID",
+							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.kind==\"Gain\" and eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player~=nil and player.id==eventArgs.entityID",
 							dequeueIfLuaFalse = true,
 							name = "Late Searing Wind Target",
 							uuid = "aa387e83-2ce7-daca-b0e1-a8c6b45cbab4",
@@ -18657,7 +18657,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player and player.id==eventArgs.entityID",
+							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.kind==\"Gain\" and eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player~=nil and player.id==eventArgs.entityID",
 							dequeueIfLuaFalse = true,
 							name = "Late Searing Wind Target",
 							uuid = "5235dae1-2fb3-a91c-bb46-5dc6e9d3e8c1",
@@ -18725,7 +18725,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
+							conditionLua = "return eventArgs.kind == \"Gain\" and eventArgs.buffID == 1578 and eventArgs.ownerContentID == 1185",
 							dequeueIfLuaFalse = true,
 							name = "Searing Wind from Ifrit",
 							uuid = "8098e09f-a665-bb43-874f-ace9cacf6269",
@@ -19042,7 +19042,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos or not eventArgs or type(eventArgs.buffDuration)~=\"number\" then self.used=true return end\nlocal edge={x=100,y=player.pos.y,z=114}\nlocal distance=TensorCore.getDistance2d(player.pos,edge)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local duration=math.max(500,math.floor(eventArgs.buffDuration*1000)+250)\n local drawer=TensorCore.getCachedDrawer(0xFF38FF54,0xFF28D940,0xFFFFFFFF,0xFF000000,3)\n drawer:addTimedArrow(duration,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,edge),math.max(0.1,distance-tip),1.2,tip,2.6,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
+							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\n-- OnBuffChange can report a negative duration on Gain; fall back to the 21 s debuff\nlocal dur=tonumber(eventArgs.buffDuration)\nif not dur or dur<=0 then dur=21 end\nlocal edge={x=100,y=player.pos.y,z=114}\nlocal distance=TensorCore.getDistance2d(player.pos,edge)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local duration=math.max(500,math.floor(dur*1000)+250)\n local drawer=TensorCore.getCachedDrawer(0xFF38FF54,0xFF28D940,0xFFFFFFFF,0xFF000000,3)\n drawer:addTimedArrow(duration,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,edge),math.max(0.1,distance-tip),1.2,tip,2.6,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -19064,7 +19064,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player and player.id==eventArgs.entityID",
+							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.kind==\"Gain\" and eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player~=nil and player.id==eventArgs.entityID",
 							dequeueIfLuaFalse = true,
 							name = "Late Searing Wind Target",
 							uuid = "21ab9d50-7d84-0ab2-9943-30fca79d9088",
@@ -19256,7 +19256,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player and player.id==eventArgs.entityID",
+							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.kind==\"Gain\" and eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player~=nil and player.id==eventArgs.entityID",
 							dequeueIfLuaFalse = true,
 							name = "Late Searing Wind Target",
 							uuid = "5f57b02b-46de-9632-8807-2f49f82181e6",
@@ -19356,7 +19356,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player and player.id==eventArgs.entityID",
+							conditionLua = "local player=TensorCore.mGetPlayer() return eventArgs.kind==\"Gain\" and eventArgs.buffID==1578 and eventArgs.ownerContentID==1185 and player~=nil and player.id==eventArgs.entityID",
 							dequeueIfLuaFalse = true,
 							name = "Late Searing Wind Target",
 							uuid = "99645b55-c5cf-1109-a2f0-05a3dfd7dd1d",
