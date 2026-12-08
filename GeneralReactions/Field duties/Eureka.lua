@@ -4280,9 +4280,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local m = Player and Player.localmapid\nif m ~= 795 and m ~= 827 then\n  EurekaNMAutoSim = nil\n  return false\nend\nreturn not not (Player.incombat or EurekaNMAutoSim)",
+						conditionLua = "local m = Player and Player.localmapid\nif m ~= 795 and m ~= 827 then\n  EurekaNMAutoSim = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif EurekaNMAutoSim then return true end\nif not Player.incombat then return false end\n-- Only scan while a non-bunny FATE (an NM) is up.\nlocal bunny = { [1367] = true, [1368] = true, [1407] = true, [1408] = true, [1425] = true }\nfor _, f in pairs(MFateList() or {}) do\n  if f.id and not bunny[f.id] then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
-						name = "Pyros/Hydatos, in combat or tracking",
+						name = "Pyros/Hydatos, in combat with an NM FATE up, or tracking",
 						uuid = "e7784d4a-2a53-1a58-bed8-7d835c5210a4",
 						version = 3,
 					},
