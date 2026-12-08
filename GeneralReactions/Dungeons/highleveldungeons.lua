@@ -532,7 +532,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true, [362]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true,\n  [2548]=true, [2549]=true, [2547]=true }\n-- Never picked: Brayflox Hard Gobmachine bombs (they roll and explode on their own).\nlocal ignore = { [1385]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat and not ignore[e.contentid] then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
+						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true, [362]=true, [884]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true,\n  [2548]=true, [2549]=true, [2547]=true, [9041]=true, [9044]=true, [9046]=true }\n-- Never picked: Brayflox Hard Gobmachine bombs (they roll and explode on their own); Grand Cosmos furniture.\nlocal ignore = { [1385]=true, [9047]=true, [9048]=true, [9049]=true, [9050]=true, [9065]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat and not ignore[e.contentid] then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
 						name = "Supported dungeon, in combat, no live target, no boss",
 						uuid = "6d8dcb81-0bf1-fb31-8dee-ac5b97fe5467",
 						version = 3,
@@ -7195,6 +7195,512 @@ local tbl =
 			name = "[Paglth’an] Ground-to-ground Ballistic - Arm’s Length",
 			throttleTime = 10000,
 			uuid = "d3cb12b5-bfad-811e-a830-c8ae2faafb56",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers",
+			name = "The Grand Cosmos",
+			uuid = "c4dcb512-1026-1ae9-99e3-e8a1213216aa",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Grand Cosmos",
+			name = "AutoSim",
+			uuid = "d059a7c8-0c9e-8208-b3ac-c4317e52d5b8",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if s.DutyHelper then s.DutyHelper.enabled=false end\n if s.PrepullHelper then s.PrepullHelper.enabled=false end\nend\ndata.cosmosSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"54ed745d-6df8-ef53-8f3a-944dc9f01b44",
+								true,
+							},
+							
+							{
+								"9eb6d000-c145-c05f-a218-52327ba8f53f",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "aba0bae5-bc2e-d77e-9638-ad239d990bc2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==884 and not data.cosmosSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Duty setup due",
+						uuid = "9eb6d000-c145-c05f-a218-52327ba8f53f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "54ed745d-6df8-ef53-8f3a-944dc9f01b44",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/AutoSim",
+			name = "[Grand Cosmos] Disable combat helpers",
+			throttleTime = 1000,
+			uuid = "a33630a8-d5f7-fe25-b5c8-9af12bb487e8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal t=TensorCore.mGetTarget()\nlocal kill={[9041]=123,[9044]=121,[9046]=192}\nif not t or not kill[t.contentid] then return end\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<0 or now>60 then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases('FullDowntime')\napi.setAutoSimKillTime(kill[t.contentid])\napi.addAutoSimUncertainty(0,20)\ndata.cosmosForecast=data.cosmosForecast or {}\ndata.cosmosForecast[t.contentid]=true",
+						conditions = 
+						{
+							
+							{
+								"450bee11-9ce6-acc2-bbb1-7b7a48e9114a",
+								true,
+							},
+							
+							{
+								"42aaeee4-22c7-a3ce-a485-23fc530d2f06",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "bba4e282-cb43-3617-bdeb-8df42d90d46e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 or not p.incombat then return false end\nlocal t=TensorCore.mGetTarget()\n-- Seeker of Solitude, Leannan Sith, Lugus (one clear, 08-12-2026)\nlocal kill={[9041]=123,[9044]=121,[9046]=192}\nreturn not not (t and kill[t.contentid] and not (data.cosmosForecast and data.cosmosForecast[t.contentid]))",
+						dequeueIfLuaFalse = true,
+						name = "New boss engaged",
+						uuid = "42aaeee4-22c7-a3ce-a485-23fc530d2f06",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "450bee11-9ce6-acc2-bbb1-7b7a48e9114a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/AutoSim",
+			name = "[Grand Cosmos] Set boss forecast",
+			throttleTime = 500,
+			uuid = "383b32f4-ee3d-2c89-89bd-d94a2843a8a2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not data.cosmosPick then return end\ngStartCombat=false\nPlayer:SetTarget(data.cosmosPick)\ndata.cosmosTargets=data.cosmosTargets or {}\ndata.cosmosTargets[data.cosmosPick]=true",
+						conditions = 
+						{
+							
+							{
+								"2babcf4a-7210-cc14-88ba-1ad1ada53492",
+								true,
+							},
+							
+							{
+								"990a0256-0e26-3f15-b0f0-e2fc33e5a522",
+								true,
+							},
+						},
+						name = "Select boss",
+						uuid = "be3bbfc9-6705-93a7-9903-8ad3a5d7300f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 or not p.alive or p.incombat or not p.pos or ActionList:IsCasting() then return false end\nlocal current=TensorCore.mGetTarget()\nif current and current.alive and current.targetable and current.attackable then return false end\nfor _,cid in ipairs({9041,9044,9046}) do\n for _,boss in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=cid}) or {}) do\n  if boss.alive and boss.attackable and boss.targetable and boss.pos and not (data.cosmosTargets and data.cosmosTargets[boss.id]) then\n   local dx,dy,dz=boss.pos.x-p.pos.x,boss.pos.y-p.pos.y,boss.pos.z-p.pos.z\n   if dx*dx+dy*dy+dz*dz<=35*35 then data.cosmosPick=boss.id return true end\n  end\n end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Unselected boss nearby",
+						uuid = "990a0256-0e26-3f15-b0f0-e2fc33e5a522",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2babcf4a-7210-cc14-88ba-1ad1ada53492",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/AutoSim",
+			name = "[Grand Cosmos] Target boss before pull",
+			throttleTime = 750,
+			uuid = "51c3b699-8939-bb3e-bbf5-3af101527f70",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Grand Cosmos",
+			name = "Draws",
+			uuid = "baccb399-f7b9-e3b4-94b6-935de9384a19",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal id=e.aoeID\nlocal red=TensorCore.getMoogleFlatDrawer()\nif id==18282 then\n -- stack: green, follows the marked player\n TensorCore.getStaticDrawer(0x5033FF33):addTimedCircleOnEnt(ms,e.targetAttach,6)\nelseif id==18285 or id==18212 then\n red:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength)\nelseif id==18768 then\n red:addTimedDonut(ms,e.x,e.y,e.z,5,40)\nelseif id==18275 or id==18274 then\n -- the AOE heading already points to the cleaved side (boss facing +-90 degrees in the log)\n red:addTimedCone(ms,e.x,e.y,e.z,40,math.pi,e.heading)\nelseif id==18273 then\n red:addTimedCone(ms,e.x,e.y,e.z,20,math.pi/2,e.heading)\nelseif id==18268 then\n for _,h in ipairs({e.heading,e.heading+math.pi/2}) do\n  red:addTimedRect(ms,e.x-math.sin(h)*10,e.y,e.z-math.cos(h)*10,20,4,h)\n end\nelseif id==18721 then\n red:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading)\nelse\n red:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength)\nend",
+						conditions = 
+						{
+							
+							{
+								"b104be3d-82b4-073f-81f3-d69a184c8357",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "d8396697-0ee8-e3af-8390-541635844cf0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 then return false end\nlocal ids={[18720]=1,[18721]=1,[18722]=1,[18724]=1,[18725]=1,[18734]=1,[18759]=1,[18852]=1,[18287]=1,[18282]=1,[18285]=1,[18211]=1,[18212]=1,[18768]=1,[18275]=1,[18274]=1,[18268]=1,[18273]=1,[18279]=1}\nreturn ids[eventArgs.aoeID]==1",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "b104be3d-82b4-073f-81f3-d69a184c8357",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/Draws",
+			eventType = 18,
+			name = "[Grand Cosmos] Hazard draws",
+			uuid = "626784bd-a83f-0cb0-a9e4-8d440da95402",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal red=TensorCore.getMoogleFlatDrawer()\nfor _,b in pairs(TensorCore.entityList('contentid=9063') or {}) do\n if b.pos and math.abs(b.pos.x)<=23.5 then red:addTimedCircle(250,b.pos.x,b.pos.y,b.pos.z,4) end\nend",
+						conditions = 
+						{
+							
+							{
+								"ec440511-882f-16e5-8b5b-f162bb2d5f5a",
+								true,
+							},
+						},
+						name = "Circle around each broom",
+						uuid = "c7caec75-fe8e-28a7-87c2-42fba89bd286",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==884 and p.incombat and p.pos and math.abs(p.pos.x)<30 and math.abs(p.pos.z-180)<30)",
+						dequeueIfLuaFalse = true,
+						name = "Seeker of Solitude arena in combat",
+						uuid = "ec440511-882f-16e5-8b5b-f162bb2d5f5a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/Draws",
+			name = "[Grand Cosmos] Seeker brooms",
+			throttleTime = 200,
+			uuid = "d2c35407-6bb3-72c5-9743-72473c8a2641",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal green=TensorCore.getStaticDrawer(0x7033FF33)\nfor _,cid in ipairs({9047,9048,9049,9050}) do\n for _,f in pairs(TensorCore.entityList('contentid='..cid) or {}) do\n  if f.pos then green:addTimedCircle(250,f.pos.x,f.pos.y,f.pos.z,2) end\n end\nend\nif not data.cosmosFlameCall or Now()-data.cosmosFlameCall>8000 then\n data.cosmosFlameCall=Now()\n TensorCore.addAlertText(3000,'Pass flame to furniture',1,2,true,75)\nend",
+						conditions = 
+						{
+							
+							{
+								"93072c20-d161-cb72-bf72-1c521af05d0f",
+								true,
+							},
+						},
+						name = "Mark furniture green",
+						uuid = "0e366e94-031c-7849-b400-16e6d28eff6f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==884 and p.alive and TensorCore.hasBuff(p,2136))",
+						dequeueIfLuaFalse = true,
+						name = "I have Mortal Flame",
+						uuid = "93072c20-d161-cb72-bf72-1c521af05d0f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/Draws",
+			name = "[Grand Cosmos] Mortal Flame - furniture",
+			throttleTime = 200,
+			uuid = "872f6b2d-c8b4-aea9-a1f9-d94036ece956",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Shadowbringers/The Grand Cosmos",
+			name = "Mechanics",
+			uuid = "6eb02357-1fbf-7bd4-859c-da30863a367a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local m=eventArgs.markerID\nlocal text=m==25 and 'Black Flame: aim away from furniture' or ('Charge '..(m-49)..' on you')\nTensorCore.addAlertText(4000,text,1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ff3b9e94-2249-99d7-b50e-b52018ff3520",
+								true,
+							},
+						},
+						name = "Callout",
+						uuid = "e40ecbf1-43e0-1ca6-a8f8-a67af6fca176",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal m=eventArgs.markerID\nreturn not not (p and p.localmapid==884 and eventArgs.entityID==p.id and (m==25 or (m>=50 and m<=53)))",
+						dequeueIfLuaFalse = true,
+						name = "My Lugus marker",
+						uuid = "ff3b9e94-2249-99d7-b50e-b52018ff3520",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/Mechanics",
+			eventType = 4,
+			name = "[Grand Cosmos] Lugus marker callouts",
+			uuid = "b909cc0b-1144-64c9-ab80-be1e01d1bc21",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"5584290a-8a4b-15ea-b66b-6286613a5642",
+								true,
+							},
+							
+							{
+								"01c2a907-c3ea-c4f8-b0f0-fe9fdb46688a",
+								true,
+							},
+							
+							{
+								"7ef69197-dc8d-ea7c-b6a0-1a4b7f9793b8",
+								true,
+							},
+						},
+						gVar = "ACR_TensorViper4_Hotbar_ArmsLength",
+						uuid = "416ce472-2904-431e-b760-781a45285dc3",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 or not p.alive or eventArgs.spellID~=18209 then return false end\nif not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal left=self.deadline-Now()\nreturn left<=3500 and left>=500",
+						name = "Ireful Wind about to hit",
+						uuid = "7ef69197-dc8d-ea7c-b6a0-1a4b7f9793b8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and not (TensorCore.isCaster(p) or TensorCore.isHealer(p)))",
+						dequeueIfLuaFalse = true,
+						name = "Physical job",
+						uuid = "01c2a907-c3ea-c4f8-b0f0-fe9fdb46688a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==884 and eventArgs.spellID==18209)",
+						dequeueIfLuaFalse = true,
+						name = "Ireful Wind cast",
+						uuid = "5584290a-8a4b-15ea-b66b-6286613a5642",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Shadowbringers/The Grand Cosmos/Mechanics",
+			eventType = 3,
+			name = "[Grand Cosmos] Arm's Length for Ireful Wind",
+			timeout = 15,
+			uuid = "c70d99e7-556c-4ff4-ac33-b8ec42099f70",
 			version = 2,
 		},
 	},
