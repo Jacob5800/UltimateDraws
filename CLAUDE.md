@@ -96,3 +96,7 @@ Live `GeneralReactions\Criterion-merchant.lua` publishes to `GeneralReactions\Fi
 ## Normal raids general profile
 
 Live GeneralReactions\Normal raids.lua publishes to GeneralReactions\Normal Raids\Normal raids.lua in this checkout (created 22-11-2026 with user approval). Apply the shared copy/hash/changelog/commit/push checks; this is a general profile without a timeline version. TODO: NORMAL-RAIDS-TODO.md in the Agent workspace.
+
+## Fight Timer general profile
+
+Live `GeneralReactions\Fight Timer.lua` publishes to `GeneralReactions\Fight Timer.lua` in this checkout (created 08-12-2026 at the user's request). Trials, Normal raids, Alliance raid, the three dungeon profiles and Ultimate Settings inherit it. When publishing an inheriting profile, diff it against the repo first: the live replay-client copy can be older than the repo (dungeon lol was on 08-12-2026), so add only the intended change in that case. Apply the shared copy/hash/changelog/commit/push checks; general profile without a timeline version. TODO: `FIGHT-TIMER-TODO.md` in the Agent workspace.
