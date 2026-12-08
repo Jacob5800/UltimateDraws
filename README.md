@@ -319,6 +319,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Q40
 
+- Updated for the new TensorReactions buff event. The healer Doom Esuna alert, Shackled Abilities capture and Stillness tracking now react only when the status is gained, so cleansing Doom no longer repeats the Esuna alert. (08-12-2026)
 - Q40 reactions for other duties no longer wait in the queue. (27-11-2026)
 
 - Cleaned up leftover settings-path code in the Q40 settings and setup reactions and made the Assist Enabled check return a strict true/false. (22-11-2026)

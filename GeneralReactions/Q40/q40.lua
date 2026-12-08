@@ -3423,7 +3423,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(eventArgs.entityID)\nif not p or not e or not e.alive then self.used=true return end\nlocal party=TensorCore.getEntityGroupList('Party') or {};local found=e.id==p.id\nfor _,v in pairs(party) do if v.id==e.id then found=true break end end\nif found then TensorCore.addAlertText(5000,'ESUNA '..tostring(e.name)..' - DOOM',1.1,3,true);AnyoneCore.addTimedWorldTextOnEnt(math.min(5000,eventArgs.buffDuration*1000),'ESUNA - DOOM',e.id,0xFFFFFFFF,true,1.3,2) end\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(eventArgs.entityID)\nif not p or not e or not e.alive then self.used=true return end\nlocal party=TensorCore.getEntityGroupList('Party') or {};local found=e.id==p.id\nfor _,v in pairs(party) do if v.id==e.id then found=true break end end\nlocal ms=(eventArgs.buffDuration or 0)*1000\nif ms<=0 or ms>5000 then ms=5000 end\nif found then TensorCore.addAlertText(5000,'ESUNA '..tostring(e.name)..' - DOOM',1.1,3,true);AnyoneCore.addTimedWorldTextOnEnt(ms,'ESUNA - DOOM',e.id,0xFFFFFFFF,true,1.3,2) end\nself.used=true",
 						conditions = 
 						{
 							
@@ -3463,7 +3463,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();return eventArgs.buffID==4594 and p~=nil and p.alive and (p.job==24 or p.job==28 or p.job==33 or p.job==40)",
+						conditionLua = "if eventArgs.kind~=\"Gain\" or eventArgs.buffID~=4594 then return false end\nlocal p=TensorCore.mGetPlayer();return p~=nil and p.alive and (p.job==24 or p.job==28 or p.job==33 or p.job==40)",
 						dequeueIfLuaFalse = true,
 						name = "Doom on healer client",
 						uuid = "53de3376-f762-51a5-9513-6496784ef5a5",
@@ -5188,7 +5188,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(eventArgs.entityID)\nif p and e and p.id~=e.id then\n for _,v in pairs(TensorCore.getEntityGroupList('Party')or {})do if v.id==e.id then\n  local t=data.q40dpsShackleTargets or {};data.q40dpsShackleTargets=t;t[e.id]=true;break\n end end\nend\nself.used=true",
+						actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(eventArgs.entityID)\nif p and e and p.id~=e.id then\n for _,v in pairs(TensorCore.getEntityGroupList('Party')or {})do if v.id==e.id then\n  local t=data.q40dpsShackleTargets or {};data.q40dpsShackleTargets=t;t[e.id]=true;break\n end end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -5523,7 +5523,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif p and p.alive and eventArgs.entityID==p.id then data.q40stillActive={at=Now(),expires=Now()+math.max(15000,(eventArgs.buffDuration or 0)*1000+2000)} end\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif eventArgs.kind==\"Gain\" and p and p.alive and eventArgs.entityID==p.id then data.q40stillActive={at=Now(),expires=Now()+math.max(15000,(eventArgs.buffDuration or 0)*1000+2000)} end\nself.used=true",
 						conditions = 
 						{
 							
