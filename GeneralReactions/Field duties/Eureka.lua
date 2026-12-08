@@ -4241,6 +4241,69 @@ local tbl =
 			uuid = "4e512309-3679-9152-ab8b-9de352b2edf7",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Eureka NMs have no fixed kill time (it depends on how many players join),\n-- so the kill time is estimated from how fast the NM's HP drops.\nlocal A = TensorCore.API.TensorACR\nlocal now = Now()\nif not Player.incombat then\n  EurekaNMAutoSim = nil\n  self.used = true\n  return\nend\nlocal s = EurekaNMAutoSim\nlocal nm = s and s.id and TensorCore.mGetEntity(s.id)\nif s and (not nm or not nm.alive or not nm.hp or nm.hp.current <= 0) then\n  d('[Eureka NM AutoSim] ' .. tostring(s.name) .. ' gone, tracking stopped')\n  EurekaNMAutoSim = nil\n  s, nm = nil, nil\nend\nif not s then\n  -- The NM is the highest-HP enemy in a non-bunny FATE within 50y.\n  local bunny = { [1367] = true, [1368] = true, [1407] = true, [1408] = true, [1425] = true }\n  for _, e in pairs(EntityList('alive,attackable,maxdistance=50') or {}) do\n    if e.fateid and e.fateid ~= 0 and not bunny[e.fateid] and e.hp and e.hp.max > 0\n      and (not nm or e.hp.max > nm.hp.max) then\n      nm = e\n    end\n  end\n  if not nm then self.used = true return end\n  s = { id = nm.id, name = nm.name, samples = {} }\n  EurekaNMAutoSim = s\n  -- Placeholder until the HP rate is known: 2 s per remaining percent (AutoSim extends it if needed).\n  local kill = A.getAutoSimTime() + math.max(15, nm.hp.percent * 2)\n  A.setAutoSimKillTime(kill)\n  s.kill, s.lastSet = kill, now\n  d(string.format('[Eureka NM AutoSim] tracking %s (%d) at %.1f%%, placeholder kill %.0f', nm.name, nm.contentid, nm.hp.percent, kill))\nend\nlocal pct = nm.hp.percent\nlocal list = s.samples\nlist[#list + 1] = { t = now, p = pct }\nwhile #list > 2 and now - list[1].t > 30000 do table.remove(list, 1) end\nlocal first = list[1]\nlocal span = (now - first.t) / 1000\nlocal rate = span > 0 and (first.p - pct) / span or 0\nif span >= 6 and rate > 0.02 and now - s.lastSet >= 4000 then\n  local remaining = math.max(5, math.min(900, pct / rate))\n  local kill = A.getAutoSimTime() + remaining\n  if math.abs(kill - s.kill) >= 3 then\n    A.setAutoSimKillTime(kill)\n    d(string.format('[Eureka NM AutoSim] %s %.1f%%, %.2f%%/s, kill %.0f (was %.0f)', s.name, pct, rate, kill, s.kill))\n    s.kill = kill\n  end\n  s.lastSet = now\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e7784d4a-2a53-1a58-bed8-7d835c5210a4",
+								true,
+							},
+							
+							{
+								"55834d02-5005-a4a0-80b7-027bb854d407",
+								true,
+							},
+						},
+						name = "Track NM HP and set kill time",
+						uuid = "4ee0d613-281c-9be8-b383-18acc7f280c9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m = Player and Player.localmapid\nif m ~= 795 and m ~= 827 then\n  EurekaNMAutoSim = nil\n  return false\nend\nreturn not not (Player.incombat or EurekaNMAutoSim)",
+						dequeueIfLuaFalse = true,
+						name = "Pyros/Hydatos, in combat or tracking",
+						uuid = "e7784d4a-2a53-1a58-bed8-7d835c5210a4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "55834d02-5005-a4a0-80b7-027bb854d407",
+						version = 3,
+					},
+				},
+			},
+			name = "[Utility] Eureka - NM AutoSim kill time (Pyros, Hydatos)",
+			throttleTime = 2000,
+			uuid = "95dd0a45-84ef-31c1-b894-262cec2dfd50",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
