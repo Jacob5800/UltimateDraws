@@ -349,6 +349,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Updated for the new TensorReactions buff event. Ark Angels assignment targeting and colour markers, the Red Girl hacking colour reminder and the Eald'narche AutoSim stun sync now react only when the status is gained, so losing an assignment no longer redraws its 10-minute marker. (08-12-2026)
 - Syrcus Tower: red cone in front of Amon for Coloratura. Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone, Clockwork Wright, Stonefall Circle, Experimental By-product #33/#66 or Kichiknebik. (06-12-2026)
 
 - San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
