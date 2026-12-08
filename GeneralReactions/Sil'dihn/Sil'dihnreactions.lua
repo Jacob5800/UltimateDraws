@@ -3969,7 +3969,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player=TensorCore.mGetPlayer()\nlocal s=_G.JacobSilkieGuide\nreturn not not (player and eventArgs.entityID==player.id and s and s.boss and not s.dead and s.boss.incombat)",
+						conditionLua = "if eventArgs.kind~=\"Gain\" then return false end\nlocal player=TensorCore.mGetPlayer()\nlocal s=_G.JacobSilkieGuide\nreturn not not (player and eventArgs.entityID==player.id and s and s.boss and not s.dead and s.boss.incombat)",
 						dequeueIfLuaFalse = true,
 						name = "Local player in Silkie",
 						uuid = "b97203be-ac3c-42ce-8012-517dd0b4cd22",
@@ -5195,7 +5195,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local ms=math.ceil(eventArgs.buffDuration*1000)\nif ms>0 and ms<15000 then\n TensorCore.getCachedDrawer(0x222222FF,0x222222FF,0x222222FF,0xFF2222FF,3)\n :addTimedCircleOnEnt(ms,eventArgs.entityID,5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
+						actionLua = "local d=eventArgs.buffDuration\nif type(d)~=\"number\" or d<=0 then\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n local b=e and TensorCore.getBuff(e,587)\n d=b and b.duration or 0\nend\nlocal ms=math.ceil(d*1000)\nif ms>0 and ms<15000 then\n TensorCore.getCachedDrawer(0x222222FF,0x222222FF,0x222222FF,0xFF2222FF,3)\n :addTimedCircleOnEnt(ms,eventArgs.entityID,5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -5238,7 +5238,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return eventArgs.buffID==587 and (eventArgs.ownerContentID==11366 or eventArgs.ownerContentID==11369)",
+						conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.buffID==587 and (eventArgs.ownerContentID==11366 or eventArgs.ownerContentID==11369)",
 						name = "lightning",
 						uuid = "be2ee5f9-94fd-9471-8841-fb7e1d628826",
 						version = 3,
@@ -8128,7 +8128,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local a=eventArgs\nif not a or a.buffID<3272 or a.buffID>3275 then self.used=true;return end\nlocal seconds=math.max(1,math.min(a.buffDuration>0 and a.buffDuration or 20,30))\nAnyoneCore.addTimedWorldTextOnEnt(math.floor(seconds*1000),tostring(a.buffID-3271),a.entityID,0xFFFFFFFF,true,1.5,2)\nself.used=true",
+						actionLua = "local a=eventArgs\nif not a or a.kind~=\"Gain\" or a.buffID<3272 or a.buffID>3275 then self.used=true;return end\nlocal seconds=math.max(1,math.min(a.buffDuration>0 and a.buffDuration or 20,30))\nAnyoneCore.addTimedWorldTextOnEnt(math.floor(seconds*1000),tostring(a.buffID-3271),a.entityID,0xFFFFFFFF,true,1.5,2)\nself.used=true",
 						conditions = 
 						{
 							
@@ -10031,7 +10031,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s=data.zeless_cut5\nlocal p=TensorCore.mGetPlayer()\nif data.zeless_cut_mode==5 and s and p and eventArgs.entityID==p.id and eventArgs.buffDuration>0 and eventArgs.buffDuration<=2.1 then\n local wave=s.waves\n if wave>0 then s.baited[wave]=TensorReactions_CurrentCombatTimer+eventArgs.buffDuration end\nend\nself.used=true",
+						actionLua = "local s=data.zeless_cut5\nlocal p=TensorCore.mGetPlayer()\nif eventArgs.kind==\"Gain\" and data.zeless_cut_mode==5 and s and p and eventArgs.entityID==p.id then\n local d=eventArgs.buffDuration\n if type(d)~=\"number\" or d<=0 then\n  local b=TensorCore.getBuff(p,2941)\n  d=b and b.duration or 0\n end\n if d>0 and d<=2.1 then\n  local wave=s.waves\n  if wave>0 then s.baited[wave]=TensorReactions_CurrentCombatTimer+d end\n end\nend\nself.used=true",
 						conditions = 
 						{
 							

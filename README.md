@@ -193,6 +193,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Sil'dihn
 
+- Updated for the new TensorReactions buff event. Silkie Forked Lightning spread circles and safe spreads, the Zeless Gah flame numbers and the Brand 5 bait tracking now react only when the debuff is gained, not again when it falls off, and use the real debuff length. (08-12-2026)
 - Sil'dihn reactions that do not apply no longer wait in the queue, the final-trash cooldown reserve runs only when needed, and Prepull Helper is disabled only inside the criterion dungeon. (27-11-2026)
 
 - Fixed the Gladiator and Zeless Gah add lookups, made three Silkie and AutoSim checks return a strict true/false, removed leftover settings-path code, and stopped the Silkie guide from scanning entities outside Sil'dihn. (22-11-2026)
