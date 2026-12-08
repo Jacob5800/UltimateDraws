@@ -5,6 +5,17 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
+			name = "Fight Timer",
+			uuid = "5e830799-3058-0b5d-950c-b30352673249",
+		},
+		inheritanceRoot = "Fight Timer",
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
 			name = "Sildihn criterion",
 			uuid = "9afcf7c6-965e-530c-a577-6c6159f0d771",
 		},
@@ -27747,6 +27758,7 @@ local tbl =
 	}, 
 	inheritedProfiles = 
 	{
+		"Fight Timer",
 	},
 }
 

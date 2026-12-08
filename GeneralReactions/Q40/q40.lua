@@ -5,6 +5,17 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
+			name = "Fight Timer",
+			uuid = "444d23d2-1137-6f26-4a9b-b6e43b556ae2",
+		},
+		inheritanceRoot = "Fight Timer",
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
 			name = "Quantum40",
 			uuid = "aee149b8-04ba-1702-b8be-631dc6ce4051",
 		},
@@ -7254,6 +7265,7 @@ local tbl =
 	}, 
 	inheritedProfiles = 
 	{
+		"Fight Timer",
 	},
 }
 
