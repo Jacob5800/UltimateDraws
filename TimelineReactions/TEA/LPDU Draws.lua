@@ -4856,7 +4856,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==2142",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.buffID==2142",
 							dequeueIfLuaFalse = true,
 							name = "Compressed Water applied",
 							uuid = "4be0993a-6a39-ec73-8cc3-3bd79821ab30",
