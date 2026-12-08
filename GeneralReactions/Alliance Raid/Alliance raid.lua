@@ -3322,448 +3322,6 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Shantotto the Demon: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2071]=all[2071] or {}\nlocal state=all[2071]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(281.635)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(251.635,7.3)\n state.phases={{\"FullDowntime\",152.34,163.66,1},{\"CasterDowntime\",30.5,33.0,1},{\"CasterDowntime\",46.0,47.0,1},{\"CasterDowntime\",58.5,60.0,1},{\"CasterDowntime\",75.5,78.5,1},{\"CasterDowntime\",84.5,95.0,1},{\"CasterDowntime\",115.5,120.5,1},{\"CasterDowntime\",122.0,123.0,1},{\"CasterDowntime\",124.0,126.5,1},{\"CasterDowntime\",144.5,148.0,1},{\"CasterDowntime\",166.5,169.5,1},{\"CasterDowntime\",189.5,193.0,1},{\"CasterDowntime\",213.5,215.0,1},{\"CasterDowntime\",225.0,226.0,1},{\"CasterDowntime\",230.0,232.5,1},{\"CasterDowntime\",242.5,260.0,1},{\"GroundFieldMovement\",46.0,47.0,2},{\"GroundFieldMovement\",242.5,260.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"eb148dde-88e3-66d7-ac13-dd2e17baf68b",
-								true,
-							},
-							
-							{
-								"7ef0d35c-caef-885a-83bd-0976532a686c",
-								true,
-							},
-							
-							{
-								"e83499e3-2aa6-4d20-98ec-6c7b2bd2fca3",
-								true,
-							},
-							
-							{
-								"15f50cf0-4b30-d8c1-9e46-10ce1a210732",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once",
-						uuid = "974cdd58-40ca-b3ad-acc3-e24639d09036",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 8,
-						dequeueIfLuaFalse = true,
-						localmapid = 1368,
-						name = "Windurst: The Third Walk",
-						uuid = "eb148dde-88e3-66d7-ac13-dd2e17baf68b",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
-						uuid = "15f50cf0-4b30-d8c1-9e46-10ce1a210732",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14778,
-						name = "Boss 14778",
-						uuid = "7ef0d35c-caef-885a-83bd-0976532a686c",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "e83499e3-2aa6-4d20-98ec-6c7b2bd2fca3",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "AutoSim/Windurst: The Third Walk",
-			eventType = 16,
-			name = "[AutoSim] Shantotto the Demon",
-			timeout = 30,
-			uuid = "42f57c10-ea33-b0a7-919e-15c2bb5ce599",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Alexander Resurrected: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2072]=all[2072] or {}\nlocal state=all[2072]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(281.92)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(251.92,3.93)\n state.phases={{\"CasterDowntime\",27.5,34.0,1},{\"CasterDowntime\",38.0,42.5,1},{\"CasterDowntime\",47.0,50.5,1},{\"CasterDowntime\",52.0,53.5,1},{\"CasterDowntime\",61.5,64.0,1},{\"CasterDowntime\",70.0,72.0,1},{\"CasterDowntime\",92.0,93.5,1},{\"CasterDowntime\",99.0,101.5,1},{\"CasterDowntime\",102.5,104.5,1},{\"CasterDowntime\",106.5,108.0,1},{\"CasterDowntime\",166.5,167.5,1},{\"CasterDowntime\",171.5,175.0,1},{\"CasterDowntime\",177.5,180.0,1},{\"CasterDowntime\",211.5,217.5,1},{\"CasterDowntime\",223.5,229.0,1},{\"CasterDowntime\",239.0,242.5,1},{\"CasterDowntime\",244.0,245.5,1},{\"CasterDowntime\",249.5,250.5,1},{\"CasterDowntime\",252.0,253.0,1},{\"CasterDowntime\",256.0,257.5,1},{\"CasterDowntime\",265.5,269.0,1},{\"CasterDowntime\",271.5,275.0,1},{\"GroundFieldMovement\",70.0,72.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"0ae9d789-36fc-f1c6-b69c-0b23f8dcc5fc",
-								true,
-							},
-							
-							{
-								"52264975-8938-48da-b0c4-f1fcea2d04ab",
-								true,
-							},
-							
-							{
-								"54cef56c-3f2c-46e2-96a6-67b57a613cf0",
-								true,
-							},
-							
-							{
-								"135ac2f5-13b1-67c7-a93d-6ddd26256ee7",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once",
-						uuid = "19b363a0-8a38-215c-bcfb-c722d16ad559",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 8,
-						dequeueIfLuaFalse = true,
-						localmapid = 1368,
-						name = "Windurst: The Third Walk",
-						uuid = "0ae9d789-36fc-f1c6-b69c-0b23f8dcc5fc",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
-						uuid = "135ac2f5-13b1-67c7-a93d-6ddd26256ee7",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14529,
-						name = "Boss 14529",
-						uuid = "52264975-8938-48da-b0c4-f1fcea2d04ab",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "54cef56c-3f2c-46e2-96a6-67b57a613cf0",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "AutoSim/Windurst: The Third Walk",
-			eventType = 16,
-			name = "[AutoSim] Alexander Resurrected",
-			timeout = 30,
-			uuid = "49a3584d-4a67-4357-88f8-9f002817c214",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Promathia: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2073]=all[2073] or {}\nlocal state=all[2073]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(360.864)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(330.864,4.39)\n state.phases={{\"FullDowntime\",112.86,126.89,1},{\"FullDowntime\",178.4,185.0,1},{\"Stun\",197.5,205.5,1},{\"CasterDowntime\",24.0,35.0,1},{\"CasterDowntime\",37.5,38.5,1},{\"CasterDowntime\",63.0,64.0,1},{\"CasterDowntime\",65.5,69.0,1},{\"CasterDowntime\",94.0,97.5,1},{\"CasterDowntime\",99.0,109.0,1},{\"CasterDowntime\",127.5,129.0,1},{\"CasterDowntime\",133.5,134.5,1},{\"CasterDowntime\",153.0,154.5,1},{\"CasterDowntime\",159.5,161.5,1},{\"CasterDowntime\",186.0,189.0,1},{\"CasterDowntime\",205.5,207.5,1},{\"CasterDowntime\",210.5,211.5,1},{\"CasterDowntime\",218.0,222.0,1},{\"CasterDowntime\",224.0,225.5,1},{\"CasterDowntime\",249.0,261.0,1},{\"CasterDowntime\",296.0,306.0,1},{\"CasterDowntime\",310.0,313.5,1},{\"CasterDowntime\",339.0,347.5,1},{\"GroundFieldMovement\",218.0,222.0,2},{\"GroundFieldMovement\",224.0,225.5,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"5b23097c-f664-923a-b234-671a3143d03f",
-								true,
-							},
-							
-							{
-								"e299553c-c530-7da2-92dc-61255a926723",
-								true,
-							},
-							
-							{
-								"a5934651-355f-40db-b6d8-861c78767e61",
-								true,
-							},
-							
-							{
-								"0daa039f-af59-fd31-a279-9462f30e1b5f",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once",
-						uuid = "76d83aa1-8803-bdf6-ac32-be05e2f8b4b7",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 8,
-						dequeueIfLuaFalse = true,
-						localmapid = 1368,
-						name = "Windurst: The Third Walk",
-						uuid = "5b23097c-f664-923a-b234-671a3143d03f",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
-						uuid = "0daa039f-af59-fd31-a279-9462f30e1b5f",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14779,
-						name = "Boss 14779",
-						uuid = "e299553c-c530-7da2-92dc-61255a926723",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "a5934651-355f-40db-b6d8-861c78767e61",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "AutoSim/Windurst: The Third Walk",
-			eventType = 16,
-			name = "[AutoSim] Promathia",
-			timeout = 30,
-			uuid = "43a8df18-d503-abb3-ba09-377d4a315384",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Hollow King: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2074]=all[2074] or {}\nlocal state=all[2074]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(430.468)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(400.468,31.85)\n state.phases={{\"FullDowntime\",156.84,210.18,1},{\"Stun\",157.0,209.5,1},{\"CasterDowntime\",14.0,15.5,1},{\"CasterDowntime\",70.0,72.5,1},{\"CasterDowntime\",122.0,124.5,1},{\"CasterDowntime\",133.0,135.0,1},{\"CasterDowntime\",145.0,146.0,1},{\"CasterDowntime\",299.5,303.0,1},{\"CasterDowntime\",309.5,310.5,1},{\"CasterDowntime\",314.5,315.5,1},{\"CasterDowntime\",330.0,334.0,1},{\"CasterDowntime\",335.0,339.5,1},{\"CasterDowntime\",345.5,350.0,1},{\"CasterDowntime\",361.5,372.5,1},{\"CasterDowntime\",376.0,378.5,1},{\"CasterDowntime\",384.5,385.5,1},{\"GroundFieldMovement\",145.0,146.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"0cbd5c9d-e043-704a-b4aa-85ea772785bf",
-								true,
-							},
-							
-							{
-								"f3fe5b5c-60af-c29e-b7ea-552af1c21860",
-								true,
-							},
-							
-							{
-								"912bcf34-6653-4230-9ff8-09b1860e53aa",
-								true,
-							},
-							
-							{
-								"0ab0c86e-a85a-f51e-adfa-704b7700c834",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (14729)",
-						uuid = "47265818-4647-8b25-a7c4-ef36a52edd62",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Hollow King: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2074]=all[2074] or {}\nlocal state=all[2074]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(430.468)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(400.468,31.85)\n state.phases={{\"FullDowntime\",156.84,210.18,1},{\"Stun\",157.0,209.5,1},{\"CasterDowntime\",14.0,15.5,1},{\"CasterDowntime\",70.0,72.5,1},{\"CasterDowntime\",122.0,124.5,1},{\"CasterDowntime\",133.0,135.0,1},{\"CasterDowntime\",145.0,146.0,1},{\"CasterDowntime\",299.5,303.0,1},{\"CasterDowntime\",309.5,310.5,1},{\"CasterDowntime\",314.5,315.5,1},{\"CasterDowntime\",330.0,334.0,1},{\"CasterDowntime\",335.0,339.5,1},{\"CasterDowntime\",345.5,350.0,1},{\"CasterDowntime\",361.5,372.5,1},{\"CasterDowntime\",376.0,378.5,1},{\"CasterDowntime\",384.5,385.5,1},{\"GroundFieldMovement\",145.0,146.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"0cbd5c9d-e043-704a-b4aa-85ea772785bf",
-								true,
-							},
-							
-							{
-								"984a220d-54db-fb66-8c7c-83c05fe959b7",
-								true,
-							},
-							
-							{
-								"912bcf34-6653-4230-9ff8-09b1860e53aa",
-								true,
-							},
-							
-							{
-								"0ab0c86e-a85a-f51e-adfa-704b7700c834",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (14730)",
-						uuid = "9a60de47-d8f0-a253-b0d0-6efa27e7d00e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 8,
-						dequeueIfLuaFalse = true,
-						localmapid = 1368,
-						name = "Windurst: The Third Walk",
-						uuid = "0cbd5c9d-e043-704a-b4aa-85ea772785bf",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
-						uuid = "0ab0c86e-a85a-f51e-adfa-704b7700c834",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14729,
-						name = "Boss 14729",
-						uuid = "f3fe5b5c-60af-c29e-b7ea-552af1c21860",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14730,
-						name = "Boss 14730",
-						uuid = "984a220d-54db-fb66-8c7c-83c05fe959b7",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
-						name = "AutoSim ACR ready",
-						uuid = "912bcf34-6653-4230-9ff8-09b1860e53aa",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "AutoSim/Windurst: The Third Walk",
-			eventType = 16,
-			name = "[AutoSim] Shinryu Paradox - Hollow King",
-			timeout = 30,
-			uuid = "cce9de42-ec93-571a-999b-3a6abdefc70c",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
 			displayPath = "AutoSim/Windurst: The Third Walk",
 			name = "Automatic boss start",
 			uuid = "ef9305b6-38f6-3c05-9223-cc3fa8a9c858",
@@ -4381,6 +3939,251 @@ local tbl =
 			name = "[AutoSim start] Hollow King",
 			timeout = 10,
 			uuid = "a6653c59-b3ed-c5fc-9719-3800c5eb5f4e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "AutoSim/Windurst: The Third Walk",
+			name = "Setup and targeting",
+			uuid = "749ccb8b-3b2f-e857-aacc-6025568c0e39",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if type(s.DutyHelper)=='table' then s.DutyHelper.enabled=false end\n if type(s.PrepullHelper)=='table' then s.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5941eec7-3856-8ec7-9291-3e68760e36b5",
+								true,
+							},
+						},
+						name = "Disable Start Combat, Duty and Prepull helpers",
+						uuid = "ddb9bef2-c132-9356-9644-15a93e92889f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and TensorCore.API.TensorACR.isAutoSimCapable()==true)",
+						dequeueIfLuaFalse = true,
+						name = "Windurst with AutoSim ACR",
+						uuid = "5941eec7-3856-8ec7-9291-3e68760e36b5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Setup and targeting",
+			eventType = 11,
+			name = "[Windurst] Helper setup",
+			uuid = "b4a08bdd-e319-025c-a9e4-7b7db5d0bf50",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.w3Shield=data.w3Shield or {}\ndata.w3Shield[eventArgs.entityID]=Now()+eventArgs.channelTimeMax*1000+3000\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ef3b905f-637e-880f-877c-0940d197e3cf",
+								true,
+							},
+						},
+						name = "Remember shielding caster",
+						uuid = "2818f7f1-faab-3905-b297-4d61f8ef4720",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 then return false end\nlocal a=ActionList:Get(1,eventArgs.spellID)\nreturn not not (a and a.name and a.name:find('Shielding',1,true))",
+						dequeueIfLuaFalse = true,
+						name = "A Shielding cast by name",
+						uuid = "ef3b905f-637e-880f-877c-0940d197e3cf",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Setup and targeting",
+			eventType = 3,
+			name = "[Windurst] Mark adds casting Shielding",
+			uuid = "fd787951-e43f-ffdb-8835-0e8044dd5c9b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal current=TensorCore.mGetTarget()\nlocal boss={[14778]=true,[14529]=true,[14779]=true,[14729]=true,[14730]=true}\nlocal function shielded(e) return TensorCore.hasBuff(e,5377) or (data.w3Shield and data.w3Shield[e.id] and Now()<data.w3Shield[e.id]) end\nlocal best,bestRank,bestDist\nfor _,e in pairs(TensorCore.entityList('attackable,targetable,maxdistance=50') or {}) do\n if e.alive and e.targetable and e.attackable and e.pos and math.abs(e.pos.y-p.pos.y)<=15 then\n  local rank\n  if e.contentid==14530 or e.contentid==14781 or e.name=='Gordius System' then rank=1 elseif boss[e.contentid] then rank=2 end\n  if rank and not shielded(e) and (p.incombat or rank==2) then\n   local d2=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or rank<bestRank or (rank==bestRank and d2<bestDist) then best,bestRank,bestDist=e,rank,d2 end\n  end\n end\nend\nif not best or (current and current.id==best.id) then return end\nif not p.incombat then\n data.w3Pulled=data.w3Pulled or {}\n if data.w3Pulled[best.id] then return end\n data.w3Pulled[best.id]=true\n gStartCombat=false\nend\nif data.w3LastTarget~=best.id then\n data.w3LastTarget=best.id\n d('[Windurst targeting] request '..tostring(best.name)..' '..tostring(best.id)..' current='..tostring(current and current.id)..' incombat='..tostring(p.incombat))\nend\nPlayer:SetTarget(best.id)",
+						conditions = 
+						{
+							
+							{
+								"b1be2150-6d3c-3ceb-b462-bf8de282d481",
+								true,
+							},
+							
+							{
+								"2ce26d3b-6190-bbe3-a06a-c6e3f8c27cf7",
+								true,
+							},
+						},
+						name = "Select best Windurst target",
+						uuid = "f089ab81-ef7f-7119-a8fb-fd8fa861c22c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not p.alive then return false end\nlocal t=TensorCore.mGetTarget()\nif not (t and t.alive and t.targetable and t.attackable) then return true end\nreturn not not (TensorCore.hasBuff(t,5377) or (data.w3Shield and data.w3Shield[t.id] and Now()<data.w3Shield[t.id]))",
+						dequeueIfLuaFalse = true,
+						name = "No target, or target is shielding",
+						uuid = "b1be2150-6d3c-3ceb-b462-bf8de282d481",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "2ce26d3b-6190-bbe3-a06a-c6e3f8c27cf7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Setup and targeting",
+			name = "[Windurst] Auto target boss and unshielded adds",
+			throttleTime = 500,
+			uuid = "026fb885-c9c3-ffd9-8f85-f8e388b51056",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "AutoSim/Windurst: The Third Walk",
+			name = "Live timing",
+			uuid = "5a57c17e-2173-79c5-8ed1-68c9110aaad3",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nlocal all=data.allianceAutoSimSchedules\nif not all then return end\nlocal now=A.getAutoSimTime()\nif type(now)~='number' then return end\nlocal function readd(ph,s,e)\n if ph[5] then pcall(A.removeAutoSimPhase,ph[5]); ph[5]=nil end\n ph[2],ph[3]=s,e\n if e>s then ph[5]=A.addAutoSimPhase(ph[1],s,e,ph[4]) end\nend\nif eventArgs.entityContentID==14781 then\n local st=all[2073]\n local p=TensorCore.mGetPlayer()\n local ent=TensorCore.mGetEntity(eventArgs.entityID)\n if not st or not st.done or st.addsCleared or st.synced or now<135 or now>195 then return end\n if not (ent and ent.pos and TensorCore.getDistance2d(p.pos,ent.pos)<=30) then return end\n st.addsCleared=true\n for _,ph in ipairs(st.phases) do\n  if ph[1]=='FullDowntime' and ph[3]>170 and ph[3]<200 then readd(ph,now,math.max(ph[3],now+6)) end\n end\n d(string.format('[Windurst sync] Receptacle gone at %.1f',now))\n return\nend\nlocal cfg={[14778]={2071,163.66,281.635},[14529]={2072,180.0,281.92},[14779]={2073,185.0,360.864},[14730]={2074,210.18,430.468}}\nlocal c=cfg[eventArgs.entityContentID]\nlocal st=c and all[c[1]]\nif not st or not st.done or st.synced or math.abs(now-c[2])>20 then return end\nst.synced=true\nlocal anchor=c[2]\nlocal delta=now-anchor\nfor _,ph in ipairs(st.phases) do\n if ph[2]>=anchor then\n  readd(ph,ph[2]+delta,ph[3]+delta)\n elseif ph[3]>=anchor-1.5 then\n  readd(ph,math.min(ph[2],now),now)\n end\nend\nA.setAutoSimKillTime(c[3]+delta)\nd(string.format('[Windurst sync] %d returned at %.1f, shift %.1f s',eventArgs.entityContentID,now,delta))",
+						conditions = 
+						{
+							
+							{
+								"2b83e8a9-87d9-9e34-9da4-7a97425beb4a",
+								true,
+							},
+							
+							{
+								"cfab1203-0483-29cd-9ff8-3cdf4cb8c7da",
+								true,
+							},
+						},
+						name = "Shift remaining forecast",
+						uuid = "3dedc0c2-c93c-558d-88d6-dced207dcaed",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not data.allianceAutoSimSchedules then return false end\nlocal id=eventArgs.entityContentID\nif eventArgs.isTargetable then return id==14778 or id==14529 or id==14779 or id==14730 end\nreturn id==14781",
+						dequeueIfLuaFalse = true,
+						name = "Boss back, or Memory Receptacle gone",
+						uuid = "2b83e8a9-87d9-9e34-9da4-7a97425beb4a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "cfab1203-0483-29cd-9ff8-3cdf4cb8c7da",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Live timing",
+			eventType = 26,
+			name = "[AutoSim sync] Windurst boss return",
+			uuid = "924c9ffd-23ca-053b-8e0f-98a9e7ba8992",
 			version = 2,
 		},
 	},
@@ -30566,6 +30369,555 @@ local tbl =
 			eventType = 3,
 			name = "[Rabanastre AutoSim] Argath",
 			uuid = "9e6362f7-0e00-0f39-a42f-2cdf6b44211d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Windurst: The Third Walk",
+			uuid = "8dc2bebc-020b-5ce1-9484-b4a01453417a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Windurst: The Third Walk",
+			name = "Mechanics",
+			uuid = "a0c0395a-8f92-0559-9a9e-77b3bbad6ac0",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local r=eventArgs.remaining\nif not r or r<=0 then r=10 end\ndata.w3KB={at=Now()+r*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d3cc39ca-b0cf-40fc-b523-025c347450b5",
+								true,
+							},
+						},
+						name = "Remember hit time",
+						uuid = "034eec24-8a74-c1be-b8d1-75472e7628a8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and eventArgs.entityID==p.id and (eventArgs.buffID==5398 or eventArgs.buffID==5399) and eventArgs.kind~='Lose')",
+						dequeueIfLuaFalse = true,
+						name = "My wind status",
+						uuid = "d3cc39ca-b0cf-40fc-b523-025c347450b5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			eventType = 8,
+			name = "[Windurst] Knockback timer - Shantotto winds",
+			uuid = "54c7f18a-604b-e199-a00d-ef537cc832a3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal seed\nif eventArgs.spellID==50349 then\n local p=TensorCore.mGetPlayer()\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n if not (e and e.pos and TensorCore.getDistance2d(p.pos,e.pos)<=25) then return end\n seed=eventArgs.entityID\nend\ndata.w3KB={at=Now()+eventArgs.channelTimeMax*1000+300,seed=seed}",
+						conditions = 
+						{
+							
+							{
+								"e21b809f-b613-88f4-b7b6-a45c94d59a2e",
+								true,
+							},
+						},
+						name = "Remember hit time",
+						uuid = "b3942c04-3b13-cde6-b8f4-4e28368fae54",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and (eventArgs.spellID==50481 or eventArgs.spellID==50349))",
+						dequeueIfLuaFalse = true,
+						name = "Knockback cast",
+						uuid = "e21b809f-b613-88f4-b7b6-a45c94d59a2e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			eventType = 3,
+			name = "[Windurst] Knockback timer - Leaping Cleave and Empty Seed",
+			uuid = "cb07e9d3-c841-9f4c-937c-b411708fc168",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"fe94b166-ad2a-4058-b53a-542f312ed0fa",
+								true,
+							},
+							
+							{
+								"5e620117-eb7d-2c3a-a19b-994a371c853b",
+								true,
+							},
+						},
+						gVar = "ACR_TensorNuke4_Hotbar_Surecast",
+						uuid = "49e096b8-9bce-b77b-8f79-727840d643ae",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.w3KB\nif not k then return false end\nlocal left=k.at-Now()\nif left>3500 or left<500 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not p.alive then return false end\nif k.seed then\n local e=TensorCore.mGetEntity(k.seed)\n return not not (e and e.pos and TensorCore.getDistance2d(p.pos,e.pos)<=10.5)\nend\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Knockback in under 3.5 s",
+						uuid = "fe94b166-ad2a-4058-b53a-542f312ed0fa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and (TensorCore.isCaster(p) or TensorCore.isHealer(p)))",
+						dequeueIfLuaFalse = true,
+						name = "Caster or healer",
+						uuid = "5e620117-eb7d-2c3a-a19b-994a371c853b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Surecast before knockback",
+			uuid = "e2535e47-fe82-be73-b89b-8f14ac0470cc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.w3Gaze=data.w3Gaze or {}\ndata.w3Gaze[eventArgs.entityID]={look=false,eye=eventArgs.entityID,deadline=Now()+eventArgs.channelTimeMax*1000+650}\nTensorCore.addAlertText(3000,'Look away',1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4738a326-b3ff-a9d0-919f-78b9ab0ed9b2",
+								true,
+							},
+						},
+						name = "Record look-away gaze",
+						uuid = "059e07b1-c67f-bea0-a021-fc99207e5d4e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and eventArgs.spellID==50102)",
+						dequeueIfLuaFalse = true,
+						name = "Petrifaction cast",
+						uuid = "4738a326-b3ff-a9d0-919f-78b9ab0ed9b2",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			eventType = 3,
+			name = "[Windurst] Petrifaction gaze capture",
+			uuid = "9e4fdd21-ed94-6793-aeb4-bbc97e14275e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local m=eventArgs.markerID\nlocal text\nif m==680 or m==681 then\n data.w3Gaze=data.w3Gaze or {}\n data.w3Gaze.vortex={look=(m==681),deadline=Now()+7200}\n text=m==681 and 'Look AT boss' or 'Look away'\nelse\n data.w3Move={stay=(m==682),at=Now()+7000}\n text=m==682 and 'Stop at zero' or 'Move at zero'\nend\nTensorCore.addAlertText(5000,text,1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"8edc6fe5-7548-9165-8718-4393442335fe",
+								true,
+							},
+						},
+						name = "Record icon (resolves in 7 s)",
+						uuid = "a6bc213e-2843-682a-94f0-8740d5e31393",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal m=eventArgs.markerID\nreturn not not (p and p.localmapid==1368 and eventArgs.entityID==p.id and m>=680 and m<=683)",
+						dequeueIfLuaFalse = true,
+						name = "My Vortex icon",
+						uuid = "8edc6fe5-7548-9165-8718-4393442335fe",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			eventType = 4,
+			name = "[Windurst] Shinryu look, move and stop icons",
+			uuid = "168cb033-4afe-742b-a391-e233fd8b2f04",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local A=TensorCore.API.TensorACR\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal pick\nfor k,g in pairs(data.w3Gaze or {}) do\n if not p or p.localmapid~=1368 or not p.alive or now>=g.deadline then\n  data.w3Gaze[k]=nil\n elseif not pick or g.deadline<pick.deadline then pick=g end\nend\nlocal eye\nif pick and pick.deadline-now<=2300 then\n if pick.eye then eye=TensorCore.mGetEntity(pick.eye)\n else\n  for _,id in ipairs({14730,14729}) do\n   if not eye then for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do eye=e break end end\n  end\n end\nend\nif eye and eye.pos then\n local h=TensorCore.getHeadingToTarget(p.pos,eye.pos)\n if not pick.look then h=h+math.pi; if h>math.pi then h=h-2*math.pi end end\n A.setLockFaceHeading(h)\n A.setHardLockFace(true)\n A.toggleLockFace(true)\n data.w3GazeOwnsLock=true\nelseif data.w3GazeOwnsLock then\n A.toggleLockFace(false)\n A.setHardLockFace(false)\n data.w3GazeOwnsLock=nil\nend\nif data.w3Gaze and not next(data.w3Gaze) then data.w3Gaze=nil end",
+						conditions = 
+						{
+							
+							{
+								"d0f2e343-8e52-b414-8dda-3a85a6084103",
+								true,
+							},
+						},
+						name = "Face for gaze; release after resolve",
+						uuid = "80840353-8943-3155-a220-45b493e4e3ec",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.w3Gaze~=nil or data.w3GazeOwnsLock==true",
+						dequeueIfLuaFalse = true,
+						name = "Gaze pending or lock owned",
+						uuid = "d0f2e343-8e52-b414-8dda-3a85a6084103",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Gaze facing lock",
+			uuid = "b4cdf70e-2c1c-e3ed-964b-bb0273738619",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if data.w3GazeOwnsLock then\n TensorCore.API.TensorACR.toggleLockFace(false)\n TensorCore.API.TensorACR.setHardLockFace(false)\nend\ndata.w3GazeOwnsLock=nil\ndata.w3Gaze=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"0440607e-41b4-6f43-b43e-2c1993ca0d6d",
+								true,
+							},
+						},
+						name = "Release owned gaze state",
+						uuid = "539e4931-a37b-894b-8dd1-059d71170c1b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.w3GazeOwnsLock==true or data.w3Gaze~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Owned gaze state",
+						uuid = "0440607e-41b4-6f43-b43e-2c1993ca0d6d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			eventType = 9,
+			name = "[Windurst] Gaze lock release on wipe",
+			uuid = "81584460-d45c-551e-9c02-e8db621dd672",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"e8507090-61b2-d202-a466-cef31667ebf5",
+								true,
+							},
+						},
+						stopAllActions = true,
+						stopCasting = true,
+						uuid = "a2df5cb2-9cab-3f86-9ee1-7c8c7c861419",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "_G.W3StayHold=data.w3Move.at+500\nPlayer:Stop()\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e8507090-61b2-d202-a466-cef31667ebf5",
+								true,
+							},
+						},
+						name = "Own the hold and stop moving",
+						uuid = "38675d68-88a6-2ded-953a-e0bb9d5a7ccc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m=data.w3Move\nif not m or not m.stay or _G.W3StayHold then return false end\nlocal left=m.at-Now()\nlocal p=TensorCore.mGetPlayer()\nreturn not not (left<=1500 and left>-200 and p and p.localmapid==1368 and p.alive)",
+						dequeueIfLuaFalse = true,
+						name = "Stop window, not yet held",
+						uuid = "e8507090-61b2-d202-a466-cef31667ebf5",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Stop for no-move icon",
+			uuid = "6d1a4a80-311a-f16f-b9a3-177b22ed91b7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"fda70f12-049b-f305-9e89-5f9cf7b64bc3",
+								true,
+							},
+						},
+						resumeAllActions = true,
+						uuid = "a6f480c6-88bc-4c57-98e0-7496cdff7172",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "_G.W3StayHold=nil\ndata.w3Move=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"fda70f12-049b-f305-9e89-5f9cf7b64bc3",
+								true,
+							},
+						},
+						name = "Release owned hold",
+						uuid = "536d99bf-f378-6c20-bcb5-36d9b78c26ac",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not _G.W3StayHold then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not p or not p.alive or p.localmapid~=1368 or Now()>=_G.W3StayHold",
+						dequeueIfLuaFalse = true,
+						name = "Owned hold finished",
+						uuid = "fda70f12-049b-f305-9e89-5f9cf7b64bc3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Resume after no-move icon",
+			uuid = "55ca501a-bd5b-b825-b5b4-84d621bf2db4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.w3Move.jumped=true\nTensorCore.mGetPlayer():Jump()\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"26b8e84e-4ff2-3769-aced-0f3537aee1e8",
+								true,
+							},
+						},
+						name = "Jump once",
+						uuid = "c769ece3-7463-73c6-91a4-57463f1b79a9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m=data.w3Move\nif not m or m.stay or m.jumped then return false end\nlocal left=m.at-Now()\nlocal p=TensorCore.mGetPlayer()\nreturn not not (left<=475 and left>-100 and p and p.localmapid==1368 and p.alive)",
+						dequeueIfLuaFalse = true,
+						name = "Move icon resolving",
+						uuid = "26b8e84e-4ff2-3769-aced-0f3537aee1e8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Jump for move icon",
+			uuid = "b0d299a0-00a9-5eb5-b906-dcef2982d65f",
 			version = 2,
 		},
 	}, 

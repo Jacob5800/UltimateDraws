@@ -350,6 +350,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Windurst: The Third Walk: targets the boss at the pull and switches to the right adds (skipping shielded Gordius Systems), resyncs AutoSim when a boss returns, turns Duty Helper, Prepull Helper and Start Combat off, uses Surecast before knockbacks, faces the right way for gazes, and stops or jumps for Shinryu's move icons. (08-12-2026)
 - Updated for the new TensorReactions buff event. Ark Angels assignment targeting and colour markers, the Red Girl hacking colour reminder and the Eald'narche AutoSim stun sync now react only when the status is gained, so losing an assignment no longer redraws its 10-minute marker. (08-12-2026)
 - Syrcus Tower: red cone in front of Amon for Coloratura. Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone, Clockwork Wright, Stonefall Circle, Experimental By-product #33/#66 or Kichiknebik. (06-12-2026)
 
@@ -366,12 +367,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - In Orbonne Monastery, Ultima now shows where Holy IV spreads land and previews Grand Cross in red with green safe areas. (29-11-2026)
 
 - In Orbonne Monastery, Agrias now has Judgment Blade shield timing, tracking Cleansing Flame circles, Divine Ruination bait beams, and an optional Heavenly Sword assist for Halidoms and Emblazoned Shields. Emblazoned Shields are on the BRD, BLM and SAM DoT blacklists. The Thunder God now calls Duskblade tower soaks, shows green safe areas for Holy Sword and add-phase Hallowed Bolt, marks locked Shadowblade drops, and has an optional Divine Ruination preview. Holy Sword hazard circles are darker. (29-11-2026)
-
-- Added Mustadio Unseen lockface for Last Testament. Ballistic Impact circles now follow their targets until the missiles land. (29-11-2026)
-
-- Jeuno: new Burning Moat and Burning Keep draws, solid red from cast start for all Burning attacks, Implosion and Giga Slash, a green safe area during Giga Slash with a yellow next-safespot marker, automatic Ark Shield targeting, and an optional Black Mage dash out of Guillotine (off by default). (27-11-2026)
-
-- Big Jeuno update: new Ark Angels and Shadow Lord draws (including Rampage, Havoc Spiral, knockback landing lines, Giga Slash order, Implosion and Umbra Smash waves) that replace some Moogle telegraphs, a run-away callout when a clone chases you, green safe areas for Offensive Posture, an earlier Brittle Impact ring, a Samurai DoT blacklist for Darters, and an optional Black Mage dash out of Spike Flail (off by default, new Jeuno settings window). (27-11-2026)
 
 ### EX1 Valigarmanda
 
