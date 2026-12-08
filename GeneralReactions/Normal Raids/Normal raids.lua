@@ -8291,6 +8291,493 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Endwalker",
+			name = "Asphodelos: The Second Circle",
+			uuid = "a02870cb-ee34-b055-bbee-20596adcae6a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Asphodelos: The Second Circle",
+			name = "Hippokampos",
+			uuid = "e4ed1565-86b1-bdc8-a29b-9595190fbdcb",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos",
+			name = "AutoSim",
+			uuid = "a84aa34d-398b-54ef-b262-030921a01b0e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if s.DutyHelper then s.DutyHelper.enabled=false end\n if s.PrepullHelper then s.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"dc18dbd6-7c2c-77c3-a417-f63a0a1c74b7",
+								true,
+							},
+							
+							{
+								"bd4d2b1e-3a25-9ed1-a3c6-d56aa9f3be61",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "b27db62a-78d8-40fa-b3f1-59025b1c6c28",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1004",
+						dequeueIfLuaFalse = true,
+						name = "Duty",
+						uuid = "bd4d2b1e-3a25-9ed1-a3c6-d56aa9f3be61",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "dc18dbd6-7c2c-77c3-a417-f63a0a1c74b7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/AutoSim",
+			eventType = 11,
+			name = "P2N helper setup",
+			timeout = 30,
+			uuid = "67092028-d8e3-82ef-81a7-91ca6863b2fb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not data.p2nPick then return end\ngStartCombat=false\nPlayer:SetTarget(data.p2nPick)\ndata.p2nTargeted=true",
+						conditions = 
+						{
+							
+							{
+								"235f6ca8-1298-2927-b115-e02fa38ba7eb",
+								true,
+							},
+							
+							{
+								"844956d1-18e9-6307-afc4-199836ef4d10",
+								true,
+							},
+						},
+						name = "Select boss once",
+						uuid = "642ac078-4f84-e1c9-a021-90cf30b2fb42",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1004 or not p.alive or p.incombat or data.p2nTargeted then return false end\nlocal t=TensorCore.mGetTarget()\nif t and t.alive and t.targetable and t.attackable then return false end\nfor _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=10348}) or {}) do\n if b.alive and b.targetable and b.attackable and b.pos and TensorCore.getDistance2d(p.pos,b.pos)<=45 then data.p2nPick=b.id return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss not yet selected",
+						uuid = "844956d1-18e9-6307-afc4-199836ef4d10",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "235f6ca8-1298-2927-b115-e02fa38ba7eb",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/AutoSim",
+			name = "P2N select Hippokampos at encounter start",
+			throttleTime = 500,
+			uuid = "68bfd45e-72f1-a811-ad95-8868ef6f9fd3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,t=pcall(api.getAutoSimTime)\nif ok and type(t)=='number' and t>=0 and t<=60 and not data.normalRaidForecastSet then\n api.setAutoSimKillTime(254)\n api.clearAutoSimUncertainty()\n api.addAutoSimUncertainty(0,30)\n api.clearAutoSimPhases('FullDowntime')\n data.normalRaidForecastSet=true\nend",
+						conditions = 
+						{
+							
+							{
+								"5a568fb6-c7b0-e569-9004-f462b3bdf564",
+								true,
+							},
+							
+							{
+								"d989847b-e03c-2fd7-8df8-d0864d1ba3a5",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "24312a6f-f84e-4b56-8e9d-e65ecb59b32d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1004 and eventArgs.spellID==26639 and not data.normalRaidForecastSet",
+						dequeueIfLuaFalse = true,
+						name = "Opening Murky Depths",
+						uuid = "d989847b-e03c-2fd7-8df8-d0864d1ba3a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "5a568fb6-c7b0-e569-9004-f462b3bdf564",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/AutoSim",
+			eventType = 3,
+			name = "P2N AutoSim baseline",
+			uuid = "7f86e355-13df-af0a-a8e4-bcfa169ecac7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos",
+			name = "Draws",
+			uuid = "2fb166da-40e3-15b8-8be5-7cfff3bd86a9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal id=e.aoeID\nlocal red=TensorCore.getMoogleFlatDrawer()\nif id==26615 or id==26616 or id==26617 then\n -- Spoken/Winged Cataract: the half the head faces\n red:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.pi,e.heading)\nelseif id==26621 or id==26630 then\n red:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading)\nelseif id==26638 then\n TensorCore.getStaticDrawer(0x5033FF33):addTimedCircleOnEnt(ms,e.targetAttach,6)\nelseif id==26633 then\n red:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength)\nelse\n red:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength)\nend",
+						conditions = 
+						{
+							
+							{
+								"ec1b6daf-e8ae-2f10-aa02-cf37b5c7a415",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "fe0f55bb-2911-8554-b32d-2b6490ddc9cb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1004 then return false end\nlocal ids={[26615]=1,[26616]=1,[26617]=1,[26621]=1,[26630]=1,[26637]=1,[26633]=1,[26638]=1}\nreturn ids[eventArgs.aoeID]==1",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "ec1b6daf-e8ae-2f10-aa02-cf37b5c7a415",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/Draws",
+			eventType = 18,
+			name = "P2N hazard draws",
+			uuid = "8a9d8b15-998c-90b3-aa47-f517e3393cd8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal id=eventArgs.spellID\nlocal text=id==26614 and 'Get on a raised platform' or (id==26634 and 'Stack up' or 'Coherence: tank takes tether, others stack in front')\nTensorCore.addAlertText(4000,text,1,2,true,75)",
+						conditions = 
+						{
+							
+							{
+								"4292ea88-648b-db58-ae08-dc8545b3ac0e",
+								true,
+							},
+						},
+						name = "Callout",
+						uuid = "19a4a66c-6094-752f-b45b-069ede55f68d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1004 then return false end\nlocal id=eventArgs.spellID\nreturn id==26614 or id==26634 or id==26625",
+						dequeueIfLuaFalse = true,
+						name = "Called cast",
+						uuid = "4292ea88-648b-db58-ae08-dc8545b3ac0e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/Draws",
+			eventType = 3,
+			name = "P2N mechanic callouts",
+			uuid = "98ea9670-9419-6925-b0b0-e729eee4ac21",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos",
+			name = "Mitigations",
+			uuid = "09d2132f-851f-5ad4-912c-255b719b72bd",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"2b61679a-dff6-4449-a851-bf5cf470825c",
+								true,
+							},
+							
+							{
+								"425a9362-a208-5734-b06c-6af9dde960e1",
+								true,
+							},
+							
+							{
+								"659865c0-18d5-383b-9b49-da8e4995895b",
+								true,
+							},
+						},
+						gVar = "ACR_TensorViper4_Hotbar_ArmsLength",
+						uuid = "8995ba89-afba-555b-9923-b3e0dc316429",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1004 and eventArgs.spellID==26631)",
+						dequeueIfLuaFalse = true,
+						name = "Shockwave cast",
+						uuid = "2b61679a-dff6-4449-a851-bf5cf470825c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and not (TensorCore.isCaster(p) or TensorCore.isHealer(p)))",
+						dequeueIfLuaFalse = true,
+						name = "Physical job",
+						uuid = "425a9362-a208-5734-b06c-6af9dde960e1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then return false end\nif not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal left=self.deadline-Now()\nreturn left<=3500 and left>=500",
+						name = "About to hit",
+						uuid = "659865c0-18d5-383b-9b49-da8e4995895b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos/Mitigations",
+			eventType = 3,
+			name = "P2N Shockwave - Arm's Length (physical jobs)",
+			timeout = 8,
+			uuid = "a588d38a-94cf-1ee9-8849-71653098b079",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[26639]='Murky Depths',[26614]='Sewage Deluge',[26631]='Shockwave'}) do\n bl[id]={label=label,source='Normal Raids Reactions'}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ec7971d9-1bd8-a3ca-93ee-63f3ce697800",
+								true,
+							},
+							
+							{
+								"17fcaf6d-d2ea-d065-b90e-5c89670dc175",
+								true,
+							},
+						},
+						name = "Apply P2N blacklist",
+						uuid = "f645d765-3273-87f2-aef0-e68c563097e8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1004,
+						name = "P2N map",
+						uuid = "ec7971d9-1bd8-a3ca-93ee-63f3ce697800",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[26639]='Murky Depths',[26614]='Sewage Deluge',[26631]='Shockwave'}) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "17fcaf6d-d2ea-d065-b90e-5c89670dc175",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/Asphodelos: The Second Circle/Hippokampos",
+			name = "[Utility] P2N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "f2707129-4d78-ff15-b787-a9eec28e36c2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Dawntrail",
 			uuid = "c8612280-10f4-3998-9158-9a59ff0e79d9",
