@@ -4755,7 +4755,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "LevellingDungeons.draw(eventArgs,{[25734]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}},[25735]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}},[25736]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}}})\nself.used=true",
+						actionLua = "LevellingDungeons.draw(eventArgs,{[25734]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}},[25735]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}},[25736]={[\"kind\"]=\"Cone\",[\"v\"]={40,120}}})\nself.used=true\n-- second wave: Ladon showed the head order after Inhale (data.ladonHeads)\nlocal e=eventArgs\nlocal rel={F=0,L=math.rad(120),R=-math.rad(120)}\nlocal kind=({[25734]='F',[25735]='L',[25736]='R'})[e.aoeID]\nlocal heads=data.ladonHeads\ndata.ladonHeads=nil\nif not heads or heads[1].kind~=kind or not heads[2] or Now()-heads[2].at>30000 then return end\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal h=e.heading-rel[kind]+rel[heads[2].kind]\nwhile h>math.pi do h=h-2*math.pi end\nwhile h<-math.pi do h=h+2*math.pi end\n-- yellow preview while the first breath casts, red once it is next\nTensorCore.getStaticDrawer(0x4000FFFF):addTimedCone(ms,e.x,e.y,e.z,40,math.rad(120),h)\nTensorCore.getMoogleFlatDrawer():addTimedCone(2200,e.x,e.y,e.z,40,math.rad(120),h,ms)",
 						conditions = 
 						{
 							
@@ -4807,6 +4807,138 @@ local tbl =
 			eventType = 18,
 			name = "Incoming attacks",
 			uuid = "4ce35e1f-406f-0839-aba0-3eb061dfee93",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal kind=({[2550]='F',[6015]='L',[8616]='R'})[eventArgs.newAnimID]\nlocal heads=data.ladonHeads\nif not heads or #heads>=2 or Now()-heads[1].at>20000 then heads={} data.ladonHeads=heads end\nheads[#heads+1]={kind=kind,at=Now()}",
+						conditions = 
+						{
+							
+							{
+								"2321ada4-cfae-3247-905c-b2f933fc948c",
+								true,
+							},
+							
+							{
+								"6f27d1ac-d83a-6c0a-8e5e-ebda785c5988",
+								true,
+							},
+						},
+						name = "Remember head",
+						uuid = "8bc2d775-2f8c-4a77-8014-e70408a41bda",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 974,
+						name = "Duty 974",
+						uuid = "2321ada4-cfae-3247-905c-b2f933fc948c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs.newAnimID\nreturn eventArgs.entityContentID==10398 and (a==2550 or a==6015 or a==8616)",
+						dequeueIfLuaFalse = true,
+						name = "Ladon head lights up",
+						uuid = "6f27d1ac-d83a-6c0a-8e5e-ebda785c5988",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Ktisis Hyperboreia/Ladon Lord/Draws",
+			eventType = 23,
+			name = "Pyric Breath - record head order",
+			uuid = "34d72a66-2bf2-fd4a-8b42-64d1c660847e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[25734]='Pyric Breath',[25735]='Pyric Breath',[25736]='Pyric Breath',[25737]='Pyric Breath',[25738]='Pyric Breath',[25739]='Pyric Breath',[25741]='Intimidation'}) do\n bl[id]={label=label,source='Levelling Dungeons Reactions'}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"1b556957-4850-84e3-ac48-c6279e96570e",
+								true,
+							},
+							
+							{
+								"bfebf221-0392-aa1d-a214-faeb0e1ef166",
+								true,
+							},
+						},
+						name = "Apply Ladon blacklist",
+						uuid = "8b910300-1505-4407-bc65-cc97f1022179",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 974,
+						name = "Duty 974",
+						uuid = "1b556957-4850-84e3-ac48-c6279e96570e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[25734]='Pyric Breath',[25735]='Pyric Breath',[25736]='Pyric Breath',[25737]='Pyric Breath',[25738]='Pyric Breath',[25739]='Pyric Breath',[25741]='Intimidation'}) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Levelling Dungeons Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "bfebf221-0392-aa1d-a214-faeb0e1ef166",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Ktisis Hyperboreia/Ladon Lord",
+			name = "[Utility] Ladon Lord Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "289b1b21-b56d-c6c8-806c-f775c1efaad3",
 			version = 2,
 		},
 	},
