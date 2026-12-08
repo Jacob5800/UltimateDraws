@@ -377,7 +377,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.dsrLPDU;if s then s.buff(eventArgs)end\nself.used=true",
+							actionLua = "-- OnBuffChange: only gains, and replace a not-yet-counting (negative) duration with the live one\nlocal s=data.dsrLPDU\nif not s or eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal a={};for k,v in pairs(eventArgs)do a[k]=v end\nlocal d=tonumber(a.buffDuration)\nif not d or d<=0 then local e=TensorCore.mGetEntity(a.entityID);local b=e and TensorCore.getBuff(e,a.buffID);d=b and b.duration or 0 end\na.buffDuration=d\ns.buff(a)\nself.used=true",
 							conditions = 
 							{
 								
@@ -6034,7 +6034,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.dsrLPDU;if s then s.buff(eventArgs)end\nself.used=true",
+							actionLua = "-- OnBuffChange: only gains\nlocal s=data.dsrLPDU\nif s and eventArgs.kind==\"Gain\" then s.buff(eventArgs) end\nself.used=true",
 							conditions = 
 							{
 								
