@@ -5,6 +5,17 @@ local tbl =
 		data = 
 		{
 			displayPath = "",
+			name = "Fight Timer",
+			uuid = "3c8ff1c0-98ab-5934-b484-3a66fadabe90",
+		},
+		inheritanceRoot = "Fight Timer",
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
 			name = "Aloalo Island",
 			uuid = "75945df3-1e57-b405-9eda-9e4bf57c64a6",
 		},
@@ -482,6 +493,7 @@ local tbl =
 	}, 
 	inheritedProfiles = 
 	{
+		"Fight Timer",
 	},
 }
 
