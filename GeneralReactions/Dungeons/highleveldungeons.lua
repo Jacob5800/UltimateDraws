@@ -532,7 +532,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true, [362]=true, [884]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true,\n  [2548]=true, [2549]=true, [2547]=true, [9041]=true, [9044]=true, [9046]=true }\n-- Never picked: Brayflox Hard Gobmachine bombs (they roll and explode on their own); Grand Cosmos furniture.\nlocal ignore = { [1385]=true, [9047]=true, [9048]=true, [9049]=true, [9050]=true, [9065]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat and not ignore[e.contentid] then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
+						conditionLua = "local maps = { [1043]=true, [373]=true, [189]=true, [519]=true, [1174]=true, [1126]=true, [1164]=true, [1063]=true, [1111]=true, [360]=true, [367]=true, [460]=true, [510]=true, [362]=true, [884]=true, [557]=true }\nif not maps[Player.localmapid] then return false end\nif not (Player.alive and Player.incombat) then return false end\nlocal t = Player:GetTarget()\nif t and t.alive and t.attackable then return false end\n-- Bosses known to this profile; skip while one is engaged.\nlocal bosses = { [557]=true, [2116]=true, [2118]=true, [12500]=true, [12484]=true, [12584]=true, [3272]=true, [3274]=true, [3275]=true, [7855]=true, [7856]=true, [7857]=true, [7858]=true, [12336]=true, [12337]=true, [12334]=true,\n  [13974]=true, [12763]=true, [13610]=true, [12729]=true, [13749]=true, [14758]=true, [14288]=true, [12709]=true, [10285]=true, [73]=true, [12711]=true, [12705]=true, [12728]=true, [12752]=true, [12695]=true, [10399]=true, [8262]=true, [3458]=true, [101]=true, [1197]=true, [444]=true, [422]=true, [1279]=true, [1570]=true, [1590]=true, [1680]=true, [1396]=true, [1532]=true,\n  [2548]=true, [2549]=true, [2547]=true, [9041]=true, [9044]=true, [9046]=true, [4911]=true, [4913]=true, [4914]=true }\n-- Never picked: Brayflox Hard Gobmachine bombs (they roll and explode on their own); Grand Cosmos furniture; Hullbreaker Hard Firesand Kegs.\nlocal ignore = { [1385]=true, [9047]=true, [9048]=true, [9049]=true, [9050]=true, [9065]=true, [4916]=true }\nlocal best\nfor _, e in pairs(EntityList('attackable,alive,maxdistance=30') or {}) do\n  if e.incombat and not ignore[e.contentid] then\n    if bosses[e.contentid] then return false end\n    if not best or e.level > best.level or (e.level == best.level and (e.hp and e.hp.max or 0) > (best.hp and best.hp.max or 0)) then best = e end\n  end\nend\nif not best then return false end\nDungeonFallbackTarget = best.id\nreturn true",
 						name = "Supported dungeon, in combat, no live target, no boss",
 						uuid = "6d8dcb81-0bf1-fb31-8dee-ac5b97fe5467",
 						version = 3,
@@ -3997,6 +3997,276 @@ local tbl =
 			name = "[Brayflox Hard] Rolling Bomb blast radius",
 			throttleTime = 100,
 			uuid = "a0b0d269-1bf9-9274-8fb2-bfe210307fba",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn",
+			name = "Hullbreaker Isle (Hard)",
+			uuid = "39a0542d-ba2e-8093-bd1d-c3d39b87eb65",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)",
+			name = "AutoSim",
+			uuid = "3e280e7e-3a26-37ec-8c77-5136a6a803ae",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if s.DutyHelper then s.DutyHelper.enabled=false end\n if s.PrepullHelper then s.PrepullHelper.enabled=false end\nend\ndata.hullSetup=true\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6bd25e2d-ce19-6510-952e-b8be346f1f1f",
+								true,
+							},
+							
+							{
+								"d5ac9448-d4e1-a75b-9280-aaea537103d1",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "138c8f9c-a40a-cdfa-848b-b73f8e3d7cc1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==557 and not data.hullSetup)",
+						dequeueIfLuaFalse = true,
+						name = "Duty setup due",
+						uuid = "d5ac9448-d4e1-a75b-9280-aaea537103d1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "6bd25e2d-ce19-6510-952e-b8be346f1f1f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)/AutoSim",
+			name = "[Hullbreaker Hard] Disable combat helpers",
+			throttleTime = 1000,
+			uuid = "e306399a-83e3-5962-b4dc-78c18be2aa28",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal t=TensorCore.mGetTarget()\nif not t then return end\nlocal id=t.contentid\n-- Ymir; Slafyrsyn into Mistbeard (one clear, 08-12-2026)\nlocal kill=({[4911]=80,[4913]=96})[id]\nlocal now=api.getAutoSimTime()\nif not kill or type(now)~='number' or now<0 or now>30 then return end\napi.clearAutoSimUncertainty()\napi.clearAutoSimPhases('FullDowntime')\napi.setAutoSimKillTime(kill)\napi.addAutoSimUncertainty(0,20)\nif id==4913 then api.addAutoSimPhase('FullDowntime',33,37) end\ndata.hullForecast=data.hullForecast or {}\ndata.hullForecast[id]=true",
+						conditions = 
+						{
+							
+							{
+								"9ce22844-d869-1810-909d-26720946def6",
+								true,
+							},
+							
+							{
+								"89492889-8ab5-287a-aee5-d1248c05032c",
+								true,
+							},
+						},
+						name = "Set kill time",
+						uuid = "715c1bdc-59a3-2212-94a1-d0cb05f66c17",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=557 or not p.incombat then return false end\nlocal t=TensorCore.mGetTarget()\nlocal id=t and t.contentid\nreturn not not ((id==4911 or id==4913) and not (data.hullForecast and data.hullForecast[id]))",
+						dequeueIfLuaFalse = true,
+						name = "New boss engaged",
+						uuid = "89492889-8ab5-287a-aee5-d1248c05032c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "9ce22844-d869-1810-909d-26720946def6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)/AutoSim",
+			name = "[Hullbreaker Hard] Set boss forecast",
+			throttleTime = 500,
+			uuid = "ea472b1c-2889-6468-b353-120bc69be769",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not data.hullPick then return end\nlocal p=TensorCore.mGetPlayer()\nif not p.incombat then gStartCombat=false end\nPlayer:SetTarget(data.hullPick)\ndata.hullTargets=data.hullTargets or {}\ndata.hullTargets[data.hullPick]=true",
+						conditions = 
+						{
+							
+							{
+								"42a8d912-a8c7-267c-8ff3-935d57169236",
+								true,
+							},
+							
+							{
+								"24b99fe0-b83c-8711-93ce-8757836917f7",
+								true,
+							},
+						},
+						name = "Select boss",
+						uuid = "4e5c1f16-3fef-9774-8d3c-d798ef2ec1f8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=557 or not p.alive or not p.pos then return false end\nlocal current=TensorCore.mGetTarget()\nif current and current.alive and current.targetable and current.attackable then return false end\nfor _,cid in ipairs({4911,4913,4914}) do\n for _,boss in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=cid}) or {}) do\n  if boss.alive and boss.attackable and boss.targetable and boss.pos and (p.incombat or not (data.hullTargets and data.hullTargets[boss.id])) and TensorCore.getDistance2d(p.pos,boss.pos)<=35 then\n   data.hullPick=boss.id return true\n  end\n end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "No target, boss nearby",
+						uuid = "24b99fe0-b83c-8711-93ce-8757836917f7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "42a8d912-a8c7-267c-8ff3-935d57169236",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)/AutoSim",
+			name = "[Hullbreaker Hard] Target boss before pull and between forms",
+			throttleTime = 750,
+			uuid = "2d7626e9-3b43-8ff7-ab10-ce7dea5cd102",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)",
+			name = "Draws",
+			uuid = "62735a2a-d909-e1fd-8b13-b99fdc573fad",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\n-- cone angles from the game's own omen names (fan060 / fan090)\nlocal cones={[317]=90,[571]=60,[355]=90,[6109]=90,[6246]=90}\nlocal drawer=TensorCore.getMoogleFlatDrawer()\nif cones[e.aoeID] then\n drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID]),e.heading)\nelseif e.aoeID==6110 or e.aoeID==1135 then\n drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading)\nelse\n drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength)\nend",
+						conditions = 
+						{
+							
+							{
+								"44c8edd7-e7ea-1416-acd5-72b2c64928b4",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "240b25d7-9a63-ac4a-9936-876457f6ca81",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=557 then return false end\nlocal ids={[317]=1,[571]=1,[355]=1,[6109]=1,[6246]=1,[6110]=1,[1135]=1,[6242]=1,[6112]=1,[6509]=1,[6245]=1,[6116]=1,[6122]=1,[1003]=1,[6258]=1,[6135]=1}\nreturn ids[eventArgs.aoeID]==1",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "44c8edd7-e7ea-1416-acd5-72b2c64928b4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "A Realm Reborn/Hullbreaker Isle (Hard)/Draws",
+			eventType = 18,
+			name = "[Hullbreaker Hard] Hazard draws",
+			uuid = "0f943f46-aed4-c75d-b542-d79704b2abe0",
 			version = 2,
 		},
 	},
