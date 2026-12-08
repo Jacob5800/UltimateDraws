@@ -79,6 +79,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: updated for the new TensorReactions buff event. Gaol and Fetters stun handling now starts only when you gain Fetters, not again when it falls off. (08-12-2026)
 - Draws LPDU: updated for the new TensorReactions buff event. Searing Wind circles, arrows and callouts now trigger only when the debuff is gained, not again when it falls off, and the circle lasts the full debuff. (08-12-2026)
 - AA AutoSim: cancelling and restarting the countdown no longer leaves AutoSim without the UWU fight plan, which could stop all reactions when the Ifrit nails spawn. The Titan triple gaol cleanup no longer errors after a countdown cancel. (07-12-2026)
 - LPDU draws: Moogle Telegraphs no longer draws Aerial Blast or Hellfire. The Searing Wind circle disappears as soon as the debuff ends early (end of Ifrit, start of Titan). The Landslide gap spot for jailed players is now purple. The Flaming Crush stack around 405 gets a green circle on the marked player. At 970 tanks get a reminder to move into position. (05-12-2026)

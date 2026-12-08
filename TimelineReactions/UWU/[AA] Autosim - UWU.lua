@@ -9934,7 +9934,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "187fa4c9-22e4-f16b-b986-51ceb6f27c82",
@@ -10008,7 +10008,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "d2dacf07-56ad-39d1-a65f-804b5b985def",
@@ -11038,7 +11038,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "fc6e7e41-5ad3-c1b8-a2b4-ec160d77d0d8",
@@ -11112,7 +11112,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "24ed6b3d-a99a-6d62-ba4e-6d73ed1d200f",
@@ -16489,7 +16489,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "b16f007c-92ef-b8a0-98cd-d73c87fa85dc",
@@ -16563,7 +16563,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and eventArgs.buffID==292 and data.uwuAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "self fetters",
 							uuid = "e6834c7f-656c-1c70-a534-ec0f5a98cf1b",
