@@ -4059,7 +4059,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal current=TensorCore.mGetTarget()\nlocal boss={[14778]=true,[14529]=true,[14779]=true,[14729]=true,[14730]=true}\nlocal function shielded(e) return TensorCore.hasBuff(e,5377) or (data.w3Shield and data.w3Shield[e.id] and Now()<data.w3Shield[e.id]) end\nlocal best,bestRank,bestDist\nfor _,e in pairs(TensorCore.entityList('attackable,targetable,maxdistance=50') or {}) do\n if e.alive and e.targetable and e.attackable and e.pos and math.abs(e.pos.y-p.pos.y)<=15 then\n  local rank\n  if e.contentid==14530 or e.contentid==14781 or e.name=='Gordius System' then rank=1 elseif boss[e.contentid] then rank=2 end\n  if rank and not shielded(e) and (p.incombat or rank==2) then\n   local d2=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or rank<bestRank or (rank==bestRank and d2<bestDist) then best,bestRank,bestDist=e,rank,d2 end\n  end\n end\nend\nif not best or (current and current.id==best.id) then return end\nif not p.incombat then\n data.w3Pulled=data.w3Pulled or {}\n if data.w3Pulled[best.id] then return end\n data.w3Pulled[best.id]=true\n gStartCombat=false\nend\nif data.w3LastTarget~=best.id then\n data.w3LastTarget=best.id\n d('[Windurst targeting] request '..tostring(best.name)..' '..tostring(best.id)..' current='..tostring(current and current.id)..' incombat='..tostring(p.incombat))\nend\nPlayer:SetTarget(best.id)",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal current=TensorCore.mGetTarget()\nlocal boss={[14778]=true,[14529]=true,[14779]=true,[14729]=true,[14730]=true}\nlocal function shielded(e) return TensorCore.hasBuff(e,5377) or (data.w3Shield and data.w3Shield[e.id] and Now()<data.w3Shield[e.id]) end\nlocal function reachable(e)\n if e.contentid==14729 then return (e.pos.y<-890)==(p.pos.y<-890) end\n if e.contentid==14730 then return true end\n return math.abs(e.pos.y-p.pos.y)<=15\nend\nlocal best,bestRank,bestDist\nfor _,e in pairs(TensorCore.entityList('attackable,targetable,maxdistance=50') or {}) do\n if e.alive and e.targetable and e.attackable and e.pos and reachable(e) then\n  local rank\n  if e.contentid==14530 or e.contentid==14781 or e.name=='Gordius System' then rank=1 elseif boss[e.contentid] then rank=2 end\n  if rank and not shielded(e) and (p.incombat or rank==2) then\n   local d2=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or rank<bestRank or (rank==bestRank and d2<bestDist) then best,bestRank,bestDist=e,rank,d2 end\n  end\n end\nend\nif not best or (current and current.id==best.id) then return end\nif not p.incombat then\n data.w3Pulled=data.w3Pulled or {}\n if data.w3Pulled[best.id] then return end\n data.w3Pulled[best.id]=true\n gStartCombat=false\nend\nif data.w3LastTarget~=best.id then\n data.w3LastTarget=best.id\n d('[Windurst targeting] request '..tostring(best.name)..' '..tostring(best.id)..' current='..tostring(current and current.id)..' incombat='..tostring(p.incombat))\nend\nPlayer:SetTarget(best.id)",
 						conditions = 
 						{
 							
@@ -4086,9 +4086,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not p.alive then return false end\nlocal t=TensorCore.mGetTarget()\nif not (t and t.alive and t.targetable and t.attackable) then return true end\nreturn not not (TensorCore.hasBuff(t,5377) or (data.w3Shield and data.w3Shield[t.id] and Now()<data.w3Shield[t.id]))",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not p.alive then return false end\nlocal t=TensorCore.mGetTarget()\nif not (t and t.alive and t.targetable and t.attackable) then return true end\n-- Shinryu has an upper and a lower part; only the one on your floor can be hit\nif t.contentid==14729 and t.pos and (t.pos.y<-890)~=(p.pos.y<-890) then return true end\nreturn not not (TensorCore.hasBuff(t,5377) or (data.w3Shield and data.w3Shield[t.id] and Now()<data.w3Shield[t.id]))",
 						dequeueIfLuaFalse = true,
-						name = "No target, or target is shielding",
+						name = "No target, shielding, or other floor",
 						uuid = "b1be2150-6d3c-3ceb-b462-bf8de282d481",
 						version = 3,
 					},
@@ -4109,6 +4109,54 @@ local tbl =
 			name = "[Windurst] Auto target boss and unshielded adds",
 			throttleTime = 500,
 			uuid = "026fb885-c9c3-ffd9-8f85-f8e388b51056",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nlocal up=p and p.localmapid==1368 and p.alive and next(TensorCore.getEntityGroupList('ContentID',{contentid=14729}) or {})~=nil\nlocal saved=_G.W3ShinryuAoe\nif up then\n if not saved or saved.job~=p.job then\n  saved={job=p.job,vars={}}\n  for _,t in ipairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n   local v=t.var\n   if v and (v:match('_AOE$') or v:match('_SmartAOE$') or v:match('_SmartDoT$')) and _G[v]==true then saved.vars[v]=true end\n  end\n  _G.W3ShinryuAoe=saved\n end\n for v in pairs(saved.vars) do _G[v]=false end\nelseif saved then\n for v in pairs(saved.vars) do _G[v]=true end\n _G.W3ShinryuAoe=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"a94d2db4-c5c5-80d7-952c-9b29eb6ceab0",
+								true,
+							},
+						},
+						name = "Hold AoE toggles off, restore afterwards",
+						uuid = "f1e98efd-92c9-be37-b008-952a3a6c0412",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if _G.W3ShinryuAoe then return true end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 then return false end\nreturn next(TensorCore.getEntityGroupList('ContentID',{contentid=14729}) or {})~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Two-part Shinryu up, or options to restore",
+						uuid = "a94d2db4-c5c5-80d7-952c-9b29eb6ceab0",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Setup and targeting",
+			name = "[Windurst] Shinryu single target (no cleave)",
+			throttleTime = 500,
+			uuid = "d441c96e-bcc5-c5bb-b5c4-b04da23ed96e",
 			version = 2,
 		},
 	},
