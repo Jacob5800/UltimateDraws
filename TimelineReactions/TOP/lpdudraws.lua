@@ -444,7 +444,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local S=data.topLpdu;return S~=nil and S.mode==\"loop\" and (eventArgs.buffID==3004 or eventArgs.buffID==3005 or eventArgs.buffID==3006 or eventArgs.buffID==3451)",
+							conditionLua = "local S=data.topLpdu;return eventArgs.kind==\"Gain\" and S~=nil and S.mode==\"loop\" and (eventArgs.buffID==3004 or eventArgs.buffID==3005 or eventArgs.buffID==3006 or eventArgs.buffID==3451)",
 							dequeueIfLuaFalse = true,
 							name = "Matching mechanic",
 							uuid = "fb7a264d-5d89-28db-86ee-ddf63b196640",
@@ -2203,7 +2203,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local S=data.topLpdu;return S~=nil and S.mode==\"panto\" and (eventArgs.buffID==3004 or eventArgs.buffID==3005 or eventArgs.buffID==3006 or eventArgs.buffID==3451)",
+							conditionLua = "local S=data.topLpdu;return eventArgs.kind==\"Gain\" and S~=nil and S.mode==\"panto\" and (eventArgs.buffID==3004 or eventArgs.buffID==3005 or eventArgs.buffID==3006 or eventArgs.buffID==3451)",
 							dequeueIfLuaFalse = true,
 							name = "Pantokrator number status",
 							uuid = "52d0f722-784c-257a-bd70-e32089eded8d",
@@ -3309,7 +3309,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local S=data.topLpdu\nif not S then if S.ps and S.ps.lastGlitchCall~=S.ps.glitch then S.say(S.ps.glitch=='mid' and 'Mid tether' or 'Far tether',3);S.ps.lastGlitchCall=S.ps.glitch end\nself.used=true return end\n\nif S.ps then S.ps.glitch=eventArgs.buffID==3427 and 'mid' or 'remote' end\nif S.ps and S.ps.lastGlitchCall~=S.ps.glitch then S.say(S.ps.glitch=='mid' and 'Mid tether' or 'Far tether',3);S.ps.lastGlitchCall=S.ps.glitch end\nself.used=true\n",
+							actionLua = "local S=data.topLpdu\nif not S then self.used=true return end\n\nif S.ps then S.ps.glitch=eventArgs.buffID==3427 and 'mid' or 'remote' end\nif S.ps and S.ps.lastGlitchCall~=S.ps.glitch then S.say(S.ps.glitch=='mid' and 'Mid tether' or 'Far tether',3);S.ps.lastGlitchCall=S.ps.glitch end\nself.used=true\n",
 							conditions = 
 							{
 								
@@ -3331,7 +3331,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==3427 or eventArgs.buffID==3428",
+							conditionLua = "return eventArgs.kind==\"Gain\" and (eventArgs.buffID==3427 or eventArgs.buffID==3428)",
 							dequeueIfLuaFalse = true,
 							name = "Matching mechanic",
 							uuid = "845b3a14-7385-403e-8570-8ffd2e287db2",
@@ -5477,7 +5477,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local S=data.topLpdu\nif not S then self.used=true return end\n\nS.hw=S.hw or {roles={},colors={},towers={},wave=0,sides={},dest={},patches=0}\nlocal hw=S.hw\nif not hw then self.used=true return end\nlocal id,b=eventArgs.entityID,eventArgs.buffID\nif b==3436 then hw.roles[id]=2\nelseif b==3437 then hw.roles[id]=0\nelseif b==3438 then hw.colors[id]='red'\nelseif b==3439 then hw.colors[id]='blue'\nelseif eventArgs.buffDuration<30 then\n if b==3503 then hw.roles[id]=3 elseif b==3441 then hw.roles[id]=1 end\nend\nself.used=true\n",
+							actionLua = "local S=data.topLpdu\nif not S then self.used=true return end\n\nS.hw=S.hw or {roles={},colors={},towers={},wave=0,sides={},dest={},patches=0}\nlocal hw=S.hw\nlocal id,b=eventArgs.entityID,eventArgs.buffID\nif b==3436 then hw.roles[id]=2\nelseif b==3437 then hw.roles[id]=0\nelseif b==3438 then hw.colors[id]='red'\nelseif b==3439 then hw.colors[id]='blue'\nelse\n -- OnBuffChange can report a negative duration before the status starts counting down\n local d=eventArgs.buffDuration\n if not d or d<0 then local e=TensorCore.mGetEntity(id);local bb=e and TensorCore.getBuff(e,b);d=bb and bb.duration or 99 end\n if d<30 then\n  if b==3503 then hw.roles[id]=3 elseif b==3441 then hw.roles[id]=1 end\n end\nend\nself.used=true\n",
 							conditions = 
 							{
 								
@@ -5499,7 +5499,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local S=data.topLpdu\nif not S then return false end\nlocal hw=S.hw\nlocal id,b=eventArgs.entityID,eventArgs.buffID\nif b==3438 or b==3439 then return not hw or hw.colors[id]==nil end\nif b==3436 or b==3437 then return not hw or hw.roles[id]==nil end\nif b==3503 or b==3441 then return eventArgs.buffDuration<30 and (not hw or hw.roles[id]==nil) end\nreturn false",
+							conditionLua = "if eventArgs.kind~=\"Gain\" then return false end\nlocal S=data.topLpdu\nif not S then return false end\nlocal hw=S.hw\nlocal id,b=eventArgs.entityID,eventArgs.buffID\nif b==3438 or b==3439 then return not hw or hw.colors[id]==nil end\nif b==3436 or b==3437 then return not hw or hw.roles[id]==nil end\nif b==3503 or b==3441 then\n local d=eventArgs.buffDuration\n if not d or d<0 then local e=TensorCore.mGetEntity(id);local bb=e and TensorCore.getBuff(e,b);d=bb and bb.duration or 99 end\n return d<30 and (not hw or hw.roles[id]==nil)\nend\nreturn false",
 							dequeueIfLuaFalse = true,
 							name = "Only missing initial role or rot color",
 							uuid = "2020be46-884f-ef6b-a5ef-e8c2684fc16e",
@@ -5744,7 +5744,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local S=data.topLpdu\nif not S then self.used=true return end\n\nlocal p=TensorCore.mGetPlayer()\nif S.hw and p and eventArgs.entityID==p.id and (not S.hw.lastPatch or Now()-S.hw.lastPatch>700) then\n S.hw.patches=S.hw.patches+1; S.hw.lastPatch=Now()\nend\nself.used=true\n",
+							actionLua = "local S=data.topLpdu\nif not S or eventArgs.kind~=\"Gain\" then self.used=true return end\n\nlocal p=TensorCore.mGetPlayer()\nif S.hw and p and eventArgs.entityID==p.id and (not S.hw.lastPatch or Now()-S.hw.lastPatch>700) then\n S.hw.patches=S.hw.patches+1; S.hw.lastPatch=Now()\nend\nself.used=true\n",
 							conditions = 
 							{
 								
@@ -7703,7 +7703,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==3442 or eventArgs.buffID==3443",
+							conditionLua = "return eventArgs.kind==\"Gain\" and (eventArgs.buffID==3442 or eventArgs.buffID==3443)",
 							dequeueIfLuaFalse = true,
 							name = "Matching mechanic",
 							uuid = "412b3d00-e860-05d0-8933-fe88d73f76bf",
@@ -9639,7 +9639,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==3427 or eventArgs.buffID==3428",
+							conditionLua = "return eventArgs.kind==\"Gain\" and (eventArgs.buffID==3427 or eventArgs.buffID==3428)",
 							dequeueIfLuaFalse = true,
 							name = "Matching mechanic",
 							uuid = "d058cf6d-157b-55eb-9749-77e2e4a413f1",
@@ -10520,7 +10520,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.buffID==3442 or eventArgs.buffID==3443",
+							conditionLua = "return eventArgs.kind==\"Gain\" and (eventArgs.buffID==3442 or eventArgs.buffID==3443)",
 							dequeueIfLuaFalse = true,
 							name = "Matching mechanic",
 							uuid = "96883ddd-340e-de02-8156-bc2b3c24614e",

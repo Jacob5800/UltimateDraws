@@ -245,6 +245,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TOP
 
+- LPDU draws: updated for the new TensorReactions buff event. Program Loop and Pantokrator numbers, Hello World roles and tether breaks, P2 glitch and P5 Delta/Sigma assignments now react only when a status is gained, not when it is refreshed or falls off. (08-12-2026)
 - AutoSim: phase lengths (Omega push, Omega-M and Omega-F deaths, P3 push, Alpha Omega kill) can now be changed in Ultimate Settings > TOP > AutoSim. Off by default, so the current timings stay unless you turn it on. (03-12-2026)
 - LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
