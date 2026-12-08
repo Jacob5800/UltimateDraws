@@ -3582,7 +3582,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch22\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch22\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -4044,7 +4044,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch27\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch27\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -4525,7 +4525,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch31\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch31\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -4901,7 +4901,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch36\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch36\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -16460,7 +16460,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local state = data.ucobMultiHatch142\nlocal event = eventArgs\nif not state or not state.pairsByLink or not event.ownerID or event.ownerID == 0\n or event.ownerContentID ~= 2210 or state.hit[event.ownerID] then\n self.used = true\n return\nend\n\n-- Use the link where the orb was actually soaked, even if a substitute took it.\nlocal soaker = TensorCore.mGetEntity(event.entityID)\nif not soaker or not soaker.pos then return end\nlocal resolved\nfor _, pair in ipairs(state.pairsByLink) do\n local dx = soaker.pos.x - pair.link.x\n local dz = soaker.pos.z - pair.link.z\n if dx*dx + dz*dz <= 2.5*2.5 then\n  if resolved then self.used = true; return end\n  resolved = pair\n end\nend\nlocal entry=state.personalEntry\nif not resolved and entry and entry.playerID==event.entityID and Now()-entry.at<=750 then\n resolved=entry.pair\nend\nif resolved then\n state.hit[event.ownerID] = true\n resolved.phase = math.min(2, resolved.phase + 1)\n state.actualSoaks=state.actualSoaks or {}\n state.actualSoaks[event.entityID]={link=resolved.link,phase=resolved.phase}\nend\nself.used = true",
+							actionLua = "local state = data.ucobMultiHatch142\nlocal event = eventArgs\nif event.kind ~= \"Gain\" or not state or not state.pairsByLink or not event.ownerID or event.ownerID == 0\n or event.ownerContentID ~= 2210 or state.hit[event.ownerID] then\n self.used = true\n return\nend\n\n-- Use the link where the orb was actually soaked, even if a substitute took it.\nlocal soaker = TensorCore.mGetEntity(event.entityID)\nif not soaker or not soaker.pos then return end\nlocal resolved\nfor _, pair in ipairs(state.pairsByLink) do\n local dx = soaker.pos.x - pair.link.x\n local dz = soaker.pos.z - pair.link.z\n if dx*dx + dz*dz <= 2.5*2.5 then\n  if resolved then self.used = true; return end\n  resolved = pair\n end\nend\nlocal entry=state.personalEntry\nif not resolved and entry and entry.playerID==event.entityID and Now()-entry.at<=750 then\n resolved=entry.pair\nend\nif resolved then\n state.hit[event.ownerID] = true\n resolved.phase = math.min(2, resolved.phase + 1)\n state.actualSoaks=state.actualSoaks or {}\n state.actualSoaks[event.entityID]={link=resolved.link,phase=resolved.phase}\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -19414,7 +19414,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch172\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch172\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -20506,7 +20506,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.ucobMultiHatch182\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
+							actionLua = "if eventArgs.kind~=\"Gain\" then self.used=true return end\nlocal s=data.ucobMultiHatch182\nif s and s.assignments then\n local pair=s.assignments[eventArgs.entityID]\n if pair then\n  if eventArgs.entityID==pair.target and pair.phase==0 then pair.phase=1\n  elseif eventArgs.entityID==pair.backup then pair.phase=2 end\n end\nend\nself.used=true",
 							conditions = 
 							{
 								
