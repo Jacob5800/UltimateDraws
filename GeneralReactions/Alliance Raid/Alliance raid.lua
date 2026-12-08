@@ -14053,6 +14053,55 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nfor _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=3231}) or {}) do\n -- Stare is instant and follows the boss's facing; hide it while another cast is up\n local c=b.castinginfo\n if b.alive and b.incombat and b.pos and not (c and c.channelingid and c.channelingid~=0) then\n  TensorCore.getMoogleFlatDrawer():addRect(b.pos.x,b.pos.y,b.pos.z,63.2,8,b.pos.h)\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"c7aa483d-fc4f-a910-8926-853168612358",
+								true,
+							},
+						},
+						name = "Draw beam along Angra Mainyu's facing",
+						uuid = "90c93677-85e0-291b-8e6d-927d2aa54869",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 151,
+						name = "World of Darkness only",
+						uuid = "c7aa483d-fc4f-a910-8926-853168612358",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "The World of Darkness/Draws and callouts",
+			eventType = 12,
+			name = "[World of Darkness] Angra Mainyu Stare - frontal beam preview",
+			uuid = "7da6969f-098b-9a5f-966b-77fa12f46536",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "San dâ€™Oria",
 			uuid = "a33e412b-a9eb-3678-9b86-31a765b2aa17",

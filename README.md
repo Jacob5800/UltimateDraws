@@ -328,8 +328,12 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- The World of Darkness: Angra Mainyu's frontal Stare beam is now drawn ahead of time, following the direction the boss faces. (08-12-2026)
+
 - Windurst: The Third Walk: targets the boss at the pull and switches to the right adds (skipping shielded Gordius Systems, and following you between Shinryu's upper and lower floor with AoE off so it cannot cleave the other part), resyncs AutoSim when a boss returns, turns Duty Helper, Prepull Helper and Start Combat off, uses Surecast or Arm's Length before knockbacks, faces the right way for gazes, and stops or jumps for Shinryu's move icons. (08-12-2026)
+
 - Updated for the new TensorReactions buff event. Ark Angels assignment targeting and colour markers, the Red Girl hacking colour reminder and the Eald'narche AutoSim stun sync now react only when the status is gained, so losing an assignment no longer redraws its 10-minute marker. (08-12-2026)
+
 - Syrcus Tower: red cone in front of Amon for Coloratura. Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone, Clockwork Wright, Stonefall Circle, Experimental By-product #33/#66 or Kichiknebik. (06-12-2026)
 
 - San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
@@ -343,8 +347,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Orbonne Monastery, Ultima: red Time Eruption clocks with green safe squares, early Towerfall lanes, a Hammerfall circle, circles that follow the water tornadoes and the binding traps, Eastward/Westward March lanes with a green safe area (Grand Cross now shifts with the March too), Ruination added to the BRD and SAM DoT blacklist, and a shorter Acceleration Bomb callout. (29-11-2026)
 
 - In Orbonne Monastery, Ultima now shows where Holy IV spreads land and previews Grand Cross in red with green safe areas. (29-11-2026)
-
-- In Orbonne Monastery, Agrias now has Judgment Blade shield timing, tracking Cleansing Flame circles, Divine Ruination bait beams, and an optional Heavenly Sword assist for Halidoms and Emblazoned Shields. Emblazoned Shields are on the BRD, BLM and SAM DoT blacklists. The Thunder God now calls Duskblade tower soaks, shows green safe areas for Holy Sword and add-phase Hallowed Bolt, marks locked Shadowblade drops, and has an optional Divine Ruination preview. Holy Sword hazard circles are darker. (29-11-2026)
 
 ### EX1 Valigarmanda
 
