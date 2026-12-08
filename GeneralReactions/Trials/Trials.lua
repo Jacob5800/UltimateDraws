@@ -10110,6 +10110,578 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Endwalker",
+			name = "The Voidcast Dais",
+			uuid = "b7861665-4645-3a10-8417-e47391482363",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Voidcast Dais",
+			name = "AutoSim",
+			uuid = "386a1387-fda8-9076-852d-afb892f20f49",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if s.DutyHelper then s.DutyHelper.enabled=false end\n if s.PrepullHelper then s.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"43edd7b7-1a0f-23ae-a69f-6622a5f88e61",
+								true,
+							},
+							
+							{
+								"083366d9-f775-e903-90c5-9b66ec26c04d",
+								true,
+							},
+						},
+						name = "Disable combat helpers",
+						uuid = "8a1f4104-5d6b-398e-b618-456e11ab92b4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1140",
+						dequeueIfLuaFalse = true,
+						name = "Duty",
+						uuid = "083366d9-f775-e903-90c5-9b66ec26c04d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "43edd7b7-1a0f-23ae-a69f-6622a5f88e61",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
+			eventType = 11,
+			name = "Golbez helper setup",
+			timeout = 30,
+			uuid = "3fa69969-249d-85af-886b-3cf489ae9a40",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not data.golbezPick then return end\nif not TensorCore.mGetPlayer().incombat then gStartCombat=false data.golbezPulled=true end\nPlayer:SetTarget(data.golbezPick)",
+						conditions = 
+						{
+							
+							{
+								"3d591d4c-fbbf-ba30-a1f8-0e1eebbd9bce",
+								true,
+							},
+							
+							{
+								"332ad8f2-704f-8e16-908c-95ebe0da5b47",
+								true,
+							},
+						},
+						name = "Select Golbez",
+						uuid = "83aab3a7-fbc8-aeb7-b94e-d554250dae2e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1140 or not p.alive then return false end\nlocal t=TensorCore.mGetTarget()\nif t and t.alive and t.targetable and t.attackable then return false end\nfor _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=12365}) or {}) do\n if b.alive and b.targetable and b.attackable and (p.incombat or not data.golbezPulled) then data.golbezPick=b.id return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "No target, Golbez targetable",
+						uuid = "332ad8f2-704f-8e16-908c-95ebe0da5b47",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "3d591d4c-fbbf-ba30-a1f8-0e1eebbd9bce",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
+			name = "Golbez select boss at pull and after downtime",
+			throttleTime = 500,
+			uuid = "205b1bfb-0ce6-82cc-84ae-01223b9575bd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,t=pcall(api.getAutoSimTime)\nif not ok or type(t)~='number' or t<0 or t>60 or data.golbezForecast then return end\napi.setAutoSimKillTime(364)\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,20)\napi.clearAutoSimPhases('FullDowntime')\ndata.golbezDown=api.addAutoSimPhase('FullDowntime',114,129)\ndata.golbezForecast=true",
+						conditions = 
+						{
+							
+							{
+								"85780c91-ac39-d2ef-be51-322c4e67661f",
+								true,
+							},
+							
+							{
+								"dfe9f4a4-b26a-649a-9a01-64d7b17dbd6a",
+								true,
+							},
+						},
+						name = "Set kill time and downtime",
+						uuid = "c7a17bbd-8949-08ef-989e-4794c5d6c99b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1140 and eventArgs.spellID==33891 and not data.golbezForecast",
+						dequeueIfLuaFalse = true,
+						name = "Opening Terrastorm",
+						uuid = "dfe9f4a4-b26a-649a-9a01-64d7b17dbd6a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "85780c91-ac39-d2ef-be51-322c4e67661f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
+			eventType = 3,
+			name = "Golbez AutoSim baseline",
+			uuid = "1ed003b2-b343-5bb5-9a2e-21503d3c9dd6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<80 or now>170 then return end\nif not eventArgs.isTargetable then data.golbezLeft=now end\nif data.golbezDown then pcall(api.removeAutoSimPhase,data.golbezDown) data.golbezDown=nil end\nlocal from=data.golbezLeft or 114\nif eventArgs.isTargetable then\n if now>from then data.golbezDown=api.addAutoSimPhase('FullDowntime',from,now) end\n api.setAutoSimKillTime(364+(now-129))\nelse\n data.golbezDown=api.addAutoSimPhase('FullDowntime',now,now+15)\nend",
+						conditions = 
+						{
+							
+							{
+								"d18aa8f3-882a-2bb1-ae6b-aabb0082885d",
+								true,
+							},
+							
+							{
+								"de4de091-68ab-88d2-9cc4-e44724ce6643",
+								true,
+							},
+						},
+						name = "Move downtime to the real time",
+						uuid = "dbe1baaa-0bee-5f7f-a3ba-5aaa873fca27",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and p.incombat and eventArgs.entityContentID==12365 and data.golbezForecast)",
+						dequeueIfLuaFalse = true,
+						name = "Golbez leaves or returns",
+						uuid = "de4de091-68ab-88d2-9cc4-e44724ce6643",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "d18aa8f3-882a-2bb1-ae6b-aabb0082885d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
+			eventType = 26,
+			name = "Golbez AutoSim downtime sync",
+			uuid = "82f06638-31a6-77e9-9ed8-afbae0371744",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Voidcast Dais",
+			name = "Draws",
+			uuid = "823f8ad8-ea83-e11a-8e9e-43ac8ef9fe33",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal id=e.aoeID\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal red=TensorCore.getMoogleFlatDrawer()\nlocal green=TensorCore.getStaticDrawer(0x5033FF33)\nif id==33899 or id==33927 then\n red:addTimedCone(ms,e.x,e.y,e.z,22,math.pi,e.heading)\nelseif id==33888 or id==33953 then\n red:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading)\nelseif id>=33876 and id<=33879 then\n -- Gale Spheres fire 3.5 s apart: show only the next set\n local show=math.min(ms,3600)\n red:addTimedRect(show,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,ms-show)\nelseif id==33939 then\n red:addTimedCircleOnEnt(ms,e.targetAttach,5)\nelseif id==33941 then\n green:addTimedCircleOnEnt(ms,e.targetAttach,6)\nelseif id>=33945 and id<=33947 then\n green:addTimedCircle(ms,e.x,e.y,e.z,4)\nelseif id==33974 or id==34699 then\n -- Double Meteor falls off with distance; 15 is the radius BossMod uses\n red:addTimedCircle(ms,e.x,e.y,e.z,15)\nelseif id==33959 then\n -- the later Void Stardust hits land about 2.9 s after this short visual cast\n red:addTimedCircle(ms+2900,e.x,e.y,e.z,6)\nelse\n red:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength)\nend",
+						conditions = 
+						{
+							
+							{
+								"89a0551a-f892-1eb8-b43c-f26a4d5f3fb8",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "69902294-b97f-32ec-bfcb-42708657cd45",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1140 then return false end\nlocal ids={[33893]=1,[33899]=1,[33888]=1,[33897]=1,[33927]=1,[33935]=1,[33939]=1,[33941]=1,[33945]=1,[33946]=1,[33947]=1,[33953]=1,[33974]=1,[34699]=1,[33876]=1,[33877]=1,[33878]=1,[33879]=1,[33957]=1,[33959]=1}\nreturn ids[eventArgs.aoeID]==1",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "89a0551a-f892-1eb8-b43c-f26a4d5f3fb8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/Draws",
+			eventType = 18,
+			name = "Golbez hazard draws",
+			uuid = "1cb7ad4a-84a9-cec0-afc3-a6c569d9b61c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "TensorCore.addAlertText(5000,'Line stacks on the healers',1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"de6a5c1e-16b7-152a-af67-cfb68c33e11e",
+								true,
+							},
+						},
+						name = "Callout",
+						uuid = "76331a41-7fca-5516-805f-f712e72a5228",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and eventArgs.spellID==33922)",
+						dequeueIfLuaFalse = true,
+						name = "Eventide Fall",
+						uuid = "de6a5c1e-16b7-152a-af67-cfb68c33e11e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/Draws",
+			eventType = 3,
+			name = "Golbez Eventide Fall callout",
+			uuid = "1cc4f577-efdc-9d65-986c-24470df0e50f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Endwalker/The Voidcast Dais",
+			name = "Mitigations",
+			uuid = "c5024137-5ef0-0fa7-bc31-7491fb2acc6c",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.golbezKB=Now()+8100\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"6327a3be-3f9a-ec16-bb90-1e46fe8d6144",
+								true,
+							},
+						},
+						name = "Remember hit time",
+						uuid = "f70169e4-40ca-e307-8e27-39ae98d66629",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and eventArgs.markerID==476)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback marker",
+						uuid = "6327a3be-3f9a-ec16-bb90-1e46fe8d6144",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/Mitigations",
+			eventType = 4,
+			name = "Golbez Dragon's Descent marker",
+			uuid = "75b9e085-e178-13be-8c39-5fd9e1e4c3a6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"29c35e3e-051d-7d23-b3e2-6afeb5ee4ae1",
+								true,
+							},
+							
+							{
+								"0acedc28-4e50-d1f1-95d9-7e1e0eaa7f29",
+								true,
+							},
+						},
+						gVar = "ACR_TensorWeeb4_Hotbar_ArmsLength",
+						uuid = "72742374-27ab-6cd9-8a89-fe952cae8587",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data.golbezKB then return false end\nlocal left=data.golbezKB-Now()\nif left>3500 or left<500 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and p.alive)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback in under 3.5 s",
+						uuid = "29c35e3e-051d-7d23-b3e2-6afeb5ee4ae1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and not (TensorCore.isCaster(p) or TensorCore.isHealer(p)))",
+						dequeueIfLuaFalse = true,
+						name = "Physical job",
+						uuid = "0acedc28-4e50-d1f1-95d9-7e1e0eaa7f29",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais/Mitigations",
+			name = "Golbez Dragon's Descent - Arm's Length (physical jobs)",
+			uuid = "dfb96b7f-d247-ed4a-97fb-ec04f837e1bd",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[33970]='Binding Cold',[33907]='Black Fang',[33974]='Double Meteor',[34699]='Double Meteor'}) do\n bl[id]={label=label,source='Trials Reactions'}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"92504b1c-9e46-1d0c-91e1-24f3a00b15da",
+								true,
+							},
+							
+							{
+								"2a49fe7d-6241-945d-a337-49f52e9ba840",
+								true,
+							},
+						},
+						name = "Apply Golbez blacklist",
+						uuid = "ef609fe1-6e72-d2cb-94c1-0ac43d37a54d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1140,
+						name = "Voidcast Dais",
+						uuid = "92504b1c-9e46-1d0c-91e1-24f3a00b15da",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[33970]='Binding Cold',[33907]='Black Fang',[33974]='Double Meteor',[34699]='Double Meteor'}) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Trials Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "2a49fe7d-6241-945d-a337-49f52e9ba840",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Endwalker/The Voidcast Dais",
+			name = "[Utility] Golbez Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "ba6c94c5-d735-1f30-a4ce-a4689dd8e9f6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Dawntrail",
 			uuid = "2e997ae0-5b6d-4d9a-a23e-490582d49fce",
