@@ -276,7 +276,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local S=data.ucobAutoSim\nlocal now=TensorCore.API.TensorACR.getAutoSimTime()\nlocal duration=eventArgs.buffDuration\nif type(duration)~=\"number\"or duration<=0 then duration=1 end\nS.dynamic.scriptedStun={\"Stun\",now,now+duration};S.publish();self.used=true",
+							actionLua = "local S=data.ucobAutoSim\nlocal now=TensorCore.API.TensorACR.getAutoSimTime()\nlocal duration=eventArgs.buffDuration\nif type(duration)~=\"number\"or duration<=0 then\n  local b=TensorCore.getBuff(Player,783)\n  duration=b and b.duration or 0\nend\nif type(duration)~=\"number\"or duration<=0 then duration=1 end\nS.dynamic.scriptedStun={\"Stun\",now,now+duration};S.publish();self.used=true",
 							conditions = 
 							{
 								
@@ -334,7 +334,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and data.ucobAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and data.ucobAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Personal status",
 							uuid = "b99f6c9d-c682-dd39-8436-002d8c3b57f1",
@@ -2606,6 +2606,45 @@ local tbl =
 			},
 		},
 	},
+	[97] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "e2139ff0-ad0a-f2c3-afc2-c17208ce9041",
+			},
+			objectType = "folder",
+		},
+	},
+	[103] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "25b4423c-ecff-1d36-af54-74972554f16f",
+			},
+			objectType = "folder",
+		},
+	},
+	[128] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "c2aee778-ed76-703d-9b4e-01ff89df8298",
+			},
+			objectType = "folder",
+		},
+	},
 	[152] = 
 	{
 		
@@ -2744,6 +2783,32 @@ local tbl =
 			},
 		},
 	},
+	[154] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "99c0969b-38ae-9f91-af50-c2eac06224bb",
+			},
+			objectType = "folder",
+		},
+	},
+	[159] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "LPDU Personal Guidance",
+				uuid = "72d6b071-25fb-d4cc-8237-d33dea267ecc",
+			},
+			objectType = "folder",
+		},
+	},
 	[190] = 
 	{
 		
@@ -2835,7 +2900,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs.entityID==Player.id and data.ucobAutoSim~=nil",
+							conditionLua = "return eventArgs.kind==\"Gain\" and eventArgs.entityID==Player.id and data.ucobAutoSim~=nil",
 							dequeueIfLuaFalse = true,
 							name = "Personal blessing",
 							uuid = "a8600fae-7430-ee1d-a9a3-4537f24975c9",
