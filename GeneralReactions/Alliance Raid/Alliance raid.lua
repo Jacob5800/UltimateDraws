@@ -30920,6 +30920,70 @@ local tbl =
 			uuid = "b0d299a0-00a9-5eb5-b906-dcef2982d65f",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "ACR",
+						conditions = 
+						{
+							
+							{
+								"e68451d4-80a3-41b8-a9f6-44ad3245e042",
+								true,
+							},
+							
+							{
+								"41e047f0-32f6-d9ad-a710-7211b46a0e1e",
+								true,
+							},
+						},
+						gVar = "ACR_TensorRequiem4_Hotbar_ArmsLength",
+						uuid = "f19e5b0d-a101-03a9-a8d4-9c37167f6ca0",
+						variableTogglesType = 2,
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.w3KB\nif not k then return false end\nlocal left=k.at-Now()\nif left>3500 or left<500 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1368 or not p.alive then return false end\nif k.seed then\n local e=TensorCore.mGetEntity(k.seed)\n return not not (e and e.pos and TensorCore.getDistance2d(p.pos,e.pos)<=10.5)\nend\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Knockback in under 3.5 s",
+						uuid = "e68451d4-80a3-41b8-a9f6-44ad3245e042",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and not (TensorCore.isCaster(p) or TensorCore.isHealer(p)))",
+						dequeueIfLuaFalse = true,
+						name = "Physical job",
+						uuid = "41e047f0-32f6-d9ad-a710-7211b46a0e1e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Windurst: The Third Walk/Mechanics",
+			name = "[Windurst] Arm's Length before knockback",
+			uuid = "1953e738-2f85-d5dc-bc30-37662308a266",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
