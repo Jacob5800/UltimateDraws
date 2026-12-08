@@ -8863,6 +8863,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "MoogleTelegraphs.Settings.aoeIDUserBlacklist[37220]={label='Call Me Honey',source='Normal Raids Reactions'}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"678699b7-c226-7ff1-a2cf-766cf3a7569a",
+								true,
+							},
+							
+							{
+								"d63a58dd-deac-86a3-8a77-1542927307cd",
+								true,
+							},
+						},
+						name = "Apply M2N blacklist",
+						uuid = "e5792f3b-135b-98c2-9e33-299de6c31328",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1227,
+						name = "M2N map",
+						uuid = "678699b7-c226-7ff1-a2cf-766cf3a7569a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal e=MoogleTelegraphs.Settings.aoeIDUserBlacklist[37220]\nreturn type(e)~='table' or e.label~='Call Me Honey' or e.source~='Normal Raids Reactions'",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "d63a58dd-deac-86a3-8a77-1542927307cd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dawntrail/AAC Light-heavyweight M2/Honey B. Lovely",
+			name = "[Utility] M2N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "c1e45dc6-22be-9639-a46d-70c49b53eae5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Dawntrail",
 			name = "AAC Light-heavyweight M3",
 			uuid = "8da230ec-fc78-b914-b9d0-1e02a94ef2af",
