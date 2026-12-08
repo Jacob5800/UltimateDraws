@@ -3958,7 +3958,7 @@ local tbl =
 				name = "[LPDU] P2 Diamond Dust - Look Away",
 				timeRange = true,
 				timelineIndex = 58,
-				timerEndOffset = -0.2,
+				timerEndOffset = -0.20000000298023,
 				timerStartOffset = -2,
 				uuid = "6262de10-a1a0-04b4-b1ea-3bd700c27ff5",
 				version = 2,
@@ -10661,7 +10661,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local p=TensorCore.mGetPlayer();return eventArgs ~= nil and p ~= nil and eventArgs.entityID == p.id and eventArgs.buffID == 2452",
+							conditionLua = "local p=TensorCore.mGetPlayer();return eventArgs ~= nil and eventArgs.kind == \"Gain\" and p ~= nil and eventArgs.entityID == p.id and eventArgs.buffID == 2452",
 							dequeueIfLuaFalse = true,
 							name = "Rewind Position Recorded gate",
 							uuid = "fc8bc56f-7669-ab13-a81a-d2f1929dfcae",

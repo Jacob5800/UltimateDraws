@@ -273,6 +273,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### FRU
 
+- LPDU strats: updated for the new TensorReactions buff event. The Crystallize Time Rewind guidance now clears only when your Rewind position is recorded, not when that status later falls off. (08-12-2026)
 - AA AutoSim: Viper values the intermission raid buff window at 1.2 (was 1.1). (04-12-2026)
 - LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
 
