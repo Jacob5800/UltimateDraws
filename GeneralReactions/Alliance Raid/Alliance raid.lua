@@ -2855,7 +2855,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal all=data.allianceAutoSimSchedules\nlocal s=all and all[2070]\nreturn s~=nil and s.done and TensorCore.API.TensorACR.getAutoSimTime()<240 and not s.ealdStunObserved and eventArgs.entityID==TensorCore.mGetPlayer().id",
+						conditionLua = "if eventArgs.kind~=\"Gain\" then return false end\nif not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal all=data.allianceAutoSimSchedules\nlocal s=all and all[2070]\nreturn s~=nil and s.done and TensorCore.API.TensorACR.getAutoSimTime()<240 and not s.ealdStunObserved and eventArgs.entityID==TensorCore.mGetPlayer().id",
 						dequeueIfLuaFalse = true,
 						name = "Own status; schedule ready",
 						uuid = "768150ce-d7cf-0988-82fc-270ee2f147ef",
@@ -4490,7 +4490,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn player~=nil and eventArgs.entityID==player.id",
+						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn eventArgs.kind==\"Gain\" and player~=nil and eventArgs.entityID==player.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "2341cec2-11b1-5e22-be1b-c00b3c2bf556",
@@ -4592,7 +4592,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn player~=nil and eventArgs.entityID==player.id",
+						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn eventArgs.kind==\"Gain\" and player~=nil and eventArgs.entityID==player.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "4040c9a1-566e-66f5-b4f1-d45ead5eae09",
@@ -4694,7 +4694,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn player~=nil and eventArgs.entityID==player.id",
+						conditionLua = "local player=TensorCore.mGetPlayer()\nreturn eventArgs.kind==\"Gain\" and player~=nil and eventArgs.entityID==player.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "b9429d0e-a615-a6b1-a243-4a4fc858ddc6",
@@ -5451,7 +5451,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer(); return p~=nil and eventArgs.entityID==p.id",
+						conditionLua = "local p=TensorCore.mGetPlayer(); return eventArgs.kind==\"Gain\" and p~=nil and eventArgs.entityID==p.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "40ff178b-0b7f-c811-aead-013a2b489020",
@@ -5535,7 +5535,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer(); return p~=nil and eventArgs.entityID==p.id",
+						conditionLua = "local p=TensorCore.mGetPlayer(); return eventArgs.kind==\"Gain\" and p~=nil and eventArgs.entityID==p.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "142b948e-06e1-91f0-b438-f3e5b6c196dd",
@@ -5619,7 +5619,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer(); return p~=nil and eventArgs.entityID==p.id",
+						conditionLua = "local p=TensorCore.mGetPlayer(); return eventArgs.kind==\"Gain\" and p~=nil and eventArgs.entityID==p.id",
 						dequeueIfLuaFalse = true,
 						name = "Assignment applied to me",
 						uuid = "184b73a1-201a-8aba-a910-8684aab82a5b",
@@ -19865,7 +19865,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local e=eventArgs\nif not e or (e.buffID~=2632 and e.buffID~=2633) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=966 or e.entityID~=p.id then return false end\nlocal s=data.rgHackWave\nreturn (s~=nil and s.fin>Now()) and true or false\n",
+						conditionLua = "local e=eventArgs\nif not e or e.kind~=\"Gain\" or (e.buffID~=2632 and e.buffID~=2633) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=966 or e.entityID~=p.id then return false end\nlocal s=data.rgHackWave\nreturn (s~=nil and s.fin>Now()) and true or false\n",
 						dequeueIfLuaFalse = true,
 						name = "My colour buff changed during a Wave",
 						uuid = "7fa5caa6-3cf0-19d5-96b4-dcd25c97c2e3",
