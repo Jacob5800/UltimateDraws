@@ -367,6 +367,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - HectorEU: Samurai and Viper dash in at the start, Viper mitigation for Meteorain, Deep Freeze, Lightless World and Almagest, cooldowns held at 230 and released at 490, and drift holds through both Vacuums. Each Empty Shadow tower shows a countdown until it resolves. ACR3 profiles that use DoTs (BRD, WHM, BLM, SCH, AST, SAM, RPR, SGE) no longer DoT the Shadow adds or the Beacon in the Dark. (08-12-2026)
 
 ### Trials
+- Added The Voidcast Dais (Golbez): attack draws including Gale Spheres and soak towers, a healer line-stack callout, Arm's Length for Dragon's Descent, boss targeting, AutoSim timing with the mid-fight downtime, and Moogle telegraphs hidden for the arena-wide circles. (08-12-2026)
 - Innocence: Forgiven Shame adds are now on the DoT blacklist too (BRD, BLM, SAM, RPR); they only live about 15-30 s. Reprobation Moogle telegraphs are hidden, and when Forgiven Venery tethers a Forgiven Shame (around 4:47 and 5:01) your target switches to that Shame. (06-12-2026)
 - The Unmaking and The Crown of the Immaculate: updated Moogle telegraph exclusions and AutoSim cutscene timing. Innocence gains Enthrall Lock Face and a Forgiven Venery DoT blacklist. (02-12-2026)
 - Added Castrum Fluminis (Tsukuyomi, normal mode): fan, blade, moonlight, cone, line stack and stack draws, boss targeting, combat helper setup and an AutoSim forecast. (30-11-2026)
@@ -376,8 +377,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Added an auto lockface for the arrow sequence in Hells' Kier: while you stand on a spot, your character faces the direction its floor arrow shows until the orb arrives. (27-11-2026)
 - Zelenia reactions no longer queue in other duties. (27-11-2026)
 - Added Hells' Kier: Suzaku attack draws, spread circles and tower markers, knockback, tankbuster and tether callouts, automatic Arm's Length or Surecast for Ruthless Refrain, boss targeting, an AutoSim forecast and a Scarlet Lady DoT blacklist for Bard, Black Mage and Samurai. (27-11-2026)
-- The Bowl of Embers, Bismarck and Seat of Sacrifice AutoSim forecasts no longer keep running after joining a fight late. (27-11-2026)
-- Many trial reactions for other maps or inactive states no longer wait in the queue. Without an AutoSim ACR, AutoSim reactions now skip quietly instead of printing errors. (27-11-2026)
 
 ### Normal raids
 - Added Asphodelos: The Second Circle (P2N, Hippokampos): Cataract, Dissociation, Eruption and Flood draws, a stack circle for Doubled Impact, callouts, Arm's Length for Shockwave, boss targeting, AutoSim timing, and Moogle telegraphs hidden for the arena-wide circles. (08-12-2026)
