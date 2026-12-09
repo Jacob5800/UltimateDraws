@@ -54,6 +54,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Added configurable party roles, Darya familiar and spear tile guidance, Swordmaster assignment and rock-bait previews, and Pari carpet, tether and Doubling tower guidance. (04-12-2026)
 - Published a new Criterion-merchant general profile under Field duties for Another Merchant's Tale (Criterion): draws and guidance for all three bosses, forced marches that turn you to your pair's corner or donut, Swordmaster debuff-aware cones and safe sides, tether and stack/spread circles, puddles, a Fallen Rock DoT blacklist, AutoSim setup, and Addle, Feint or Troubadour on raidwides. (01-12-2026)
 
+### Bozja
+
+- Published a new Bozja general profile under Field duties for the Bozjan Southern Front: new FATEs are echoed in chat with a clickable map flag, and the AutoSim kill time is estimated for Critical Engagement bosses from how fast their HP drops. Both can be turned off in the Bozja Settings window. (09-12-2026)
+
 ### Zadnor
 
 - New FATEs are now echoed in chat with a clickable map flag when they spawn. This can be turned off in the new Zadnor Settings window. (09-12-2026)
