@@ -329,6 +329,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Windurst: The Third Walk: AutoSim now loads each boss's kill time and movement windows as soon as the boss appears, before the pull, like Jeuno and San d'Oria. (09-12-2026)
+
 - San d'Oria, Eald'narche: Gaea Stream is now on the Moogle Telegraphs blacklist, so its lanes are no longer drawn twice. (09-12-2026)
 
 - Jeuno and San d'Oria: AutoSim now loads each boss's kill time and movement windows as soon as the boss appears, so the fight is planned before the pull instead of waiting for a countdown or the first cast. (09-12-2026)
@@ -346,8 +348,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Syrcus Tower: red cone in front of Amon for Coloratura. Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone, Clockwork Wright, Stonefall Circle, Experimental By-product #33/#66 or Kichiknebik. (06-12-2026)
 
 - San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
-
-- Rabanastre, Hashmal: AutoSim now knows when Black Mage and Samurai have to move (Jagged Edge puddles, Hammerfall, Falling Rock, Landwaster and the tower lanes), and Falling Rock spread circles follow each player until they drop. (01-12-2026)
 
 ### EX1 Valigarmanda
 

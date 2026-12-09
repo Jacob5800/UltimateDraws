@@ -3066,9 +3066,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2071] and all[2071].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2071]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "51b2a66b-7a35-efc3-8b99-ee77282035cd",
 						version = 3,
 					},
@@ -3218,9 +3218,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2072] and all[2072].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2072]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "6b5c6a87-a536-8b2e-9010-99c22ba522d8",
 						version = 3,
 					},
@@ -3370,9 +3370,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2073] and all[2073].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2073]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "180bcf1a-7fa0-70f9-89a5-7025b982eccc",
 						version = 3,
 					},
@@ -3522,9 +3522,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2074] and all[2074].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2074]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "824c7010-1d27-3a89-9a4d-94871cf914d2",
 						version = 3,
 					},
@@ -3589,6 +3589,346 @@ local tbl =
 			name = "[AutoSim start] Hollow King",
 			timeout = 10,
 			uuid = "a6653c59-b3ed-c5fc-9719-3800c5eb5f4e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Shantotto the Demon: loaded when the boss appears; the opening cast loads it again.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2071]=all[2071] or {}\nlocal state=all[2071]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(281.635)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(251.635,7.3)\n state.phases={{\"FullDowntime\",152.34,163.66,1},{\"CasterDowntime\",30.5,33.0,1},{\"CasterDowntime\",46.0,47.0,1},{\"CasterDowntime\",58.5,60.0,1},{\"CasterDowntime\",75.5,78.5,1},{\"CasterDowntime\",84.5,95.0,1},{\"CasterDowntime\",115.5,120.5,1},{\"CasterDowntime\",122.0,123.0,1},{\"CasterDowntime\",124.0,126.5,1},{\"CasterDowntime\",144.5,148.0,1},{\"CasterDowntime\",166.5,169.5,1},{\"CasterDowntime\",189.5,193.0,1},{\"CasterDowntime\",213.5,215.0,1},{\"CasterDowntime\",225.0,226.0,1},{\"CasterDowntime\",230.0,232.5,1},{\"CasterDowntime\",242.5,260.0,1},{\"GroundFieldMovement\",46.0,47.0,2},{\"GroundFieldMovement\",242.5,260.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
+						conditions = 
+						{
+							
+							{
+								"0ea48317-125c-0fac-b8df-29add5fb76f2",
+								true,
+							},
+							
+							{
+								"7b6068a3-6d43-9a41-b2a4-d7bf200015bc",
+								true,
+							},
+							
+							{
+								"a2156ecf-035f-03e7-8c19-bba7cbdc0f38",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Apply schedule before the pull",
+						uuid = "a37c2246-2fe3-01b2-8b6b-26ddc3f8d20e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1368,
+						name = "Windurst: The Third Walk",
+						uuid = "0ea48317-125c-0fac-b8df-29add5fb76f2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "7b6068a3-6d43-9a41-b2a4-d7bf200015bc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2071] and all[2071].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14778\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
+						uuid = "a2156ecf-035f-03e7-8c19-bba7cbdc0f38",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
+			name = "[AutoSim] Shantotto the Demon (before the pull)",
+			throttleTime = 1000,
+			timeout = 30,
+			uuid = "e17f1f2e-9e2d-79ed-856b-6b388873e25b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Alexander Resurrected: loaded when the boss appears; the opening cast loads it again.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2072]=all[2072] or {}\nlocal state=all[2072]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(281.92)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(251.92,3.93)\n state.phases={{\"CasterDowntime\",27.5,34.0,1},{\"CasterDowntime\",38.0,42.5,1},{\"CasterDowntime\",47.0,50.5,1},{\"CasterDowntime\",52.0,53.5,1},{\"CasterDowntime\",61.5,64.0,1},{\"CasterDowntime\",70.0,72.0,1},{\"CasterDowntime\",92.0,93.5,1},{\"CasterDowntime\",99.0,101.5,1},{\"CasterDowntime\",102.5,104.5,1},{\"CasterDowntime\",106.5,108.0,1},{\"CasterDowntime\",166.5,167.5,1},{\"CasterDowntime\",171.5,175.0,1},{\"CasterDowntime\",177.5,180.0,1},{\"CasterDowntime\",211.5,217.5,1},{\"CasterDowntime\",223.5,229.0,1},{\"CasterDowntime\",239.0,242.5,1},{\"CasterDowntime\",244.0,245.5,1},{\"CasterDowntime\",249.5,250.5,1},{\"CasterDowntime\",252.0,253.0,1},{\"CasterDowntime\",256.0,257.5,1},{\"CasterDowntime\",265.5,269.0,1},{\"CasterDowntime\",271.5,275.0,1},{\"GroundFieldMovement\",70.0,72.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
+						conditions = 
+						{
+							
+							{
+								"bdd1e8bd-a047-0e5b-a831-9b9fca39c672",
+								true,
+							},
+							
+							{
+								"fedb7368-67d4-7fb0-9e4c-3726491fdda6",
+								true,
+							},
+							
+							{
+								"c795706e-e058-1eb8-93a9-8bc625919bcf",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Apply schedule before the pull",
+						uuid = "281100d5-7cd5-efef-9e09-aef0c41d490d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1368,
+						name = "Windurst: The Third Walk",
+						uuid = "bdd1e8bd-a047-0e5b-a831-9b9fca39c672",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "fedb7368-67d4-7fb0-9e4c-3726491fdda6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2072] and all[2072].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14529\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
+						uuid = "c795706e-e058-1eb8-93a9-8bc625919bcf",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
+			name = "[AutoSim] Alexander Resurrected (before the pull)",
+			throttleTime = 1000,
+			timeout = 30,
+			uuid = "607e669d-5ac5-a0ab-90c8-f7f7340394f2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Promathia: loaded when the boss appears; the opening cast loads it again.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2073]=all[2073] or {}\nlocal state=all[2073]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(360.864)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(330.864,4.39)\n state.phases={{\"FullDowntime\",112.86,126.89,1},{\"FullDowntime\",178.4,185.0,1},{\"Stun\",197.5,205.5,1},{\"CasterDowntime\",24.0,35.0,1},{\"CasterDowntime\",37.5,38.5,1},{\"CasterDowntime\",63.0,64.0,1},{\"CasterDowntime\",65.5,69.0,1},{\"CasterDowntime\",94.0,97.5,1},{\"CasterDowntime\",99.0,109.0,1},{\"CasterDowntime\",127.5,129.0,1},{\"CasterDowntime\",133.5,134.5,1},{\"CasterDowntime\",153.0,154.5,1},{\"CasterDowntime\",159.5,161.5,1},{\"CasterDowntime\",186.0,189.0,1},{\"CasterDowntime\",205.5,207.5,1},{\"CasterDowntime\",210.5,211.5,1},{\"CasterDowntime\",218.0,222.0,1},{\"CasterDowntime\",224.0,225.5,1},{\"CasterDowntime\",249.0,261.0,1},{\"CasterDowntime\",296.0,306.0,1},{\"CasterDowntime\",310.0,313.5,1},{\"CasterDowntime\",339.0,347.5,1},{\"GroundFieldMovement\",218.0,222.0,2},{\"GroundFieldMovement\",224.0,225.5,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
+						conditions = 
+						{
+							
+							{
+								"b43c9415-bf32-fed8-bdd4-92a4dae1fe1a",
+								true,
+							},
+							
+							{
+								"3fbcd184-c051-bac8-a9de-10e81838dc26",
+								true,
+							},
+							
+							{
+								"2a064f66-85a7-8c41-b052-324345b3dd06",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Apply schedule before the pull",
+						uuid = "d1cf5739-633c-5491-9a32-27248f21ff2a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1368,
+						name = "Windurst: The Third Walk",
+						uuid = "b43c9415-bf32-fed8-bdd4-92a4dae1fe1a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "3fbcd184-c051-bac8-a9de-10e81838dc26",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2073] and all[2073].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14779\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
+						uuid = "2a064f66-85a7-8c41-b052-324345b3dd06",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
+			name = "[AutoSim] Promathia (before the pull)",
+			throttleTime = 1000,
+			timeout = 30,
+			uuid = "4fffd6e7-a18d-0238-aba8-f78d99748641",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Hollow King: loaded when the boss appears; the opening cast loads it again.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2074]=all[2074] or {}\nlocal state=all[2074]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(430.468)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(400.468,31.85)\n state.phases={{\"FullDowntime\",156.84,210.18,1},{\"Stun\",157.0,209.5,1},{\"CasterDowntime\",14.0,15.5,1},{\"CasterDowntime\",70.0,72.5,1},{\"CasterDowntime\",122.0,124.5,1},{\"CasterDowntime\",133.0,135.0,1},{\"CasterDowntime\",145.0,146.0,1},{\"CasterDowntime\",299.5,303.0,1},{\"CasterDowntime\",309.5,310.5,1},{\"CasterDowntime\",314.5,315.5,1},{\"CasterDowntime\",330.0,334.0,1},{\"CasterDowntime\",335.0,339.5,1},{\"CasterDowntime\",345.5,350.0,1},{\"CasterDowntime\",361.5,372.5,1},{\"CasterDowntime\",376.0,378.5,1},{\"CasterDowntime\",384.5,385.5,1},{\"GroundFieldMovement\",145.0,146.0,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
+						conditions = 
+						{
+							
+							{
+								"d3fa0647-77de-ee12-bf90-a56ee6ddc3fe",
+								true,
+							},
+							
+							{
+								"5d032319-c571-0ccb-9b57-f672b61974f5",
+								true,
+							},
+							
+							{
+								"01606efe-46e5-6487-9b4c-b2e7476f3c48",
+								true,
+							},
+						},
+						endIfUsed = true,
+						name = "Apply schedule before the pull",
+						uuid = "5633560c-5b81-8ca6-9e1d-41c202c1100f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1368,
+						name = "Windurst: The Third Walk",
+						uuid = "d3fa0647-77de-ee12-bf90-a56ee6ddc3fe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "5d032319-c571-0ccb-9b57-f672b61974f5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2074] and all[2074].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14729\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
+						uuid = "01606efe-46e5-6487-9b4c-b2e7476f3c48",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "AutoSim/Windurst: The Third Walk/Automatic boss start",
+			name = "[AutoSim] Hollow King (before the pull)",
+			throttleTime = 1000,
+			timeout = 30,
+			uuid = "a40e8ae1-4667-c801-baaf-07a467340d61",
 			version = 2,
 		},
 	},
