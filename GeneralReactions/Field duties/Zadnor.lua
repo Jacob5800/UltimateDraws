@@ -2439,6 +2439,103 @@ local tbl =
 			uuid = "b5fecedd-ea0f-305a-b8ed-aecdee30b93a",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s = ZadnorCEEcho\nif s then\n  -- Map sheet row of Zadnor, needed to place the map flag.\n  local mapRow = Player.mapid\n  for _, fate in ipairs(s.pending) do\n    local text = fate.text\n    -- <flag> turns into a clickable link to the flag just placed on the FATE.\n    if fate.x and fate.z and SetMapFlagPosition(mapRow, 975, fate.x, fate.z) then\n      text = text .. ' <flag>'\n    end\n    SendTextCommand('/e ' .. text)\n  end\n  s.pending = {}\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ed9cba76-0a76-f90d-ad66-6b322879f8da",
+								true,
+							},
+						},
+						name = "Echo FATE name and flag",
+						uuid = "75570f1c-496e-fce2-8f3e-03c6f4c8ded3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local map = Player and Player.localmapid\nif map ~= 975 then\n  ZadnorCEEcho = nil\n  return false\nend\n-- Settings are shared with the Zadnor settings window; load them here too in case it has not run yet.\nif not ZadnorSettings then\n  local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\ZadnorSettings.lua]]\n  ZadnorSettings = FileExists(path) and FileLoad(path) or {}\n  if type(ZadnorSettings) ~= 'table' then ZadnorSettings = {} end\nend\nif ZadnorSettings.fateEcho == false then\n  ZadnorCEEcho = nil\n  return false\nend\nlocal now = Now()\nlocal s = ZadnorCEEcho\nif not s then\n  -- FATEs already up during the first 10s after entering are recorded without an echo.\n  s = { seen = {}, pending = {}, quietUntil = now + 10000, nextScan = 0 }\n  ZadnorCEEcho = s\nend\nif now >= s.nextScan then\n  s.nextScan = now + 2000\n  for _, f in pairs(MFateList() or {}) do\n    if f.id and f.name and f.name ~= '' then\n      local last = s.seen[f.id]\n      if not last or now - last > 60000 then\n        if now >= s.quietUntil then\n          s.pending[#s.pending + 1] = { text = 'Fate up: ' .. f.name .. ' (Lv ' .. tostring(f.level) .. ')', x = f.x, z = f.z }\n        end\n      end\n      s.seen[f.id] = now\n    end\n  end\nend\nreturn #s.pending > 0",
+						dequeueIfLuaFalse = true,
+						name = "New FATE up",
+						uuid = "ed9cba76-0a76-f90d-ad66-6b322879f8da",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Utility] Zadnor - CE pop echo",
+			throttleTime = 2000,
+			uuid = "4c36ea1a-73e3-31d7-8ccc-f61543c19816",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal path = folder .. [[ZadnorSettings.lua]]\nif not ZadnorSettings then\n  ZadnorSettings = FileExists(path) and FileLoad(path) or {}\n  if type(ZadnorSettings) ~= 'table' then ZadnorSettings = {} end\nend\nlocal s = ZadnorSettings\nif type(s.fateEcho) ~= 'boolean' then\n  s.fateEcho = true\n  if not FolderExists(folder) then FolderCreate(folder) end\n  FileSave(path, s)\nend\nGUI:SetNextWindowSize(260, 0, GUI.SetCond_Once)\nlocal visible = GUI:Begin('Zadnor Settings###ZadnorSettings', true, GUI.WindowFlags_AlwaysAutoResize)\nif visible then\n  local value, changed = GUI:Checkbox('Echo new FATEs with map flag##ZadnorFateEcho', s.fateEcho)\n  if changed then\n    s.fateEcho = value\n    if not FolderExists(folder) then FolderCreate(folder) end\n    FileSave(path, s)\n  end\n  if GUI:IsItemHovered() then GUI:SetTooltip('Echo a message with a clickable map flag when a FATE spawns in Zadnor') end\nend\nGUI:End()",
+						conditions = 
+						{
+							
+							{
+								"6407371c-d236-78bc-8209-2cf3340dfbe3",
+								true,
+							},
+						},
+						name = "Draw Zadnor settings",
+						uuid = "bd1700bc-2df9-b7ca-b3b3-2d12994adedc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "6407371c-d236-78bc-8209-2cf3340dfbe3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			eventType = 13,
+			name = "[Zadnor] Settings window",
+			uuid = "da0c5012-85a7-cc6c-8655-a09a504e8f0a",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
