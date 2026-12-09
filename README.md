@@ -56,6 +56,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- A Familiar Face (4th-make Hashmal): the double exaflare of Intractable Land now shows the moving circles, the next four explosions of each line ahead of time. (09-12-2026)
+
 - The Lost Finds Cache window now tints the actions your job can't use (the ones the game marks with a red X) red, so they stand out at a glance. (09-12-2026)
 
 - Published a new Zadnor general profile under Field duties for Zadnor and Dalriada: automatic Lost Flare Star and Lost Font of Magic, draws per critical engagement, duel and Dalriada boss (one folder each), and automatic Surecast or Arm's Length shortly before knockbacks such as Looks to Die For, Tsunami and Turbine. (02-12-2026)

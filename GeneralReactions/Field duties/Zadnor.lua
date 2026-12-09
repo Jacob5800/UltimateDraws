@@ -767,6 +767,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\n-- the first circle is drawn by the sibling reaction; each of the 7 that follow moves 8y along the heading every 0.8s\nlocal dx,dz=math.sin(e.heading),math.cos(e.heading)\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nfor k=1,7 do\n local at=ms+800*k\n -- show only the next four explosions\n local from=math.max(0,at-3200)\n drawer:addTimedCircle(at-from,e.x+dx*8*k,e.y,e.z+dz*8*k,8,from,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"2080c22e-27a3-740c-97d7-931f3ebcd57e",
+								true,
+							},
+							
+							{
+								"d9ee4856-4274-1cfa-a737-68bc689bab48",
+								true,
+							},
+						},
+						name = "Draw the following circles",
+						uuid = "5b8816e9-fe37-302f-a717-53c8ad30c6d4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "2080c22e-27a3-740c-97d7-931f3ebcd57e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID==23819 and not eventArgs.friendly",
+						dequeueIfLuaFalse = true,
+						name = "Intractable Land first circle",
+						uuid = "d9ee4856-4274-1cfa-a737-68bc689bab48",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/A Familiar Face",
+			eventType = 18,
+			name = "[Zadnor CE] A Familiar Face - Intractable Land exaflare lines",
+			uuid = "d29c5f42-0cb4-34e3-bdf8-19bce89f3ef4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Draws",
 			name = "Looks to Die For",
 			uuid = "9db7d917-b979-e46f-ae17-94201b43e552",
