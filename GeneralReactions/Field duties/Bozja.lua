@@ -2686,7 +2686,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\n-- BossMod: the last 6s before an orb bursts, a Lightsphere shows a 5-20 donut and a Shadowsphere a 12y circle at its burst spot\nlocal now=Now()\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nfor id,b in pairs(data.cllOrbs) do\n if now>b.at+1500 then\n  data.cllOrbs[id]=nil\n elseif b.at-now<6000 then\n  if b.light then drawer:addDonut(b.x,b.y,b.z,5,20,false) else drawer:addCircle(b.x,b.y,b.z,12,false) end\n end\nend",
+						actionLua = "self.used=true\n-- BossMod: the last 6s before an orb bursts, a Lightsphere shows a 5-20 donut and a Shadowsphere a 12y circle at its burst spot\nlocal now=Now()\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal calledLight,calledDark=false,false\nfor id,b in pairs(data.cllOrbs) do\n if now>b.at+1500 then\n  data.cllOrbs[id]=nil\n elseif b.at-now<6000 then\n  if b.light then drawer:addDonut(b.x,b.y,b.z,5,20,false) else drawer:addCircle(b.x,b.y,b.z,12,false) end\n  -- one callout per kind of orb and per burst, the first time its shape appears (the guides: stand inside the white orb's donut hole)\n  local key=b.light and 'light' or 'dark'\n  local seen=data.cllOrbCalled or {}\n  data.cllOrbCalled=seen\n  if not seen[key] or now-seen[key]>9000 then\n   seen[key]=now\n   TensorCore.addAlertText(math.max(2500,math.floor(b.at-now)),b.light and 'Go to the light orb' or 'Stay out of the dark orbs',1,2,true,75)\n  end\n end\nend",
 						conditions = 
 						{
 							
@@ -3930,7 +3930,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3970,7 +3970,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "6c631d39-404d-fa85-b9e9-7ff8398ec124",
@@ -4031,6 +4031,82 @@ local tbl =
 			name = "[CLL] Arcane Sphere - DoT blacklist",
 			throttleTime = 500,
 			uuid = "6bbcfaa3-4836-ad4f-9296-1e406077b74d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Dawon",
+			uuid = "edd1bbdd-e24b-ead9-820d-7585305ecea1",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\n-- BossMod's Frigid Pulse: a 12-60 donut around the caster (the cast is 4.7s in your log)\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedDonut(ms,c.pos.x,c.pos.y,c.pos.z,12,60,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"8091e360-87d8-cdbc-b5b4-fab3da1f3e0a",
+								true,
+							},
+							
+							{
+								"c84abf35-4f63-6eb4-bf0e-ca428e87722d",
+								true,
+							},
+						},
+						name = "Draw the 12-60 donut around Dawon",
+						uuid = "919bef4e-cc74-5610-be66-4005e518329e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "8091e360-87d8-cdbc-b5b4-fab3da1f3e0a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==20856 and eventArgs.entityContentID==9452",
+						dequeueIfLuaFalse = true,
+						name = "Frigid Pulse",
+						uuid = "c84abf35-4f63-6eb4-bf0e-ca428e87722d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Dawon",
+			eventType = 3,
+			name = "[CLL] Dawon - Frigid Pulse donut from cast start",
+			uuid = "91a9ece5-1c31-0816-94ec-fbbec061166a",
 			version = 2,
 		},
 	}, 
