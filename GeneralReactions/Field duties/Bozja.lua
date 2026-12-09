@@ -1937,7 +1937,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal t=TensorCore.mGetTarget()\nif not t then return end\n-- seconds from the pull to the kill, taken from the 09-12-2026 clear (4th Legion Helldiver, Brionac); other bosses have no forecast yet\nlocal duration=({[9439]=205,[9436]=190})[t.contentid]\nif not duration then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or now>=duration then return end\napi.setAutoSimKillTime(duration)\ndata.cllForecast=t.id\nself.used=true",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal t=TensorCore.mGetTarget()\nif not t then return end\n-- seconds from the pull to the kill, measured from the 09-12-2026 clear: Helldiver and Brionac died together about 216s into the log (first casts at 12-18s), Albeleo's casts run about 90s (no death record), Adrammelech died 200s after it spawned (first cast at 9s)\nlocal duration=({[9439]=205,[9436]=205,[9433]=92,[9442]=195})[t.contentid]\nif not duration then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or now>=duration then return end\napi.setAutoSimKillTime(duration)\ndata.cllForecast=t.id\nself.used=true",
 						conditions = 
 						{
 							
@@ -1994,7 +1994,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or data.cllForecast==t.id then return false end\nreturn ({[9439]=true,[9436]=true})[t.contentid]==true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or data.cllForecast==t.id then return false end\nreturn ({[9439]=true,[9436]=true,[9433]=true,[9442]=true})[t.contentid]==true",
 						dequeueIfLuaFalse = true,
 						name = "Engaged Castrum Lacus Litore boss",
 						uuid = "c1eabfeb-4889-3a39-8a7d-7f8b2e5b9c3c",
