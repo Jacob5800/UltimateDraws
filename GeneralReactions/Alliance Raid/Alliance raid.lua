@@ -150,11 +150,6 @@ local tbl =
 							},
 							
 							{
-								"418d26d6-329d-02e5-8ce0-64296d5a4c6a",
-								true,
-							},
-							
-							{
 								"7da8f04a-b0d9-4053-8cbc-57fa6aff2ed4",
 								true,
 							},
@@ -191,20 +186,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2057] and all[2057].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=13351\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "75e4df07-8d12-fc22-8d89-dc0b0b6fb40f",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13351,
-						name = "Boss 13351",
-						uuid = "418d26d6-329d-02e5-8ce0-64296d5a4c6a",
 						version = 3,
 					},
 				},
@@ -221,8 +206,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
-			eventType = 16,
 			name = "[AutoSim] Prishe of the Distant Chains",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "3638e1b9-6d56-09f7-9d9d-c861dde0343c",
 			version = 2,
@@ -245,11 +230,6 @@ local tbl =
 							
 							{
 								"46f9aa01-dea8-f2fb-8d79-5dc3f39b5ac9",
-								true,
-							},
-							
-							{
-								"827410e6-eca0-9e88-839f-f51e0aab7d29",
 								true,
 							},
 							
@@ -290,20 +270,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2058] and all[2058].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=13662\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "bb1a8209-4fcc-b6fa-8912-6e224fde76f4",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13662,
-						name = "Boss 13662",
-						uuid = "827410e6-eca0-9e88-839f-f51e0aab7d29",
 						version = 3,
 					},
 				},
@@ -320,8 +290,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
-			eventType = 16,
 			name = "[AutoSim] Fafnir the Forgotten",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "2d203364-5431-5e1f-bfcb-54df5e495eec",
 			version = 2,
@@ -348,11 +318,6 @@ local tbl =
 							},
 							
 							{
-								"ef98d279-92ba-df9c-8fe1-344820c74b08",
-								true,
-							},
-							
-							{
 								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
 								true,
 							},
@@ -365,146 +330,6 @@ local tbl =
 						endIfUsed = true,
 						name = "Apply boss schedule once (13641)",
 						uuid = "33e501e2-dd2d-ab27-8943-3ebbb3b01531",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Ark Angels: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2059]=all[2059] or {}\nlocal state=all[2059]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(273)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(247.846,5.25)\n state.phases={{\"FullDowntime\",117.03,121.78,1},{\"CasterDowntime\",25.0,31.5,1},{\"CasterDowntime\",32.5,42.5,1},{\"CasterDowntime\",64.5,65.5,1},{\"CasterDowntime\",68.5,73.5,1},{\"CasterDowntime\",74.5,77.0,1},{\"CasterDowntime\",105.0,109.0,1},{\"CasterDowntime\",147.0,150.5,1},{\"CasterDowntime\",221.0,222.0,1},{\"CasterDowntime\",240.5,241.5,1},{\"CasterDowntime\",243.5,246.5,1},{\"CasterDowntime\",247.5,248.5,1},{\"CasterDowntime\",251.0,253.0,1},{\"CasterDowntime\",256.5,263.5,1}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"e4dd11bc-c598-0852-9479-b10c4286c7c8",
-								true,
-							},
-							
-							{
-								"42413cd1-0cff-93e6-9c44-6f93e4e04d2e",
-								true,
-							},
-							
-							{
-								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
-								true,
-							},
-							
-							{
-								"20c355a8-d694-00c7-85b9-9279c534d644",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (13642)",
-						uuid = "e71089b4-db5c-a32d-aa5d-8b805cef55cc",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Ark Angels: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2059]=all[2059] or {}\nlocal state=all[2059]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(273)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(247.846,5.25)\n state.phases={{\"FullDowntime\",117.03,121.78,1},{\"CasterDowntime\",25.0,31.5,1},{\"CasterDowntime\",32.5,42.5,1},{\"CasterDowntime\",64.5,65.5,1},{\"CasterDowntime\",68.5,73.5,1},{\"CasterDowntime\",74.5,77.0,1},{\"CasterDowntime\",105.0,109.0,1},{\"CasterDowntime\",147.0,150.5,1},{\"CasterDowntime\",221.0,222.0,1},{\"CasterDowntime\",240.5,241.5,1},{\"CasterDowntime\",243.5,246.5,1},{\"CasterDowntime\",247.5,248.5,1},{\"CasterDowntime\",251.0,253.0,1},{\"CasterDowntime\",256.5,263.5,1}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"e4dd11bc-c598-0852-9479-b10c4286c7c8",
-								true,
-							},
-							
-							{
-								"8e299eb8-4dc2-7daa-8270-07d8c26e949f",
-								true,
-							},
-							
-							{
-								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
-								true,
-							},
-							
-							{
-								"20c355a8-d694-00c7-85b9-9279c534d644",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (13643)",
-						uuid = "6e30cddb-cb56-2ac1-b6f9-8b8b2934949f",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Ark Angels: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2059]=all[2059] or {}\nlocal state=all[2059]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(273)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(247.846,5.25)\n state.phases={{\"FullDowntime\",117.03,121.78,1},{\"CasterDowntime\",25.0,31.5,1},{\"CasterDowntime\",32.5,42.5,1},{\"CasterDowntime\",64.5,65.5,1},{\"CasterDowntime\",68.5,73.5,1},{\"CasterDowntime\",74.5,77.0,1},{\"CasterDowntime\",105.0,109.0,1},{\"CasterDowntime\",147.0,150.5,1},{\"CasterDowntime\",221.0,222.0,1},{\"CasterDowntime\",240.5,241.5,1},{\"CasterDowntime\",243.5,246.5,1},{\"CasterDowntime\",247.5,248.5,1},{\"CasterDowntime\",251.0,253.0,1},{\"CasterDowntime\",256.5,263.5,1}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"e4dd11bc-c598-0852-9479-b10c4286c7c8",
-								true,
-							},
-							
-							{
-								"00a9d3be-2bda-363e-9f52-15999a099a52",
-								true,
-							},
-							
-							{
-								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
-								true,
-							},
-							
-							{
-								"20c355a8-d694-00c7-85b9-9279c534d644",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (13644)",
-						uuid = "e277b571-42f2-77eb-a4f2-284a7107bb09",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Ark Angels: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2059]=all[2059] or {}\nlocal state=all[2059]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(273)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(247.846,5.25)\n state.phases={{\"FullDowntime\",117.03,121.78,1},{\"CasterDowntime\",25.0,31.5,1},{\"CasterDowntime\",32.5,42.5,1},{\"CasterDowntime\",64.5,65.5,1},{\"CasterDowntime\",68.5,73.5,1},{\"CasterDowntime\",74.5,77.0,1},{\"CasterDowntime\",105.0,109.0,1},{\"CasterDowntime\",147.0,150.5,1},{\"CasterDowntime\",221.0,222.0,1},{\"CasterDowntime\",240.5,241.5,1},{\"CasterDowntime\",243.5,246.5,1},{\"CasterDowntime\",247.5,248.5,1},{\"CasterDowntime\",251.0,253.0,1},{\"CasterDowntime\",256.5,263.5,1}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"e4dd11bc-c598-0852-9479-b10c4286c7c8",
-								true,
-							},
-							
-							{
-								"80031283-c96a-6981-9090-65f33e7071fe",
-								true,
-							},
-							
-							{
-								"0c4b90de-9ea5-4b1f-b600-87dfea5021e3",
-								true,
-							},
-							
-							{
-								"20c355a8-d694-00c7-85b9-9279c534d644",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (13645)",
-						uuid = "6436165a-4481-fea4-94e9-88128908c57f",
 						version = 2.1,
 					},
 				},
@@ -529,64 +354,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2059] and all[2059].done then return false end\nfor cid=13641,13645 do\n for _,b in pairs(TensorCore.entityList(\"contentid=\"..cid) or {}) do\n  if b.alive then return true end\n end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "20c355a8-d694-00c7-85b9-9279c534d644",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13641,
-						name = "Boss 13641",
-						uuid = "ef98d279-92ba-df9c-8fe1-344820c74b08",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13642,
-						name = "Boss 13642",
-						uuid = "42413cd1-0cff-93e6-9c44-6f93e4e04d2e",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13643,
-						name = "Boss 13643",
-						uuid = "8e299eb8-4dc2-7daa-8270-07d8c26e949f",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13644,
-						name = "Boss 13644",
-						uuid = "00a9d3be-2bda-363e-9f52-15999a099a52",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13645,
-						name = "Boss 13645",
-						uuid = "80031283-c96a-6981-9090-65f33e7071fe",
 						version = 3,
 					},
 				},
@@ -603,8 +374,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
-			eventType = 16,
 			name = "[AutoSim] Ark Angels",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "d6f3dedd-bef9-f72d-9f22-b9605651b262",
 			version = 2,
@@ -627,11 +398,6 @@ local tbl =
 							
 							{
 								"e95f2d43-076e-b7c2-8136-ecc88e085972",
-								true,
-							},
-							
-							{
-								"f0f1ae5d-2b11-7eeb-b30c-7ad9c8545383",
 								true,
 							},
 							
@@ -672,20 +438,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2060] and all[2060].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=13653\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "32df449c-46a9-fc9b-8582-c20f387e804e",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 13653,
-						name = "Boss 13653",
-						uuid = "f0f1ae5d-2b11-7eeb-b30c-7ad9c8545383",
 						version = 3,
 					},
 				},
@@ -702,8 +458,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/Jeuno: The First Walk",
-			eventType = 16,
 			name = "[AutoSim] Shadow Lord",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "fc25e2f4-8b25-6275-a5dd-c5a8e30218ad",
 			version = 2,
@@ -807,9 +563,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2057] and all[2057].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2057]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "a652e523-02f8-c56d-a735-1dc00a0fad03",
 						version = 3,
 					},
@@ -959,9 +715,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2058] and all[2058].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2058]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "22cc9e62-546a-99bd-a726-4f96ab5d12bd",
 						version = 3,
 					},
@@ -1111,9 +867,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2059] and all[2059].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2059]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "205a3a67-a9a2-47f6-beeb-f23f983670e3",
 						version = 3,
 					},
@@ -1263,9 +1019,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2060] and all[2060].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2060]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "73676c34-de91-06a8-911e-3ec1401da762",
 						version = 3,
 					},
@@ -1364,11 +1120,6 @@ local tbl =
 							},
 							
 							{
-								"58716fcb-01c8-6f6c-937e-a1e398d4bb46",
-								true,
-							},
-							
-							{
 								"e50d9864-45ad-491c-85c2-9cbe38b63406",
 								true,
 							},
@@ -1405,20 +1156,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2067] and all[2067].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14053\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "2d0cdd94-20a5-cbd8-a18c-6413c0fa8e92",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14053,
-						name = "Boss 14053",
-						uuid = "58716fcb-01c8-6f6c-937e-a1e398d4bb46",
 						version = 3,
 					},
 				},
@@ -1435,8 +1176,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
-			eventType = 16,
 			name = "[AutoSim] Faithbound Kirin",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "c334914c-f37a-89c2-8807-c0e4a8529cd0",
 			version = 2,
@@ -1463,11 +1204,6 @@ local tbl =
 							},
 							
 							{
-								"7bf74a7c-72b9-4d57-ab54-6b9cf7c4e977",
-								true,
-							},
-							
-							{
 								"d66dc6c0-52c0-4f60-8343-f25f101517a1",
 								true,
 							},
@@ -1480,41 +1216,6 @@ local tbl =
 						endIfUsed = true,
 						name = "Apply boss schedule once (14230)",
 						uuid = "2d3cde87-ee88-5fce-9c62-65a18f488ab7",
-						version = 2.1,
-					},
-				},
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Ultima and Omega: countdown setup or verified opening-cast fallback.\n-- All times remain relative to the ACR's original combat start; no opening-cast offset is added.\nlocal A=TensorCore.API.TensorACR\ndata.allianceAutoSimSchedules=data.allianceAutoSimSchedules or {}\nlocal all=data.allianceAutoSimSchedules\nall[2068]=all[2068] or {}\nlocal state=all[2068]\nif state.done then self.used=true;return end\nif not state.setup then\n A.setAutoSimKillTime(239.23)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.setAutoSimUnexpectedMovementPct(0.05)\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(209.23,18.66)\n state.phases={{\"FullDowntime\",119.16,146.62,1},{\"CasterDowntime\",31.5,35.0,1},{\"CasterDowntime\",36.5,38.0,1},{\"CasterDowntime\",42.5,45.5,1},{\"CasterDowntime\",78.0,80.5,1},{\"CasterDowntime\",88.0,89.0,1},{\"CasterDowntime\",106.5,108.0,1},{\"CasterDowntime\",110.0,111.5,1},{\"CasterDowntime\",148.5,152.0,1},{\"CasterDowntime\",160.5,163.5,1},{\"CasterDowntime\",165.5,166.5,1},{\"CasterDowntime\",170.0,172.0,1},{\"CasterDowntime\",183.0,184.0,1},{\"CasterDowntime\",188.5,189.5,1},{\"CasterDowntime\",193.5,195.0,1},{\"CasterDowntime\",197.0,202.5,1},{\"CasterDowntime\",204.5,206.0,1},{\"CasterDowntime\",208.5,212.0,1},{\"GroundFieldMovement\",165.5,166.5,2}}\n state.nextPhase=1\n state.setup=true\nend\nwhile state.nextPhase<=#state.phases do\n local p=state.phases[state.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n state.nextPhase=state.nextPhase+1\nend\nstate.done=true\nself.used=true\n",
-						conditions = 
-						{
-							
-							{
-								"023a646c-2025-1c11-927d-9e73d4309767",
-								true,
-							},
-							
-							{
-								"13c850c0-6b8f-6c64-a064-ed4007d56b43",
-								true,
-							},
-							
-							{
-								"d66dc6c0-52c0-4f60-8343-f25f101517a1",
-								true,
-							},
-							
-							{
-								"7ccd4bc8-dd77-953f-93c5-c30c0b1bff0d",
-								true,
-							},
-						},
-						endIfUsed = true,
-						name = "Apply boss schedule once (14231)",
-						uuid = "f7c6a008-7d40-747d-9682-115ca7be14d7",
 						version = 2.1,
 					},
 				},
@@ -1539,31 +1240,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2068] and all[2068].done then return false end\nfor cid=14230,14231 do\n for _,b in pairs(TensorCore.entityList(\"contentid=\"..cid) or {}) do\n  if b.alive then return true end\n end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "7ccd4bc8-dd77-953f-93c5-c30c0b1bff0d",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14230,
-						name = "Boss 14230",
-						uuid = "7bf74a7c-72b9-4d57-ab54-6b9cf7c4e977",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14231,
-						name = "Boss 14231",
-						uuid = "13c850c0-6b8f-6c64-a064-ed4007d56b43",
 						version = 3,
 					},
 				},
@@ -1580,8 +1260,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
-			eventType = 16,
 			name = "[AutoSim] Ultima and Omega",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "0047f0d2-b2a2-8db2-96c2-c5aeb0c6f8d0",
 			version = 2,
@@ -1604,11 +1284,6 @@ local tbl =
 							
 							{
 								"52367b45-65bf-6a0c-8876-99a22d192942",
-								true,
-							},
-							
-							{
-								"c10329bc-7e9a-d036-800b-24826e4205ff",
 								true,
 							},
 							
@@ -1649,20 +1324,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2069] and all[2069].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14043\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "18fb2d71-e82e-d02c-8343-6a737dc05dff",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14043,
-						name = "Boss 14043",
-						uuid = "c10329bc-7e9a-d036-800b-24826e4205ff",
 						version = 3,
 					},
 				},
@@ -1679,8 +1344,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
-			eventType = 16,
 			name = "[AutoSim] Kam'lanaut",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "032bb28f-dcba-e50d-8916-f7950e82515d",
 			version = 2,
@@ -1703,11 +1368,6 @@ local tbl =
 							
 							{
 								"6eba5593-5938-9253-ad05-9834c730d309",
-								true,
-							},
-							
-							{
-								"3ac6aa83-d527-e4e0-8af9-a25a90314067",
 								true,
 							},
 							
@@ -1748,20 +1408,10 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then return false end\nlocal ok,t=pcall(TensorCore.API.TensorACR.getAutoSimTime)\nreturn ok and type(t)==\"number\" and t<=0 and t>=-120",
-						name = "AutoSim countdown ready",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.incombat or not p.alive then return false end\nlocal all=data.allianceAutoSimSchedules\nif all and all[2070] and all[2070].done then return false end\nfor _,b in pairs(TensorCore.entityList(\"contentid=14086\") or {}) do\n if b.alive then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Boss present before the pull",
 						uuid = "5d5efe83-9bc7-6c48-ae75-581344402ab1",
-						version = 3,
-					},
-				},
-				
-				{
-					data = 
-					{
-						conditionType = 2,
-						contentid = 14086,
-						name = "Boss 14086",
-						uuid = "3ac6aa83-d527-e4e0-8af9-a25a90314067",
 						version = 3,
 					},
 				},
@@ -1778,8 +1428,8 @@ local tbl =
 				},
 			},
 			displayPath = "AutoSim/San d'Oria: The Second Walk",
-			eventType = 16,
 			name = "[AutoSim] Eald'narche",
+			throttleTime = 1000,
 			timeout = 30,
 			uuid = "500ea4c4-a110-7f44-b62c-2bdd070c9233",
 			version = 2,
@@ -1883,9 +1533,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2067] and all[2067].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2067]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "181fad23-4eeb-2d78-a993-13cf3b9eeefd",
 						version = 3,
 					},
@@ -2035,9 +1685,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2068] and all[2068].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2068]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "3c7d2535-79b6-b077-b46d-2689f3c72c9d",
 						version = 3,
 					},
@@ -2187,9 +1837,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2069] and all[2069].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2069]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "0fab59d2-8f54-98f6-879c-8d09df3bc07e",
 						version = 3,
 					},
@@ -2339,9 +1989,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local all=data.allianceAutoSimSchedules\nreturn not (all and all[2070] and all[2070].done)",
+						conditionLua = "-- the pull may have cleared what was loaded before it, so load it again\nlocal all=data.allianceAutoSimSchedules\nif all then all[2070]=nil end\nreturn true",
 						dequeueIfLuaFalse = true,
-						name = "Schedule not applied this pull",
+						name = "Reload the schedule at the opening cast",
 						uuid = "2177c826-41c8-7f95-8da1-27fe9dd96785",
 						version = 3,
 					},
