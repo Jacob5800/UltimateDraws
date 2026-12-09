@@ -278,7 +278,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### FRU
 
-- AA AutoSim: the default P1 kill time is now 151s from the pull (was about 155.6s). The P1 slider in the "FRU AutoSim" and Ultimate Settings windows now shows the time from the pull instead of from Fatebreaker's return; your saved value carries over. (09-12-2026)
+- AA AutoSim: the default P1 kill time is now 151s from the pull (was about 155.6s). The P1 slider in the "FRU AutoSim" and Ultimate Settings windows now shows the time from the pull instead of from Fatebreaker's return; your saved value carries over. The default P4 HP lock is now 10s after the Crystallize Time return (was about 14.3s). (09-12-2026)
 - LPDU strats: on-screen callouts now use the TensorCore alert text (same wording, timing and spoken callouts as before), matching the other ultimates. (08-12-2026)
 - LPDU strats: updated for the new TensorReactions buff event. The Crystallize Time Rewind guidance now clears only when your Rewind position is recorded, not when that status later falls off. (08-12-2026)
 - AA AutoSim: Viper values the intermission raid buff window at 1.2 (was 1.1). (04-12-2026)
