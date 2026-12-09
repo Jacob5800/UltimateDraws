@@ -1109,7 +1109,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n-- cone full angles come from BossMod; Wild Horn is unknown there, so 90 is a guess\nlocal cones={[20197]=90}\nif e.aoeCastType==13 then\n drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\nelseif e.aoeCastType==12 then\n drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nif e.aoeID==20194 then\n -- Blazing Meteor: the subtractive safe-spot reaction draws it from this location\n data.bozjaMeteor={x=e.x,y=e.y,z=e.z,endAt=Now()+ms}\n return\nend\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\ndrawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)",
 						conditions = 
 						{
 							
@@ -1149,7 +1149,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local ids={[20193]=true,[20196]=true,[20197]=true,[20194]=true,[20198]=true}\nreturn not eventArgs.friendly and ids[eventArgs.aoeID]==true",
+						conditionLua = "local ids={[20196]=true,[20194]=true}\nreturn not eventArgs.friendly and ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "7178ce7d-c50d-5703-86b6-909e19b32311",
@@ -1161,6 +1161,138 @@ local tbl =
 			eventType = 18,
 			name = "[Bozja CE] Where Strode the Behemoth - draws",
 			uuid = "dce92141-8b76-ad03-97f1-83896b910128",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nif not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal b=TensorCore.mGetEntity(e.entityID)\nif not b or not b.pos then return end\nlocal p=b.pos\nlocal ms=math.floor(e.channelTimeMax*1000)\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.spellID\n-- BossMod: Wild Horn 18y 90 degree cone, Thunderbolt (bestial corpses) 45y 90 degree cone, Zombie Breath 60y x 6 lane\nif id==20193 then\n drawer:addTimedCone(ms,p.x,p.y,p.z,18,math.rad(90),p.h,0,false,true)\nelseif id==20197 then\n drawer:addTimedCone(ms,p.x,p.y,p.z,45,math.rad(90),p.h,0,false,true)\nelseif id==20198 then\n drawer:addTimedRect(ms,p.x,p.y,p.z,60,6,p.h,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"0a759da2-5b4e-8818-ae5a-4d9ea7c2f5cf",
+								true,
+							},
+							
+							{
+								"9baddf1a-dc26-75ef-8773-c51ddcb7ed14",
+								true,
+							},
+						},
+						name = "Draw from cast start",
+						uuid = "d74fe15a-e530-7bfe-8d44-19c59fa098d2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "0a759da2-5b4e-8818-ae5a-4d9ea7c2f5cf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==20193 or id==20197 or id==20198",
+						dequeueIfLuaFalse = true,
+						name = "Wild Horn, Thunderbolt or Zombie Breath",
+						uuid = "9baddf1a-dc26-75ef-8773-c51ddcb7ed14",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Where Strode the Behemoth",
+			eventType = 3,
+			name = "[Bozja CE] Where Strode the Behemoth - cone and lane draws (from cast start)",
+			uuid = "dcdb8736-228c-7fb3-bd13-3e307c4d0dbf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.bozjaMeteor\nif not s then return end\n-- the corpses block the line of sight; refresh their positions a few times a second\nlocal now=Now()\nif not s.corpses or now-(s.corpsesAt or 0)>250 then\n local list={}\n for _,c in pairs(TensorCore.entityList('contentid=9428') or {}) do\n  if c.alive and c.pos then list[#list+1]={x=c.pos.x,z=c.pos.z} end\n end\n s.corpses,s.corpsesAt=list,now\nend\nlocal ch=Argus2.getNextUnusedChannel(true)\nif not ch then return end\nlocal F=Argus2.RenderFlags\nlocal base=TensorCore.getStaticDrawer(0x603333FF,2,ch,F.FLAG_OCCLUSION_BASE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\nlocal block=TensorCore.getStaticDrawer(0x00000000,0,ch,F.FLAG_OCCLUDE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\n-- BossMod: line of sight from the meteor location, 60y, blocked by each corpse (radius 4.35)\nbase:addCircle(s.x,s.y,s.z,60,false)\nlocal r=4.35\nfor _,c in ipairs(s.corpses) do\n local dx,dz=c.x-s.x,c.z-s.z\n local d=math.sqrt(dx*dx+dz*dz)\n if d>r then\n  block:addCircle(c.x,s.y,c.z,r,false)\n  local h=math.atan2(dx,dz)\n  local ux,uz=dx/d,dz/d\n  local tan=math.tan(math.asin(r/d))\n  -- the shadow widens with distance; approximate it with bands, each as wide as its near edge\n  local t=d\n  while t<60 do\n   local len=math.min(6,60-t)\n   block:addRect(s.x+ux*t,s.y,s.z+uz*t,len,2*t*tan,h,false)\n   t=t+len\n  end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"8bae9e72-05ca-bf01-bd27-76d89fd59659",
+								true,
+							},
+							
+							{
+								"b5bb6e8f-da60-7a28-bba1-b618dae89bc8",
+								true,
+							},
+						},
+						name = "Draw danger minus corpse shadows",
+						uuid = "37735fe4-2860-4609-9904-2dc1d9433c3a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "8bae9e72-05ca-bf01-bd27-76d89fd59659",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.bozjaMeteor\nif not s then return false end\nif Now()>s.endAt+500 then data.bozjaMeteor=nil return false end\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Blazing Meteor active",
+						uuid = "b5bb6e8f-da60-7a28-bba1-b618dae89bc8",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Where Strode the Behemoth",
+			eventType = 12,
+			name = "[Bozja CE] Where Strode the Behemoth - Blazing Meteor safe spots (subtractive)",
+			uuid = "514bc0b2-f5b1-67ba-9366-a6af0099a433",
 			version = 2,
 		},
 	},
@@ -1237,6 +1369,302 @@ local tbl =
 			eventType = 18,
 			name = "[Bozja FATE] Of Steel and Flame - draws",
 			uuid = "9970fedc-a75c-be7c-936e-0e4a56d921c7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Trampled Under Hoof",
+			uuid = "611ab7b1-4b91-c14b-9edc-5f5a4ca5ca21",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- native event capture; simultaneous eyes share one short-lived controller\ndata.bozjaGazes=data.bozjaGazes or {}\ndata.bozjaGazes[eventArgs.entityID]={spell=eventArgs.spellID,started=Now(),deadline=Now()+eventArgs.channelTimeMax*1000+250}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"4f95de13-4cbc-ef33-a367-84a994aef1f7",
+								true,
+							},
+							
+							{
+								"8a2d4759-c3d8-a46e-97de-782bb732df3f",
+								true,
+							},
+						},
+						name = "Remember the gaze",
+						uuid = "4d8b352d-fa5c-0672-b219-4c68ac197e9b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "4f95de13-4cbc-ef33-a367-84a994aef1f7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==20962 and eventArgs.entityContentID==9420",
+						dequeueIfLuaFalse = true,
+						name = "False Demon Eye from a Demonic Eye",
+						uuid = "8a2d4759-c3d8-a46e-97de-782bb732df3f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Trampled Under Hoof",
+			eventType = 3,
+			name = "[Bozja gaze] Trampled Under Hoof - capture False Demon Eye",
+			uuid = "e70db167-91bc-b92c-9fca-3793119ce68c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local pending=data.bozjaGazes\nlocal A=TensorCore.API.TensorACR\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal angles={}\nlocal remaining=false\nfor id,g in pairs(pending) do\n local e=TensorCore.mGetEntity(id)\n local interrupted=e and now-g.started>500 and now<g.deadline-400 and e.castinginfo.channelingid~=g.spell and e.castinginfo.castingid~=g.spell\n if not p or p.localmapid~=920 or not p.alive or not e or now>=g.deadline or interrupted then\n  pending[id]=nil\n else\n  remaining=true\n  if not g.alerted and g.deadline-now<=2250 then\n   g.alerted=true\n   TensorCore.addAlertText(2250,'Look away',1,2,true,75)\n  end\n  if g.deadline-now<=1650 then\n   angles[#angles+1]=TensorCore.getHeadingToTarget(p.pos,e.pos)\n  end\n end\nend\nif #angles>0 then\n -- Minimize the worst facing dot product, accounting for overlapping gazes.\n local heading,best=0,math.huge\n for i=0,63 do\n  local h=i*math.pi/32\n  local worst=-math.huge\n  for j=1,#angles do worst=math.max(worst,math.cos(h-angles[j])) end\n  if worst<best then best=worst;heading=h end\n end\n A.setLockFaceHeading(heading)\n A.setHardLockFace(true)\n A.toggleLockFace(true)\n data.bozjaGazeOwnsLock=true\nelseif data.bozjaGazeOwnsLock then\n A.toggleLockFace(false)\n A.setHardLockFace(false)\n data.bozjaGazeOwnsLock=nil\nend\nif not remaining then data.bozjaGazes=nil self.used=true end",
+						conditions = 
+						{
+							
+							{
+								"dd6d90e0-a63e-538d-9960-3b6b3aab1b17",
+								true,
+							},
+						},
+						name = "Face away from the eye until the gaze resolves",
+						uuid = "2530ea10-6bbc-6e45-bbe4-2e66d3817638",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.bozjaGazes~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Only while a captured gaze exists",
+						uuid = "dd6d90e0-a63e-538d-9960-3b6b3aab1b17",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Trampled Under Hoof",
+			name = "[Bozja gaze] Trampled Under Hoof - face away and call out",
+			throttleTime = 50,
+			uuid = "135fe1f7-9fdb-2519-a670-bfd8ccbeac02",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if data.bozjaGazeOwnsLock then\n TensorCore.API.TensorACR.toggleLockFace(false)\n TensorCore.API.TensorACR.setHardLockFace(false)\nend\ndata.bozjaGazeOwnsLock=nil\ndata.bozjaGazes=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"b91af6f0-85e4-dec5-8eb7-643701178c54",
+								true,
+							},
+						},
+						name = "Release owned gaze state",
+						uuid = "ea826cad-06c9-f517-8fbb-c21bc5ad83f3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.bozjaGazes~=nil or data.bozjaGazeOwnsLock==true",
+						dequeueIfLuaFalse = true,
+						name = "Gaze state exists",
+						uuid = "b91af6f0-85e4-dec5-8eb7-643701178c54",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Trampled Under Hoof",
+			eventType = 9,
+			name = "[Bozja gaze] Release on wipe",
+			uuid = "7f4bd223-0cdc-7e90-85c0-3f832eedf46a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Draws",
+			name = "Rise of the Robots",
+			uuid = "82d4fafa-5573-1ce1-856e-358add7296b3",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.bozjaMath={rule=e.spellID,deadline=Now()+e.channelTimeMax*1000,said=false}",
+						conditions = 
+						{
+							
+							{
+								"bf4b28d0-7336-f43b-944e-3a7ce0d204a4",
+								true,
+							},
+							
+							{
+								"402e5709-e78e-a8b0-941b-5f1f5f3be725",
+								true,
+							},
+						},
+						name = "Remember the rule",
+						uuid = "1b71f463-afb6-caa9-ab61-0d151812dd5b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "bf4b28d0-7336-f43b-944e-3a7ce0d204a4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id>=20677 and id<=20680 and eventArgs.entityContentID==9426",
+						dequeueIfLuaFalse = true,
+						name = "Divide by Three, Four, Five or Indivisible",
+						uuid = "402e5709-e78e-a8b0-941b-5f1f5f3be725",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Rise of the Robots",
+			eventType = 3,
+			name = "[Bozja CE] Rise of the Robots - capture the math rule",
+			uuid = "54cf5551-f179-a32e-af25-58b47de29206",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s=data.bozjaMath\nif not s or s.said then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.hp then return end\n-- the boss sets every player's maximum HP to a single digit; wait until it has\nlocal hp=p.hp.max\nif hp<1 or hp>9 then return end\nlocal primes={[2]=true,[3]=true,[5]=true,[7]=true,[11]=true,[13]=true}\nlocal rule=s.rule\nlocal function ok(sum)\n if rule==20677 then return sum%3==0\n elseif rule==20678 then return sum%4==0\n elseif rule==20679 then return sum%5==0\n else return primes[sum]==true end\nend\nlocal names={[20677]='multiple of 3',[20678]='multiple of 4',[20679]='multiple of 5',[20680]='prime'}\nlocal text\nif ok(hp) then\n text='HP '..hp..' is already a '..names[rule]..': avoid every pad'\nelse\n local pads={}\n for n=1,4 do if ok(hp+n) then pads[#pads+1]=n end end\n if #pads==0 then\n  text='HP '..hp..': no pad makes a '..names[rule]..', avoid every pad'\n else\n  text='HP '..hp..': stand on pad '..table.concat(pads,' or ')..' ('..names[rule]..')'\n end\nend\ns.said=true\nTensorCore.addAlertText(6000,text,1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"25b34a93-7154-17c6-a2e5-bc5aeb6b2aed",
+								true,
+							},
+						},
+						name = "Work out your pad",
+						uuid = "72587dc6-c9cc-f75d-8617-e8ae9ff4835e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.bozjaMath\nif not s then return false end\nif Now()>s.deadline then data.bozjaMath=nil return false end\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Math rule active",
+						uuid = "25b34a93-7154-17c6-a2e5-bc5aeb6b2aed",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Rise of the Robots",
+			name = "[Bozja CE] Rise of the Robots - which pad to stand on",
+			throttleTime = 250,
+			uuid = "23c90f54-6bab-7ec3-a58e-0b9cf8d07080",
 			version = 2,
 		},
 	},

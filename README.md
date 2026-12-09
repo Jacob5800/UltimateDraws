@@ -56,6 +56,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Bozja
 
+- Where Strode the Behemoth: Wild Horn, Thunderbolt and Zombie Breath are now drawn from the start of the cast, and Blazing Meteor shows the danger area with the safe spots behind the Bestial Corpses cut out. Trampled Under Hoof: you turn away from the Demonic Eye's gaze and get a Look away callout. Rise of the Robots: a callout tells you which numbered pad to stand on from your HP and the boss's math rule. (09-12-2026)
 - Added the Black Mage Lost Flare Star and Lost Font of Magic helpers from Zadnor. (09-12-2026)
 - Added attack draws for nine Southern Front Critical Engagements (Kill It with Fire, The Baying of the Hounds, Vigil for the Lost, The Shadow of Death's Hand, The Final Furlong, The Hunt for Red Choctober, Patriot Games, Metal Fox Chaos, Where Strode the Behemoth), the Of Steel and Flame FATE and the Lyon, Menenius and Dabog duels, plus red tinting of unusable actions in the Lost Finds Cache. Stacks aimed at a player follow that player. (09-12-2026)
 - Published a new Bozja general profile under Field duties for the Bozjan Southern Front: new FATEs are echoed in chat with a clickable map flag, and the AutoSim kill time is estimated for Critical Engagement bosses from how fast their HP drops. Both can be turned off in the Bozja Settings window. (09-12-2026)
