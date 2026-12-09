@@ -241,6 +241,239 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 22352,
+						conditions = 
+						{
+							
+							{
+								"440c4c76-a363-6ca2-9e03-c9ef176ab6f7",
+								true,
+							},
+							
+							{
+								"dc6e9557-33f0-3693-b1f2-7d7018a41c7e",
+								true,
+							},
+							
+							{
+								"07d562e8-5b78-e0d4-a5f4-3cfebd3f8105",
+								true,
+							},
+							
+							{
+								"fb2cdbc5-b24a-dca1-b876-2adfe0dbe709",
+								true,
+							},
+							
+							{
+								"ae370c0b-4d96-b440-aac4-582190218e13",
+								true,
+							},
+						},
+						name = "Lost Flare Star",
+						uuid = "47dccf81-1ac7-266b-adf3-07b39424a996",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "440c4c76-a363-6ca2-9e03-c9ef176ab6f7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						comparator = 2,
+						conditionType = 6,
+						inRangeValue = 9,
+						name = "Target within 9y",
+						uuid = "ae370c0b-4d96-b440-aac4-582190218e13",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 3,
+						mpType = 2,
+						mpValue = 9000,
+						name = "MP >= 9000",
+						uuid = "dc6e9557-33f0-3693-b1f2-7d7018a41c7e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						conditionType = 5,
+						name = "Target in combat",
+						uuid = "07d562e8-5b78-e0d4-a5f4-3cfebd3f8105",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						buffCheckType = 2,
+						buffID = 2440,
+						name = "Target missing Flare Star",
+						uuid = "fb2cdbc5-b24a-dca1-b876-2adfe0dbe709",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Bozja] Lost Flare Star (9k MP, no DoT)",
+			throttleTime = 1000,
+			uuid = "2a284d11-ea73-3b29-b749-7c3702726bab",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 20715,
+						conditions = 
+						{
+							
+							{
+								"5b696f06-a6f6-5149-b43a-f985cec53898",
+								true,
+							},
+							
+							{
+								"2eb9b481-64f3-27f2-9208-c3ddeb96c2b5",
+								true,
+							},
+							
+							{
+								"75a88889-610a-3d91-b56a-14beccc359c8",
+								true,
+							},
+							
+							{
+								"5ae0010b-1070-7ecf-956c-41669a55d5fd",
+								true,
+							},
+							
+							{
+								"d47ec8d2-d846-c8cf-b93d-81beaec1974a",
+								true,
+							},
+						},
+						name = "Lost Font of Magic",
+						uuid = "d63db065-edb4-a81b-b02a-dba2bf0ac72a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "5b696f06-a6f6-5149-b43a-f985cec53898",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							25,
+						},
+						name = "BLM",
+						uuid = "2eb9b481-64f3-27f2-9208-c3ddeb96c2b5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "75a88889-610a-3d91-b56a-14beccc359c8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 20715,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Font ready",
+						uuid = "5ae0010b-1070-7ecf-956c-41669a55d5fd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local l = ActionList:Get(1, 3573)\nif not l then return false end\nif not l.isoncd then return true end\nlocal recast = l.recasttime or 120\nreturn (recast - (l.cd or 0)) <= 10",
+						name = "Ley Lines <= 10s",
+						uuid = "d47ec8d2-d846-c8cf-b93d-81beaec1974a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Bozja] Lost Font of Magic (Ley Lines <= 10s)",
+			throttleTime = 1000,
+			uuid = "5fede300-818f-0238-a57c-a166279923b5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Draws",
 			uuid = "649a60d7-bdfe-118d-adcd-241f8a20565e",
