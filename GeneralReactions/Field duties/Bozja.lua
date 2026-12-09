@@ -96,7 +96,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local m = Player and Player.localmapid\nif m ~= 920 then\n  BozjaCEAutoSim = nil\n  BozjaCEAutoSimDone = nil\n  return false\nend\nif not BozjaSettings then\n  local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\BozjaSettings.lua]]\n  BozjaSettings = FileExists(path) and FileLoad(path) or {}\n  if type(BozjaSettings) ~= 'table' then BozjaSettings = {} end\nend\nif BozjaSettings.killTime == false then\n  BozjaCEAutoSim = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif BozjaCEAutoSim then return true end\nif not Player.incombat then return false end\n-- CE bosses are far bigger than regular mobs (assumed at least 2M HP; unverified in Bozja).\nlocal done = BozjaCEAutoSimDone or {}\nlocal now = Now()\nfor _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000) then return true end\nend\nreturn false",
+						conditionLua = "local m = Player and Player.localmapid\nif m ~= 920 then\n  BozjaCEAutoSim = nil\n  BozjaCEAutoSimDone = nil\n  return false\nend\n-- The Battle of Castrum Lacus Litore shares this map; it has its own AutoSim forecast and CEs are never that far north.\nif Player.pos and Player.pos.z < -100 then\n  BozjaCEAutoSim = nil\n  return false\nend\nif not BozjaSettings then\n  local path = GetLuaModsPath() .. [[TensorReactions\\Settings\\BozjaSettings.lua]]\n  BozjaSettings = FileExists(path) and FileLoad(path) or {}\n  if type(BozjaSettings) ~= 'table' then BozjaSettings = {} end\nend\nif BozjaSettings.killTime == false then\n  BozjaCEAutoSim = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif BozjaCEAutoSim then return true end\nif not Player.incombat then return false end\n-- CE bosses are far bigger than regular mobs (assumed at least 2M HP; unverified in Bozja).\nlocal done = BozjaCEAutoSimDone or {}\nlocal now = Now()\nfor _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000) then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Bozja, in combat with a CE-sized enemy, or tracking",
 						uuid = "92b4b16a-2ee3-4b3b-a046-7f5a2909498b",
@@ -1903,6 +1903,1069 @@ local tbl =
 			eventType = 18,
 			name = "[Bozja Duel] The Broken Blade (Dabog) - draws",
 			uuid = "7047b246-0864-b4aa-acc2-efdfcf73a649",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Castrum Lacus Litore",
+			uuid = "85987f3a-dccc-baa3-9b64-4783ded8130f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "AutoSim",
+			uuid = "d8381ddf-2b29-eed5-967c-04f33ab94010",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal t=TensorCore.mGetTarget()\nif not t then return end\n-- seconds from the pull to the kill, taken from the 09-12-2026 clear (4th Legion Helldiver, Brionac); other bosses have no forecast yet\nlocal duration=({[9439]=205,[9436]=190})[t.contentid]\nif not duration then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or now>=duration then return end\napi.setAutoSimKillTime(duration)\ndata.cllForecast=t.id\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d5701c2d-c258-f141-8704-2183941bdb05",
+								true,
+							},
+							
+							{
+								"d1f89a6e-c5d7-10af-93ea-14d9285fe6ab",
+								true,
+							},
+							
+							{
+								"c1eabfeb-4889-3a39-8a7d-7f8b2e5b9c3c",
+								true,
+							},
+						},
+						name = "Set the boss's fixed kill time",
+						uuid = "a62c3da0-6283-f63e-892b-a4da0ef6db45",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "d5701c2d-c258-f141-8704-2183941bdb05",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "d1f89a6e-c5d7-10af-93ea-14d9285fe6ab",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or data.cllForecast==t.id then return false end\nreturn ({[9439]=true,[9436]=true})[t.contentid]==true",
+						dequeueIfLuaFalse = true,
+						name = "Engaged Castrum Lacus Litore boss",
+						uuid = "c1eabfeb-4889-3a39-8a7d-7f8b2e5b9c3c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/AutoSim",
+			name = "[CLL] Boss AutoSim kill time (no estimate)",
+			throttleTime = 500,
+			uuid = "24623008-767c-3198-9ba2-3bda28195ea2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Gate",
+			uuid = "bdb1dd99-0275-881d-908a-ea8c0314c1bb",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nlocal p=TensorCore.mGetPlayer()\nif not c or not c.pos or not p or not p.pos then return end\n-- the gate has an upper and a lower floor: only show lanes on the floor you stand on\nif math.abs(c.pos.y-p.pos.y)>6 then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.spellID\nif id==20985 then\n drawer:addTimedRect(ms,c.pos.x,c.pos.y,c.pos.z,60,5,c.pos.h,0,false,true)\nelseif e.targetID and e.targetID>0 then\n -- charges run from the Helldiver to the Tunnel Armor: width 6, 10 for the helper half of Dive Formation\n drawer:addTimedRectOnEnt(ms,e.entityID,60,id==20977 and 10 or 6,e.targetID,0,false,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"13972a53-1348-42a6-b46c-9149fda282ab",
+								true,
+							},
+							
+							{
+								"6f3ff415-b3c8-108a-bc69-97289d3765ad",
+								true,
+							},
+						},
+						name = "Draw the lane on your floor",
+						uuid = "5d1fe37f-de2d-0d83-8c3b-67b6696b8278",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "13972a53-1348-42a6-b46c-9149fda282ab",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==20985 or id==20971 or id==20976 or id==20977",
+						dequeueIfLuaFalse = true,
+						name = "Chain Cannon, Linear Dive or Dive Formation",
+						uuid = "6f3ff415-b3c8-108a-bc69-97289d3765ad",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Gate",
+			eventType = 3,
+			name = "[CLL] Gate (Helldivers) - dives and chain cannon from cast start",
+			uuid = "537bf031-584c-d30d-96af-ae8016227aed",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"94aa1dea-b1ae-ab2b-83ae-22fed40ec459",
+								true,
+							},
+							
+							{
+								"c7355bf8-87f6-0d52-9291-1bdca0271238",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "09ab7756-c633-e009-99d7-fea3a766efc6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "94aa1dea-b1ae-ab2b-83ae-22fed40ec459",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not eventArgs.friendly and eventArgs.aoeID==20984 and not not (p and p.pos and math.abs(eventArgs.y-p.pos.y)<=6)",
+						dequeueIfLuaFalse = true,
+						name = "Surface Missile on your floor",
+						uuid = "c7355bf8-87f6-0d52-9291-1bdca0271238",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Gate",
+			eventType = 18,
+			name = "[CLL] Gate (Helldivers) - Surface Missile circles",
+			uuid = "92c4f550-a82f-c7ac-a5c0-68ce94840ab5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Brionac",
+			uuid = "71512277-bc68-a608-9307-e7a134c07ee1",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.spellID\n-- BossMod: Lightburst is a 5-20 donut, Shadow Burst a 12y circle, False Thunder a 47y cone (angle unknown there, 90 is a guess)\nif id==20945 then\n drawer:addTimedDonut(ms,p.x,p.y,p.z,5,20,0,false,true)\nelseif id==20946 then\n drawer:addTimedCircle(ms,p.x,p.y,p.z,12,0,false,true)\nelse\n drawer:addTimedCone(ms,p.x,p.y,p.z,47,math.rad(90),p.h,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"78c9340e-0632-d217-875c-bb025b0d72e2",
+								true,
+							},
+							
+							{
+								"208e0fdc-8e14-0d29-80d2-6f0d55219afa",
+								true,
+							},
+						},
+						name = "Draw from cast start",
+						uuid = "6c0aee29-de53-e57e-a71b-ed1c6d6c2632",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "78c9340e-0632-d217-875c-bb025b0d72e2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==20945 or id==20946 or id==20942 or id==20943",
+						dequeueIfLuaFalse = true,
+						name = "Lightburst, Shadow Burst or False Thunder",
+						uuid = "208e0fdc-8e14-0d29-80d2-6f0d55219afa",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 3,
+			name = "[CLL] Brionac - spheres and False Thunder from cast start",
+			uuid = "c36f9efb-0c00-1e57-8497-bf1918ba2c22",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"ac1aa9b6-8159-1232-a51f-dd3c4841a30d",
+								true,
+							},
+							
+							{
+								"11dbf97d-5bd6-5fd3-8282-38796a977295",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "947ab612-5861-53c0-90b6-8c05b067478a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "ac1aa9b6-8159-1232-a51f-dd3c4841a30d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not eventArgs.friendly and eventArgs.aoeID==20955",
+						dequeueIfLuaFalse = true,
+						name = "Voltstream",
+						uuid = "11dbf97d-5bd6-5fd3-8282-38796a977295",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 18,
+			name = "[CLL] Brionac - Voltstream lane",
+			uuid = "41a6da8b-d230-e37f-a279-954fc90e7ac8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Albeleo",
+			uuid = "31b4df07-4932-0250-a10c-725cf91ccac2",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n-- BossMod: Magitek Ray 40y x 6 lane, Grand Sword 27y 120 degree cone\nif e.spellID==21502 then\n drawer:addTimedRect(ms,p.x,p.y,p.z,40,6,p.h,0,false,true)\nelse\n drawer:addTimedCone(ms,p.x,p.y,p.z,27,math.rad(120),p.h,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"d8d89baa-a104-8bec-bd10-db2ef6fbf725",
+								true,
+							},
+							
+							{
+								"7bf0ddef-0458-356f-b605-b2c8a6c45962",
+								true,
+							},
+						},
+						name = "Draw from cast start",
+						uuid = "b39854d6-271c-65ea-a542-c96d8115b624",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "d8d89baa-a104-8bec-bd10-db2ef6fbf725",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==21502 or id==21506",
+						dequeueIfLuaFalse = true,
+						name = "Magitek Ray or Grand Sword",
+						uuid = "7bf0ddef-0458-356f-b605-b2c8a6c45962",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Albeleo",
+			eventType = 3,
+			name = "[CLL] Albeleo - Magitek Ray and Grand Sword from cast start",
+			uuid = "765a7401-7622-2a9d-a163-b703b137d04a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"a11fa809-81e0-bea0-b0b3-25df51a48d84",
+								true,
+							},
+							
+							{
+								"41c93f35-907b-e4b8-a5c7-ce35caafaa33",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "3de4d484-5abc-6099-acb9-a235355a2d0f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "a11fa809-81e0-bea0-b0b3-25df51a48d84",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not eventArgs.friendly and (eventArgs.aoeID==21505 or eventArgs.aoeID==21503)",
+						dequeueIfLuaFalse = true,
+						name = "Magitek Cannon or Diffractive Laser",
+						uuid = "41c93f35-907b-e4b8-a5c7-ce35caafaa33",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Albeleo",
+			eventType = 18,
+			name = "[CLL] Albeleo - cannon and laser circles",
+			uuid = "491ad81d-3076-cac8-a733-961195fa42c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Adrammelech",
+			uuid = "e0e4e8de-b547-0092-bd64-5b29765eddff",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\n-- BossMod: Aero IV is a 15-30 donut around the helper, Thunder IV an 18y circle, Burst II and Tornado 6y circles, Shock a 35y circle\nif id==20352 or id==20358 then\n drawer:addTimedDonut(ms,e.x,e.y,e.z,15,30,0,false,true)\nelse\n local r=({[20363]=6,[20368]=6,[20366]=35,[20351]=18,[20357]=18})[id]\n drawer:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"dd3b75c5-c516-e384-81fc-abc8f10e5f4b",
+								true,
+							},
+							
+							{
+								"2cfb750d-a897-fd4d-add2-8f783993da33",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "b8a4d1dc-e765-5efc-b9cd-431df49f948d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "dd3b75c5-c516-e384-81fc-abc8f10e5f4b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ids={[20352]=true,[20358]=true,[20363]=true,[20366]=true,[20368]=true,[20351]=true,[20357]=true}\nreturn not eventArgs.friendly and ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This Adrammelech attack",
+						uuid = "2cfb750d-a897-fd4d-add2-8f783993da33",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			eventType = 18,
+			name = "[CLL] Adrammelech - elemental, burst, tornado and shock draws",
+			uuid = "db6f2551-c093-34c5-b2fa-35acb83b69f2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.cllFire={finish=e.startTime+e.duration*1000}",
+						conditions = 
+						{
+							
+							{
+								"1619da5f-8b76-ee0c-b3d8-3c32080c050b",
+								true,
+							},
+							
+							{
+								"4b5bfaf7-9ef9-f926-a602-5531e6f29e6c",
+								true,
+							},
+						},
+						name = "Remember when Fire IV resolves",
+						uuid = "e725abbc-017d-762a-80e1-b6f8cb12e88b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "1619da5f-8b76-ee0c-b3d8-3c32080c050b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn not eventArgs.friendly and (id==21594 or id==21596 or id==20348 or id==20554)",
+						dequeueIfLuaFalse = true,
+						name = "Fire IV",
+						uuid = "4b5bfaf7-9ef9-f926-a602-5531e6f29e6c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			eventType = 18,
+			name = "[CLL Adrammelech] Fire IV - capture the cast end",
+			uuid = "d85e883e-7508-a638-bea9-a1dd741ee872",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"42881d23-11a8-51dc-bfd4-54fafab5879c",
+								true,
+							},
+						},
+						name = "Stop movement and actions",
+						stopAllActions = true,
+						stopCasting = true,
+						uuid = "7d52dcf3-fea7-4d53-83fb-1dd47e24dec3",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local f=data.cllFire\nif not f then return end\n-- hold until Pyretic (status 960) is gone, at the earliest 1.4s after the cast, at the latest 7.5s\nCLLFireHold={releaseAt=f.finish+1400,expires=f.finish+7500}\nlocal p=TensorCore.mGetPlayer()\nif p and p.alive and p:IsMoving() then p:Stop() end\ndata.cllFire=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"42881d23-11a8-51dc-bfd4-54fafab5879c",
+								true,
+							},
+						},
+						name = "Own the hold",
+						uuid = "918ab442-2091-60fb-9cd9-adf2e3905d3a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local f=data.cllFire\nif not f then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=920 or not p.alive or not p.incombat or CLLFireHold then return false end\nlocal remaining=f.finish-Now()\nreturn remaining>=-350 and remaining<=1000",
+						dequeueIfLuaFalse = true,
+						name = "Fire IV about to resolve",
+						uuid = "42881d23-11a8-51dc-bfd4-54fafab5879c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			name = "[CLL Adrammelech] Fire IV - stop movement and actions (Pyretic)",
+			throttleTime = 50,
+			uuid = "4f611a0a-46cc-782e-a450-b96f2e0b2eb8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"eabeeedd-fd83-1cd8-a7d9-a9feb63e60f1",
+								true,
+							},
+						},
+						name = "Release owned stop",
+						resumeAllActions = true,
+						uuid = "cf171048-0eb5-d929-94dc-0a66dfe8d358",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "CLLFireHold=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"eabeeedd-fd83-1cd8-a7d9-a9feb63e60f1",
+								true,
+							},
+						},
+						name = "Release owned stop",
+						uuid = "a11d7e31-e95d-bb37-b259-3f3352fe3dc1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local hold=CLLFireHold\nif not hold then return false end\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nreturn not p or p.localmapid~=920 or not p.alive or not p.incombat\n    or now>=hold.expires or (now>=hold.releaseAt and not TensorCore.hasBuff(p,960))",
+						dequeueIfLuaFalse = true,
+						name = "Release owned stop gate",
+						uuid = "eabeeedd-fd83-1cd8-a7d9-a9feb63e60f1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			name = "[CLL Adrammelech] Fire IV - release owned stop",
+			throttleTime = 100,
+			uuid = "e4a4d952-27da-78ac-8d07-d97c7ff9c8dc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.cllKB={at=eventArgs.startTime+eventArgs.duration*1000}",
+						conditions = 
+						{
+							
+							{
+								"bb4538f8-846b-3064-8217-ed698592f461",
+								true,
+							},
+							
+							{
+								"447a5a20-4fbb-f43d-8d93-5ccb025bd192",
+								true,
+							},
+						},
+						name = "Remember when the knockback lands",
+						uuid = "a170d77b-6a41-2689-966e-e7aabfbbaa5a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "bb4538f8-846b-3064-8217-ed698592f461",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn not eventArgs.friendly and (id==20350 or id==20556 or id==20557 or id==20356)",
+						dequeueIfLuaFalse = true,
+						name = "Water IV",
+						uuid = "447a5a20-4fbb-f43d-8d93-5ccb025bd192",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			eventType = 18,
+			name = "[CLL Adrammelech] Water IV - capture the knockback",
+			uuid = "e27d873f-4ac5-1442-8c29-80d50bec3f20",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7559,
+						conditions = 
+						{
+							
+							{
+								"5bb98b30-88af-aacb-a9cb-e689c6612984",
+								true,
+							},
+							
+							{
+								"63e39b2c-ed5f-954a-915e-620fedaaa091",
+								true,
+							},
+							
+							{
+								"5abbefc4-9baf-2ea1-83de-5001316e4398",
+								true,
+							},
+						},
+						name = "Surecast",
+						uuid = "4e92caa7-49b5-69b0-a786-ee4f9ccfb140",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							24,
+							25,
+							27,
+							28,
+							33,
+							35,
+							40,
+							42,
+						},
+						name = "Caster or healer",
+						uuid = "5bb98b30-88af-aacb-a9cb-e689c6612984",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7559,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Surecast ready",
+						uuid = "63e39b2c-ed5f-954a-915e-620fedaaa091",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.cllKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.cllKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==920 and p.alive and left>300 and left<=3500)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 3.5 s",
+						uuid = "5abbefc4-9baf-2ea1-83de-5001316e4398",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			name = "[CLL Adrammelech] Auto Surecast before Water IV knockback",
+			throttleTime = 100,
+			uuid = "f797b9b2-3acf-d9f2-832b-b57d1939ed2a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 7548,
+						conditions = 
+						{
+							
+							{
+								"b87a5fc3-e041-01d5-a447-55b8de2fa609",
+								true,
+							},
+							
+							{
+								"e5379742-80e8-0fe1-9574-cf5a15e2cbec",
+								true,
+							},
+							
+							{
+								"485bb9f9-3985-4db0-95c2-7acfd4db9288",
+								true,
+							},
+						},
+						name = "Arm's Length",
+						uuid = "4730eaac-e30d-c2bd-9b8f-b851d8478048",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							19,
+							20,
+							21,
+							22,
+							23,
+							30,
+							31,
+							32,
+							34,
+							37,
+							38,
+							39,
+							41,
+						},
+						name = "Tank, melee or physical ranged",
+						uuid = "b87a5fc3-e041-01d5-a447-55b8de2fa609",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.5,
+						actionID = 7548,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						name = "Arm's Length ready",
+						uuid = "e5379742-80e8-0fe1-9574-cf5a15e2cbec",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local k=data.cllKB\nif not k then return false end\nlocal left=k.at-Now()\nif left<-500 then data.cllKB=nil return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==920 and p.alive and left>300 and left<=3500)",
+						dequeueIfLuaFalse = true,
+						name = "Knockback within 3.5 s",
+						uuid = "485bb9f9-3985-4db0-95c2-7acfd4db9288",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			name = "[CLL Adrammelech] Auto Arm's Length before Water IV knockback",
+			throttleTime = 100,
+			uuid = "02ec31cc-7175-c9b1-8e4e-fc932f56cbf1",
 			version = 2,
 		},
 	}, 
