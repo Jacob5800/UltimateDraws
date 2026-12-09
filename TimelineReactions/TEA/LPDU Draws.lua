@@ -1393,8 +1393,8 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local config=TEA_LPDU_Config\nif not config or config.values.autoThrottlePaean ~= true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p and p.localmapid==887 and p.job==23 and p.alive and p.incombat\n",
-							name = "Paean enabled on Bard",
+							conditionLua = "local config=TEA_LPDU_Config\nif not config or config.values.autoThrottlePaean ~= true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==887 and p.job==23 and p.alive and p.incombat and gACRSelectedProfiles and gACRSelectedProfiles[23]==\"TensorRequiem4\")\n",
+							name = "Paean enabled on Bard with TensorRequiem4",
 							uuid = "6732c431-4773-ce52-ab85-22b00984cfe9",
 							version = 3,
 						},
@@ -1433,13 +1433,120 @@ local tbl =
 				displayPath = "P1 - Living Liquid",
 				loop = true,
 				mechanicTime = 95.9,
-				name = "[LPDU] Throttle - Bard Paean",
+				name = "[LPDU] Throttle - Bard Paean (ACR4)",
 				throttleTime = 350,
 				timeRange = true,
 				timelineIndex = 24,
 				timerEndOffset = 20,
 				timerStartOffset = -3,
 				uuid = "4e85e850-a493-4f38-a377-3f0248bcd971",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"c2c8cbbb-0150-42c2-a1b6-fd393cc93b4c",
+									true,
+								},
+								
+								{
+									"915129d0-72eb-4bad-8e5d-6538935b73da",
+									true,
+								},
+								
+								{
+									"8ac9d775-56d3-4485-b420-3026d0a96275",
+									true,
+								},
+							},
+							gVar = "ACR_TensorRequiem3_Hotbar_TheWardensPaean",
+							name = "Warden's Paean",
+							targetType = "Detection Target",
+							uuid = "b25b4dbc-4a0f-48b4-a534-4d866e0908d0",
+							variableIsHover = true,
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local p=TensorCore.mGetPlayer()\nlocal id=eventArgs.detectionTargetID\nlocal member=id and TensorCore.mGetEntity(id)\nif not p or not p.pos or not member or not member.alive or not member.pos then return false end\nif not TensorCore.hasBuff(member,700) or TensorCore.getDistance2d(p.pos,member.pos)>30 then return false end\nlocal action=ActionList:Get(1,3561)\nreturn action ~= nil and action:IsReady(id)\n",
+							name = "Living Throttle recipient in range",
+							uuid = "88a8de20-6bfe-461d-b118-0fa9879f95a6",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local config=TEA_LPDU_Config\nif not config or config.values.autoThrottlePaean ~= true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==887 and p.job==23 and p.alive and p.incombat and gACRSelectedProfiles and gACRSelectedProfiles[23]==\"TensorRequiem3\")\n",
+							name = "Paean enabled on Bard with TensorRequiem3",
+							uuid = "c2c8cbbb-0150-42c2-a1b6-fd393cc93b4c",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Filter",
+							conditions = 
+							{
+								
+								{
+									"88a8de20-6bfe-461d-b118-0fa9879f95a6",
+									true,
+								},
+							},
+							filterTargetType = "Party",
+							name = "Nearest eligible Throttle recipient",
+							uuid = "915129d0-72eb-4bad-8e5d-6538935b73da",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local id=eventArgs.detectionTargetID\nif not id or id==0 or id==-1 then return false end\nlocal now=Now()\nif data.teaThrottlePaeanLogAt == nil or now-data.teaThrottlePaeanLogAt>=1000 then\n    TensorCore.timelineLogToFile(\"[TEA Paean] Hotbar request target=\" .. tostring(id) .. \" with active Throttle\\n\")\n    data.teaThrottlePaeanLogAt=now\nend\nreturn true\n",
+							name = "Log Paean request",
+							uuid = "8ac9d775-56d3-4485-b420-3026d0a96275",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "P1 - Living Liquid",
+				loop = true,
+				mechanicTime = 95.9,
+				name = "[LPDU] Throttle - Bard Paean (ACR3)",
+				throttleTime = 350,
+				timeRange = true,
+				timelineIndex = 24,
+				timerEndOffset = 20,
+				timerStartOffset = -3,
+				uuid = "64f191df-ae73-49a3-8aba-8df63badb015",
 				version = 2,
 			},
 		},
