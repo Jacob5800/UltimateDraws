@@ -2086,7 +2086,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or not player.pos then return end\n-- Brionac's Magitek Core (upstairs) first\nfor _, c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n    if c.pos and c.alive and c.targetable and math.abs(c.pos.y-player.pos.y)<=6 then\n        Player:SetTarget(c.id)\n        self.used = true\n        return\n    end\nend\nlocal closest, distance\nfor _, cid in ipairs({9439,9436,9433,9442}) do\n    for _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n        if boss.pos and boss.alive and boss.targetable and math.abs(boss.pos.y-player.pos.y)<=6 then\n            local d = TensorCore.getDistance2d(player.pos, boss.pos)\n            if d < 80 and (not distance or d < distance) then closest, distance = boss, d end\n        end\n    end\nend\nif closest then Player:SetTarget(closest.id) end\nself.used = true",
+						actionLua = "self.used = true\nlocal id = data.cllWantId\nif id then Player:SetTarget(id) end",
 						conditions = 
 						{
 							
@@ -2105,7 +2105,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Target the Magitek Core, else the nearest boss on your floor",
+						name = "Switch to the target the condition picked",
 						uuid = "587446ee-b3d8-d4d7-8793-a6f5b4d40dad",
 						version = 2.1,
 					},
@@ -2143,9 +2143,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\n-- Brionac's Magitek Core (upstairs) takes priority whenever it is up on your floor\nlocal core\nfor _, c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n if c.pos and c.alive and c.targetable and math.abs(c.pos.y-p.pos.y)<=6 then core=c break end\nend\nif core then return not (t and t.id==core.id) end\nif t and t.alive and t.targetable and t.pos and math.abs(t.pos.y-p.pos.y)<=6 then\n local ids={[9439]=true,[9436]=true,[9433]=true,[9442]=true}\n if ids[t.contentid] then return false end\nend\nreturn true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\ndata.cllWantId=nil\nif not p or not p.alive or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nlocal ids={[9439]=true,[9436]=true,[9433]=true,[9442]=true}\n-- Invincibility (775) is what Albeleo carries between his vulnerable windows\nlocal function ok(e) return e and e.pos and e.alive and e.targetable and math.abs(e.pos.y-p.pos.y)<=6 and not TensorCore.hasBuff(e,775) end\nlocal want\n-- Brionac's Magitek Core (upstairs) takes priority whenever it is up on your floor\nfor _,c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n if ok(c) then want=c break end\nend\nif not want then\n if t and ok(t) and ids[t.contentid] then return false end\n local best\n for cid in pairs(ids) do\n  for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n   if ok(b) then\n    local d=TensorCore.getDistance2d(p.pos,b.pos)\n    if d<80 and (not best or d<best) then want,best=b,d end\n   end\n  end\n end\nend\nif not want then\n -- every boss is invincible: hit the nearest add instead\n if t and ok(t) and not ids[t.contentid] and t.id~=p.id then return false end\n local best\n for _,e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if ok(e) and not ids[e.contentid] then\n   local d=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or d<best then want,best=e,d end\n  end\n end\nend\nif not want then return false end\ndata.cllWantId=want.id\nreturn not (t and t.id==want.id)",
 						dequeueIfLuaFalse = true,
-						name = "In combat in Castrum Lacus Litore without the right target",
+						name = "Needs a different target",
 						uuid = "ac9d1a2b-833a-a1e9-ab3c-fe5762b460a9",
 						version = 3,
 					},
@@ -2238,6 +2238,89 @@ local tbl =
 			eventType = 3,
 			name = "[CLL] AutoSim caster downtime windows for the mechanics",
 			uuid = "faf5022e-2930-43b5-b74f-c75176ed7628",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' then now=0 end\nif e.kind=='Gain' then\n -- the end is unknown until the buff drops, so close it generously and correct it on Lose\n local id=api.addAutoSimPhase('FullDowntime',now,now+60,1)\n data.cllInvuln={id=id,start=now}\nelseif data.cllInvuln then\n local p=data.cllInvuln\n if p.id then api.setAutoSimPhase(p.id,p.start,math.max(now,p.start+0.1),1) end\n data.cllInvuln=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"cd13006a-d6c2-daf3-ad3e-8591e4792c1b",
+								true,
+							},
+							
+							{
+								"0695c21c-149a-6e67-a8d7-b4793d418835",
+								true,
+							},
+							
+							{
+								"be85ee4f-263a-b434-bb64-e1c1e0614b05",
+								true,
+							},
+						},
+						name = "Mark the invincible stretch as full downtime",
+						uuid = "7055870c-81a6-100e-908e-a1ede73142c2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "cd13006a-d6c2-daf3-ad3e-8591e4792c1b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "0695c21c-149a-6e67-a8d7-b4793d418835",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nreturn e.buffID==775 and e.entityContentID==9433 and (e.kind=='Gain' or e.kind=='Lose')",
+						dequeueIfLuaFalse = true,
+						name = "Albeleo gains or loses Invincibility",
+						uuid = "be85ee4f-263a-b434-bb64-e1c1e0614b05",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/AutoSim",
+			eventType = 8,
+			name = "[CLL] Albeleo Invincibility - AutoSim full downtime",
+			uuid = "a78010ca-ba1a-0b60-8bb7-e19bba1c25cb",
 			version = 2,
 		},
 	},
@@ -2404,7 +2487,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\n-- BossMod: a 47y cone with a 65 degree half angle (130 degrees across); the orb shapes have their own reactions\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,p.x,p.y,p.z,47,math.rad(130),p.h,0,false,true)",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\n-- 47y cone. BossMod (a WIP module) says 130 degrees across, but in both logged casts (27.6s and 102.6s) nobody was hit while players stood 54 and 59 degrees off the boss's facing, so the real cone is narrower than 109; 100 keeps a small margin\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,p.x,p.y,p.z,47,math.rad(100),p.h,0,false,true)",
 						conditions = 
 						{
 							
@@ -2994,6 +3077,72 @@ local tbl =
 			eventType = 18,
 			name = "[CLL] Albeleo - cannon and laser circles",
 			uuid = "491ad81d-3076-cac8-a733-961195fa42c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor((e.channelTimeMax or 3.7)*1000)\n-- a gaze from one of Albeleo's adds while he is invincible; callout only, no forced facing\nTensorCore.addAlertText(ms,'Look away',1,2,true,75)",
+						conditions = 
+						{
+							
+							{
+								"43636682-5532-722f-a3a1-e5312becddf1",
+								true,
+							},
+							
+							{
+								"dc64ae71-2ab7-fbad-979a-b1be8e4d5b56",
+								true,
+							},
+						},
+						name = "Call out Look away",
+						uuid = "b81f3abc-3b6b-aeb4-97af-d330d349c1b8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "43636682-5532-722f-a3a1-e5312becddf1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==21508",
+						dequeueIfLuaFalse = true,
+						name = "Baleful Gaze",
+						uuid = "dc64ae71-2ab7-fbad-979a-b1be8e4d5b56",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Albeleo",
+			eventType = 3,
+			name = "[CLL] Albeleo's Monstrosity - Baleful Gaze look away callout",
+			uuid = "bdf9eed8-15a3-524d-8419-304455a5b376",
 			version = 2,
 		},
 	},
