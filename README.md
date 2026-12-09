@@ -56,6 +56,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
+
 - Missing attacks added from BossMod: donut attacks that were drawn as full circles or not at all (From Beyond the Grave Soul Purge, There Would Be Blood Plague of Locusts, Never Cry Wolf Storm Without, Worn to a Shadow Frigid Pulse, With Diremite and Main Earthbreaker rings, Here Comes the Cavalry Far Afield, and the Dalriada Frigid Pulse, Magitek Halo and Ultimate Pseudoterror), Purifying Light, the Magitek Crossray and Fire Brand crosses, spread circles on players in Saunion and Dawon, Chain Cannon in Feeling the Burn, and the moving Cloud to Ground exaflare lines in Looks to Die For. (09-12-2026)
 
 - A Familiar Face (4th-make Hashmal): the double exaflare of Intractable Land now shows the moving circles, the next four explosions of each line ahead of time. (09-12-2026)

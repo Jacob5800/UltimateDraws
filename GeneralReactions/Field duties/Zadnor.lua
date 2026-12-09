@@ -320,7 +320,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[24103]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[24103]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        -- spreads and stacks aimed at a player follow that player; ground circles stay put\n        if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n            drawer:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\n        else\n            drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -378,7 +378,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        -- spreads and stacks aimed at a player follow that player; ground circles stay put\n        if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n            drawer:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\n        else\n            drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -436,7 +436,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23931]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23931]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        -- spreads and stacks aimed at a player follow that player; ground circles stay put\n        if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n            drawer:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\n        else\n            drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -726,7 +726,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        -- spreads and stacks aimed at a player follow that player; ground circles stay put\n        if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n            drawer:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\n        else\n            drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -850,7 +850,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23977]=180,[23978]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\n-- cone full angles come from BossMod where listed; other cones default to 90 (unverified)\nlocal cones={[23977]=180,[23978]=180}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        -- spreads and stacks aimed at a player follow that player; ground circles stay put\n        if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n            drawer:addTimedCircleOnEnt(ms,e.targetAttach,e.aoeLength,0,false,true)\n        else\n            drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        end\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -903,17 +903,17 @@ local tbl =
 						{
 							
 							{
-								"f2c19da7-5990-0ca1-a3cc-93ca12634bb5",
+								"ad867606-f770-1b73-8040-dcf1657bd617",
 								true,
 							},
 							
 							{
-								"9247fdc8-8191-f454-8366-266c1794fac4",
+								"ba5327ce-00ef-024b-80b1-01b524c1d851",
 								true,
 							},
 						},
 						name = "Draw the following circles",
-						uuid = "1f96a00e-71a4-0f76-8914-6b666aefddab",
+						uuid = "7236c970-7597-72ab-a744-fe859bbab7e1",
 						version = 2.1,
 					},
 				},
@@ -929,7 +929,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 975,
 						name = "Zadnor map",
-						uuid = "f2c19da7-5990-0ca1-a3cc-93ca12634bb5",
+						uuid = "ad867606-f770-1b73-8040-dcf1657bd617",
 						version = 3,
 					},
 				},
@@ -941,7 +941,7 @@ local tbl =
 						conditionLua = "return eventArgs.aoeID==23972 and not eventArgs.friendly",
 						dequeueIfLuaFalse = true,
 						name = "Cloud to Ground first circle",
-						uuid = "9247fdc8-8191-f454-8366-266c1794fac4",
+						uuid = "ba5327ce-00ef-024b-80b1-01b524c1d851",
 						version = 3,
 					},
 				},
@@ -949,7 +949,7 @@ local tbl =
 			displayPath = "Draws/Looks to Die For",
 			eventType = 18,
 			name = "[Zadnor CE] Looks to Die For - Cloud to Ground exaflare lines",
-			uuid = "50523a8b-382c-1757-b84b-e93bbba4c205",
+			uuid = "5079b621-c899-b117-ae63-fbab452d8292",
 			version = 2,
 		},
 	},
@@ -1428,22 +1428,22 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\nif id==24115 then\n -- Purifying Light: 12y circle that cleanses doom\n drawer:addTimedCircle(ms,e.x,e.y,e.z,12,0,false,true)\n return\nend\nif id==23991 or id==24019 then\n -- Magitek Crossray and Fire Brand: a cross made of two lanes\n for k=0,1 do drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+k*math.pi/2,0,false,true) drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+math.pi+k*math.pi/2,0,false,true) end\n return\nend\nif id==24005 or id==24002 or id==24003 then\n -- circles on players: High-Powered Magitek Ray 5, Anti-Personnel Missile and Missile Salvo 6\n if e.targetAttach and e.targetAttach>0 then drawer:addTimedCircleOnEnt(ms,e.targetAttach,id==24005 and 5 or 6,0,false,true) end\n return\nend\n-- inner and outer radius from BossMod: Soul Purge, Plague of Locusts, Storm Without, Frigid Pulse (x2 alkonost, Dawon), Earthbreaker x2, Far Afield, Magitek Halo, Ultimate Pseudoterror\nlocal d={[24101]={10,30},[23569]={6,40},[23595]={10,40},[24130]={8,25},[24133]={8,25},[24083]={10,20},[24084]={20,30},[23947]={10,30},[24362]={8,25},[24365]={8,25},[24701]={12,60},[23989]={9,60},[23715]={15,70}}\nlocal r=d[id]\nif r then drawer:addTimedDonut(ms,e.x,e.y,e.z,r[1],r[2],0,false,true) end",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\nif id==24115 then\n -- Purifying Light: 12y circle that cleanses doom\n drawer:addTimedCircle(ms,e.x,e.y,e.z,12,0,false,true)\n return\nend\nif id==23991 or id==24019 then\n -- Magitek Crossray and Fire Brand: a cross made of two lanes\n for k=0,1 do drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+k*math.pi/2,0,false,true) drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+math.pi+k*math.pi/2,0,false,true) end\n return\nend\nif id==24005 or id==24002 or id==24003 then\n -- High-Powered Magitek Ray 5, Anti-Personnel Missile and Missile Salvo 6: on the player while the cast runs, on the ground when it is aimed at a spot\n local r=id==24005 and 5 or 6\n if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n  drawer:addTimedCircleOnEnt(ms,e.targetAttach,r,0,false,true)\n else\n  drawer:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\n end\n return\nend\n-- inner and outer radius from BossMod: Soul Purge, Plague of Locusts, Storm Without, Frigid Pulse (x2 alkonost, Dawon), Earthbreaker x2, Far Afield, Magitek Halo, Ultimate Pseudoterror\nlocal d={[24101]={10,30},[23569]={6,40},[23595]={10,40},[24130]={8,25},[24133]={8,25},[24083]={10,20},[24084]={20,30},[23947]={10,30},[24362]={8,25},[24365]={8,25},[24701]={12,60},[23989]={9,60},[23715]={15,70}}\nlocal r=d[id]\nif r then drawer:addTimedDonut(ms,e.x,e.y,e.z,r[1],r[2],0,false,true) end",
 						conditions = 
 						{
 							
 							{
-								"d85ada6e-6738-217a-9da9-986e63fedafb",
+								"e1b2c003-dd4a-aa78-a747-49c3ee48389e",
 								true,
 							},
 							
 							{
-								"32e037cb-0838-1469-b392-e5f9cb76fd7b",
+								"ae7d12a6-e18f-86cb-a8df-57cc937c068a",
 								true,
 							},
 						},
 						name = "Draw attack",
-						uuid = "df50f0ca-0327-b8cb-97a3-c6cecce355bc",
+						uuid = "c289f298-9ef0-0068-8709-59cc62b64c0c",
 						version = 2.1,
 					},
 				},
@@ -1459,7 +1459,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 975,
 						name = "Zadnor map",
-						uuid = "d85ada6e-6738-217a-9da9-986e63fedafb",
+						uuid = "e1b2c003-dd4a-aa78-a747-49c3ee48389e",
 						version = 3,
 					},
 				},
@@ -1471,7 +1471,7 @@ local tbl =
 						conditionLua = "if eventArgs.friendly then return false end\nlocal ids={[24101]=true,[23569]=true,[23595]=true,[24130]=true,[24133]=true,[24083]=true,[24084]=true,[23947]=true,[24115]=true,[24362]=true,[24365]=true,[24701]=true,[23989]=true,[23715]=true,[23991]=true,[24019]=true,[24005]=true,[24002]=true,[24003]=true}\nreturn ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
 						name = "Donut, cross or spread attack",
-						uuid = "32e037cb-0838-1469-b392-e5f9cb76fd7b",
+						uuid = "ae7d12a6-e18f-86cb-a8df-57cc937c068a",
 						version = 3,
 					},
 				},
@@ -1479,7 +1479,7 @@ local tbl =
 			displayPath = "Draws",
 			eventType = 18,
 			name = "[Zadnor CE] Donuts, crosses and spread circles (BossMod)",
-			uuid = "b9882850-b316-4d5f-bf1d-dad3c1d3af36",
+			uuid = "e1c957a6-0732-614d-9574-a7e2a22bd8b8",
 			version = 2,
 		},
 	},
