@@ -3264,7 +3264,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\n-- BossMod: Aero IV is a 15-30 donut around the helper, Thunder IV an 18y circle, Burst II and Tornado 6y circles, Shock a 35y circle\nif id==20352 or id==20358 then\n drawer:addTimedDonut(ms,e.x,e.y,e.z,15,30,0,false,true)\nelse\n local r=({[20363]=6,[20368]=6,[20366]=35,[20351]=18,[20357]=18})[id]\n drawer:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal r=({[20363]=6,[20368]=6,[20366]=35,[20351]=18,[20357]=18})[e.aoeID]\n-- BossMod: Thunder IV is an 18y circle, Burst II and Tornado 6y circles, Shock a 35y circle (the Aero IV donut is drawn from its cast start by its own reaction)\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)",
 						conditions = 
 						{
 							
@@ -3304,7 +3304,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local ids={[20352]=true,[20358]=true,[20363]=true,[20366]=true,[20368]=true,[20351]=true,[20357]=true}\nreturn not eventArgs.friendly and ids[eventArgs.aoeID]==true",
+						conditionLua = "local ids={[20363]=true,[20366]=true,[20368]=true,[20351]=true,[20357]=true}\nreturn not eventArgs.friendly and ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
 						name = "This Adrammelech attack",
 						uuid = "2cfb750d-a897-fd4d-add2-8f783993da33",
@@ -3847,6 +3847,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal id=e.spellID\nlocal element,text\nif id==20350 or id==20556 or id==20557 or id==20356 or id==21464 then element,text='water','Water: knockback'\nelseif id==21594 or id==21596 or id==20348 or id==20554 then element,text='fire','Fire: stand still after the cast (Pyretic)'\nelseif id==21595 or id==21597 or id==20555 or id==20349 then element,text='blizzard','Blizzard: deep freeze'\nelseif id==20352 or id==20358 then element,text='aero','Aero: stay inside the donut hole'\nelse element,text='thunder','Thunder: get out of the circle' end\n-- Aero IV is a 15-30 donut around the caster (BossMod); drawn from the cast start\nif element=='aero' then\n local c=TensorCore.mGetEntity(e.entityID)\n if c and c.pos then TensorCore.getStaticDrawer(0x603333FF,2):addTimedDonut(ms,c.pos.x,c.pos.y,c.pos.z,15,30,0,false,true) end\nend\n-- several helpers cast the same element together: call it out once\nlocal seen=data.cllAdraCall or {}\ndata.cllAdraCall=seen\nlocal now=Now()\nif seen[element] and now-seen[element]<1500 then return end\nseen[element]=now\nTensorCore.addAlertText(ms,text,1,2,true,75)",
+						conditions = 
+						{
+							
+							{
+								"af12e653-e83e-fa19-baa5-3f1554d5be2b",
+								true,
+							},
+							
+							{
+								"4781bedf-da45-30e8-8841-64b6cfd112b4",
+								true,
+							},
+						},
+						name = "Draw the Aero donut and call out the element",
+						uuid = "ff00f2ac-06ff-3eb3-bfe8-3c086790d272",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "af12e653-e83e-fa19-baa5-3f1554d5be2b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID~=9442 then return false end\nlocal id=eventArgs.spellID\nreturn id==20350 or id==20556 or id==20557 or id==20356 or id==21464 or id==21594 or id==21596 or id==20348 or id==20554 or id==21595 or id==21597 or id==20555 or id==20349 or id==20352 or id==20358 or id==20351 or id==20357",
+						dequeueIfLuaFalse = true,
+						name = "An Adrammelech element cast",
+						uuid = "4781bedf-da45-30e8-8841-64b6cfd112b4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			eventType = 3,
+			name = "[CLL Adrammelech] Elemental IV - Aero donut and callouts",
+			uuid = "44ee632b-72c9-2997-92c2-4b6ae1afea9e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Castrum Lacus Litore",
 			name = "Utility",
 			uuid = "5c2c3b87-564e-bca4-8979-4d59bd3aaa1f",
@@ -3864,7 +3930,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3904,7 +3970,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "6c631d39-404d-fa85-b9e9-7ff8398ec124",
@@ -3917,6 +3983,54 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 1,
 			uuid = "6a00bf02-23e6-9953-9244-feb2f90a8163",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\n-- Adrammelech's Arcane Spheres: no ACR (Reaper, Bard, Black Mage, Samurai and the rest) should DoT or Smart DoT them\nlocal contentID = 9451\nlocal label = \"[CLL] Arcane Sphere\"\nlocal api = TensorCore.API.TensorACR\nlocal eligible = player.localmapid == 920 and player.pos ~= nil and player.pos.z < -100\nlocal state = CLLArcaneSphereDoT\n\n-- Restore the previous entry on leaving the raid or changing jobs.\n-- Keep this state outside pull data so a wipe does not lose the original values.\nif state and (not eligible or state.job ~= player.job) then\n    local entry = state.entry\n    if entry and entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n        if state.created then\n            entry.enabled = false\n            if player.job == state.job and api.getBlacklistEntry(contentID) then\n                local current = api.addBlacklistEntry(contentID)\n                if current == entry and current.name == label then\n                    api.deleteBlacklistEntry(contentID)\n                end\n            end\n        else\n            entry.enabled = state.enabled\n            entry.allowIfTarget = state.allowIfTarget\n            entry.allowSmartDoT = state.allowSmartDoT\n        end\n    end\n    CLLArcaneSphereDoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- recorded before the attempt so an unsupported ACR is not retried every update\n    CLLArcaneSphereDoT = { job = player.job }\n    local supported, exists = pcall(api.getBlacklistEntry, contentID)\n    if supported then\n        local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n        if ok and entry then\n            CLLArcaneSphereDoT = {\n                job = player.job, entry = entry, created = not exists,\n                enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                allowSmartDoT = entry.allowSmartDoT,\n            }\n            entry.enabled = true\n            entry.allowIfTarget = false\n            entry.allowSmartDoT = false\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"71c376da-44d8-36a2-a98b-7a067d56f5dd",
+								true,
+							},
+						},
+						name = "Apply or restore the Arcane Sphere DoT blacklist",
+						uuid = "d88d8a54-dde7-0b77-b51a-be57a6a18632",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal eligible = player.localmapid == 920 and player.pos ~= nil and player.pos.z < -100\nlocal state = CLLArcaneSphereDoT\nif state then return not eligible or state.job ~= player.job end\nreturn eligible",
+						dequeueIfLuaFalse = true,
+						name = "Setup or cleanup is due",
+						uuid = "71c376da-44d8-36a2-a98b-7a067d56f5dd",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Utility",
+			name = "[CLL] Arcane Sphere - DoT blacklist",
+			throttleTime = 500,
+			uuid = "6bbcfaa3-4836-ad4f-9296-1e406077b74d",
 			version = 2,
 		},
 	}, 
