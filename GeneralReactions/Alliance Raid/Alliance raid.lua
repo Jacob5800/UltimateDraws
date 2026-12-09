@@ -9298,6 +9298,55 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api = TensorCore.API.TensorACR\n-- only ACRs with a DoT blacklist (BRD, BLM, SAM, RPR) provide these functions\nif not (api and api.addBlacklistEntry and api.saveDotBlacklist) then return end\nlocal entry = api.addBlacklistEntry(13606, \"Sprinkler\")\nif entry and (not entry.enabled or entry.allowIfTarget or entry.allowSmartDoT) then\n    entry.enabled = true\n    entry.allowIfTarget = false\n    entry.allowSmartDoT = false\n    api.saveDotBlacklist()\nend",
+						conditions = 
+						{
+							
+							{
+								"63e24cf4-b01a-de03-9d47-0b65694c9530",
+								true,
+							},
+						},
+						name = "Block direct and Smart DoT on Sprinkler",
+						uuid = "3fa309bd-593f-8f2b-9eaa-8eb9c050b854",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID ~= 13606 then return false end\nlocal player = TensorCore.mGetPlayer()\nreturn player ~= nil and player.localmapid == 1248",
+						dequeueIfLuaFalse = true,
+						name = "Sprinkler spawned in Jeuno",
+						uuid = "63e24cf4-b01a-de03-9d47-0b65694c9530",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Jeuno",
+			eventType = 5,
+			name = "[Jeuno] Sprinkler - DoT blacklist",
+			timeout = 2,
+			uuid = "03c9c864-1d8b-9f8f-ab9b-12eecb352848",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Echoes of Vana’diel",
 			uuid = "989af0c8-88e5-5e19-8208-581b3a68d395",
