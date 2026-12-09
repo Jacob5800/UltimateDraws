@@ -329,6 +329,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Jeuno, Ark Angels: while you have a Hero assignment, Smart DoT is now turned off along with AoE, so you no longer DoT angels that aren't yours. Your setting comes back when the assignment ends. (09-12-2026)
+
 - Jeuno: Sprinklers are now on the DoT blacklist for Bard, Black Mage, Samurai and Reaper. (09-12-2026)
 
 - The World of Darkness: Angra Mainyu's frontal Stare beam is now drawn ahead of time, following the direction the boss faces. (08-12-2026)
@@ -346,8 +348,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Added the Royal City of Rabanastre. Mateus: red AOE, spread and Snowpierce charge draws, an approximate Ball of Ice spiral preview, green soak and air-bubble circles, callouts, countdown boss targeting and AutoSim. Hashmal: early red lanes where the Control Towers will fall, Hammerfall circles, attack draws, AutoSim, and Quake IV added to the Moogle Telegraphs blacklist. Ice Azer, Flume Toad, Blizzard III, Archaeodemons, Shades and Shards of Emptiness are on a DoT blacklist for Bard, Black Mage, Samurai and Reaper, and Jeuno's Darter blacklist now covers Reaper too. Rofocale: draws for its charges, cleaves, lines, circles, binding traps and Trample, green Dark Geas soak circles, charge and Trample callouts, and AutoSim. Argath: AOE draws and Judgment Blade squares, automatic handling of Divine Commandment (keeps you still, jumps, or faces you the right way for Mask of Truth and Mask of Lies, with callouts), and AutoSim. (30-11-2026)
 
 - Reaper added to the short-lived target DoT blacklists in Orbonne Monastery and the Copied Factory, and new blacklists for Jeuno's Vanguard's Slime and the Copied Factory's Marx L for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
-
-- Orbonne Monastery, Ultima: red Time Eruption clocks with green safe squares, early Towerfall lanes, a Hammerfall circle, circles that follow the water tornadoes and the binding traps, Eastward/Westward March lanes with a green safe area (Grand Cross now shifts with the March too), Ruination added to the BRD and SAM DoT blacklist, and a shorter Acceleration Bomb callout. (29-11-2026)
 
 ### EX1 Valigarmanda
 

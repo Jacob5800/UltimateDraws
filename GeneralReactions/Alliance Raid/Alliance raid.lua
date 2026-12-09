@@ -4582,7 +4582,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Capture the active ACR's actual variables, including pre-existing false values.\nif not jacobArkAoeGuard then\n local saved={vars={}}\n for _,toggle in ipairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n  if string.match(toggle.var,\"_AOE$\") or string.match(toggle.var,\"_SmartAOE$\") then\n   if type(_G[toggle.var])==\"boolean\" then saved.vars[toggle.var]=_G[toggle.var] end\n  end\n end\n jacobArkAoeGuard=saved\nend\nlocal saved=jacobArkAoeGuard\nif saved.vars then for var in pairs(saved.vars) do _G[var]=false end end\nself.used=true\n",
+						actionLua = "-- Capture the active ACR's actual variables, including pre-existing false values.\n-- Smart DoT too: it would dot Ark Angels that are not the assigned one.\nif not jacobArkAoeGuard then\n local saved={vars={}}\n for _,toggle in ipairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n  if string.match(toggle.var,\"_AOE$\") or string.match(toggle.var,\"_SmartAOE$\") or string.match(toggle.var,\"_SmartDoT$\") then\n   if type(_G[toggle.var])==\"boolean\" then saved.vars[toggle.var]=_G[toggle.var] end\n  end\n end\n jacobArkAoeGuard=saved\nend\nlocal saved=jacobArkAoeGuard\nif saved.vars then for var in pairs(saved.vars) do _G[var]=false end end\nself.used=true\n",
 						conditions = 
 						{
 							
@@ -4601,7 +4601,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Capture and suppress active ACR AoE options",
+						name = "Capture and suppress active ACR AoE and Smart DoT options",
 						uuid = "3c31acaa-dc76-b77c-b0ec-33037beb9a9d",
 						version = 2.1,
 					},
