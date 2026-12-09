@@ -236,7 +236,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### DSR
 
-- LPDU draws: the P1 Pure of Heart Brightwing cones now follow the two tethered players smoothly instead of jumping a few times per second. (09-12-2026)
+- LPDU draws: the P1 Pure of Heart Brightwing cones now follow the two tethered players smoothly instead of jumping a few times per second. The same goes for the P5 Wrath protean cones, the P6 breath cones and your P3 Dive from Grace facing preview ring. (09-12-2026)
 - LPDU draws: updated for the new TensorReactions buff event. Personal debuff guidance (Spiral Pierce/jump orders, Skyblind, Wroth Flames, Doom, Vow, fire/ice) and the Dragonking sword read now react only when a status is gained, and use the real debuff length for their timers. (08-12-2026)
 - LPDU draws: Sanctity of the Ward callouts reworked: SAFESPOT when the icons appear; once you reach your spot it calls CLOCKWISE or COUNTERCLOCKWISE, and that direction stays visible above you until the dodge is done. (06-12-2026)
 - LPDU draws: during P2 Sanctity of the Ward, CLOCKWISE / COUNTERCLOCKWISE (then INTO CLEARED ORBS) now stays visible above your character, so you no longer depend on the TTS. The callout now just says CLOCKWISE or COUNTERCLOCKWISE, and says SAFESPOT - CW / CCW once you reach your spot. New traffic-light arrow (P2 settings, on by default): at your first safespot the arrow to the cleared orbs is red while you wait, orange about 1 second before you move, and green when you go. Toggle "Sanctity: direction text above you" in the P2 settings (on by default). (06-12-2026)
