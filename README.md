@@ -329,6 +329,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Jeuno: Sprinklers are now on the DoT blacklist for Bard, Black Mage, Samurai and Reaper. (09-12-2026)
+
 - The World of Darkness: Angra Mainyu's frontal Stare beam is now drawn ahead of time, following the direction the boss faces. (08-12-2026)
 
 - Windurst: The Third Walk: targets the boss at the pull and switches to the right adds (skipping shielded Gordius Systems, and following you between Shinryu's upper and lower floor with AoE off so it cannot cleave the other part), resyncs AutoSim when a boss returns, turns Duty Helper, Prepull Helper and Start Combat off, uses Surecast or Arm's Length before knockbacks, faces the right way for gazes, and stops or jumps for Shinryu's move icons. (08-12-2026)
@@ -346,8 +348,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Reaper added to the short-lived target DoT blacklists in Orbonne Monastery and the Copied Factory, and new blacklists for Jeuno's Vanguard's Slime and the Copied Factory's Marx L for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
 
 - Orbonne Monastery, Ultima: red Time Eruption clocks with green safe squares, early Towerfall lanes, a Hammerfall circle, circles that follow the water tornadoes and the binding traps, Eastward/Westward March lanes with a green safe area (Grand Cross now shifts with the March too), Ruination added to the BRD and SAM DoT blacklist, and a shorter Acceleration Bomb callout. (29-11-2026)
-
-- In Orbonne Monastery, Ultima now shows where Holy IV spreads land and previews Grand Cross in red with green safe areas. (29-11-2026)
 
 ### EX1 Valigarmanda
 
