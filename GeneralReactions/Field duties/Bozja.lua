@@ -2013,6 +2013,238 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nlocal player = TensorCore.mGetPlayer()\nlocal closest, distance\nfor _, cid in ipairs({9439,9436,9433,9442}) do\n    for _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n        if player and player.pos and boss.pos and boss.alive and boss.targetable and math.abs(boss.pos.y-player.pos.y)<=6 then\n            local d = TensorCore.getDistance2d(player.pos, boss.pos)\n            if d < 80 and (not distance or d < distance) then closest, distance = boss, d end\n        end\n    end\nend\nif closest then Player:SetTarget(closest.id) end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"8a644d2f-02c8-4aff-9ed3-be7ba04dd4c0",
+								true,
+							},
+							
+							{
+								"caa9a3d5-9e01-2648-8059-13f24398f664",
+								true,
+							},
+						},
+						name = "Start Combat off, target the nearest boss on your floor",
+						uuid = "86aa1d73-af03-fa1b-8c76-11db82cce3e5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "8a644d2f-02c8-4aff-9ed3-be7ba04dd4c0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.pos and p.pos.z<-100)",
+						dequeueIfLuaFalse = true,
+						name = "In Castrum Lacus Litore",
+						uuid = "caa9a3d5-9e01-2648-8059-13f24398f664",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/AutoSim",
+			eventType = 16,
+			name = "[CLL] Countdown boss target",
+			uuid = "93c411af-aa82-e844-9956-5aaf53682207",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player or not player.pos then return end\n-- Brionac's Magitek Core (upstairs) first\nfor _, c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n    if c.pos and c.alive and c.targetable and math.abs(c.pos.y-player.pos.y)<=6 then\n        Player:SetTarget(c.id)\n        self.used = true\n        return\n    end\nend\nlocal closest, distance\nfor _, cid in ipairs({9439,9436,9433,9442}) do\n    for _, boss in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n        if boss.pos and boss.alive and boss.targetable and math.abs(boss.pos.y-player.pos.y)<=6 then\n            local d = TensorCore.getDistance2d(player.pos, boss.pos)\n            if d < 80 and (not distance or d < distance) then closest, distance = boss, d end\n        end\n    end\nend\nif closest then Player:SetTarget(closest.id) end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"a02b4762-5b85-8c33-8715-96a68d1c2466",
+								true,
+							},
+							
+							{
+								"73cc0cce-2b98-85fa-b4a1-70ff7c8ca2a8",
+								true,
+							},
+							
+							{
+								"ac9d1a2b-833a-a1e9-ab3c-fe5762b460a9",
+								true,
+							},
+						},
+						name = "Target the Magitek Core, else the nearest boss on your floor",
+						uuid = "587446ee-b3d8-d4d7-8793-a6f5b4d40dad",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "a02b4762-5b85-8c33-8715-96a68d1c2466",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "73cc0cce-2b98-85fa-b4a1-70ff7c8ca2a8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\n-- Brionac's Magitek Core (upstairs) takes priority whenever it is up on your floor\nlocal core\nfor _, c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n if c.pos and c.alive and c.targetable and math.abs(c.pos.y-p.pos.y)<=6 then core=c break end\nend\nif core then return not (t and t.id==core.id) end\nif t and t.alive and t.targetable and t.pos and math.abs(t.pos.y-p.pos.y)<=6 then\n local ids={[9439]=true,[9436]=true,[9433]=true,[9442]=true}\n if ids[t.contentid] then return false end\nend\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "In combat in Castrum Lacus Litore without the right target",
+						uuid = "ac9d1a2b-833a-a1e9-ab3c-fe5762b460a9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/AutoSim",
+			name = "[CLL] Auto target the boss",
+			throttleTime = 1000,
+			uuid = "46ded62a-345c-5b25-81c0-b4e18c9b9061",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or not e.channelTimeMax or e.channelTimeMax<=0 then return end\nlocal hit=now+e.channelTimeMax\n-- Fire IV: Pyretic arrives about 1.1s after it resolves and lasts 2s, so nothing can be cast from just before the hit until it ends\nlocal fire={[21594]=true,[21596]=true,[20348]=true,[20554]=true}\nif fire[e.spellID] then\n api.addAutoSimPhase('CasterDowntime',math.max(now,hit-1),hit+3.2,1)\n return\nend\n-- seconds before the hit you spend moving out of the mechanic (BossMod shapes and the log's cast times)\nlocal lead={[20985]=1.5,[20971]=2.5,[20976]=3,[20977]=3,[20942]=2.5,[20943]=2.5,[20945]=1.7,[20946]=1.7,[20955]=2.5,[21502]=1.5,[21506]=2,[21505]=1.5,[21503]=1.5,[20352]=2,[20358]=2,[20351]=2,[20357]=2,[20363]=1.5,[20368]=1.5,[20366]=3,[20365]=2,[20558]=2,[20559]=2,[20560]=2,[20561]=2,[20562]=2}\nlocal l=lead[e.spellID]\nif not l then return end\napi.addAutoSimPhase('CasterDowntime',math.max(now,hit-l),hit,1)",
+						conditions = 
+						{
+							
+							{
+								"1b642db9-0d56-4a01-af59-091d0d290a86",
+								true,
+							},
+							
+							{
+								"eacc9b58-055c-6267-b7a1-6fe4cb65ec46",
+								true,
+							},
+							
+							{
+								"8849dc9b-91ab-1738-9d0a-419305e6ad29",
+								true,
+							},
+						},
+						name = "Add the caster downtime",
+						uuid = "6676b8b4-ab6e-70a2-8f62-da794d4c74c4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "1b642db9-0d56-4a01-af59-091d0d290a86",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "eacc9b58-055c-6267-b7a1-6fe4cb65ec46",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nlocal moves={[20985]=true,[20971]=true,[20976]=true,[20977]=true,[20942]=true,[20943]=true,[20945]=true,[20946]=true,[20955]=true,[21502]=true,[21506]=true,[21505]=true,[21503]=true,[20352]=true,[20358]=true,[20351]=true,[20357]=true,[20363]=true,[20368]=true,[20366]=true,[20365]=true,[20558]=true,[20559]=true,[20560]=true,[20561]=true,[20562]=true,[21594]=true,[21596]=true,[20348]=true,[20554]=true}\nif not moves[id] then return false end\nlocal c=eventArgs.entityContentID\nreturn c==9439 or c==9436 or c==9433 or c==9442 or c==9437 or c==9438",
+						dequeueIfLuaFalse = true,
+						name = "A mechanic you have to move for",
+						uuid = "8849dc9b-91ab-1738-9d0a-419305e6ad29",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/AutoSim",
+			eventType = 3,
+			name = "[CLL] AutoSim caster downtime windows for the mechanics",
+			uuid = "faf5022e-2930-43b5-b74f-c75176ed7628",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Castrum Lacus Litore",
 			name = "Gate",
 			uuid = "bdb1dd99-0275-881d-908a-ea8c0314c1bb",
@@ -2172,7 +2404,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.spellID\n-- BossMod: Lightburst is a 5-20 donut, Shadow Burst a 12y circle, False Thunder a 47y cone (angle unknown there, 90 is a guess)\nif id==20945 then\n drawer:addTimedDonut(ms,p.x,p.y,p.z,5,20,0,false,true)\nelseif id==20946 then\n drawer:addTimedCircle(ms,p.x,p.y,p.z,12,0,false,true)\nelse\n drawer:addTimedCone(ms,p.x,p.y,p.z,47,math.rad(90),p.h,0,false,true)\nend",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\n-- BossMod: a 47y cone with a 65 degree half angle (130 degrees across); the orb shapes have their own reactions\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,p.x,p.y,p.z,47,math.rad(130),p.h,0,false,true)",
 						conditions = 
 						{
 							
@@ -2212,9 +2444,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id=eventArgs.spellID\nreturn id==20945 or id==20946 or id==20942 or id==20943",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==20942 or id==20943",
 						dequeueIfLuaFalse = true,
-						name = "Lightburst, Shadow Burst or False Thunder",
+						name = "False Thunder",
 						uuid = "208e0fdc-8e14-0d29-80d2-6f0d55219afa",
 						version = 3,
 					},
@@ -2222,7 +2454,7 @@ local tbl =
 			},
 			displayPath = "Castrum Lacus Litore/Brionac",
 			eventType = 3,
-			name = "[CLL] Brionac - spheres and False Thunder from cast start",
+			name = "[CLL] Brionac - False Thunder from cast start",
 			uuid = "c36f9efb-0c00-1e57-8497-bf1918ba2c22",
 			version = 2,
 		},
@@ -2290,6 +2522,336 @@ local tbl =
 			eventType = 18,
 			name = "[CLL] Brionac - Voltstream lane",
 			uuid = "41a6da8b-d230-e37f-a279-954fc90e7ac8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal o=TensorCore.mGetEntity(e.entityID)\nif not o or not o.pos then return end\n-- BossMod: an orb bursts 10.7s after it spawns, at the spot it spawned at (until a Pole Shift swaps it)\ndata.cllOrbs=data.cllOrbs or {}\ndata.cllOrbs[e.entityID]={light=e.entityContentID==9437,x=o.pos.x,y=o.pos.y,z=o.pos.z,at=Now()+10700}",
+						conditions = 
+						{
+							
+							{
+								"b80c005c-4c5a-d322-8721-bbe982f0eb4d",
+								true,
+							},
+							
+							{
+								"2300ae47-aca3-94a8-8830-4cd8917bed6f",
+								true,
+							},
+						},
+						name = "Register the orb",
+						uuid = "d59bde6b-1f81-1520-a1b7-6d66df1d989f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "b80c005c-4c5a-d322-8721-bbe982f0eb4d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==9437 or eventArgs.entityContentID==9438",
+						dequeueIfLuaFalse = true,
+						name = "Lightsphere or Shadowsphere",
+						uuid = "2300ae47-aca3-94a8-8830-4cd8917bed6f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 5,
+			name = "[CLL] Brionac - orb spawned (BossMod timing)",
+			uuid = "42467f39-d9ef-23c8-b1be-ac7ceb883298",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod: the last 6s before an orb bursts, a Lightsphere shows a 5-20 donut and a Shadowsphere a 12y circle at its burst spot\nlocal now=Now()\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nfor id,b in pairs(data.cllOrbs) do\n if now>b.at+1500 then\n  data.cllOrbs[id]=nil\n elseif b.at-now<6000 then\n  if b.light then drawer:addDonut(b.x,b.y,b.z,5,20,false) else drawer:addCircle(b.x,b.y,b.z,12,false) end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"16e4c8e2-922f-1aa6-ba70-b49406d6d712",
+								true,
+							},
+							
+							{
+								"6246d72c-0030-af9e-a201-2db2190e5f5b",
+								true,
+							},
+						},
+						name = "Draw the next bursts",
+						uuid = "fef9fead-9100-3044-818d-db0eef946d7d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "16e4c8e2-922f-1aa6-ba70-b49406d6d712",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local t=data.cllOrbs\nreturn not not (t and next(t)~=nil)",
+						dequeueIfLuaFalse = true,
+						name = "Orbs registered",
+						uuid = "6246d72c-0030-af9e-a201-2db2190e5f5b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 12,
+			name = "[CLL] Brionac - orb telegraphs 6s before the burst (BossMod timing)",
+			uuid = "567804f4-5b7f-1ee6-a39f-41a22d02d742",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal o=data.cllOrbs\nlocal a,b=o[e.sourceEntityID],o[e.newTargetID]\nlocal ea,eb=TensorCore.mGetEntity(e.sourceEntityID),TensorCore.mGetEntity(e.newTargetID)\nif not ea or not eb or not ea.pos or not eb.pos then return end\n-- BossMod: each tethered orb bursts where its partner stands, and every orb is re-timed to 12.1s after the tether\na.x,a.y,a.z=eb.pos.x,eb.pos.y,eb.pos.z\nb.x,b.y,b.z=ea.pos.x,ea.pos.y,ea.pos.z\nlocal at=Now()+12100\nfor _,orb in pairs(o) do orb.at=at end",
+						conditions = 
+						{
+							
+							{
+								"687b8780-4057-e5fc-8858-4ee8e428f334",
+								true,
+							},
+							
+							{
+								"04426bb8-dbb4-8f47-898b-21ffca45ccaa",
+								true,
+							},
+						},
+						name = "Swap burst spots and reset the timers",
+						uuid = "c19cad28-30f9-f368-849c-5796a5025476",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "687b8780-4057-e5fc-8858-4ee8e428f334",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local o=data.cllOrbs\nreturn eventArgs.newTetherID==21 and not not (o and o[eventArgs.sourceEntityID] and o[eventArgs.newTargetID])",
+						dequeueIfLuaFalse = true,
+						name = "Orb tether 21",
+						uuid = "04426bb8-dbb4-8f47-898b-21ffca45ccaa",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 15,
+			name = "[CLL] Brionac - Pole Shift swaps the orbs",
+			uuid = "23014ea5-f301-4248-bc6b-a954276b4ade",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\ndata.cllOrbs[e.entityID].at=Now()+(e.channelTimeMax or 0)*1000",
+						conditions = 
+						{
+							
+							{
+								"29ee3cf1-70e4-6d5a-a991-91a7a2b4dee3",
+								true,
+							},
+							
+							{
+								"558991b1-f57b-4118-ae3a-008067426cbc",
+								true,
+							},
+						},
+						name = "Use the real burst time",
+						uuid = "d2455b61-8503-bbe5-99dd-e3e4429197fc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "29ee3cf1-70e4-6d5a-a991-91a7a2b4dee3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local o=data.cllOrbs\nreturn (eventArgs.spellID==20945 or eventArgs.spellID==20946) and not not (o and o[eventArgs.entityID])",
+						dequeueIfLuaFalse = true,
+						name = "Lightburst or Shadow Burst of a known orb",
+						uuid = "558991b1-f57b-4118-ae3a-008067426cbc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 3,
+			name = "[CLL] Brionac - orb burst starts",
+			uuid = "a2950975-2fce-dc44-be14-c8f5acddddd3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\ndata.cllOrbs[eventArgs.entityID]=nil",
+						conditions = 
+						{
+							
+							{
+								"729ed936-c430-89c9-a5d6-fd071cd575b9",
+								true,
+							},
+							
+							{
+								"a104695d-3ec6-bb48-a495-58971927a1da",
+								true,
+							},
+						},
+						name = "Forget the orb",
+						uuid = "98116c23-6a0f-8366-b3ca-17478036d1df",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "729ed936-c430-89c9-a5d6-fd071cd575b9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local o=data.cllOrbs\nreturn (eventArgs.spellID==20945 or eventArgs.spellID==20946) and not not (o and o[eventArgs.entityID])",
+						dequeueIfLuaFalse = true,
+						name = "Lightburst or Shadow Burst of a known orb",
+						uuid = "a104695d-3ec6-bb48-a495-58971927a1da",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Brionac",
+			eventType = 2,
+			name = "[CLL] Brionac - orb burst done",
+			uuid = "a1da3e5b-7674-1d2b-85e9-b758cf830ae5",
 			version = 2,
 		},
 	},
@@ -2966,6 +3528,149 @@ local tbl =
 			name = "[CLL Adrammelech] Auto Arm's Length before Water IV knockback",
 			throttleTime = 100,
 			uuid = "02ec31cc-7175-c9b1-8e4e-fc932f56cbf1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos or not e.channelTimeMax or e.channelTimeMax<=0 then return end\n-- Six helpers cast Warped Light together; each dash runs from its own helper to where the next one stands (the last one to the Shock helper).\nlocal w=data.cllWarp\nif not w or Now()-w.at>20000 then w={at=Now(),pts={},drawn={}} data.cllWarp=w end\nw.pts[e.spellID]={x=c.pos.x,y=c.pos.y,z=c.pos.z,ms=math.floor(e.channelTimeMax*1000)}\nlocal order={20365,20558,20559,20560,20561,20562,20366}\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nfor i=1,6 do\n local a,b=w.pts[order[i]],w.pts[order[i+1]]\n if a and b and not w.drawn[i] then\n  w.drawn[i]=true\n  local dx,dz=b.x-a.x,b.z-a.z\n  local len=math.sqrt(dx*dx+dz*dz)\n  -- show each dash for the last 2.5s before it lands\n  local delay=math.max(0,a.ms-2500)\n  drawer:addTimedRect(a.ms-delay,a.x,a.y,a.z,len,3,math.atan2(dx,dz),delay,false,true)\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"342f4fda-4e56-dee9-9c1c-f8673a920459",
+								true,
+							},
+							
+							{
+								"2d83fe24-1fe4-656e-aa6b-5472ee718a45",
+								true,
+							},
+						},
+						name = "Draw each dash between helper positions",
+						uuid = "3a94a80b-7853-7ac5-bb5a-356d872aedf5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "342f4fda-4e56-dee9-9c1c-f8673a920459",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn eventArgs.entityContentID==9442 and (id==20365 or id==20366 or (id>=20558 and id<=20562))",
+						dequeueIfLuaFalse = true,
+						name = "Warped Light helper or Shock",
+						uuid = "2d83fe24-1fe4-656e-aa6b-5472ee718a45",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Adrammelech",
+			eventType = 3,
+			name = "[CLL Adrammelech] Warped Light - charge chain",
+			uuid = "3e16a336-c264-b4d8-a79b-59931bfec0a0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Castrum Lacus Litore",
+			name = "Utility",
+			uuid = "5c2c3b87-564e-bca4-8979-4d59bd3aaa1f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"d5e29e77-5cec-15b6-bea1-9529ad6a600b",
+								true,
+							},
+							
+							{
+								"6c631d39-404d-fa85-b9e9-7ff8398ec124",
+								true,
+							},
+						},
+						name = "Apply CLL blacklist",
+						uuid = "825f9aa7-a8aa-f47b-970d-dee446f61d4a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "d5e29e77-5cec-15b6-bea1-9529ad6a600b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "6c631d39-404d-fa85-b9e9-7ff8398ec124",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Utility",
+			name = "[Utility] CLL Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			timeout = 1,
+			uuid = "6a00bf02-23e6-9953-9244-feb2f90a8163",
 			version = 2,
 		},
 	}, 
