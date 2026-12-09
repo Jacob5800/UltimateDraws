@@ -2054,6 +2054,71 @@ local tbl =
 			uuid = "4b4518d1-07c3-fc5c-9764-be93cd75f242",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local c=GetControl('MYCItemBox')\nif not c then return end\nlocal now=Now()\nif not data.lfcFlags or now-(data.lfcAt or 0)>500 then\n local r=c:GetRawData()\n local flags={}\n if r then\n  -- header: slot counts per category, then 7 values per action: id, action, cost, name, red X, count, 0\n  local k=0\n  for cat=1,7 do\n   local n=r[cat+1] and r[cat+1].value or 0\n   for j=0,n-1 do\n    local b=16+7*k\n    local f,q=r[b+4],r[b+5]\n    if f and q and f.value==1 and q.value>=0 then flags[#flags+1]={cat,j} end\n    k=k+1\n   end\n  end\n end\n data.lfcFlags=flags\n data.lfcAt=now\nend\nlocal x0,y0=c:GetXY()\nlocal s=(c:GetScale() or 1.2)/1.2\nlocal sw,sh=GUI:GetScreenSize()\nGUI:SetNextWindowPos(0,0)\nGUI:SetNextWindowSize(sw,sh)\nGUI:PushStyleColor(GUI.Col_WindowBg,0,0,0,0)\nGUI:PushStyleVar(GUI.StyleVar_WindowBorderSize,0)\nlocal wf=GUI.WindowFlags_NoTitleBar+GUI.WindowFlags_NoResize+GUI.WindowFlags_NoMove+GUI.WindowFlags_NoScrollbar+GUI.WindowFlags_NoScrollWithMouse+GUI.WindowFlags_NoCollapse+GUI.WindowFlags_NoSavedSettings+GUI.WindowFlags_NoFocusOnAppearing+GUI.WindowFlags_NoBringToFrontOnFocus+GUI.WindowFlags_NoInputs\nif GUI:Begin('##TRLostFindsTint',true,wf) then\n local color=GUI:ColorConvertFloat4ToU32(0.9,0.05,0.05,0.5)\n local size=52*s\n for _,f in ipairs(data.lfcFlags) do\n  local cat,j=f[1],f[2]\n  local x,y\n  if cat<=6 then\n   x=x0+(79+j*58)*s\n   y=y0+(68+(cat-1)*77)*s\n  else\n   x=x0+(76+(j%15)*58)*s\n   y=y0+(529+math.floor(j/15)*57.7)*s\n  end\n  GUI:AddRectFilled(x,y,x+size,y+size,color,4)\n end\nend\nGUI:End()\nGUI:PopStyleVar()\nGUI:PopStyleColor()",
+						conditions = 
+						{
+							
+							{
+								"d6628031-79fc-e0ac-8dcf-1d2640b8dbd1",
+								true,
+							},
+							
+							{
+								"db894e90-b0cd-7d0e-b777-ebcf52b009f8",
+								true,
+							},
+						},
+						name = "Draw red tint on slots the game marks with a red X",
+						uuid = "8c1b87f2-2f5e-9103-97b1-6be841c548c5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "d6628031-79fc-e0ac-8dcf-1d2640b8dbd1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c=GetControl('MYCItemBox')\nif c and c:IsOpen() then return true end\ndata.lfcFlags=nil\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Lost Finds Cache open",
+						uuid = "db894e90-b0cd-7d0e-b777-ebcf52b009f8",
+						version = 3,
+					},
+				},
+			},
+			eventType = 13,
+			name = "[Zadnor] Lost Finds Cache - tint unusable actions red",
+			uuid = "5274032c-d6a3-6e26-a1ca-722cc1ef1256",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
