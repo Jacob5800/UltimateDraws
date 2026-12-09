@@ -284,7 +284,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23606]=true,[23615]=true,[23619]=true}\nreturn ids[eventArgs.aoeID]==true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23606]=true,[23612]=true,[23615]=true,[23619]=true,[24658]=true}\nreturn ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "a4a6fff7-9d92-159c-876c-44f4bdb2e7dd",
@@ -891,6 +891,72 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\n-- the first circle is drawn by the sibling reaction; BossMod: 3 more, each 5y further along the heading every 1.1s\nlocal dx,dz=math.sin(e.heading),math.cos(e.heading)\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nfor k=1,3 do\n local at=ms+1100*k\n -- show only the next two explosions\n local from=math.max(0,at-2200)\n drawer:addTimedCircle(at-from,e.x+dx*5*k,e.y,e.z+dz*5*k,5,from,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"f2c19da7-5990-0ca1-a3cc-93ca12634bb5",
+								true,
+							},
+							
+							{
+								"9247fdc8-8191-f454-8366-266c1794fac4",
+								true,
+							},
+						},
+						name = "Draw the following circles",
+						uuid = "1f96a00e-71a4-0f76-8914-6b666aefddab",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "f2c19da7-5990-0ca1-a3cc-93ca12634bb5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID==23972 and not eventArgs.friendly",
+						dequeueIfLuaFalse = true,
+						name = "Cloud to Ground first circle",
+						uuid = "9247fdc8-8191-f454-8366-266c1794fac4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Looks to Die For",
+			eventType = 18,
+			name = "[Zadnor CE] Looks to Die For - Cloud to Ground exaflare lines",
+			uuid = "50523a8b-382c-1757-b84b-e93bbba4c205",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Draws",
 			name = "On Serpents' Wings (Zirnitra, not in BossMod)",
 			uuid = "203b0c14-623b-1564-81f0-150aad0ce418",
@@ -1348,6 +1414,72 @@ local tbl =
 			eventType = 18,
 			name = "[Zadnor CE] Dalriada D5 Diablo Armament - draws",
 			uuid = "1d07713c-cb98-e7ec-a95e-b958357a3bbf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\nif id==24115 then\n -- Purifying Light: 12y circle that cleanses doom\n drawer:addTimedCircle(ms,e.x,e.y,e.z,12,0,false,true)\n return\nend\nif id==23991 or id==24019 then\n -- Magitek Crossray and Fire Brand: a cross made of two lanes\n for k=0,1 do drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+k*math.pi/2,0,false,true) drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+math.pi+k*math.pi/2,0,false,true) end\n return\nend\nif id==24005 or id==24002 or id==24003 then\n -- circles on players: High-Powered Magitek Ray 5, Anti-Personnel Missile and Missile Salvo 6\n if e.targetAttach and e.targetAttach>0 then drawer:addTimedCircleOnEnt(ms,e.targetAttach,id==24005 and 5 or 6,0,false,true) end\n return\nend\n-- inner and outer radius from BossMod: Soul Purge, Plague of Locusts, Storm Without, Frigid Pulse (x2 alkonost, Dawon), Earthbreaker x2, Far Afield, Magitek Halo, Ultimate Pseudoterror\nlocal d={[24101]={10,30},[23569]={6,40},[23595]={10,40},[24130]={8,25},[24133]={8,25},[24083]={10,20},[24084]={20,30},[23947]={10,30},[24362]={8,25},[24365]={8,25},[24701]={12,60},[23989]={9,60},[23715]={15,70}}\nlocal r=d[id]\nif r then drawer:addTimedDonut(ms,e.x,e.y,e.z,r[1],r[2],0,false,true) end",
+						conditions = 
+						{
+							
+							{
+								"d85ada6e-6738-217a-9da9-986e63fedafb",
+								true,
+							},
+							
+							{
+								"32e037cb-0838-1469-b392-e5f9cb76fd7b",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "df50f0ca-0327-b8cb-97a3-c6cecce355bc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "d85ada6e-6738-217a-9da9-986e63fedafb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.friendly then return false end\nlocal ids={[24101]=true,[23569]=true,[23595]=true,[24130]=true,[24133]=true,[24083]=true,[24084]=true,[23947]=true,[24115]=true,[24362]=true,[24365]=true,[24701]=true,[23989]=true,[23715]=true,[23991]=true,[24019]=true,[24005]=true,[24002]=true,[24003]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "Donut, cross or spread attack",
+						uuid = "32e037cb-0838-1469-b392-e5f9cb76fd7b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws",
+			eventType = 18,
+			name = "[Zadnor CE] Donuts, crosses and spread circles (BossMod)",
+			uuid = "b9882850-b316-4d5f-bf1d-dad3c1d3af36",
 			version = 2,
 		},
 	},
