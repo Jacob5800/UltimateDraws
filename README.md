@@ -56,6 +56,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- With Diremite and Main: Hailfire lanes are now drawn from the boss to each marked player. The AutoSim kill time is now estimated automatically for Critical Engagement bosses from how fast their HP drops. (09-12-2026)
 - Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
 
 - Missing attacks added from BossMod: donut attacks that were drawn as full circles or not at all (From Beyond the Grave Soul Purge, There Would Be Blood Plague of Locusts, Never Cry Wolf Storm Without, Worn to a Shadow Frigid Pulse, With Diremite and Main Earthbreaker rings, Here Comes the Cavalry Far Afield, and the Dalriada Frigid Pulse, Magitek Halo and Ultimate Pseudoterror), Purifying Light, the Magitek Crossray and Fire Brand crosses, spread circles on players in Saunion and Dawon, Chain Cannon in Feeling the Burn, and the moving Cloud to Ground exaflare lines in Looks to Die For. (09-12-2026)
