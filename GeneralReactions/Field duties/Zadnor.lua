@@ -419,6 +419,54 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal order=e.markerID-78\nlocal bosses=TensorCore.getEntityGroupList(\"ContentID\",{contentid=9969})\nlocal boss\nfor _,b in pairs(bosses or {}) do if b.alive then boss=b break end end\nif not boss then return end\n-- BossMod: the first lane fires 8.2s after the markers, then one every 2.3s; each is 40 long and 4 wide, aimed from the boss at the marked player\nlocal fire=8200+2300*(order-1)\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\ndrawer:addTimedRectOnEnt(2300,boss.id,40,4,e.entityID,fire-2300,true,false,true)",
+						conditions = 
+						{
+							
+							{
+								"f9475f1f-e25b-8be7-b484-e5aa5926737a",
+								true,
+							},
+						},
+						name = "Draw Hailfire lane at the marked player",
+						uuid = "bc79afe0-9e6d-d6f1-8695-891d5604c94f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.markerID\nif id<79 or id>82 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Hailfire marker 1-4",
+						uuid = "f9475f1f-e25b-8be7-b484-e5aa5926737a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/With Diremite and Main",
+			eventType = 4,
+			name = "[Zadnor CE] With Diremite and Main - Hailfire lanes (BossMod)",
+			uuid = "202f2603-6f3f-5bd9-b24e-0b82ddb73d70",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Draws",
 			name = "Here Comes the Cavalry",
 			uuid = "58b7bf86-6926-1145-82d3-3b6856713c6e",
@@ -2315,6 +2363,80 @@ local tbl =
 			eventType = 13,
 			name = "[Zadnor] Lost Finds Cache - tint unusable actions red",
 			uuid = "5274032c-d6a3-6e26-a1ca-722cc1ef1256",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Utility",
+			uuid = "f9652de6-54eb-6fba-93ba-dd69f192b99e",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- CE kill time depends on how many players join, so it is estimated from how fast the boss HP drops.\nlocal A = TensorCore.API.TensorACR\nlocal now = Now()\nif not Player.incombat then\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nZadnorCEAutoSimDone = ZadnorCEAutoSimDone or {}\nlocal done = ZadnorCEAutoSimDone\nlocal s = ZadnorCEAutoSim\nlocal nm = s and s.id and TensorCore.mGetEntity(s.id)\nif s and (not nm or not nm.alive or not nm.hp or nm.hp.current <= 0) then\n  done[s.id] = now\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nif not s then\n  -- The highest-HP enemy in combat within 50y (CE bosses are far bigger than regular mobs).\n  for _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n    if e.hp and e.hp.max >= 300000 and not (done[e.id] and now - done[e.id] < 600000)\n      and (not nm or e.hp.max > nm.hp.max) then\n      nm = e\n    end\n  end\n  if not nm then self.used = true return end\n  s = { id = nm.id, name = nm.name, samples = {} }\n  ZadnorCEAutoSim = s\n  local kill = A.getAutoSimTime() + math.max(15, nm.hp.percent * 1.2)\n  A.setAutoSimKillTime(kill)\n  s.kill, s.lastSet = kill, now\nend\nlocal pct = nm.hp.percent\nlocal list = s.samples\nlist[#list + 1] = { t = now, p = pct }\nwhile #list > 2 and now - list[1].t > 30000 do table.remove(list, 1) end\nlocal first = list[1]\nlocal span = (now - first.t) / 1000\nlocal rate = span > 0 and (first.p - pct) / span or 0\nif span >= 6 and rate > 0.02 and now - s.lastSet >= 4000 then\n  local remaining = math.max(5, math.min(900, pct / rate))\n  local kill = A.getAutoSimTime() + remaining\n  if math.abs(kill - s.kill) >= 3 then\n    A.setAutoSimKillTime(kill)\n    s.kill = kill\n  end\n  s.lastSet = now\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"d27886b0-de2d-edb6-a86a-f4d24cd5f76b",
+								true,
+							},
+							
+							{
+								"247b4e04-ad9a-ff52-b150-256aaed1cae1",
+								true,
+							},
+						},
+						name = "Track CE HP and set kill time",
+						uuid = "dfb3a003-b384-4688-96b8-c66cc279c561",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m = Player and Player.localmapid\nif m ~= 975 then\n  ZadnorCEAutoSim = nil\n  ZadnorCEAutoSimDone = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif ZadnorCEAutoSim then return true end\nif not Player.incombat then return false end\n-- CE bosses are far bigger than regular Zadnor mobs (about 43k HP).\nlocal done = ZadnorCEAutoSimDone or {}\nlocal now = Now()\nfor _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if e.hp and e.hp.max >= 300000 and not (done[e.id] and now - done[e.id] < 600000) then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Zadnor, in combat with a CE-sized enemy, or tracking",
+						uuid = "d27886b0-de2d-edb6-a86a-f4d24cd5f76b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "247b4e04-ad9a-ff52-b150-256aaed1cae1",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Utility] Zadnor - CE AutoSim kill time",
+			throttleTime = 2000,
+			uuid = "b5fecedd-ea0f-305a-b8ed-aecdee30b93a",
 			version = 2,
 		},
 	}, 
