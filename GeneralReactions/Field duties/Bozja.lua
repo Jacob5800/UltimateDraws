@@ -2318,6 +2318,7 @@ local tbl =
 				},
 			},
 			displayPath = "Castrum Lacus Litore/AutoSim",
+			enabled = false,
 			eventType = 8,
 			name = "[CLL] Albeleo Invincibility - AutoSim full downtime",
 			uuid = "a78010ca-ba1a-0b60-8bb7-e19bba1c25cb",
@@ -3143,6 +3144,102 @@ local tbl =
 			eventType = 3,
 			name = "[CLL] Albeleo's Monstrosity - Baleful Gaze look away callout",
 			uuid = "bdf9eed8-15a3-524d-8419-304455a5b376",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- capture the active ACR's real Smart DoT variables, including values that were already false\nlocal saved={vars={}}\nfor _,toggle in ipairs(TensorCore.API.TensorACR.getQuickToggles() or {}) do\n if string.match(toggle.var,\"_SmartDoT$\") and type(_G[toggle.var])==\"boolean\" then\n  saved.vars[toggle.var]=_G[toggle.var]\n end\nend\nCLLSmartDotGuard=saved\nfor var in pairs(saved.vars) do _G[var]=false end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"411b880e-88a4-f5fa-b883-87866fecc705",
+								true,
+							},
+						},
+						name = "Save and turn off Smart DoT",
+						uuid = "e5deb33f-90b4-cd65-8499-7eba8e68f292",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=920 or not p.alive or not p.incombat or not p.pos or CLLSmartDotGuard then return false end\n-- Albeleo's arena is centred on (80, -392); his adds die too quickly for DoTs to pay off\nreturn p.pos.z<-355 and p.pos.z>-430",
+						dequeueIfLuaFalse = true,
+						name = "In combat at Albeleo, Smart DoT not yet suppressed",
+						uuid = "411b880e-88a4-f5fa-b883-87866fecc705",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Albeleo",
+			name = "[CLL] Albeleo - turn Smart DoT off",
+			throttleTime = 1000,
+			uuid = "35b44fe6-0922-6dfc-ac33-90f779800cbf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local saved=CLLSmartDotGuard\nif saved and saved.vars then\n for var,value in pairs(saved.vars) do _G[var]=value end\nend\nCLLSmartDotGuard=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"80e99fff-8adc-cdae-9d67-b756f656b2e7",
+								true,
+							},
+						},
+						name = "Restore Smart DoT",
+						uuid = "b8615140-9d5e-7477-99ae-e281f04792e3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local saved=CLLSmartDotGuard\nif not saved then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not p or p.localmapid~=920 or not p.alive or not p.incombat or not p.pos or p.pos.z>=-355 or p.pos.z<=-430",
+						dequeueIfLuaFalse = true,
+						name = "Left Albeleo, combat ended or died",
+						uuid = "80e99fff-8adc-cdae-9d67-b756f656b2e7",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Albeleo",
+			name = "[CLL] Albeleo - restore Smart DoT",
+			throttleTime = 1000,
+			uuid = "afb7fd7d-889b-44fe-8102-6a6e034ae47d",
 			version = 2,
 		},
 	},
