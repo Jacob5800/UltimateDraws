@@ -3672,6 +3672,857 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Stormblood",
+			name = "Alphascape V2.0",
+			uuid = "95a8e2c3-da58-432a-adea-844feedf1ede",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Alphascape V2.0",
+			name = "Midgardsormr",
+			uuid = "cd6ab120-570a-f4b5-a5cd-17c33d0c199a",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr",
+			name = "AutoSim",
+			uuid = "5964fc08-2d50-bfc1-b929-424686b4339d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "gStartCombat=false\nlocal s=AnyoneCore and AnyoneCore.Settings\nif s then\n if s.DutyHelper then s.DutyHelper.enabled=false end\n if s.PrepullHelper then s.PrepullHelper.enabled=false end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7c7c92b7-bf29-9cba-8b56-91e95900e57e",
+								true,
+							},
+							
+							{
+								"872421d2-f892-4156-a1f8-a0dfe6ab053f",
+								true,
+							},
+						},
+						name = "O10N helper setup",
+						uuid = "77a5e58c-541a-71f5-9b51-4f7b4d733a98",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "7c7c92b7-bf29-9cba-8b56-91e95900e57e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "872421d2-f892-4156-a1f8-a0dfe6ab053f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/AutoSim",
+			eventType = 11,
+			name = "O10N helper setup",
+			timeout = 30,
+			uuid = "ecccc5b7-c422-8956-8bb0-15f430b1b234",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not data.o10nPick then return end\nif not TensorCore.mGetPlayer().incombat then gStartCombat=false end\nPlayer:SetTarget(data.o10nPick)",
+						conditions = 
+						{
+							
+							{
+								"c62a9034-7a72-e68a-b7e9-81716a4db624",
+								true,
+							},
+							
+							{
+								"5cf0175d-f135-7bbe-a645-dd379f294482",
+								true,
+							},
+							
+							{
+								"b35e3e88-6f5e-db1a-8943-604354502c80",
+								true,
+							},
+						},
+						name = "Select Midgardsormr",
+						uuid = "d68267e0-3707-36cc-ae5d-47e387ff0a07",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "c62a9034-7a72-e68a-b7e9-81716a4db624",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "5cf0175d-f135-7bbe-a645-dd379f294482",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal t=TensorCore.mGetTarget()\nif t and t.alive and t.targetable and t.attackable then return false end\nfor _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=7641}) or {}) do\n if b.alive and b.targetable and b.attackable and b.pos and TensorCore.getDistance2d(p.pos,b.pos)<=45 then data.o10nPick=b.id return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "No usable target, Midgardsormr targetable",
+						uuid = "b35e3e88-6f5e-db1a-8943-604354502c80",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/AutoSim",
+			name = "O10N select Midgardsormr before the pull and after the dragon phase",
+			throttleTime = 500,
+			uuid = "6ff1218d-b4bc-e333-b31a-5fd97a29bf5f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,t=pcall(api.getAutoSimTime)\nif not ok or type(t)~='number' or t<0 or t>60 or data.o10nForecast then return end\napi.setAutoSimKillTime(319.5)\napi.clearAutoSimUncertainty()\napi.addAutoSimUncertainty(0,15)\napi.clearAutoSimPhases('FullDowntime')\ndata.o10nDown=api.addAutoSimPhase('FullDowntime',155.5,172.8,1)\ndata.o10nForecast=true",
+						conditions = 
+						{
+							
+							{
+								"5f632598-0e6e-52ff-abe9-62ca9e18a4ec",
+								true,
+							},
+							
+							{
+								"5f1c2b1e-9e04-5724-9240-1416a206b093",
+								true,
+							},
+							
+							{
+								"df8efaf8-98cb-2c88-be55-b258c48dcbc9",
+								true,
+							},
+						},
+						name = "Set kill time and the dragon phase downtime",
+						uuid = "9f06e920-d573-0941-9fdc-3659cea1f53e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "5f632598-0e6e-52ff-abe9-62ca9e18a4ec",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==7641 and (eventArgs.spellID==12743 or eventArgs.spellID==12744) and not data.o10nForecast",
+						dequeueIfLuaFalse = true,
+						name = "First Coil",
+						uuid = "5f1c2b1e-9e04-5724-9240-1416a206b093",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						name = "AutoSim ACR ready",
+						uuid = "df8efaf8-98cb-2c88-be55-b258c48dcbc9",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/AutoSim",
+			eventType = 2,
+			name = "O10N AutoSim baseline",
+			uuid = "173101c4-5adb-b1f7-8d62-0d11b8dccd27",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nif not ok or type(now)~='number' or now<100 or now>220 then return end\ndata.o10nLeft=now\nif data.o10nDown then pcall(api.removeAutoSimPhase,data.o10nDown) data.o10nDown=nil end\ndata.o10nDown=api.addAutoSimPhase('FullDowntime',now,now+17.3,1)",
+						conditions = 
+						{
+							
+							{
+								"8f38c365-b0ed-1606-a621-da59eb0819fe",
+								true,
+							},
+							
+							{
+								"57585e36-7abd-1ef7-8a5b-d51da9deb1a8",
+								true,
+							},
+							
+							{
+								"24109d50-0ca9-ef28-8e49-f03c0643f562",
+								true,
+							},
+						},
+						name = "Move the downtime to the real time",
+						uuid = "7961d89a-3004-56bf-beac-41bc23e7f5d4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "8f38c365-b0ed-1606-a621-da59eb0819fe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not (eventArgs.entityContentID==7641 and not eventArgs.isTargetable and data.o10nForecast)",
+						dequeueIfLuaFalse = true,
+						name = "Midgardsormr became untargetable",
+						uuid = "57585e36-7abd-1ef7-8a5b-d51da9deb1a8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "24109d50-0ca9-ef28-8e49-f03c0643f562",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/AutoSim",
+			eventType = 26,
+			name = "O10N AutoSim downtime sync - Midgardsormr leaves",
+			uuid = "c6df9b69-f547-e233-8d8c-a0ea3eb845e9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal ok,now=pcall(api.getAutoSimTime)\nlocal left=data.o10nLeft\ndata.o10nLeft=nil\nif not ok or type(now)~='number' or not left then return end\nif data.o10nDown then pcall(api.removeAutoSimPhase,data.o10nDown) data.o10nDown=nil end\nif now>left then data.o10nDown=api.addAutoSimPhase('FullDowntime',left,now,1) end\napi.setAutoSimKillTime(319.5+(now-172.8))",
+						conditions = 
+						{
+							
+							{
+								"0c8f3dd6-1f08-5024-af68-9b6fce729e88",
+								true,
+							},
+							
+							{
+								"c23bb790-b7d3-3380-9d1b-a1f712c6087a",
+								true,
+							},
+							
+							{
+								"642c4bfc-43d1-5b20-941b-bb96ab6e6187",
+								true,
+							},
+						},
+						name = "End the downtime and shift the kill time",
+						uuid = "ae1f947c-39d9-d741-a4c1-147927d64652",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "0c8f3dd6-1f08-5024-af68-9b6fce729e88",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not data.o10nLeft then return false end\nfor _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=7641}) or {}) do\n if b.alive and b.targetable then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Left earlier and targetable again",
+						uuid = "c23bb790-b7d3-3380-9d1b-a1f712c6087a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "642c4bfc-43d1-5b20-941b-bb96ab6e6187",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/AutoSim",
+			name = "O10N AutoSim downtime sync - Midgardsormr returns",
+			throttleTime = 500,
+			uuid = "8885faa3-5534-946d-9354-2c260be14744",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr",
+			name = "Draws",
+			uuid = "c7f9c1d7-5ac1-57db-9cf8-869cc6d5bb4b",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal id=e.spellID\nif id==12743 then data.o10nSpin='H' return end\nif id==12744 then data.o10nSpin='V' return end\nlocal first=data.o10nSpin\ndata.o10nSpin=nil\nif not first then return end\nlocal boss=TensorCore.mGetEntity(e.entityID)\nlocal y=(boss and boss.pos and boss.pos.y) or 0\nlocal red=TensorCore.getMoogleFlatDrawer()\ndata.o10nSpinAt=Now()\nif id==12745 then\n if first=='H' then red:addTimedCircle(3500,100,y,100,14) end\nelseif id==12747 then\n if first=='H' then\n  red:addTimedDonut(3500,100,y,100,10,40)\n else\n  for k=0,3 do red:addTimedRect(4000,100,y,100,30,18,e.heading+k*math.pi/2) end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"dd76c45e-38d0-2c7b-94bd-734b986e944e",
+								true,
+							},
+							
+							{
+								"cf7a7771-9a61-5e58-a967-371892201dc4",
+								true,
+							},
+						},
+						name = "Draw the second spin result",
+						uuid = "822e3ed1-92dd-6143-abc8-12965e50b7bc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "dd76c45e-38d0-2c7b-94bd-734b986e944e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID~=7641 then return false end\nlocal id=eventArgs.spellID\nreturn id==12743 or id==12744 or id==12745 or id==12747",
+						dequeueIfLuaFalse = true,
+						name = "Boss spin",
+						uuid = "cf7a7771-9a61-5e58-a967-371892201dc4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/Draws",
+			eventType = 2,
+			name = "O10N spin combos - show the result early",
+			uuid = "af17550a-d366-fc90-b456-b6bf578f6398",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal id=e.aoeID\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal red=TensorCore.getMoogleFlatDrawer()\nlocal green=TensorCore.getStaticDrawer(0x5033FF33)\nif id==12749 or id==12751 or id==12752 then\n -- the spin preview normally covers these; draw only when it did not\n if data.o10nSpinAt and Now()-data.o10nSpinAt<6000 then return end\n if id==12749 then\n  red:addTimedCircle(ms,e.x,e.y,e.z,14)\n elseif id==12751 then\n  red:addTimedDonut(ms,e.x,e.y,e.z,10,40)\n else\n  for k=0,3 do red:addTimedRect(ms,e.x,e.y,e.z,30,18,e.heading+k*math.pi/2) end\n end\nelseif id==12742 then\n -- Akh Morn: four stack hits on the marked player\n green:addTimedCircleOnEnt(ms+4500,e.targetAttach,6)\nelseif id==12754 then\n red:addTimedCircleOnEnt(ms,e.targetAttach,5)\nelseif id==12755 then\n red:addTimedCircle(ms,e.x,e.y,e.z,6)\nelseif id==12865 or id==13867 then\n red:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading)\nelseif id==13755 then\n -- Dry Ice puddle grows to 9 and stays until it grows again\n red:addTimedCircle(ms+8000,e.x,e.y,e.z,9)\nelseif id==13756 then\n -- the large puddle stays until Rime Wreath\n red:addTimedCircle(ms+29500,e.x,e.y,e.z,12)\nelseif id==13871 then\n -- Exaflare: first circle, then four more 8 yalms further every 1.5 s\n local dx,dz=math.sin(e.heading),math.cos(e.heading)\n for k=0,4 do red:addTimedCircle(ms+1500*k,e.x+dx*8*k,e.y,e.z+dz*8*k,6) end\nend",
+						conditions = 
+						{
+							
+							{
+								"8a09b82a-d0e9-ec78-8610-0b453d95cc14",
+								true,
+							},
+							
+							{
+								"39189bb4-82cb-166c-9d03-815035869717",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "df4fccbe-ce57-20ce-9a82-f9b23f752c65",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "8a09b82a-d0e9-ec78-8610-0b453d95cc14",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local ids={[12742]=1,[12749]=1,[12751]=1,[12752]=1,[12754]=1,[12755]=1,[12865]=1,[13867]=1,[13755]=1,[13756]=1,[13871]=1}\nreturn ids[eventArgs.aoeID]==1",
+						dequeueIfLuaFalse = true,
+						name = "Tracked attack",
+						uuid = "39189bb4-82cb-166c-9d03-815035869717",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/Draws",
+			eventType = 18,
+			name = "O10N cast hazard draws",
+			uuid = "95bb16ac-c72c-adb1-b83f-89158011f0ec",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal x,y,z=e.castPosX,e.castPosY,e.castPosZ\nif not x then\n local ent=TensorCore.mGetEntity(e.entityID)\n if not ent or not ent.pos then return end\n x,y,z=ent.pos.x,ent.pos.y,ent.pos.z\nend\nlocal red=TensorCore.getMoogleFlatDrawer()\nif e.spellID==13874 then\n -- starts at 6, grows to 9 about 8.7 s later\n red:addTimedCircle(8700,x,y,z,6)\nelse\n red:addTimedCircle(5200,x,y,z,4)\nend",
+						conditions = 
+						{
+							
+							{
+								"046731a6-d005-751b-aab3-c5d63967e4e5",
+								true,
+							},
+							
+							{
+								"2c1b6689-4a88-aeb5-b469-72ae9a87c866",
+								true,
+							},
+						},
+						name = "Draw circle at the drop",
+						uuid = "19d5cdfc-01b5-13bd-8170-f954d63c516f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "046731a6-d005-751b-aab3-c5d63967e4e5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==7641 and (eventArgs.spellID==13874 or eventArgs.spellID==13872)",
+						dequeueIfLuaFalse = true,
+						name = "Dry Ice or Akh Rhai",
+						uuid = "2c1b6689-4a88-aeb5-b469-72ae9a87c866",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/Draws",
+			eventType = 2,
+			name = "O10N Dry Ice drop and Akh Rhai circles",
+			uuid = "8b3b0c8a-f83f-964d-ad17-4d62625da829",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal me=TensorCore.mGetPlayer()\nif e.markerID==40 then\n local boss\n for _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=7641}) or {}) do\n  if b.targetable then boss=b break end\n end\n if boss then TensorCore.getMoogleFlatDrawer():addTimedConeOnEnt(4100,boss.id,60,math.pi/6,e.entityID) end\n if me and e.entityID==me.id then TensorCore.addAlertText(4000,'Earth Shaker on you - move away from the group',1,2,true,75) end\nelseif me and e.entityID==me.id then\n TensorCore.addAlertText(5000,'Dry Ice on you - drop it at the edge',1,2,true,75)\nend",
+						conditions = 
+						{
+							
+							{
+								"10a8f16b-c5be-4696-b5f4-1a7a4cb30251",
+								true,
+							},
+							
+							{
+								"d1c2f5c6-2038-d65a-a4dd-7b8c9eeb494e",
+								true,
+							},
+						},
+						name = "Cone and callout",
+						uuid = "61d1af43-baab-63a7-80e8-d0a1da0fce79",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "10a8f16b-c5be-4696-b5f4-1a7a4cb30251",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.markerID==40 or eventArgs.markerID==67",
+						dequeueIfLuaFalse = true,
+						name = "Earth Shaker or Dry Ice marker",
+						uuid = "d1c2f5c6-2038-d65a-a4dd-7b8c9eeb494e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/Draws",
+			eventType = 4,
+			name = "O10N Earth Shaker cones and Dry Ice callout",
+			uuid = "781da6a7-bd1a-038b-903b-f5045fa9f242",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "TensorCore.addAlertText(5000,'Thin Ice - stand still, every step slides you 15y',1,2,true,75)\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"fb4dff84-603d-fb9d-ae10-cdfa81367ae0",
+								true,
+							},
+							
+							{
+								"46ae9735-0eda-089c-8167-fef464efda32",
+								true,
+							},
+							
+							{
+								"e280537e-c034-9571-ae1f-7680b2f05d3f",
+								true,
+							},
+						},
+						name = "Callout",
+						uuid = "9c3c8d6c-0f17-c8fb-9e62-d9c48004ba90",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "Alphascape V2.0",
+						uuid = "fb4dff84-603d-fb9d-ae10-cdfa81367ae0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventBuffID = 911,
+						name = "Thin Ice applied",
+						uuid = "46ae9735-0eda-089c-8167-fef464efda32",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn eventArgs.kind=='Gain' and p~=nil and eventArgs.entityID==p.id",
+						dequeueIfLuaFalse = true,
+						name = "Applied to me",
+						uuid = "e280537e-c034-9571-ae1f-7680b2f05d3f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr/Draws",
+			eventType = 8,
+			name = "O10N Thin Ice callout",
+			uuid = "b7edaa04-2341-bf2b-b5db-58180e67ddf4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[12742]='Akh Morn',[12749]='Azure Wings',[12751]='Stygian Maw',[12752]='Bloodied Maw',[12753]='Earth Shaker',[12754]='Thunderstorm',[12755]='Horrid Roar',[12865]='Cauterize',[13867]='Scarlet Thread',[13755]='Dry Ice',[13756]='Dry Ice',[13871]='Exaflare',[13295]='Rime Wreath',[13865]='Northern Cross'}) do\n bl[id]={label=label,source='Normal Raids Reactions'}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e034486d-cfaa-8167-a117-4b1169888e4f",
+								true,
+							},
+							
+							{
+								"2cef92db-debf-b5a2-884e-0a7a3f1979ec",
+								true,
+							},
+						},
+						name = "Apply O10N blacklist",
+						uuid = "7548d5b6-bf65-9799-a394-f645ba11b7f5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 799,
+						name = "O10N map",
+						uuid = "e034486d-cfaa-8167-a117-4b1169888e4f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal bl=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nfor id,label in pairs({[12742]='Akh Morn',[12749]='Azure Wings',[12751]='Stygian Maw',[12752]='Bloodied Maw',[12753]='Earth Shaker',[12754]='Thunderstorm',[12755]='Horrid Roar',[12865]='Cauterize',[13867]='Scarlet Thread',[13755]='Dry Ice',[13756]='Dry Ice',[13871]='Exaflare',[13295]='Rime Wreath',[13865]='Northern Cross'}) do\n local e=bl[id]\n if type(e)~='table' or e.label~=label or e.source~='Normal Raids Reactions' then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "2cef92db-debf-b5a2-884e-0a7a3f1979ec",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Stormblood/Alphascape V2.0/Midgardsormr",
+			name = "[Utility] O10N Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			uuid = "632109c5-2dec-ff3c-b9d6-ffd54f5d4dba",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Shadowbringers",
 			uuid = "50a311cd-7c56-9e78-80d2-94b823903e5a",
