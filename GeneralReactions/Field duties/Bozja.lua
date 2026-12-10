@@ -2488,7 +2488,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal c=TensorCore.mGetEntity(e.entityID)\nif not c or not c.pos then return end\nlocal ms=math.floor((e.channelTimeMax or 0)*1000)\nif ms<=0 then return end\nlocal p=c.pos\n-- 47y cone. BossMod (a WIP module) says 130 degrees across, but in both logged casts (27.6s and 102.6s) nobody was hit while players stood 54 and 59 degrees off the boss's facing, so the real cone is narrower than 109; 100 keeps a small margin\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,p.x,p.y,p.z,47,math.rad(100),p.h,0,false,true)",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\n-- The cone starts about 5y east of Brionac and points 25 degrees off its facing, so use the AoE's own origin and heading. 47y, 130 degrees across (BossMod 65 degree half-angle, matches the game telegraph).\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,e.x,e.y,e.z,e.aoeLength or 47,math.rad(130),e.heading,0,false,true)",
 						conditions = 
 						{
 							
@@ -2528,7 +2528,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id=eventArgs.spellID\nreturn id==20942 or id==20943",
+						conditionLua = "if eventArgs.friendly then return false end\nlocal id=eventArgs.aoeID\nreturn id==20942 or id==20943",
 						dequeueIfLuaFalse = true,
 						name = "False Thunder",
 						uuid = "208e0fdc-8e14-0d29-80d2-6f0d55219afa",
@@ -2537,8 +2537,8 @@ local tbl =
 				},
 			},
 			displayPath = "Castrum Lacus Litore/Brionac",
-			eventType = 3,
-			name = "[CLL] Brionac - False Thunder from cast start",
+			eventType = 18,
+			name = "[CLL] Brionac - False Thunder cone",
 			uuid = "c36f9efb-0c00-1e57-8497-bf1918ba2c22",
 			version = 2,
 		},
