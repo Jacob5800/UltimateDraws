@@ -1672,6 +1672,82 @@ local tbl =
 	{
 		data = 
 		{
+			displayPath = "Draws",
+			name = "Lyon the Beast King",
+			uuid = "b1b3d718-9f09-f98a-acd4-bee64f368dc3",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"4e99f29a-9f25-7c0c-806d-aeddcb8b7842",
+								true,
+							},
+							
+							{
+								"a2842d1d-cf34-31f2-8b3e-82b460dcadcc",
+								true,
+							},
+						},
+						name = "Draw Winds' Peak",
+						uuid = "567d6aad-993e-985d-9443-0da2aaa14360",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "4e99f29a-9f25-7c0c-806d-aeddcb8b7842",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nif eventArgs.friendly or (id~=20847 and id~=20848) then return false end\nlocal p=TensorCore.mGetPlayer()\n-- The circle is huge and reaches Dawon's area, which is 4y lower (Lyon's floor is y 258.7, Dawon's 254.5). Only show it to players standing on Lyon's floor.\nreturn not not (p and p.pos and math.abs(p.pos.y-eventArgs.y)<=2)",
+						dequeueIfLuaFalse = true,
+						name = "Winds' Peak on your floor",
+						uuid = "a2842d1d-cf34-31f2-8b3e-82b460dcadcc",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Draws/Lyon the Beast King",
+			eventType = 18,
+			name = "[Bozja CE] Lyon the Beast King - Winds' Peak (your floor only)",
+			uuid = "bc5f6b63-bb05-8f80-acaa-09b152ab49ec",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Duels",
 			uuid = "6be17e19-7653-0f7f-8e47-16feb9440b4b",
@@ -1937,7 +2013,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal t=TensorCore.mGetTarget()\nif not t then return end\n-- seconds from the pull to the kill, measured from the 09-12-2026 clear: Helldiver and Brionac died together about 216s into the log (first casts at 12-18s), Albeleo's casts run about 90s (no death record), Adrammelech died 200s after it spawned (first cast at 9s)\nlocal duration=({[9439]=205,[9436]=205,[9433]=92,[9442]=195})[t.contentid]\nif not duration then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or now>=duration then return end\napi.setAutoSimKillTime(duration)\ndata.cllForecast=t.id\nself.used=true",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal t=TensorCore.mGetTarget()\nif not t then return end\n-- seconds from the pull to the kill, measured from the 09-12-2026 clear: Helldiver and Brionac died together about 216s into the log (first casts at 12-18s), Albeleo's casts run about 90s (no death record), Adrammelech died 200s after it spawned (first cast at 9s), Dawon dies at 4:18 (258s)\nlocal duration=({[9439]=205,[9436]=205,[9433]=92,[9442]=195,[9452]=258})[t.contentid]\nif not duration then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 or now>=duration then return end\napi.setAutoSimKillTime(duration)\ndata.cllForecast=t.id\nself.used=true",
 						conditions = 
 						{
 							
@@ -1994,7 +2070,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or data.cllForecast==t.id then return false end\nreturn ({[9439]=true,[9436]=true,[9433]=true,[9442]=true})[t.contentid]==true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or data.cllForecast==t.id then return false end\nreturn ({[9439]=true,[9436]=true,[9433]=true,[9442]=true,[9452]=true})[t.contentid]==true",
 						dequeueIfLuaFalse = true,
 						name = "Engaged Castrum Lacus Litore boss",
 						uuid = "c1eabfeb-4889-3a39-8a7d-7f8b2e5b9c3c",
@@ -2143,7 +2219,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\ndata.cllWantId=nil\nif not p or not p.alive or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\nlocal ids={[9439]=true,[9436]=true,[9433]=true,[9442]=true}\n-- Invincibility (775) is what Albeleo carries between his vulnerable windows\nlocal function ok(e) return e and e.pos and e.alive and e.targetable and math.abs(e.pos.y-p.pos.y)<=6 and not TensorCore.hasBuff(e,775) end\nlocal want\n-- Brionac's Magitek Core (upstairs) takes priority whenever it is up on your floor\nfor _,c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n if ok(c) then want=c break end\nend\nif not want then\n if t and ok(t) and ids[t.contentid] then return false end\n local best\n for cid in pairs(ids) do\n  for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n   if ok(b) then\n    local d=TensorCore.getDistance2d(p.pos,b.pos)\n    if d<80 and (not best or d<best) then want,best=b,d end\n   end\n  end\n end\nend\nif not want then\n -- every boss is invincible: hit the nearest add instead\n if t and ok(t) and not ids[t.contentid] and t.id~=p.id then return false end\n local best\n for _,e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if ok(e) and not ids[e.contentid] then\n   local d=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or d<best then want,best=e,d end\n  end\n end\nend\nif not want then return false end\ndata.cllWantId=want.id\nreturn not (t and t.id==want.id)",
+						conditionLua = "local p=TensorCore.mGetPlayer()\ndata.cllWantId=nil\nif not p or not p.alive or not p.incombat or not p.pos or p.pos.z>-100 then return false end\nlocal t=TensorCore.mGetTarget()\n-- the Gate, Brionac, Albeleo, Adrammelech and Dalriada's Dawon\nlocal ids={[9439]=true,[9436]=true,[9433]=true,[9442]=true,[9452]=true}\n-- Invincibility (775) is what Albeleo and Dawon carry between their vulnerable windows\nlocal function ok(e) return e and e.pos and e.alive and e.targetable and math.abs(e.pos.y-p.pos.y)<=6 and not TensorCore.hasBuff(e,775) end\nlocal want\n-- Brionac's Magitek Core (upstairs) takes priority whenever it is up on your floor\nfor _,c in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=9601}) or {}) do\n if ok(c) then want=c break end\nend\nif not want then\n if t and ok(t) and ids[t.contentid] then return false end\n local best\n for cid in pairs(ids) do\n  for _,b in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid=cid}) or {}) do\n   if ok(b) then\n    local d=TensorCore.getDistance2d(p.pos,b.pos)\n    if d<80 and (not best or d<best) then want,best=b,d end\n   end\n  end\n end\nend\nif not want then\n -- every boss is invincible: hit the nearest add instead\n if t and ok(t) and not ids[t.contentid] and t.id~=p.id then return false end\n local best\n for _,e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if ok(e) and not ids[e.contentid] then\n   local d=TensorCore.getDistance2d(p.pos,e.pos)\n   if not best or d<best then want,best=e,d end\n  end\n end\nend\nif not want then return false end\ndata.cllWantId=want.id\nreturn not (t and t.id==want.id)",
 						dequeueIfLuaFalse = true,
 						name = "Needs a different target",
 						uuid = "ac9d1a2b-833a-a1e9-ab3c-fe5762b460a9",
@@ -2502,7 +2578,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Draw from cast start",
+						name = "Draw cone",
 						uuid = "6c0aee29-de53-e57e-a71b-ed1c6d6c2632",
 						version = 2.1,
 					},
@@ -3930,7 +4006,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20880]=\"Flutter\",[20854]=\"Pentagust\",[20855]=\"Pentagust\",[20847]=\"Winds' Peak\",[20848]=\"Winds' Peak\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3970,7 +4046,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20880]=\"Flutter\",[20854]=\"Pentagust\",[20855]=\"Pentagust\",[20847]=\"Winds' Peak\",[20848]=\"Winds' Peak\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "6c631d39-404d-fa85-b9e9-7ff8398ec124",
@@ -4107,6 +4183,270 @@ local tbl =
 			eventType = 3,
 			name = "[CLL] Dawon - Frigid Pulse donut from cast start",
 			uuid = "91a9ece5-1c31-0816-94ec-fbbec061166a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal pl=TensorCore.mGetEntity(eventArgs.entityID)\nif not pl or not pl.pos then return end\nlocal crows=TensorCore.entityList('contentid=9513')\nlocal x,y,z=pl.pos.x,pl.pos.y,pl.pos.z\nlocal dest\nif crows then\n for _,c in pairs(crows) do\n  if c.pos then\n   local h=c.pos.h\n   local fx,fz=math.sin(h),math.cos(h)\n   local dx,dz=pl.pos.x-c.pos.x,pl.pos.z-c.pos.z\n   local along=dx*fx+dz*fz\n   local lat=math.abs(dx*fz-dz*fx)\n   -- Flutter knocks everything in a 28-wide lane in front of the crow 28y (2 squares) along its facing\n   if along>0 and lat<=14 then\n    local nx,nz=pl.pos.x+28*fx,pl.pos.z+28*fz\n    -- the plume grid is 59-101 x -834 to -792; a push off the grid is not the one that moved it\n    if math.abs(nx-80)<=24 and math.abs(nz+813)<=24 then dest={x=nx,z=nz} break end\n   end\n  end\n end\nend\nif dest then x,z=dest.x,dest.z end\nlocal d=TensorCore.getStaticDrawer(0x603333FF,2)\n-- the plumes go off about 10.4s after they appear (Explosion/Burn land at 116.8s in the log)\nif eventArgs.entityContentID==9453 then\n d:addTimedDonut(10300,x,y,z,3,12,0,false,true)\nelse\n d:addTimedCircle(10300,x,y,z,10,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"7c2b9b98-cafc-b163-a4aa-14372d4e2028",
+								true,
+							},
+							
+							{
+								"7b99422d-1485-346a-bf71-42d81c30a70a",
+								true,
+							},
+						},
+						name = "Draw where the plume will be after Flutter",
+						uuid = "fa791c82-676e-293d-a379-1ab881536596",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "7c2b9b98-cafc-b163-a4aa-14372d4e2028",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==9453 or eventArgs.entityContentID==9454",
+						dequeueIfLuaFalse = true,
+						name = "Verdant or Scarlet Plume",
+						uuid = "7b99422d-1485-346a-bf71-42d81c30a70a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Dawon",
+			eventType = 5,
+			name = "[CLL] Dawon - plume areas after the Flutter knockback",
+			uuid = "fb0c0e43-0cfd-fdd7-9b3c-7fd294d655d6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal ms=math.floor((eventArgs.channelTimeMax or 0)*1000)\nif ms<=0 then return end\n-- BossMod: range 50, 10 degree half angle (20 degrees full), from each clone's facing\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedCone(ms,e.pos.x,e.pos.y,e.pos.z,50,math.rad(20),e.pos.h,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"ae202279-83e7-3394-956b-c8393fdc6207",
+								true,
+							},
+							
+							{
+								"1f1d7bfc-b960-88d2-a2de-85856d523573",
+								true,
+							},
+						},
+						name = "Draw the 20 degree cone",
+						uuid = "798f4a29-fe70-eb3f-a13f-efd91cd906e2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "ae202279-83e7-3394-956b-c8393fdc6207",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==20855 and eventArgs.entityContentID==9452",
+						dequeueIfLuaFalse = true,
+						name = "Pentagust clone",
+						uuid = "1f1d7bfc-b960-88d2-a2de-85856d523573",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Dawon",
+			eventType = 3,
+			name = "[CLL] Dawon - Pentagust cones from cast start",
+			uuid = "ae2815c5-32da-8a08-aea5-d3d5ca447828",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal en=TensorCore.mGetEntity(e.entityID)\nif not en or not en.pos then return end\nlocal now=Now()\nlocal o=data.cllObey\n-- the log: a3=1024 when the marks appear (a2 is 2048,4096,8192,16384 in Dawon's order), a3=8 when Dawon is about to go to that mark; content ID 2011197 = donut (Frigid Pulse), 2011198 = cross (Fervid Pulse)\nif e.a3==1024 then\n if not o or now-o.t0>20000 then\n  local dp\n  for _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=9452}) or {}) do if b.pos then dp=b.pos break end end\n  o={t0=now,marks={},prev=dp and {x=dp.x,z=dp.z},told=false}\n  data.cllObey=o\n end\n o.marks[e.entityID]={x=en.pos.x,y=en.pos.y,z=en.pos.z,cross=e.entityContentID==2011198,a2=e.a2}\nelseif e.a3==8 and o and o.marks[e.entityID] then\n local m=o.marks[e.entityID]\n local hd=0\n if o.prev then hd=math.atan2(m.x-o.prev.x,m.z-o.prev.z) end\n m.head=hd\n m.untilT=now+4500\n o.prev={x=m.x,z=m.z}\nend",
+						conditions = 
+						{
+							
+							{
+								"a40a5c2f-e87f-afb6-ab37-550985062784",
+								true,
+							},
+							
+							{
+								"acc75d13-8244-c9a7-9f68-b290fd7a8233",
+								true,
+							},
+						},
+						name = "Record the marks, activate each as Dawon reaches it",
+						uuid = "1765b518-ce84-2d80-8d44-26bd31223b0b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "a40a5c2f-e87f-afb6-ab37-550985062784",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID==2011197 or eventArgs.entityContentID==2011198",
+						dequeueIfLuaFalse = true,
+						name = "Obey mark object",
+						uuid = "acc75d13-8244-c9a7-9f68-b290fd7a8233",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Dawon",
+			eventType = 19,
+			name = "[CLL] Dawon - Obey marks and order",
+			uuid = "5e67f5a9-8957-2ebe-9325-f794ad108c38",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal o=data.cllObey\nif not o then return end\nlocal now=Now()\nif now-o.t0>60000 then data.cllObey=nil return end\nif not o.told and now-o.t0>600 then\n local list={}\n for _,m in pairs(o.marks) do list[#list+1]=m end\n table.sort(list,function(a,b) return a.a2<b.a2 end)\n if #list>0 then\n  local s={}\n  for _,m in ipairs(list) do s[#s+1]=m.cross and 'Cross' or 'Donut' end\n  TensorCore.addAlertText(15000,'Obey: '..table.concat(s,' > '),1,2,true,75)\n end\n o.told=true\nend\nlocal d=TensorCore.getStaticDrawer(0x603333FF,2)\nfor _,m in pairs(o.marks) do\n if m.untilT and now<m.untilT then\n  if m.cross then\n   for i=0,3 do d:addRect(m.x,m.y,m.z,60,14,m.head+i*math.pi/2,false) end\n  else\n   d:addDonut(m.x,m.y,m.z,12,60,false)\n  end\n end\nend",
+						conditions = 
+						{
+							
+							{
+								"10afba0f-2e4f-9370-bd18-4da582e66d40",
+								true,
+							},
+							
+							{
+								"6f4bc662-053a-33db-aeaa-a80ca9f032ee",
+								true,
+							},
+						},
+						name = "Callout the order, draw the active mark",
+						uuid = "09911908-ba07-72f0-a1a1-5e2946fc0caa",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "10afba0f-2e4f-9370-bd18-4da582e66d40",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not not data.cllObey",
+						dequeueIfLuaFalse = true,
+						name = "Obey plan active",
+						uuid = "6f4bc662-053a-33db-aeaa-a80ca9f032ee",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Castrum Lacus Litore/Dawon",
+			eventType = 12,
+			name = "[CLL] Dawon - Obey draw next mark",
+			uuid = "ec7bf381-0fa8-3059-948a-b52129586a06",
 			version = 2,
 		},
 	}, 

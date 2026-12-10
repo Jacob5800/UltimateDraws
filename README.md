@@ -56,6 +56,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Bozja
 
+- Castrum Lacus Litore: Dawon's Obey marks are now drawn in order, his Pentagust cones are drawn from the start of the cast, and the plume areas are drawn after the Flutter knockback. Pentagust and Flutter are hidden from Moogle Telegraphs. (10-12-2026)
+- Lyon the Beast King: Winds' Peak is drawn only if you stand on Lyon's floor, so players at Dawon no longer see a circle that cannot hit them; it is hidden from Moogle Telegraphs. (10-12-2026)
 - Castrum Lacus Litore: Adrammelech's Fire IV is now hidden from Moogle Telegraphs too. (10-12-2026)
 - Castrum Lacus Litore: Brionac's False Thunder cone now matches the game's telegraph: it starts from the correct point beside Brionac, points the right way and has the full width. (10-12-2026)
 - Castrum Lacus Litore: Brionac's orb shapes now come with a Go to the light orb / Stay out of the dark orbs callout when they appear. Dawon's Molting Plumage and Frigid Pulse are hidden from Moogle Telegraphs, and Frigid Pulse's donut is drawn from the start of its cast. (09-12-2026)
