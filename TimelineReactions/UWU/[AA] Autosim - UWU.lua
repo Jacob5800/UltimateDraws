@@ -716,6 +716,257 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Magitek Bit (5563, the intermission bits) and Granite Gaol (1804, Titan and Suppression gaols).\nlocal api = TensorCore.API.TensorACR\nlocal st = _G.BardUWUDoT or {}\nst.ids = st.ids or {}\nfor id, name in pairs({ [5563] = 'Magitek Bit', [1804] = 'Granite Gaol' }) do\n if not api.getBlacklistEntry(id) then\n  api.addBlacklistEntry(id, name)\n  st.ids[id] = true\n end\nend\n_G.BardUWUDoT = st\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"a1c26da5-4493-cf07-bc76-6638dcfe1962",
+									true,
+								},
+								
+								{
+									"fd81dd43-6bb0-b6ba-9cc0-e80966f8dcef",
+									true,
+								},
+								
+								{
+									"bd9ccebe-1393-19b8-a491-c34d1f43218f",
+									true,
+								},
+							},
+							name = "Add owned DoT blacklist entries",
+							uuid = "4c0bea79-06a5-25bb-b0d0-7fde8e70fbf7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "a1c26da5-4493-cf07-bc76-6638dcfe1962",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 14,
+							dequeueIfLuaFalse = true,
+							jobIDList = 
+							{
+								23,
+							},
+							name = "Bard",
+							uuid = "fd81dd43-6bb0-b6ba-9cc0-e80966f8dcef",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local st = _G.BardUWUDoT\nif st and st.unsupported then return false end\nlocal api = TensorCore.API and TensorCore.API.TensorACR\nif not (api and api.getBlacklistEntry and api.addBlacklistEntry) then\n _G.BardUWUDoT = { unsupported = true }\n return false\nend\nif not api.getBlacklistEntry(5563) or not api.getBlacklistEntry(1804) then return true end\nreturn false",
+							name = "Entry missing",
+							uuid = "bd9ccebe-1393-19b8-a491-c34d1f43218f",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/DoT forecasts",
+				loop = true,
+				mechanicTime = 9,
+				name = "[BRD UWU] Blacklist Magitek Bits and Granite Gaols",
+				throttleTime = 1000,
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1250,
+				timerStartOffset = -90,
+				uuid = "11e9283f-a6a2-ad96-9696-36e244593017",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local st = _G.BardUWUDoT\nlocal api = TensorCore.API and TensorCore.API.TensorACR\nif st and st.ids and api and api.deleteBlacklistEntry then\n for id in pairs(st.ids) do api.deleteBlacklistEntry(id) end\nend\n_G.BardUWUDoT = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"ba0cf1c5-f660-3f98-8d71-688a276af8a3",
+									true,
+								},
+							},
+							name = "Delete owned DoT blacklist entries",
+							uuid = "b034c565-fd45-479d-b747-fec55850d9e9",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return _G.BardUWUDoT ~= nil",
+							name = "owned state",
+							uuid = "ba0cf1c5-f660-3f98-8d71-688a276af8a3",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/DoT forecasts",
+				eventType = 9,
+				loop = true,
+				mechanicTime = 9,
+				name = "[BRD UWU] Clear temporary DoT blacklist OnWipe",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1250,
+				timerStartOffset = -90,
+				uuid = "8d54b7dd-f388-f3da-917e-104492d8287d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local st = _G.BardUWUDoT\nlocal api = TensorCore.API and TensorCore.API.TensorACR\nif st and st.ids and api and api.deleteBlacklistEntry then\n for id in pairs(st.ids) do api.deleteBlacklistEntry(id) end\nend\n_G.BardUWUDoT = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"f5b1dc08-c085-5468-ad7a-fd3fdc5b8dfb",
+									true,
+								},
+							},
+							name = "Delete owned DoT blacklist entries",
+							uuid = "45f57650-e4eb-8936-a380-199efe83d70f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return _G.BardUWUDoT ~= nil",
+							name = "owned state",
+							uuid = "f5b1dc08-c085-5468-ad7a-fd3fdc5b8dfb",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/DoT forecasts",
+				eventType = 16,
+				loop = true,
+				mechanicTime = 9,
+				name = "[BRD UWU] Clear temporary DoT blacklist OnCountdown",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1250,
+				timerStartOffset = -90,
+				uuid = "482b5953-03e2-b639-94a4-e27dd642f2ce",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local st = _G.BardUWUDoT\nlocal api = TensorCore.API and TensorCore.API.TensorACR\nif st and st.ids and api and api.deleteBlacklistEntry then\n for id in pairs(st.ids) do api.deleteBlacklistEntry(id) end\nend\n_G.BardUWUDoT = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"94fe6193-1fdd-c3b3-87aa-20a34f8f77c4",
+									true,
+								},
+							},
+							name = "Delete owned DoT blacklist entries",
+							uuid = "2f3f9432-497d-80da-b96d-834e6767ac37",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "return _G.BardUWUDoT ~= nil",
+							name = "owned state",
+							uuid = "94fe6193-1fdd-c3b3-87aa-20a34f8f77c4",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/DoT forecasts",
+				eventType = 11,
+				loop = true,
+				mechanicTime = 9,
+				name = "[BRD UWU] Clear temporary DoT blacklist OnMapChange",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 1500,
+				timerStartOffset = -80,
+				uuid = "5e60ce1e-76ee-e523-b36c-e50869f293cd",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Retired duplicates",
 				uuid = "b631de33-9466-cb5b-bb78-8938ff48cf8d",

@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: Bard no longer DoTs the Magitek Bits or the Granite Gaols (Titan and Suppression). The two DoT blacklist entries are added at the start of a pull and removed again on a wipe, a countdown or leaving the duty, and only if AutoSim added them. (10-12-2026)
+
 - [AA] Autosim: updated for the new TensorReactions buff event. Gaol and Fetters stun handling now starts only when you gain Fetters, not again when it falls off. (08-12-2026)
 - Draws LPDU: updated for the new TensorReactions buff event. Searing Wind circles, arrows and callouts now trigger only when the debuff is gained, not again when it falls off, and the circle lasts the full debuff. (08-12-2026)
 - AA AutoSim: cancelling and restarting the countdown no longer leaves AutoSim without the UWU fight plan, which could stop all reactions when the Ifrit nails spawn. The Titan triple gaol cleanup no longer errors after a countdown cancel. (07-12-2026)
@@ -129,28 +131,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
 
 - LPDU draws: the Ifrit Eruption bait route for R1/R2 now places your first two Eruptions on your first nail and the last two on your front nail (relative), and the last arrow back to the group works again. The Ifrit "Stack" call now comes when the Flaming Crush stack marker appears. (03-12-2026)
-
-- LPDU draws: the Garuda call for the caster to take the west tether now comes 3 seconds earlier, and the "Move to 3 (SE)" call 3 seconds earlier. The second Friction "Move outside" call also comes 0.3 seconds earlier. (03-12-2026)
-
-- LPDU draws: the Ifrit Eruption bait route preview has been rewritten (same circle and arrows) and now appears 3.5 seconds earlier. (03-12-2026)
-
-- LPDU draws: the first Garuda Friction now has a "Wait" call for everyone except M1, M2 and OT, as soon as Garuda starts casting it. (03-12-2026)
-
-- LPDU draws: during Ultima's Suppression gaols, the jailed player now gets an arrow and circle to waymark 3, starting when Titan throws the rock. (02-12-2026)
-
-- LPDU draws: the 1-3 signs are now cleared 9 seconds after the last Granite Gaol is gone (was 4), for both the Titan and the Suppression gaols. (02-12-2026)
-
-- LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
-
-- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
-
-- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
-
-- LPDU draws: signs 1-3 are now cleared straight from each player (no chat commands), within about a second after the Granite Gaols and after a wipe, and only resent while a sign is still up. (01-12-2026)
-
-- LPDU draws: the 1-3 signs are now cleared a few seconds after the Granite Gaols are gone, and after a wipe too. The three signs are now removed one at a time, so all of them clear. (30-11-2026)
-
-- LPDU draws: Black Mage's Aetherial Manipulation for Wicked Wheel now fires earlier and interrupts a cast only while you are still inside the circle. (30-11-2026)
 
 ### UCOB
 
