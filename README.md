@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: when Ifrit is pushed before his second dash, AutoSim now treats his exit as the end of the Ifrit phase instead of waiting for him to come back, so the timing toward Titan is right. Black Mage's Manaward for Aerial Blast, Earthen Fury and the Ultima opening now has a few more seconds to go off, and is skipped if Manaward was already used. (11-12-2026)
+
 - [AA] Autosim: after the Ifrit nails, your AoE options (AoE, Smart AoE, Smart DoT) are now switched back on by a fallback if the normal restore missed, so AoE no longer stays off for the rest of the pull. (10-12-2026)
 
 - [AA] Autosim: with the tethered Satin Plume setting on, targeting goes back to Garuda as soon as all four plumes are dead. (10-12-2026)
@@ -117,7 +119,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - [AA] Autosim: updated for the new TensorReactions buff event. Gaol and Fetters stun handling now starts only when you gain Fetters, not again when it falls off. (08-12-2026)
 - Draws LPDU: updated for the new TensorReactions buff event. Searing Wind circles, arrows and callouts now trigger only when the debuff is gained, not again when it falls off, and the circle lasts the full debuff. (08-12-2026)
 - AA AutoSim: cancelling and restarting the countdown no longer leaves AutoSim without the UWU fight plan, which could stop all reactions when the Ifrit nails spawn. The Titan triple gaol cleanup no longer errors after a countdown cancel. (07-12-2026)
-- LPDU draws: Moogle Telegraphs no longer draws Aerial Blast or Hellfire. The Searing Wind circle disappears as soon as the debuff ends early (end of Ifrit, start of Titan). The Landslide gap spot for jailed players is now purple. The Flaming Crush stack around 405 gets a green circle on the marked player. At 970 tanks get a reminder to move into position. (05-12-2026)
 
 ### UCOB
 

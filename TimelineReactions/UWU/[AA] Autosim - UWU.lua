@@ -3733,6 +3733,11 @@ local tbl =
 									"29686643-df85-5156-94c1-8322519b8f51",
 									true,
 								},
+								
+								{
+									"2b2c63ad-cd5e-d99d-8e8b-f79a810b2137",
+									true,
+								},
 							},
 							gVar = "ACR_TensorNuke4_Hotbar_Manaward",
 							name = "BLM - ACR",
@@ -3797,6 +3802,17 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Another profile (for example BLM mits) may already have used Manaward; skip instead of waiting.\nlocal a=ActionList:Get(1,157)\nreturn not not (a and not a.isoncd and not TensorCore.hasBuff(Player.id,168))",
+							name = "Manaward ready and not active",
+							uuid = "2b2c63ad-cd5e-d99d-8e8b-f79a810b2137",
+							version = 3,
+						},
+					},
 				},
 				displayPath = "AutoSim/Abilities",
 				mechanicTime = 77,
@@ -3804,7 +3820,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 17,
 				timerEndOffset = -1,
-				timerStartOffset = -3,
+				timerStartOffset = -7,
 				uuid = "eb4f7795-b792-4e3f-8fa6-fb6de54f1215",
 				version = 2,
 			},
@@ -6737,7 +6753,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local S=data.uwuAutoSim\nif not S or not S.anchors.ifritDash then return false end\nlocal key=eventArgs.isTargetable and \"ifritDashBack\" or \"ifritDash\"\nreturn S.observed[key]==nil",
+							conditionLua = "local S=data.uwuAutoSim\nif not S or not S.anchors.ifritDash then return false end\nif not eventArgs.isTargetable then\n -- Ifrit leaving at 5% or less (or dead) is the end of his phase, not the second dash; Resync p2end owns that.\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n if e==nil or not e.alive or (e.hp and ((e.hp.current or 1)<=0 or (e.hp.percent or 100)<=5)) then return false end\nend\nlocal key=eventArgs.isTargetable and \"ifritDashBack\" or \"ifritDash\"\nreturn S.observed[key]==nil",
 							dequeueIfLuaFalse = true,
 							name = "Dash anchor pending",
 							uuid = "fbb0e685-807d-cc6b-872f-8d0b742d668a",
@@ -6879,7 +6895,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local S=data.uwuAutoSim\nreturn S~=nil and S.observed.p2end==nil",
+							conditionLua = "local S=data.uwuAutoSim\nif S==nil or S.observed.p2end~=nil or eventArgs.isTargetable then return false end\n-- Only Ifrit's final departure (5% or less, or dead) ends the phase; a full-HP departure is the second dash.\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nreturn e==nil or not e.alive or (e.hp~=nil and ((e.hp.current or 1)<=0 or (e.hp.percent or 100)<=5))",
 							name = "anchor pending",
 							uuid = "e5a824e8-89d5-763b-9fe7-df3302760262",
 							version = 3,
@@ -6920,7 +6936,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 63,
 				timerEndOffset = 75,
-				timerStartOffset = 15,
+				timerStartOffset = -19,
 				uuid = "2f56b0e1-5f50-afe9-a350-3c66838044d0",
 				version = 2,
 			},
@@ -8203,6 +8219,11 @@ local tbl =
 									"fde0ea6b-cbf3-1318-aa2f-430b040ba1ed",
 									true,
 								},
+								
+								{
+									"ebf1e7d0-e3fd-a669-a7eb-6d476e4338c0",
+									true,
+								},
 							},
 							gVar = "ACR_TensorNuke4_Hotbar_Manaward",
 							name = "BLM - ACR",
@@ -8267,6 +8288,17 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Another profile (for example BLM mits) may already have used Manaward; skip instead of waiting.\nlocal a=ActionList:Get(1,157)\nreturn not not (a and not a.isoncd and not TensorCore.hasBuff(Player.id,168))",
+							name = "Manaward ready and not active",
+							uuid = "ebf1e7d0-e3fd-a669-a7eb-6d476e4338c0",
+							version = 3,
+						},
+					},
 				},
 				displayPath = "AutoSim/Abilities",
 				mechanicTime = 605,
@@ -8274,7 +8306,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 75,
 				timerEndOffset = -1,
-				timerStartOffset = -3,
+				timerStartOffset = -7,
 				uuid = "3902d95f-c775-5aae-8dd9-301b7a9e6d32",
 				version = 2,
 			},
@@ -15958,6 +15990,11 @@ local tbl =
 									"79d16a10-ea4b-c600-a6cc-82f3229c0d77",
 									true,
 								},
+								
+								{
+									"96b7fb76-b2b9-ed4d-9227-344e85345be4",
+									true,
+								},
 							},
 							gVar = "ACR_TensorNuke4_Hotbar_Manaward",
 							name = "BLM - ACR",
@@ -16022,6 +16059,17 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Another profile (for example BLM mits) may already have used Manaward; skip instead of waiting.\nlocal a=ActionList:Get(1,157)\nreturn not not (a and not a.isoncd and not TensorCore.hasBuff(Player.id,168))",
+							name = "Manaward ready and not active",
+							uuid = "96b7fb76-b2b9-ed4d-9227-344e85345be4",
+							version = 3,
+						},
+					},
 				},
 				displayPath = "AutoSim/Abilities",
 				mechanicTime = 1000,
@@ -16029,6 +16077,7 @@ local tbl =
 				timeRange = true,
 				timelineIndex = 118,
 				timerEndOffset = 2,
+				timerStartOffset = -4,
 				uuid = "690b2764-f2d4-dc4b-a986-e43839fd26e5",
 				version = 2,
 			},
