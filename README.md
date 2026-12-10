@@ -70,6 +70,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- Dalriada Saunion and Dawon: during donuts, crossrays and Obey the safe area is shown in green with every other attack cut out of it, and it stays up until the flames and plumes have gone off. Dawon's Obey calls out the order and draws each donut or cross before Dawon gets there. Vermilion Flame and Verdant Plume are drawn as soon as they appear, and the Missile Salvo stack is now green. The first High-powered Laser in the Satellite corridor is now drawn too. Frigid Pulse and Ceruleum Vent are hidden from Moogle Telegraphs. (10-12-2026)
 - Dalriada D1: the Anti-personnel Missile squares are drawn one wave at a time; Terminus Est only draws the lanes that will hit you and turns you so your weak side faces away; Painful Gust, Frigid Pulse, the next Stormcall orb and the South/North Wind safe strip plus your landing spot are drawn. Dalriada D3: a line shows where Burgeoning Dread's forced march takes you, and you are turned at the last second so the march misses the puddles; Ambient Pulsation circles show countdowns, and Black Mage/Viper dash to a safe party member when standing in the next wave. (10-12-2026)
 - Legion Satellite corridor: the electric floor panels show how long they stay active and when they turn on next, and the High-powered Laser lanes are drawn about 23 seconds before they fire, with a countdown. Personal Spoils get a gold circle under them. Terminus Est, Sanctified Quake III, Frigid Pulse, Putrified Soul, Burgeoning Dread, Ambient Pulsation and Ghastly Aura are hidden from Moogle Telegraphs. (10-12-2026)
 - Dalriada now has its own folder with a subfolder per boss, plus an AutoSim kill time per boss (scaled by the HP it has left) and automatic targeting of the nearest boss on your floor. (10-12-2026)
@@ -79,8 +80,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - New FATEs are now echoed in chat with a clickable map flag when they spawn. This can be turned off in the new Zadnor Settings window. (09-12-2026)
 - With Diremite and Main: Hailfire lanes are now drawn from the boss to each marked player. The AutoSim kill time is now estimated automatically for Critical Engagement bosses from how fast their HP drops. (09-12-2026)
 - Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
-
-- Missing attacks added from BossMod: donut attacks that were drawn as full circles or not at all (From Beyond the Grave Soul Purge, There Would Be Blood Plague of Locusts, Never Cry Wolf Storm Without, Worn to a Shadow Frigid Pulse, With Diremite and Main Earthbreaker rings, Here Comes the Cavalry Far Afield, and the Dalriada Frigid Pulse, Magitek Halo and Ultimate Pseudoterror), Purifying Light, the Magitek Crossray and Fire Brand crosses, spread circles on players in Saunion and Dawon, Chain Cannon in Feeling the Burn, and the moving Cloud to Ground exaflare lines in Looks to Die For. (09-12-2026)
 
 ### Delubrum Reginae
 

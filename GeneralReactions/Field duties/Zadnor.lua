@@ -1284,7 +1284,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\nif id==24115 then\n -- Purifying Light: 12y circle that cleanses doom\n drawer:addTimedCircle(ms,e.x,e.y,e.z,12,0,false,true)\n return\nend\nif id==23991 or id==24019 then\n -- Magitek Crossray and Fire Brand: a cross made of two lanes\n for k=0,1 do drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+k*math.pi/2,0,false,true) drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+math.pi+k*math.pi/2,0,false,true) end\n return\nend\nif id==24005 or id==24002 or id==24003 then\n -- High-Powered Magitek Ray 5, Anti-Personnel Missile and Missile Salvo 6: on the player while the cast runs, on the ground when it is aimed at a spot\n local r=id==24005 and 5 or 6\n if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n  drawer:addTimedCircleOnEnt(ms,e.targetAttach,r,0,false,true)\n else\n  drawer:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\n end\n return\nend\n-- inner and outer radius from BossMod: Soul Purge, Plague of Locusts, Storm Without, Frigid Pulse (x2 alkonost, Dawon), Earthbreaker x2, Far Afield, Magitek Halo, Ultimate Pseudoterror\nlocal d={[24101]={10,30},[23569]={6,40},[23595]={10,40},[24130]={8,25},[24133]={8,25},[24083]={10,20},[24084]={20,30},[23947]={10,30},[24362]={8,25},[24365]={8,25},[24701]={12,60},[23989]={9,60},[23715]={15,70}}\nlocal r=d[id]\nif r then drawer:addTimedDonut(ms,e.x,e.y,e.z,r[1],r[2],0,false,true) end",
+						actionLua = "self.used=true\nlocal e=eventArgs\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms<=0 then return end\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal id=e.aoeID\n-- Dalriada D4 (Saunion/Dawon): remember the hazard for the subtractive safe-spot draw\nlocal D4={[23989]=true,[23991]=true,[24019]=true,[24005]=true,[24002]=true,[24701]=true}\nif D4[id] then\n data.dalD4Haz=data.dalD4Haz or {}\n local H,T=data.dalD4Haz,Now()+ms\n if id==23989 then H[#H+1]={k='donut',x=e.x,y=e.y,z=e.z,r=9,r2=60,t=T}\n elseif id==24701 then H[#H+1]={k='donut',x=e.x,y=e.y,z=e.z,r=12,r2=60,t=T}\n elseif id==23991 or id==24019 then\n  -- cross=true on Magitek Crossray: the safe-area draw shows the arena minus the cross while it is active\n  for k=0,3 do H[#H+1]={k='rect',x=e.x,y=e.y,z=e.z,l=e.aoeLength,w=e.aoeWidth,h=e.heading+k*math.pi/2,t=T,cross=(id==23991)} end\n else\n  local att=e.targetAttach and e.targetAttach>0 and not e.isAreaTarget and e.targetAttach or nil\n  H[#H+1]={k='circle',x=e.x,y=e.y,z=e.z,r=(id==24005) and 5 or 6,ent=att,t=T}\n end\nend\nif id==24115 then\n -- Purifying Light: 12y circle that cleanses doom\n drawer:addTimedCircle(ms,e.x,e.y,e.z,12,0,false,true)\n return\nend\nif id==23991 or id==24019 then\n -- Magitek Crossray and Fire Brand: a cross made of two lanes\n for k=0,1 do drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+k*math.pi/2,0,false,true) drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading+math.pi+k*math.pi/2,0,false,true) end\n return\nend\nif id==24005 or id==24002 or id==24003 then\n -- High-Powered Magitek Ray 5, Anti-Personnel Missile and Missile Salvo 6 (stack, green): on the player while the cast runs, on the ground when it is aimed at a spot\n local r=id==24005 and 5 or 6\n local d=(id==24003) and TensorCore.getStaticDrawer(0x6033FF33,2) or drawer\n if e.targetAttach and e.targetAttach>0 and not e.isAreaTarget then\n  d:addTimedCircleOnEnt(ms,e.targetAttach,r,0,false,true)\n else\n  d:addTimedCircle(ms,e.x,e.y,e.z,r,0,false,true)\n end\n return\nend\n-- inner and outer radius from BossMod: Soul Purge, Plague of Locusts, Storm Without, Frigid Pulse (x2 alkonost, Dawon), Earthbreaker x2, Far Afield, Magitek Halo, Ultimate Pseudoterror\nlocal d={[24101]={10,30},[23569]={6,40},[23595]={10,40},[24130]={8,25},[24133]={8,25},[24083]={10,20},[24084]={20,30},[23947]={10,30},[24362]={8,25},[24365]={8,25},[24701]={12,60},[23989]={9,60},[23715]={15,70}}\nlocal r=d[id]\nif r then drawer:addTimedDonut(ms,e.x,e.y,e.z,r[1],r[2],0,false,true) end",
 						conditions = 
 						{
 							
@@ -3088,7 +3088,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal cones={[24018]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						actionLua = "local e=eventArgs\nlocal cones={[24018]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    data.dalD4Haz=data.dalD4Haz or {}\n    local H,T=data.dalD4Haz,Now()+ms\n    if e.aoeCastType==13 then\n        local a=math.rad(cones[e.aoeID] or 90)\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,a,e.heading,0,false,true)\n        H[#H+1]={k='cone',x=e.x,y=e.y,z=e.z,r=e.aoeLength,a=a,h=e.heading,t=T}\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n        H[#H+1]={k='rect',x=e.x,y=e.y,z=e.z,l=e.aoeLength,w=e.aoeWidth,h=e.heading,t=T}\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n        H[#H+1]={k='circle',x=e.x,y=e.y,z=e.z,r=e.aoeLength,t=T}\n    end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3136,7 +3136,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal id=eventArgs.spellID\n-- BossMod D4SaunionDawon: 23993-23996 Halo and 23997-24000 Crossray = front, right, left, back; Saunion moves 18y that way and hits about 2.1s after the cast (log 10-12-2026)\nlocal dir=(id>=23997) and (id-23997) or (id-23993)\nlocal h=b.pos.h\nlocal fx,fz=math.sin(h),math.cos(h)\nlocal ox,oz\nif dir==0 then ox,oz=fx,fz\nelseif dir==1 then ox,oz=-fz,fx\nelseif dir==2 then ox,oz=fz,-fx\nelse ox,oz=-fx,-fz end\nlocal x,z=b.pos.x+ox*18,b.pos.z+oz*18\nlocal ms=math.floor(eventArgs.channelTimeMax*1000)+2300\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nif id>=23997 then\n for k=0,3 do drawer:addTimedRect(ms,x,b.pos.y,z,60,19,h+k*math.pi/2,0,false,true) end\nelse\n drawer:addTimedDonut(ms,x,b.pos.y,z,9,60,0,false,true)\nend",
+						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal id=eventArgs.spellID\n-- BossMod D4SaunionDawon: 23993-23996 Halo and 23997-24000 Crossray = front, right, left, back; Saunion moves 18y that way and hits about 2.1s after the cast (log 10-12-2026)\nlocal dir=(id>=23997) and (id-23997) or (id-23993)\nlocal h=b.pos.h\nlocal fx,fz=math.sin(h),math.cos(h)\nlocal ox,oz\nif dir==0 then ox,oz=fx,fz\nelseif dir==1 then ox,oz=-fz,fx\nelseif dir==2 then ox,oz=fz,-fx\nelse ox,oz=-fx,-fz end\nlocal x,z=b.pos.x+ox*18,b.pos.z+oz*18\nlocal ms=math.floor(eventArgs.channelTimeMax*1000)+2300\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\ndata.dalD4Haz=data.dalD4Haz or {}\nlocal H,T=data.dalD4Haz,Now()+ms\nif id>=23997 then\n for k=0,3 do\n  drawer:addTimedRect(ms,x,b.pos.y,z,60,19,h+k*math.pi/2,0,false,true)\n  H[#H+1]={k='rect',x=x,y=b.pos.y,z=z,l=60,w=19,h=h+k*math.pi/2,t=T,cross=true}\n end\nelse\n drawer:addTimedDonut(ms,x,b.pos.y,z,9,60,0,false,true)\n H[#H+1]={k='donut',x=x,y=b.pos.y,z=z,r=9,r2=60,t=T}\nend",
 						conditions = 
 						{
 							
@@ -3195,6 +3195,166 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- While a Saunion/Dawon donut (Magitek Halo, Mobile Halo landing, Frigid Pulse, Obey circle) is active, show its safe inner\n-- circle in green; while a Magitek/Mobile Crossray or Obey cross is active, show the arena in green (BossMod: centre 650,-659, 26.5 half-size).\n-- Every active D4 hit is cut out of the green. Entries with s (start) are not active before s; Obey marks (obey=true)\n-- are also drawn red here because the instant hits (24011/24012) have no cast to draw from.\n-- Flames/plumes (orb=true) that are out while a donut or cross is active keep the green up (arena minus the orbs) until they have hit.\nlocal H=data.dalD4Haz\nif not H or #H==0 then return end\nlocal now=Now()\nlocal n=0\nfor i=1,#H do local v=H[i] if v.t>now then n=n+1 H[n]=v end end\nfor i=#H,n+1,-1 do H[i]=nil end\nlocal donut,crossY,obey,orbT,orbY\nfor i=1,n do local v=H[i]\n if not v.s or v.s<=now then\n  if v.k=='donut' then donut=true elseif v.cross then crossY=v.y end\n  if v.obey then obey=true end\n  if v.orb and (not orbT or v.t>orbT) then orbT,orbY=v.t,v.y end\n end\nend\nif (donut or crossY) and orbT then data.dalD4Hold=math.max(data.dalD4Hold or 0,orbT) end\nlocal hold=data.dalD4Hold and now<data.dalD4Hold\nif not donut and not crossY and not hold then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 then data.dalD4Haz=nil data.dalD4Hold=nil return end\nif obey then\n local red=TensorCore.getStaticDrawer(0x603333FF,2)\n for i=1,n do local v=H[i]\n  if v.obey and (not v.s or v.s<=now) then\n   if v.k=='donut' then red:addDonut(v.x,v.y,v.z,v.r,v.r2,false) else red:addRect(v.x,v.y,v.z,v.l,v.w,v.h,false) end\n  end\n end\nend\nlocal ch=Argus2.getNextUnusedChannel(true)\nif not ch then return end\nlocal F=Argus2.RenderFlags\nlocal base=TensorCore.getStaticDrawer(0x5033FF33,2,ch,F.FLAG_OCCLUSION_BASE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\nlocal block=TensorCore.getStaticDrawer(0x00000000,0,ch,F.FLAG_OCCLUDE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\nlocal arenaY=crossY or ((not donut) and hold and orbY) or nil\nif arenaY then base:addRect(650,arenaY,-685.5,53,53,0,false) end\nfor i=1,n do local v=H[i]\n if v.k=='donut' and (not v.s or v.s<=now) then base:addCircle(v.x,v.y,v.z,v.r,false) end\nend\nfor i=1,n do local v=H[i]\n if not v.s or v.s<=now then\n  if v.k=='donut' or v.k=='ring' then block:addDonut(v.x,v.y,v.z,v.r,v.r2,false)\n  elseif v.k=='cone' then block:addCone(v.x,v.y,v.z,v.r,v.a,v.h,false)\n  elseif v.k=='rect' then block:addRect(v.x,v.y,v.z,v.l,v.w,v.h,false)\n  elseif v.k=='circle' then\n   local x,y,z=v.x,v.y,v.z\n   if v.ent then\n    if v.ent==p.id then x=nil else\n     local e=TensorCore.mGetEntity(v.ent)\n     if e and e.pos then x,y,z=e.pos.x,e.pos.y,e.pos.z else x=nil end\n    end\n   end\n   if x then block:addCircle(x,y,z,v.r,false) end\n  end\n end\nend",
+						name = "Green safe area minus other active hits",
+						uuid = "ab290f44-5351-87b9-9931-9dc0d853a769",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D4 Saunion and Dawon",
+			eventType = 12,
+			name = "[Dalriada D4] Saunion/Dawon donuts, crosses and Obey - subtractive safe area",
+			uuid = "15ac9b7d-a320-c20c-9d82-9fa46da3cac4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod Feathers: Vermilion Flame (9694) Raw Heat 10y circle, Verdant Plume (9453) Explosion 3-12 donut,\n-- both go off ~11.47 s after spawning (log 0842-975-4: spawn 126.97, hit 138.44); drawn 12.0 s so they stay until after the hit\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal ms=12000\nlocal x,y,z=e.pos.x,e.pos.y,e.pos.z\nlocal d=TensorCore.getStaticDrawer(0x603333FF,2)\ndata.dalD4Haz=data.dalD4Haz or {}\nlocal H=data.dalD4Haz\nif eventArgs.entityContentID==9694 then\n d:addTimedCircle(ms,x,y,z,10,0,false,true)\n H[#H+1]={k='circle',x=x,y=y,z=z,r=10,t=Now()+ms,orb=true}\nelse\n d:addTimedDonut(ms,x,y,z,3,12,0,false,true)\n H[#H+1]={k='ring',x=x,y=y,z=z,r=3,r2=12,t=Now()+ms,orb=true}\nend",
+						conditions = 
+						{
+							
+							{
+								"23727bdc-d4f4-412f-8651-5f1ad286c383",
+								true,
+							},
+							
+							{
+								"3c9f74e9-92b8-e626-a2c6-29dae3c9cdb4",
+								true,
+							},
+						},
+						name = "Draw until it goes off",
+						uuid = "6a155ed4-d1b2-091e-80e8-5a1bd3073978",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "23727bdc-d4f4-412f-8651-5f1ad286c383",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c=eventArgs.entityContentID\nreturn c==9694 or c==9453",
+						dequeueIfLuaFalse = true,
+						name = "Flame or plume spawned",
+						uuid = "3c9f74e9-92b8-e626-a2c6-29dae3c9cdb4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D4 Saunion and Dawon",
+			eventType = 5,
+			name = "[Dalriada D4] Vermilion Flame and Verdant Plume - draw on spawn",
+			uuid = "4234f34d-94da-bd49-9f19-c110e11778e5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- Same system as CLL Dawon. Log 0842-975-4: marks 2011623 (circle -> Frigid Pulse 24011, donut 12-60) and 2011624\n-- (cross -> Fire Brand 24012, cross 60 x 14) get a2=1/16/64 (a3=2*a2) at 179.5/183.3/187.3 in Dawon's order, all a3=1024 at 190.5.\n-- Hits 195.59/202.02/208.55 = first mark +16.1 s, then +6.5 s each (BossMod Obey: 16.16 / 6.5).\n-- Cross faces from Dawon's previous spot to the mark (matched his heading on both Fire Brands: -1.249, 2.678).\nlocal e=eventArgs\nlocal en=TensorCore.mGetEntity(e.entityID)\nlocal now=Now()\nif e.a3==1024 then\n local o=data.dalObey\n if o and not o.told and now-o.t0<20000 then\n  o.told=true\n  local s={}\n  for k=1,4 do if o.kind[k]~=nil then s[#s+1]=o.kind[k] and 'Cross' or 'Donut' end end\n  TensorCore.addAlertText(12000,'Obey: '..table.concat(s,' > '),1,2,true,75)\n end\n return\nend\nif not en or not en.pos then return end\nlocal k=({[1]=1,[16]=2,[64]=3,[256]=4})[e.a2]\nif not k then return end\nlocal o=data.dalObey\nif k==1 or not o or now-o.t0>30000 then\n local dp\n for _,b in pairs(TensorCore.entityList('contentid=10006') or {}) do if b.pos and b.alive then dp=b.pos break end end\n o={t0=now,prev={},kind={},told=false,start=dp and {x=dp.x,z=dp.z}}\n data.dalObey=o\nend\nlocal cross=(e.entityContentID==2011624)\nlocal x,y,z=en.pos.x,en.pos.y,en.pos.z\no.prev[k]={x=x,z=z}\no.kind[k]=cross\nlocal hit=o.t0+16100+6500*(k-1)\nlocal s=(k==1) and now or (o.t0+16100+6500*(k-2))\nlocal from=(k==1) and o.start or o.prev[k-1]\nlocal h=0\nif from then h=math.atan2(x-from.x,z-from.z) end\ndata.dalD4Haz=data.dalD4Haz or {}\nlocal H=data.dalD4Haz\nif cross then\n for i=0,3 do H[#H+1]={k='rect',x=x,y=y,z=z,l=60,w=14,h=h+i*math.pi/2,s=s,t=hit+300,cross=true,obey=true} end\nelse\n H[#H+1]={k='donut',x=x,y=y,z=z,r=12,r2=60,s=s,t=hit+300,obey=true}\nend",
+						conditions = 
+						{
+							
+							{
+								"ff002077-883c-76a5-bccf-4248d9b3d9b9",
+								true,
+							},
+							
+							{
+								"b86eb9b7-3bbd-16fc-9fdf-29a0864a782e",
+								true,
+							},
+						},
+						name = "Queue each mark as a timed hazard",
+						uuid = "c889ac09-e95b-3d77-a124-1e1f793a36a9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "ff002077-883c-76a5-bccf-4248d9b3d9b9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c=eventArgs.entityContentID\nif c~=2011623 and c~=2011624 then return false end\nlocal a2,a3=eventArgs.a2,eventArgs.a3\nreturn (a3==a2*2 and (a2==1 or a2==16 or a2==64 or a2==256)) or a3==1024",
+						dequeueIfLuaFalse = true,
+						name = "Obey mark appears or orders",
+						uuid = "b86eb9b7-3bbd-16fc-9fdf-29a0864a782e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D4 Saunion and Dawon",
+			eventType = 19,
+			name = "[Dalriada D4] Dawon - Obey marks, order and timing",
+			uuid = "49a824d9-1276-e683-8f8d-a93ce3e3188c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Dalriada",
 			name = "Utility",
 			uuid = "a2cead74-3962-383d-87d0-72c47495ac2f",
@@ -3212,7 +3372,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Zadnor Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[24701]=\"Frigid Pulse\",[24011]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\",[24224]=\"Ceruleum Vent\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Zadnor Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3252,7 +3412,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Zadnor Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[24701]=\"Frigid Pulse\",[24011]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\",[24224]=\"Ceruleum Vent\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Zadnor Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "ab7535ac-451f-a2e8-8886-1ce2213505db",
@@ -4047,7 +4207,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local a1,a2=eventArgs.a1,eventArgs.a2\nif (a1~=16 and a1~=17) or (a2~=1 and a2~=4) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-370",
+						conditionLua = "local a1,a2=eventArgs.a1,eventArgs.a2\nif (a1~=16 and a1~=17) or (a2~=1 and a2~=4) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\n-- z up to -260: the section starts while players are still at the north entrance (z -371..-367) or in the previous room (furthest z -334), replay 10-12-2026\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-260",
 						dequeueIfLuaFalse = true,
 						name = "Panel group 16/17 on/off near the corridor",
 						uuid = "d1b93e80-190d-e66f-a261-019fb83c8676",
@@ -4095,7 +4255,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local a1=eventArgs.a1\nif a1~=26 and a1~=27 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-370",
+						conditionLua = "local a1=eventArgs.a1\nif a1~=26 and a1~=27 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\n-- z up to -260: the first lane is armed as the section starts, while players are still at the north entrance (z -371..-367) or in the previous room (furthest z -334), replay 10-12-2026\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-260",
 						dequeueIfLuaFalse = true,
 						name = "Map effect 26/27 near the corridor",
 						uuid = "e71eee99-ca96-e51e-aadf-73ff5c39e74e",
