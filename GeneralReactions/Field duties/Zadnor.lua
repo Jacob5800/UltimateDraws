@@ -2459,7 +2459,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24337]=true,[24345]=true,[24327]=true,[24334]=true,[24363]=true,[24366]=true,[24364]=true,[24357]=true,[24359]=true}\nreturn ids[eventArgs.aoeID]==true",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\n-- Terminus Est (24327), Painful Gust (24364), Frigid Pulse and Stormcall orbs (24359) have their own reactions\nlocal ids={[24337]=true,[24345]=true,[24334]=true,[24363]=true,[24366]=true,[24357]=true}\nreturn ids[eventArgs.aoeID]==true",
 						dequeueIfLuaFalse = true,
 						name = "This boss attack",
 						uuid = "7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
@@ -2592,6 +2592,303 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod D1Beasts BallisticImpact: icon 261 on helpers, 24x24 square centred on each; one wave of 2 every ~3 s, each hits ~12-13 s after its marker (log 0829-975-2)\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal pos=e.pos\nif pos.y<290 or pos.y>315 then return end\ndata.dalMissile=data.dalMissile or {}\nlocal q=data.dalMissile\nlocal now=Now()\nfor i=1,#q do if math.abs(q[i].x-pos.x)<1 and math.abs(q[i].z-pos.z)<1 and now-q[i].t<2000 then return end end\nq[#q+1]={x=pos.x,y=pos.y,z=pos.z,t=now}",
+						conditions = 
+						{
+							
+							{
+								"abbbd162-8173-468f-9b6e-c377428d1a19",
+								true,
+							},
+						},
+						name = "Queue 24x24 square at the marked helper",
+						uuid = "8c34ca91-f430-82a2-a940-17d459855651",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.markerID ~= 261 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Ballistic Impact marker 261",
+						uuid = "abbbd162-8173-468f-9b6e-c377428d1a19",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 4,
+			name = "[Dalriada D1] Anti-personnel Missile - queue marked squares",
+			uuid = "8bb24c83-daef-5a9f-b7e1-59954f4b6d30",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal q=data.dalMissile\nif not q then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal idx\nif e and e.pos then\n  for i=1,#q do if math.abs(q[i].x-e.pos.x)<1.5 and math.abs(q[i].z-e.pos.z)<1.5 then idx=i break end end\nend\ntable.remove(q, idx or 1)\nif #q==0 then data.dalMissile=nil end",
+						conditions = 
+						{
+							
+							{
+								"1f7c96a3-b45d-1c29-806e-ee1a834b252a",
+								true,
+							},
+						},
+						name = "Drop the square that hit",
+						uuid = "7517ab6b-eb85-d508-b51e-4f65ad32a057",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.spellID ~= 24334 then return false end\nreturn not not (data and data.dalMissile)",
+						dequeueIfLuaFalse = true,
+						name = "Ballistic Impact 24334 with squares queued",
+						uuid = "1f7c96a3-b45d-1c29-806e-ee1a834b252a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 2,
+			name = "[Dalriada D1] Anti-personnel Missile - remove square on impact",
+			uuid = "c13787d7-882d-12bf-830e-78ce4ae5e7f1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 12,
+			execute = "-- Draws only the oldest queued wave (squares marked within 1.5 s of each other); the next wave shows once it lands.\nif not data then return end\nlocal q=data.dalMissile\nif not q or not q[1] then return end\nlocal now=Now()\nwhile q[1] and now-q[1].t>15000 do table.remove(q,1) end\nif not q[1] then data.dalMissile=nil return end\nlocal t0=q[1].t\nlocal dr=TensorCore.getMoogleFlatDrawer()\nfor i=1,#q do\n  local e=q[i]\n  -- addRect: XYZ is the bottom centre, heading 0 extends towards +z\n  if e.t-t0<1500 then dr:addRect(e.x,e.y,e.z-12,24,24,0,false) end\nend\nself.used=true",
+			executeType = 2,
+			name = "[Dalriada D1] Anti-personnel Missile - draw current wave",
+			uuid = "314b84cd-97d5-1fa0-876b-72e96ec85716",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod: TerminusEst2 range 50 width 8 rect from each Terminus Est add; hit 5.0 s after the channel (log 0829-975-2)\n-- All 10 adds start together; also scan every Terminus Est (9947) channelling 24327 so a missed event does not drop a lane.\ndata.dalTerm=data.dalTerm or {}\nlocal L=data.dalTerm\nlocal deadline=Now()+(eventArgs.channelTimeMax or 4.7)*1000+500\nlocal function add(id,e)\n if L[id] or not e or not e.pos then return end\n L[id]={x=e.pos.x,y=e.pos.y,z=e.pos.z,h=e.pos.h,deadline=deadline}\nend\nadd(eventArgs.entityID,TensorCore.mGetEntity(eventArgs.entityID))\nfor id,e in pairs(TensorCore.entityList('contentid=9947') or {}) do\n local ci=e.castinginfo\n if ci and ci.channelingid==24327 then add(e.id or id,e) end\nend",
+						conditions = 
+						{
+							
+							{
+								"6b8a8b8d-5b1f-a089-92ee-549cf441c2e4",
+								true,
+							},
+						},
+						name = "Store lane (50x8 from the caster)",
+						uuid = "64ecd4e3-870f-0ca1-8695-a9f4b51cb025",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.spellID ~= 24327 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Terminus Est 24327 in Zadnor",
+						uuid = "6b8a8b8d-5b1f-a089-92ee-549cf441c2e4",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 3,
+			name = "[Dalriada D1] Terminus Est - capture lanes",
+			uuid = "90b7d3c6-6639-59c6-9079-0b39d7d5faaf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 12,
+			execute = "-- Draws only the Terminus Est lanes that will hit you, plus a green line for the facing that keeps your\n-- Unseen side (1707 right, 1708 left, 1709 back) away from them; locks face 2.5 s before the hit.\nlocal A=TensorCore.API.TensorACR\nlocal L=data and data.dalTerm\nif not L then\n if ZadnorTermLock then A.toggleLockFace(false) A.setHardLockFace(false) ZadnorTermLock=nil end\n return\nend\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nlocal px,pz=nil,nil\nif p and p.pos and p.alive then px,pz=p.pos.x,p.pos.z end\nlocal srcs,any,soon={},false,false\nlocal drHit=TensorCore.getStaticDrawer(0x403333FF,2)\nfor id,l in pairs(L) do\n if now>l.deadline then L[id]=nil else\n  any=true\n  if px then\n   local fx,fz=math.sin(l.h),math.cos(l.h)\n   local dx,dz=px-l.x,pz-l.z\n   local along=dx*fx+dz*fz\n   local across=dx*fz-dz*fx\n   if along>=-0.5 and along<=50.5 and math.abs(across)<=4.5 then\n    drHit:addRect(l.x,l.y,l.z,50,8,l.h,false)\n    srcs[#srcs+1]=l.h+math.pi -- direction from you towards the attacker\n    if l.deadline-now<=2500 then soon=true end\n   end\n  end\n end\nend\nlocal off\nif p and #srcs>0 then\n if TensorCore.getBuff(p,1709) then off=math.pi\n elseif TensorCore.getBuff(p,1708) then off=math.pi/2\n elseif TensorCore.getBuff(p,1707) then off=-math.pi/2 end\nend\nif off then\n -- pick the facing whose weak side points furthest away from every lane hitting you\n local best,bestH=math.huge,0\n for i=0,63 do\n  local h=i*math.pi/32\n  local worst=-math.huge\n  for j=1,#srcs do worst=math.max(worst,math.cos(h+off-srcs[j])) end\n  if worst<best then best=worst bestH=h end\n end\n local y=p.pos.y\n TensorCore.getStaticDrawer(0xC033FF33,2):addRect(px,y,pz,4,0.4,bestH,false)\n TensorCore.getStaticDrawer(0xC03333FF,2):addRect(px,y,pz,2,0.4,bestH+off,false)\n if soon then\n  A.setLockFaceHeading(bestH)\n  A.setHardLockFace(true)\n  A.toggleLockFace(true)\n  ZadnorTermLock=true\n end\nelseif ZadnorTermLock then\n A.toggleLockFace(false) A.setHardLockFace(false) ZadnorTermLock=nil\nend\nif not any then\n data.dalTerm=nil\n if ZadnorTermLock then A.toggleLockFace(false) A.setHardLockFace(false) ZadnorTermLock=nil end\nend\nself.used=true",
+			executeType = 2,
+			name = "[Dalriada D1] Terminus Est - lanes on you + lock face weak side away",
+			uuid = "3c2410b7-48e2-e2fe-bbfd-595d8f4d0b4f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod D1Beasts: PainfulGust 20 circle, FrigidPulse(+Shadow) 8-25 donut; South/North Wind 40y knockback 0.7 s after the cast (log 0829-975-2: hit 8.5 s after the channel)\ndata.dalBeast=data.dalBeast or {casts={},orbs={}}\nlocal B=data.dalBeast\nB.casts=B.casts or {}\nB.orbs=B.orbs or {}\nlocal s=eventArgs.spellID\nlocal ms=(eventArgs.channelTimeMax or 5.7)*1000\nif s==24354 then\n B.wind={oz=-665,h=math.pi,at=Now()+ms+800}\nelseif s==24353 then\n B.wind={oz=-713,h=0,at=Now()+ms+800}\nelse\n local e=TensorCore.mGetEntity(eventArgs.entityID)\n if not e or not e.pos then return end\n B.casts[eventArgs.entityID]={donut=(s~=24364),x=e.pos.x,y=e.pos.y,z=e.pos.z,deadline=Now()+ms+400}\nend",
+						conditions = 
+						{
+							
+							{
+								"5f0ccf6a-c36a-664f-8507-dc92050abb9a",
+								true,
+							},
+						},
+						name = "Store cast",
+						uuid = "4a9af241-f030-0a4a-ab46-11f2bee70916",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=eventArgs.spellID\nif s~=24364 and s~=24362 and s~=24365 and s~=24354 and s~=24353 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Beast cast in Zadnor",
+						uuid = "5f0ccf6a-c36a-664f-8507-dc92050abb9a",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 3,
+			name = "[Dalriada D1] Beasts - capture Painful Gust / Frigid Pulse / Wind",
+			uuid = "f537fbac-25bc-abe6-b54a-4f6cbef19ee1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod Stormcall: 35 circle at spawn +-48 z; fast orb 13.85 s, slow orb (status 2234) 20.95 s after spawn\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\ndata.dalBeast=data.dalBeast or {casts={},orbs={}}\nlocal B=data.dalBeast\nB.orbs=B.orbs or {}\nB.casts=B.casts or {}\nlocal off=(e.pos.z< -689) and 48 or -48\nB.orbs[eventArgs.entityID]={x=e.pos.x,y=e.pos.y,z=e.pos.z+off,added=Now()}",
+						conditions = 
+						{
+							
+							{
+								"94933bbc-1383-89e3-add3-71432a85962d",
+								true,
+							},
+						},
+						name = "Store orb",
+						uuid = "eff0a912-b50a-fa6a-8487-b9afb55bf306",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.entityContentID~=10057 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Vortical Orb in Zadnor",
+						uuid = "94933bbc-1383-89e3-add3-71432a85962d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 5,
+			name = "[Dalriada D1] Beasts - capture Vortical Orbs",
+			uuid = "1df954a5-d157-de8f-bf37-c3e123b91001",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 12,
+			execute = "local B=data.dalBeast\nif not B then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 then return end\nlocal now=Now()\nlocal d=TensorCore.getMoogleFlatDrawer()\nlocal any=false\nfor id,c in pairs(B.casts or {}) do\n if now>c.deadline then B.casts[id]=nil else\n  any=true\n  local e=TensorCore.mGetEntity(id)\n  local x,y,z=c.x,c.y,c.z\n  if e and e.pos then x,y,z=e.pos.x,e.pos.y,e.pos.z end\n  if c.donut then d:addDonut(x,y,z,8,25,false) else d:addCircle(x,y,z,20,false) end\n end\nend\nlocal best\nfor id,o in pairs(B.orbs or {}) do\n any=true\n if not o.at and now-o.added>300 then\n  local e=TensorCore.mGetEntity(id)\n  local slow=e and TensorCore.getBuff(e,2234)\n  o.at=o.added+(slow and 20950 or 13850)\n end\n if o.at and now>o.at+800 then B.orbs[id]=nil\n elseif o.at and (not best or o.at<best.at) then best=o end\nend\nif best then d:addCircle(best.x,best.y,best.z,35,false) end\nlocal w=B.wind\nif w then\n if now>w.at then B.wind=nil else\n  any=true\n  -- safe strip: within 8 y of the wind's wall (40 y knockback in a 48 y arena)\n  TensorCore.getStaticDrawer(0x4033FF33,1):addRect(222,p.pos.y,w.oz,8,48,w.h,false)\n  local lz=p.pos.z+math.cos(w.h)*40\n  local bad=lz< -713 or lz> -665\n  if lz< -713 then lz=-713 elseif lz> -665 then lz=-665 end\n  local len=math.abs(lz-p.pos.z)\n  local sd=TensorCore.getStaticDrawer(bad and 0xC03333FF or 0x9000D7FF,2)\n  if len>0.5 then sd:addRect(p.pos.x,p.pos.y,p.pos.z,len,0.6,w.h,false) end\n  sd:addCircle(p.pos.x,p.pos.y,lz,1,false)\n end\nend\nif not any then data.dalBeast=nil end",
+			executeType = 2,
+			name = "[Dalriada D1] Beasts - Painful Gust / Frigid Pulse / orbs / wind draws",
+			uuid = "d0d09cf9-b117-9f1a-ae81-0862199fd21d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
 			displayPath = "Dalriada",
 			name = "D3 Cuchulainn",
 			uuid = "6fff061b-22ac-88fb-aaf6-0bbb91703019",
@@ -2643,6 +2940,130 @@ local tbl =
 			eventType = 18,
 			name = "[Zadnor CE] Dalriada D3 Cuchulainn - draws",
 			uuid = "b349e7ae-25a4-0cdf-9f89-8504e3181894",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			eventType = 12,
+			execute = "-- D3 Cuchulainn Burgeoning Dread: line from you to roughly where the forced march ends.\n-- Facing statuses (7 s): 2161 forward, 2162 about face, 2163 left (+90), 2164 right (-90); then Forced March 1257 (3 s, ~6 y/s).\n-- Arena (650, -187.4) r25.5, march stops at the wall.\nif Player.localmapid ~= 975 then return end\nlocal pos = Player.pos\nif not pos or pos.y > -390 or pos.y < -410 then return end\nlocal cx, cz = pos.x - 650, pos.z + 187.4\nif cx * cx + cz * cz > 900 then return end\nlocal off, remain\nlocal fm = TensorCore.getBuff(Player, 1257)\nif fm then\n  off, remain = 0, fm.duration or 0\nelseif TensorCore.getBuff(Player, 2161) then off, remain = 0, 3\nelseif TensorCore.getBuff(Player, 2162) then off, remain = math.pi, 3\nelseif TensorCore.getBuff(Player, 2163) then off, remain = math.pi / 2, 3\nelseif TensorCore.getBuff(Player, 2164) then off, remain = -math.pi / 2, 3\nend\nif not off then return end\nif remain > 3 then remain = 3 end\nlocal h = pos.h + off\nlocal fx, fz = math.sin(h), math.cos(h)\nlocal b = cx * fx + cz * fz\nlocal disc = b * b - (cx * cx + cz * cz - 25 * 25)\nlocal wall = -b + math.sqrt(disc > 0 and disc or 0)\nlocal d = remain * 6\nif wall < d then d = wall end\nif d < 0.3 then return end\nlocal drawer = TensorCore.getStaticDrawer(0x9000D7FF, 2)\n-- addRect: XYZ is the bottom centre, extends length along heading\ndrawer:addRect(pos.x, pos.y, pos.z, d, 0.6, h, false)\ndrawer:addCircle(pos.x + fx * d, pos.y, pos.z + fz * d, 1, false)\nself.used = true",
+			executeType = 2,
+			name = "[Dalriada D3] Burgeoning Dread - forced march landing line",
+			uuid = "16c8ed63-8d19-84b4-abe1-7211022162a4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			eventType = 12,
+			execute = "-- BossMod D3Cuchulainn: puddles r5 at x 662.71/637.27, z -200.133/-174.667; forced march 3 s (~6 y/s, stops at the r25.5 wall).\n-- In the last 1 s of the facing status (2161 fwd, 2162 back, 2163 left, 2164 right), lock a facing whose march path clears every puddle\n-- (current facing kept when it is already clear); hold through Forced March 1257, then release.\nlocal p=TensorCore.mGetPlayer()\nlocal A=TensorCore.API.TensorACR\nlocal function release()\n if ZadnorMarchLock then A.toggleLockFace(false) A.setHardLockFace(false) ZadnorMarchLock=nil ZadnorMarchHeading=nil end\nend\nif not p or not p.pos or p.localmapid~=975 then release() return end\nlocal off,remain\nlocal b=TensorCore.getBuff(p,2161) if b then off,remain=0,b.duration end\nif not off then b=TensorCore.getBuff(p,2162) if b then off,remain=math.pi,b.duration end end\nif not off then b=TensorCore.getBuff(p,2163) if b then off,remain=math.pi/2,b.duration end end\nif not off then b=TensorCore.getBuff(p,2164) if b then off,remain=-math.pi/2,b.duration end end\nif not off then\n if ZadnorMarchLock and TensorCore.getBuff(p,1257) then return end\n release() return\nend\nif remain>1.0 then release() return end\nif p.pos.y< -410 or p.pos.y> -390 then release() return end\nlocal dx,dz=p.pos.x-650,p.pos.z+187.4\nif dx*dx+dz*dz>900 then release() return end\nif not ZadnorMarchHeading then\n local P={{662.71,-200.133},{662.71,-174.667},{637.27,-200.133},{637.27,-174.667}}\n local function clearance(h)\n  local sx,sz=math.sin(h+off),math.cos(h+off)\n  local bb=dx*sx+dz*sz\n  local cc=dx*dx+dz*dz-25.5*25.5\n  local L=math.min(18,-bb+math.sqrt(math.max(0,bb*bb-cc)))\n  if L<0 then L=0 end\n  local m=math.huge\n  for i=1,4 do\n   local qx,qz=P[i][1]-p.pos.x,P[i][2]-p.pos.z\n   local t=qx*sx+qz*sz\n   if t<0 then t=0 elseif t>L then t=L end\n   local ex,ez=qx-sx*t,qz-sz*t\n   local d=math.sqrt(ex*ex+ez*ez)-5\n   if d<m then m=d end\n  end\n  return m\n end\n local cur=p.pos.h\n if clearance(cur)>=1 then\n  ZadnorMarchHeading=cur\n else\n  local bestH,bestTurn,fallH,fallC=nil,math.huge,cur,-math.huge\n  for i=0,63 do\n   local h=i*math.pi/32\n   local c=clearance(h)\n   if c>=1 then\n    local turn=math.abs(math.atan2(math.sin(h-cur),math.cos(h-cur)))\n    if turn<bestTurn then bestTurn=turn bestH=h end\n   end\n   if c>fallC then fallC=c fallH=h end\n  end\n  ZadnorMarchHeading=bestH or fallH\n end\nend\nA.setLockFaceHeading(ZadnorMarchHeading)\nA.setHardLockFace(true)\nA.toggleLockFace(true)\nZadnorMarchLock=true\nself.used=true",
+			executeType = 2,
+			name = "[Dalriada D3] Burgeoning Dread - lock face so the march misses puddles",
+			uuid = "e4b4a970-a4cb-7e44-bace-0700175933b0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod: AmbientPulsation1 r12 circle, 8.0 s cast; log 0837-975-3: 3 waves of 3, hit 7.9 s after the channel, ~1.5 s apart\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal ms=(eventArgs.channelTimeMax or 7.7)*1000+200\ndata.dalPulse=data.dalPulse or {}\ndata.dalPulse[eventArgs.entityID]={x=e.pos.x,y=e.pos.y,z=e.pos.z,hit=Now()+ms}\nif AnyoneCore and AnyoneCore.addWorldTextCountdown then\n AnyoneCore.addWorldTextCountdown(ms,{x=e.pos.x,y=e.pos.y+0.5,z=e.pos.z},0xFFFFFFFF,true,1.5)\nend",
+						conditions = 
+						{
+							
+							{
+								"56c3b0cc-0221-2aa5-8bfc-edaa004dd15c",
+								true,
+							},
+						},
+						name = "Store circle + countdown",
+						uuid = "102c426c-a592-a647-91e1-4bc202f88bd7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if eventArgs.spellID~=23694 then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==975)",
+						dequeueIfLuaFalse = true,
+						name = "Ambient Pulsation 23694 in Zadnor",
+						uuid = "56c3b0cc-0221-2aa5-8bfc-edaa004dd15c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			eventType = 3,
+			name = "[Dalriada D3] Ambient Pulsation - capture circles + countdowns",
+			uuid = "e165a398-fa8a-d0dc-95d9-58c0f4f4978f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			eventType = 12,
+			execute = "local P=data.dalPulse\nif not P then return end\nlocal now=Now()\nlocal T=math.huge\nfor id,c in pairs(P) do\n if now>c.hit+300 then P[id]=nil elseif c.hit<T then T=c.hit end\nend\nif T==math.huge then data.dalPulse=nil return end\nlocal d=TensorCore.getMoogleFlatDrawer()\nlocal later=TensorCore.getStaticDrawer(0x303333FF,1)\nfor _,c in pairs(P) do\n if c.hit<=T+400 then d:addCircle(c.x,c.y,c.z,12,false) else later:addCircle(c.x,c.y,c.z,12,false) end\nend",
+			executeType = 2,
+			name = "[Dalriada D3] Ambient Pulsation - circles (next wave brighter)",
+			uuid = "4fc08f5e-99d3-b3a3-9f73-8cd3976077d1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			execute = "-- If the next Ambient Pulsation wave will still cover you 0.3-1.5 s before it hits, gap-close to a party member\n-- outside it (BLM Aetherial Manipulation 155 r25, VPR Slither 34646 r20); prefer one also clear of the following wave.\nlocal P=data.dalPulse\nif not P then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.pos or not p.alive or p.localmapid~=975 then return end\nlocal aid,range\nif p.job==25 then aid,range=155,25 elseif p.job==41 then aid,range=34646,20 else return end\nlocal now=Now()\nlocal T=math.huge\nfor _,c in pairs(P) do if c.hit>now and c.hit<T then T=c.hit end end\nif T==math.huge or data.dalPulseUsed==T then return end\nlocal left=T-now\nif left>1500 or left<300 then return end\nlocal function edge(x,z,from,to)\n local m=math.huge\n for _,c in pairs(P) do\n  if c.hit>=from and c.hit<=to then\n   local dx,dz=x-c.x,z-c.z\n   local dd=math.sqrt(dx*dx+dz*dz)-12\n   if dd<m then m=dd end\n  end\n end\n return m\nend\nif edge(p.pos.x,p.pos.z,T-400,T+400)>0.5 then return end\nlocal best,bestScore\nfor id,e in pairs(TensorCore.getEntityGroupList('Party') or {}) do\n if type(e)=='table' and e.id~=p.id and e.alive and e.pos and math.abs(e.pos.y-p.pos.y)<3 then\n  local dx,dz=e.pos.x-p.pos.x,e.pos.z-p.pos.z\n  if dx*dx+dz*dz<=range*range then\n   local now1=edge(e.pos.x,e.pos.z,T-400,T+400)\n   if now1>=1.5 then\n    local nxt=edge(e.pos.x,e.pos.z,T+400,T+3500)\n    local score=(nxt>=1 and 100 or 0)+math.min(now1,20)\n    if not bestScore or score>bestScore then best,bestScore=e.id,score end\n   end\n  end\n end\nend\nif not best then return end\nlocal a=ActionList:Get(1,aid)\nif a and a:IsReady(best) and a:Cast(best) then data.dalPulseUsed=T end",
+			executeType = 2,
+			name = "[Dalriada D3] Ambient Pulsation - BLM/VPR gap close to a safe party member",
+			throttleTime = 100,
+			uuid = "1ba0e38c-b407-5c23-aa02-0680c55ddaa6",
 			version = 2,
 		},
 	},
@@ -2791,7 +3212,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Zadnor Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Zadnor Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -2831,7 +3252,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Zadnor Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\",[24327]=\"Terminus Est\",[24351]=\"Sanctified Quake III\",[24352]=\"Sanctified Quake III\",[24362]=\"Frigid Pulse\",[24365]=\"Frigid Pulse\",[23695]=\"Putrified Soul\",[23696]=\"Putrified Soul\",[23688]=\"Burgeoning Dread\",[23689]=\"Burgeoning Dread\",[23694]=\"Ambient Pulsation\",[24909]=\"Ghastly Aura\",[24910]=\"Ghastly Aura\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Zadnor Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "ab7535ac-451f-a2e8-8886-1ce2213505db",
@@ -2844,6 +3265,25 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 1,
 			uuid = "2506023d-8b62-d2ff-9646-c91f3ccd89fa",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/Utility",
+			eventType = 12,
+			execute = "-- Personal Spoils are treasure entities (type 4); refresh the list every 500 ms, draw a gold circle under each every frame.\n-- Opened/hidden spoils stay in the entity list but turn untargetable + invisible (log 1700-975-12), so draw only targetable ones.\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 then return end\nlocal now=Now()\nlocal S=ZadnorSpoils\nif not S or now-S.t>500 then\n S={t=now,list={}}\n for _,e in pairs(EntityList('type=4') or {}) do\n  if e.id then S.list[#S.list+1]=e.id end\n end\n ZadnorSpoils=S\nend\nif #S.list==0 then return end\nlocal d=TensorCore.getStaticDrawer(0x9000D7FF,3)\nfor i=1,#S.list do\n local e=TensorCore.mGetEntity(S.list[i])\n if e and e.pos and e.targetable then d:addCircle(e.pos.x,e.pos.y,e.pos.z,1.2,false) end\nend",
+			executeType = 2,
+			name = "[Zadnor] Personal Spoils - gold circle under each",
+			uuid = "a1c6b2f5-91fd-9277-843d-6f8d502e205d",
 			version = 2,
 		},
 	},
@@ -3561,6 +4001,140 @@ local tbl =
 			name = "[Dalriada] Auto target the boss",
 			throttleTime = 1000,
 			uuid = "9b99cd9e-fb87-ee7e-aa55-cd51f531c7c2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "Satellite corridor",
+			uuid = "eed5055f-bfce-2690-9a1e-676e0cfbaaa7",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- Log 0837-975-3 (256-341 s): Dalriada Defense Unit Laser Snare panels, rect 16 long (+x from unit) x 20 wide.\n-- Map effect a2=1 on / a2=4 off. Group A (16,18,20,21,23,25) rows z -401.4/-479.4/-519.4: 3 pulses ~1.05 s on, ~1.1 s off, then ~6.0 s off.\n-- Group B (17,19,22,24) rows z -427.4/-499.4: ~4.0 s on, ~6.1 s off.\nlocal grp=(eventArgs.a1==16) and 'A' or 'B'\nlocal on=(eventArgs.a2==1)\ndata.dalSnare=data.dalSnare or {}\nlocal g=data.dalSnare[grp] or {pulse=0,offT=0}\ndata.dalSnare[grp]=g\nlocal now=Now()\nif g.on==on and now-(g.t or 0)<300 then return end\nlocal ms\nif on then\n if grp=='A' then\n  if now-(g.offT or 0)>3000 then g.pulse=1 else g.pulse=(g.pulse or 0)+1 end\n  ms=1050\n else ms=4000 end\nelse\n g.offT=now\n if grp=='A' then ms=((g.pulse or 0)>=3) and 6000 or 1100 else ms=6100 end\nend\ng.on=on g.t=now\nif not (AnyoneCore and AnyoneCore.addWorldTextCountdown) then return end\nlocal rows=(grp=='A') and {-401.4,-479.4,-519.4} or {-427.4,-499.4}\nlocal col=on and 0xFF3333FF or 0xFF00FFFF\nfor i=1,#rows do\n AnyoneCore.addWorldTextCountdown(ms,{x=610,y=-395,z=rows[i]},col,true,1.5)\n AnyoneCore.addWorldTextCountdown(ms,{x=690.3,y=-395,z=rows[i]},col,true,1.5)\nend",
+						conditions = 
+						{
+							
+							{
+								"d1b93e80-190d-e66f-a261-019fb83c8676",
+								true,
+							},
+						},
+						name = "Track group + countdown on each panel",
+						uuid = "829e7b9a-106f-8f97-8018-683ee86f53aa",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a1,a2=eventArgs.a1,eventArgs.a2\nif (a1~=16 and a1~=17) or (a2~=1 and a2~=4) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-370",
+						dequeueIfLuaFalse = true,
+						name = "Panel group 16/17 on/off near the corridor",
+						uuid = "d1b93e80-190d-e66f-a261-019fb83c8676",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/Satellite corridor",
+			eventType = 14,
+			name = "[Dalriada] Laser Snare floor panels - on/off countdowns",
+			uuid = "226251ac-e579-a1f1-860f-0c577a12a366",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- High-powered Laser 24213 (radius 80) from Defense Units (10246) at z -534 and -446, beams go +z.\n-- Map effect 27 = lanes x 614/686, 26 = lanes x 606/694. a2=16 arms a lane, a2=64/8 = fired, a2=4 = section end.\n-- Arm -> fire 23.1 s (0837-975-3: 274.0->297.1, 299.0->322.0; replay 10-12-2026: countdown 21.5 at 267.3, fired 288.79).\n-- The first arm of the section is not seen in replays that skip ahead; assumed to be the same 23.1 s.\nlocal me,a2=eventArgs.a1,eventArgs.a2\ndata.dalHPL=data.dalHPL or {}\nlocal now=Now()\nif a2==16 then\n if data.dalHPL[me] and data.dalHPL[me]>now then return end\n data.dalHPL[me]=now+23100\n if AnyoneCore and AnyoneCore.addWorldTextCountdown then\n  local xs=(me==27) and {614,686} or {606,694}\n  for i=1,2 do\n   AnyoneCore.addWorldTextCountdown(23100,{x=xs[i],y=-395,z=-490},0xFF3333FF,true,1.5)\n   AnyoneCore.addWorldTextCountdown(23100,{x=xs[i],y=-395,z=-420},0xFF3333FF,true,1.5)\n  end\n end\nelseif a2==4 then\n data.dalHPL[me]=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"e71eee99-ca96-e51e-aadf-73ff5c39e74e",
+								true,
+							},
+						},
+						name = "Store/clear lane + countdown",
+						uuid = "2dda966c-9103-cb35-9601-97364f4bc01a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a1=eventArgs.a1\nif a1~=26 and a1~=27 then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.pos then return false end\nreturn p.pos.x>570 and p.pos.x<725 and p.pos.z>-550 and p.pos.z<-370",
+						dequeueIfLuaFalse = true,
+						name = "Map effect 26/27 near the corridor",
+						uuid = "e71eee99-ca96-e51e-aadf-73ff5c39e74e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/Satellite corridor",
+			eventType = 14,
+			name = "[Dalriada] High-powered Laser - capture next lane (map effect 26/27)",
+			uuid = "7e079413-cff5-5360-b651-768c0dd87f49",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal L=data.dalHPL\nif not L or next(L)==nil then return end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 then return end\nlocal now=Now()\nlocal faint,hot\nfor me,fire in pairs(L) do\n if now>fire+1000 then L[me]=nil\n else\n  local xs=(me==27) and {614,686} or {606,694}\n  local d\n  if fire-now<=5000 then hot=hot or TensorCore.getMoogleFlatDrawer() d=hot\n  else faint=faint or TensorCore.getStaticDrawer(0x303333FF,2) d=faint end\n  -- beams go +z (heading 0): units at z -534 and -446, radius 80 -> covers z -534..-366\n  for i=1,2 do d:addRect(xs[i],-396,-534,168,10,0,false) end\n end\nend",
+						name = "Draw next laser lanes",
+						uuid = "81974634-f869-45b4-b898-081f52d44b94",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/Satellite corridor",
+			eventType = 12,
+			name = "[Dalriada] High-powered Laser - lane draws",
+			uuid = "1c335ea9-3c8e-70ba-a937-e90158d55865",
 			version = 2,
 		},
 	}, 

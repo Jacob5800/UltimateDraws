@@ -70,6 +70,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- Dalriada D1: the Anti-personnel Missile squares are drawn one wave at a time; Terminus Est only draws the lanes that will hit you and turns you so your weak side faces away; Painful Gust, Frigid Pulse, the next Stormcall orb and the South/North Wind safe strip plus your landing spot are drawn. Dalriada D3: a line shows where Burgeoning Dread's forced march takes you, and you are turned at the last second so the march misses the puddles; Ambient Pulsation circles show countdowns, and Black Mage/Viper dash to a safe party member when standing in the next wave. (10-12-2026)
+- Legion Satellite corridor: the electric floor panels show how long they stay active and when they turn on next, and the High-powered Laser lanes are drawn about 23 seconds before they fire, with a countdown. Personal Spoils get a gold circle under them. Terminus Est, Sanctified Quake III, Frigid Pulse, Putrified Soul, Burgeoning Dread, Ambient Pulsation and Ghastly Aura are hidden from Moogle Telegraphs. (10-12-2026)
 - Dalriada now has its own folder with a subfolder per boss, plus an AutoSim kill time per boss (scaled by the HP it has left) and automatic targeting of the nearest boss on your floor. (10-12-2026)
 - Dalriada Diablo Armament: the four Ruinous Pseudomen dashes are drawn as soon as the cast starts, the Diabolic Gate arena edge is drawn, Advanced Death Ray and the Pillar of Shamash spread lines follow the marked players until they hit, the Pillar of Shamash line stack is drawn in green, and you stop moving and acting just before Acceleration Bomb goes off. (10-12-2026)
 - Dalriada Saunion: Mobile Crossray and Mobile Halo are drawn where Saunion will land. Dalriada D1: Surecast or Arm's Length is now also used before the North and South Wind knockbacks. (10-12-2026)
@@ -79,10 +81,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
 
 - Missing attacks added from BossMod: donut attacks that were drawn as full circles or not at all (From Beyond the Grave Soul Purge, There Would Be Blood Plague of Locusts, Never Cry Wolf Storm Without, Worn to a Shadow Frigid Pulse, With Diremite and Main Earthbreaker rings, Here Comes the Cavalry Far Afield, and the Dalriada Frigid Pulse, Magitek Halo and Ultimate Pseudoterror), Purifying Light, the Magitek Crossray and Fire Brand crosses, spread circles on players in Saunion and Dawon, Chain Cannon in Feeling the Burn, and the moving Cloud to Ground exaflare lines in Looks to Die For. (09-12-2026)
-
-- A Familiar Face (4th-make Hashmal): the double exaflare of Intractable Land now shows the moving circles, the next four explosions of each line ahead of time. (09-12-2026)
-
-- The Lost Finds Cache window now tints the actions your job can't use (the ones the game marks with a red X) red, so they stand out at a glance. (09-12-2026)
 
 ### Delubrum Reginae
 
