@@ -56,6 +56,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Bozja
 
+- Castrum Lacus Litore: Brionac's False Thunder cone now matches the game's telegraph: it starts from the correct point beside Brionac, points the right way and has the full width. (10-12-2026)
 - Castrum Lacus Litore: Brionac's orb shapes now come with a Go to the light orb / Stay out of the dark orbs callout when they appear. Dawon's Molting Plumage and Frigid Pulse are hidden from Moogle Telegraphs, and Frigid Pulse's donut is drawn from the start of its cast. (09-12-2026)
 - Castrum Lacus Litore: Adrammelech's Holy IV, Aero IV and Water IV are hidden from Moogle Telegraphs, the Aero IV donut is drawn from the start of its cast, each element (water, fire, blizzard, aero, thunder) gets a callout, and Arcane Spheres are added to your ACR's DoT blacklist (restored when you leave). (09-12-2026)
 - Castrum Lacus Litore: while Albeleo is invincible, targeting now switches to his adds and back to him when it ends (AutoSim plans that stretch as normal damage); Smart DoT is turned off for his fight and restored afterwards; one of his adds' Baleful Gaze now gets a Look away callout; the False Thunder cone is a little narrower. (09-12-2026)
