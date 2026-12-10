@@ -569,6 +569,11 @@ local tbl =
 									"9abc690d-ad9d-b268-b3a2-cf383c6e1c85",
 									true,
 								},
+								
+								{
+									"55fa559e-cbbc-dde3-90b7-cc0077b11b08",
+									true,
+								},
 							},
 							name = "BRD/RPR - DoT forecast follows target",
 							uuid = "1544f8cb-c691-a38f-9e2c-3a74861952c3",
@@ -601,6 +606,18 @@ local tbl =
 							localmapid = 777,
 							name = "UWU only",
 							uuid = "9abc690d-ad9d-b268-b3a2-cf383c6e1c85",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Same tests as the action, so the reaction only runs when the target changed, the DoT window is ending, or a Spiny Plume lifetime is due.\nlocal S=data.uwuAutoSim\nif not S or not S.publishDots then return false end\nlocal t=TensorCore.mGetTarget()\nif t and t.alive and t.targetable and t.id~=S.dotPublishedTarget then return true end\nlocal A=TensorCore.API.TensorACR\nlocal now=A.getAutoSimTime()\nlocal endKey=S.dotEnds and S.dotEnds[S.dotContentID]\nif endKey and not S.observed[endKey] and S.dotPublishedEnd and now>=S.dotPublishedEnd-2 then return true end\nif (t and t.contentid==2091 or S.dotContentID==2091) and (not S.spinyLifetimeNext or now>=S.spinyLifetimeNext) then return true end\nreturn false",
+							dequeueIfLuaFalse = true,
+							name = "Forecast needs republishing",
+							uuid = "55fa559e-cbbc-dde3-90b7-cc0077b11b08",
 							version = 3,
 						},
 					},
