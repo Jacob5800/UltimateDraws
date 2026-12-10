@@ -70,6 +70,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Zadnor
 
+- Dalriada Diablo Armament: during Ruinous Pseudomen the shrunken 17-yard arena is shown in green with the four dashes cut out of it, so the green is the ground that stays safe. (10-12-2026)
 - Dalriada Saunion and Dawon: during donuts, crossrays and Obey the safe area is shown in green with every other attack cut out of it, and it stays up until the flames and plumes have gone off. Dawon's Obey calls out the order and draws each donut or cross before Dawon gets there. Vermilion Flame and Verdant Plume are drawn as soon as they appear, and the Missile Salvo stack is now green. The first High-powered Laser in the Satellite corridor is now drawn too. Frigid Pulse and Ceruleum Vent are hidden from Moogle Telegraphs. (10-12-2026)
 - Dalriada D1: the Anti-personnel Missile squares are drawn one wave at a time; Terminus Est only draws the lanes that will hit you and turns you so your weak side faces away; Painful Gust, Frigid Pulse, the next Stormcall orb and the South/North Wind safe strip plus your landing spot are drawn. Dalriada D3: a line shows where Burgeoning Dread's forced march takes you, and you are turned at the last second so the march misses the puddles; Ambient Pulsation circles show countdowns, and Black Mage/Viper dash to a safe party member when standing in the next wave. (10-12-2026)
 - Legion Satellite corridor: the electric floor panels show how long they stay active and when they turn on next, and the High-powered Laser lanes are drawn about 23 seconds before they fire, with a countdown. Personal Spoils get a gold circle under them. Terminus Est, Sanctified Quake III, Frigid Pulse, Putrified Soul, Burgeoning Dread, Ambient Pulsation and Ghastly Aura are hidden from Moogle Telegraphs. (10-12-2026)
@@ -79,7 +80,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Lost Spellforge is now cast automatically on you and on party members who are not healers or casters when your target has Magical Aversion. Diabolic Gate, Aetheric Boom, Aetheric Explosion and Void Systems Overload are hidden from Moogle Telegraphs. (10-12-2026)
 - New FATEs are now echoed in chat with a clickable map flag when they spawn. This can be turned off in the new Zadnor Settings window. (09-12-2026)
 - With Diremite and Main: Hailfire lanes are now drawn from the boss to each marked player. The AutoSim kill time is now estimated automatically for Critical Engagement bosses from how fast their HP drops. (09-12-2026)
-- Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
 
 ### Delubrum Reginae
 
