@@ -13234,8 +13234,154 @@ local tbl =
 				version = 2,
 			},
 		},
+
+		{
+			data =
+			{
+				actions =
+				{
+
+					{
+						data =
+						{
+							aType = "Lua",
+							actionLua = "if not _G.BrdUWUIntermissionHold then\n _G.BrdUWUIntermissionHold = {\n  cd = ACR_TensorRequiem4_CD,\n  songs = ACR_TensorRequiem4_Songs,\n  potion = ACR_TensorRequiem4_Potion\n }\nend\nACR_TensorRequiem4_CD = false\nACR_TensorRequiem4_Songs = false\nACR_TensorRequiem4_Potion = false\nself.used = true",
+							conditions =
+							{
+
+								{
+									"3a5c8e71-2b94-4d06-b1f8-6e7d9a0c4b33",
+									true,
+								},
+
+								{
+									"9e2f4b68-5a13-4c87-8d0e-1b6c7a3f2d44",
+									true,
+								},
+							},
+							uuid = "1d9b6f40-8e27-4c35-a7b2-93e4d05c6a22",
+							version = 2.1,
+						},
+					},
+				},
+				conditions =
+				{
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "3a5c8e71-2b94-4d06-b1f8-6e7d9a0c4b33",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 14,
+							dequeueIfLuaFalse = true,
+							jobIDList =
+							{
+								23,
+							},
+							name = "Bard",
+							uuid = "9e2f4b68-5a13-4c87-8d0e-1b6c7a3f2d44",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 768,
+				name = "[BRD UWU] Hold CD, Songs and Potion for the intermission",
+				timeRange = true,
+				timelineIndex = 113,
+				timerEndOffset = 0,
+				timerStartOffset = -35,
+				uuid = "7c1e5d2a-4b8f-4a3e-9d61-2f0a8b3c5e11",
+				version = 2,
+			},
+		},
+
+		{
+			data =
+			{
+				actions =
+				{
+
+					{
+						data =
+						{
+							aType = "Lua",
+							actionLua = "local saved = _G.BrdUWUIntermissionHold\nif not saved then return end\nACR_TensorRequiem4_CD = saved.cd\nACR_TensorRequiem4_Songs = saved.songs\nACR_TensorRequiem4_Potion = saved.potion\n_G.BrdUWUIntermissionHold = nil\nself.used = true",
+							conditions =
+							{
+
+								{
+									"2f6a9d04-7c51-4e83-b5a2-0d8c3e9f1b77",
+									true,
+								},
+
+								{
+									"6d1c4e87-3b95-4a20-8f6e-7a2b9c5d0e88",
+									true,
+								},
+							},
+							uuid = "5b7e2c93-1a68-4f04-8c3d-9e0a6b1d2f66",
+							version = 2.1,
+						},
+					},
+				},
+				conditions =
+				{
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "2f6a9d04-7c51-4e83-b5a2-0d8c3e9f1b77",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 14,
+							dequeueIfLuaFalse = true,
+							jobIDList =
+							{
+								23,
+							},
+							name = "Bard",
+							uuid = "6d1c4e87-3b95-4a20-8f6e-7a2b9c5d0e88",
+							version = 3,
+						},
+					},
+				},
+				eventType = 9,
+				loop = true,
+				mechanicTime = 768,
+				name = "[BRD UWU] Restore intermission hold on wipe",
+				timeRange = true,
+				timelineIndex = 113,
+				timerEndOffset = 620,
+				timerStartOffset = -770,
+				uuid = "c8a3d159-6e42-4b70-9f1a-5d2e8c4b7a55",
+				version = 2,
+			},
+		},
 	},
-	[114] = 
+	[114] =
 	{
 		
 		{
@@ -16087,8 +16233,117 @@ local tbl =
 				version = 2,
 			},
 		},
+
+		{
+			data =
+			{
+				actions =
+				{
+
+					{
+						data =
+						{
+							aType = "Lua",
+							actionLua = "local saved = _G.BrdUWUIntermissionHold\nif not saved then return end\nACR_TensorRequiem4_CD = saved.cd\nACR_TensorRequiem4_Songs = saved.songs\nACR_TensorRequiem4_Potion = saved.potion\n_G.BrdUWUIntermissionHold = nil\nself.used = true",
+							conditions =
+							{
+
+								{
+									"0b7e5a39-4d82-4c16-9f3b-2e6a1d8c7bbb",
+									true,
+								},
+
+								{
+									"a1c8f372-6e05-4b94-8d2a-5f9b3e0c1dcc",
+									true,
+								},
+
+								{
+									"4e9d2b60-8a17-4c53-b0f6-1d3a7c5e9edd",
+									true,
+								},
+
+								{
+									"d2a6c8f1-5b39-4e07-a9c4-8e1f0b3d6aee",
+									true,
+								},
+							},
+							uuid = "8f3d1b56-9c04-4e72-b3a1-6a7e2d0c9baa",
+							version = 2.1,
+						},
+					},
+				},
+				conditions =
+				{
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "0b7e5a39-4d82-4c16-9f3b-2e6a1d8c7bbb",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 14,
+							dequeueIfLuaFalse = true,
+							jobIDList =
+							{
+								23,
+							},
+							name = "Bard",
+							uuid = "a1c8f372-6e05-4b94-8d2a-5f9b3e0c1dcc",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Event",
+							dequeueIfLuaFalse = true,
+							eventArgType = 3,
+							name = "Ultima returns",
+							uuid = "4e9d2b60-8a17-4c53-b0f6-1d3a7c5e9edd",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Event",
+							dequeueIfLuaFalse = true,
+							eventArgOptionType = 2,
+							eventEntityContentID = 2137,
+							name = "Ultima Weapon",
+							uuid = "d2a6c8f1-5b39-4e07-a9c4-8e1f0b3d6aee",
+							version = 3,
+						},
+					},
+				},
+				eventType = 26,
+				loop = true,
+				mechanicTime = 1000,
+				name = "[BRD UWU] Restore CD, Songs and Potion at Ultima",
+				timeRange = true,
+				timelineIndex = 118,
+				timerEndOffset = 60,
+				timerStartOffset = -30,
+				uuid = "e4b9a7c2-0d31-4f58-a6e9-3c1d8b5f2a99",
+				version = 2,
+			},
+		},
 	},
-	[144] = 
+	[144] =
 	{
 		
 		{
