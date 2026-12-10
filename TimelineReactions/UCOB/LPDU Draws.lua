@@ -18086,7 +18086,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\n-- Resolve the LPDU starting side as soon as all three bosses reach the rim.\nif not s.start and Now()>=(s.nextSpawnCheck or 0) then\n s.nextSpawnCheck=Now()+200\n local baha,nael,twin=nil,nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   local model=Argus.getEntityModel(e)\n   if e.contentid==3210 and model==8168 then baha=e.pos\n   elseif e.contentid==2612 and model==8161 then nael=e.pos\n   elseif e.contentid==1482 and model==8159 then twin=e.pos end\n  end\n end\n if baha and nael and twin then\n  local a=math.atan2(baha.x,-baha.z)\n  local oct=math.floor(a/(math.pi/4)+0.5)%8\n  local cw=oct%2==1\n  local opposite=a+math.pi\n  local br=math.sqrt(baha.x^2+baha.z^2)\n  local nr=math.sqrt(nael.x^2+nael.z^2)\n  if (-baha.x*nael.x-baha.z*nael.z)/(br*nr)>0.9 then opposite=opposite+(cw and 1 or -1)*math.pi/4 end\n  local start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n  if not s.start or (s.start.x-start.x)^2+(s.start.z-start.z)^2>0.01 then s.startReached=nil end\n  s.cw=cw;s.start=start;s.twin={x=twin.x,y=twin.y,z=twin.z}\n end\nend\n-- Start the rim route immediately when Nael locks the cast.\nif not s.running and (s.naelDiveLocked or (s.naelMarkedAt and Now()-s.naelMarkedAt>=3600)) then\n s.running=true;s.startReached=nil\n if s.start and s.cw~=nil then s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12 end\nend\nlocal dest=nil\nif s.baiter==p.id and not s.twinLocked and s.twin then\n local t=s.twin;local r=math.sqrt(t.x^2+t.z^2)\n if r>20 then local a=math.atan2(t.x,-t.z)-math.pi/8;dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20} end\nelseif not s.towersSpawned and (\n (s.baitLocked and s.baitLocked[p.id] and s.naelTarget~=p.id and s.bahamutTarget~=p.id)\n or (s.center and (s.bahamutTarget~=p.id or (s.baitLocked and s.baitLocked[p.id])))\n) then\n if p.pos.x*p.pos.x+p.pos.z*p.pos.z<=4 then self.used=true return end\n dest={x=0,y=0,z=0}\nelseif not s.running then\n if s.startReached then self.used=true return end\n dest=s.start\n if dest and (p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=2.25 then\n  s.startReached=true;self.used=true return\n end\nelseif s.cw~=nil and not s.center and not s.towersSpawned then\n if not s.routeAngle then\n  if not s.start then self.used=true return end\n  s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12\n end\n dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n local direction=s.cw and 1 or -1\n local playerAngle=math.atan2(p.pos.x,-p.pos.z)\n local onRim=p.pos.x*p.pos.x+p.pos.z*p.pos.z>=16*16\n -- Skip waypoints already passed, including a delayed first handoff.\n for step=1,24 do\n  local delta=(playerAngle-s.routeAngle)*direction\n  delta=(delta+math.pi)%(2*math.pi)-math.pi\n  local close=(p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=4\n  if not close and (not onRim or delta<0 or delta>math.pi/4) then break end\n  s.routeAngle=s.routeAngle+direction*math.pi/12\n  dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n drawer:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),math.max(0.1,distance-tip),0.55,tip,1.1,false,flags)\nend\ndrawer:addCircle(dest.x,dest.y,dest.z,0.8,false,flags)\nself.used=true",
+							actionLua = "local R=AnyoneCore and AnyoneCore.Roster\nlocal p=TensorCore.mGetPlayer()\nif not R or not R.current() or not R.isReady() or not p then self.used=true return end\nlocal slot=R.mySlot()\nif not slot then self.used=true return end\nlocal s=data.ucobOctetGuide\nif not s or Now()>=s.expires or s.finished then self.used=true return end\n-- Resolve the LPDU starting side as soon as all three bosses reach the rim.\nif not s.start and Now()>=(s.nextSpawnCheck or 0) then\n s.nextSpawnCheck=Now()+200\n local baha,nael,twin=nil,nil,nil\n for _,e in pairs(EntityList(\"\")) do\n  if e.pos.x*e.pos.x+e.pos.z*e.pos.z>400 then\n   local model=Argus.getEntityModel(e)\n   if e.contentid==3210 and model==8168 then baha=e.pos\n   elseif e.contentid==2612 and model==8161 then nael=e.pos\n   elseif e.contentid==1482 and model==8159 then twin=e.pos end\n  end\n end\n if baha and nael and twin then\n  local a=math.atan2(baha.x,-baha.z)\n  local oct=math.floor(a/(math.pi/4)+0.5)%8\n  local cw=oct%2==1\n  local opposite=a+math.pi\n  local br=math.sqrt(baha.x^2+baha.z^2)\n  local nr=math.sqrt(nael.x^2+nael.z^2)\n  if (-baha.x*nael.x-baha.z*nael.z)/(br*nr)>0.9 then opposite=opposite+(cw and 1 or -1)*math.pi/4 end\n  local start={x=math.sin(opposite)*20,y=0,z=-math.cos(opposite)*20}\n  if not s.start or (s.start.x-start.x)^2+(s.start.z-start.z)^2>0.01 then s.startReached=nil end\n  s.cw=cw;s.start=start;s.twin={x=twin.x,y=twin.y,z=twin.z}\n end\nend\n-- Start the rim route immediately when Nael locks the cast.\nif not s.running and (s.naelDiveLocked or (s.naelMarkedAt and Now()-s.naelMarkedAt>=3600)) then\n s.running=true;s.startReached=nil\n if s.start and s.cw~=nil then s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12 end\nend\nlocal dest=nil\nif s.baiter==p.id and not s.twinLocked and not s.center and s.twin then\n local t=s.twin;local r=math.sqrt(t.x^2+t.z^2)\n if r>20 then local a=math.atan2(t.x,-t.z)-math.pi/8;dest={x=math.sin(a)*20,y=0,z=-math.cos(a)*20} end\nelseif not s.towersSpawned and (\n (s.baitLocked and s.baitLocked[p.id] and s.naelTarget~=p.id and s.bahamutTarget~=p.id)\n or (s.center and (s.bahamutTarget~=p.id or (s.baitLocked and s.baitLocked[p.id])))\n) then\n if p.pos.x*p.pos.x+p.pos.z*p.pos.z<=4 then self.used=true return end\n dest={x=0,y=0,z=0}\nelseif not s.running then\n if s.startReached then self.used=true return end\n dest=s.start\n if dest and (p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=2.25 then\n  s.startReached=true;self.used=true return\n end\nelseif s.cw~=nil and not s.center and not s.towersSpawned then\n if not s.routeAngle then\n  if not s.start then self.used=true return end\n  s.routeAngle=math.atan2(s.start.x,-s.start.z)+(s.cw and 1 or -1)*math.pi/12\n end\n dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n local direction=s.cw and 1 or -1\n local playerAngle=math.atan2(p.pos.x,-p.pos.z)\n local onRim=p.pos.x*p.pos.x+p.pos.z*p.pos.z>=16*16\n -- Skip waypoints already passed, including a delayed first handoff.\n for step=1,24 do\n  local delta=(playerAngle-s.routeAngle)*direction\n  delta=(delta+math.pi)%(2*math.pi)-math.pi\n  local close=(p.pos.x-dest.x)^2+(p.pos.z-dest.z)^2<=4\n  if not close and (not onRim or delta<0 or delta>math.pi/4) then break end\n  s.routeAngle=s.routeAngle+direction*math.pi/12\n  dest={x=math.sin(s.routeAngle)*20,y=0,z=-math.cos(s.routeAngle)*20}\n end\nend\nif not dest then self.used=true return end\nlocal dx,dz=dest.x-p.pos.x,dest.z-p.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nlocal drawer=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(0.15,1,0.2,0.65),2)\nlocal flags=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif distance>0.8 then\n local tip=math.min(1.5,distance*0.35)\n drawer:addArrow(p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,dest),math.max(0.1,distance-tip),0.55,tip,1.1,false,flags)\nend\ndrawer:addCircle(dest.x,dest.y,dest.z,0.8,false,flags)\nself.used=true",
 							name = "Grand Octet - Start Middle and Twin Bait Arrows",
 							uuid = "2d4602dd-c0a0-5f89-8d75-2ac9b16a7a14",
 							version = 2.1,
@@ -20042,7 +20042,73 @@ local tbl =
 				version = 2,
 			},
 		},
-	},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobAddsQuote174\nif not s or Now()>=s.expires then self.used=true return end\nif s.seq[s.step]~=9918 then self.used=true return end\nlocal R=AnyoneCore and AnyoneCore.Roster\nif not R or not R.current() or not R.isReady() then self.used=true return end\nlocal d=TensorCore.getStaticDrawer(GUI:ColorConvertFloat4ToU32(.6,.4,1,.3),2)\nfor _,slot in ipairs({'T1','T2','H1','H2','M1','M2','R1','R2'}) do\n local e=R.entOf(slot)\n if e and e.alive and e.pos then d:addCircle(e.pos.x,e.pos.y,e.pos.z,3,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY) end\nend\nself.used=true",
+							name = "Draw spread circles around every player",
+							uuid = "215b096e-84b2-4a5e-a7d1-bc06ee1a240e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 871.6,
+				name = "[LPDU] P4 Adds Quote - Raven Dive spread circles",
+				timeRange = true,
+				timelineIndex = 174,
+				timerEndOffset = 16,
+				timerStartOffset = -3,
+				uuid = "222bc3bc-775c-4f8e-b673-b33f6447a31c",
+				version = 2,
+			},
+		},		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.ucobAddsQuote174\nif not s or Now()>=s.expires then self.used=true return end\nlocal id=s.seq[s.step]\nif id~=9915 and id~=9916 then self.used=true return end\nlocal nael\nfor _,e in pairs(TensorCore.entityList('contentid=2612') or {}) do\n if e.targetable then nael=e break end\n nael=nael or e\nend\nif not nael or not nael.pos then self.used=true return end\nlocal p=nael.pos\nlocal flags=Argus2.RenderFlags\nlocal danger=TensorCore.getStaticDrawer(0x600000FF,2)\nif id==9915 then\n danger:addCircle(p.x,p.y,p.z,8.55,false,flags.FLAG_RENDER_OVERLAY)\nelse\n danger:addDonut(p.x,p.y,p.z,6,22,false,flags.FLAG_RENDER_OVERLAY)\nend\nlocal channel=Argus2.getNextUnusedChannel(true)\nif type(channel)~='number' or channel<0 or channel>31 then self.used=true return end\nlocal base=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal blocker=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,base)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,blocker)\nsafe:addCircle(0,p.y,0,21,false,base)\nif id==9915 then\n mask:addCircle(p.x,p.y,p.z,8.55,false,blocker)\nelse\n mask:addDonut(p.x,p.y,p.z,6,22,false,blocker)\nend\nself.used=true",
+							name = "Draw current In/Out AoE",
+							uuid = "9bbc8dd4-29e1-4a7d-b408-dd0fad0c684d",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+				},
+				displayPath = "LPDU Personal Guidance",
+				eventType = 12,
+				loop = true,
+				mechanicTime = 871.6,
+				name = "[LPDU] P4 Adds Quote - Iron Chariot circle and Lunar Dynamo donut",
+				timeRange = true,
+				timelineIndex = 174,
+				timerEndOffset = 16,
+				timerStartOffset = -3,
+				uuid = "c3e2fe63-77c3-4821-b1db-d8ebccb89522",
+				version = 2,
+			},
+		},	},
 	[175] = 
 	{
 		
