@@ -157,6 +157,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UCOB
 
+- LPDU Draws: the phase 4 adds Nael quote now draws the In/Out danger shape on Nael (circle or donut, with the safe area) and the spread circles around every player. (10-12-2026)
+- LPDU Draws: in Grand Octet the player without a marker is now sent to the middle once the last bait is placed, instead of keeping the rim arrow until the Twintania dive locks. (10-12-2026)
 - LPDU Draws: the Tenstrike Earthshaker cones for you (green or red depending on whether the party stands in your cone) now show while Bahamut is untargetable. (10-12-2026)
 - LPDU Draws: the Liquid Hell puddle outlines and the "Next puddle" marker now disappear when Twintania leaves at the end of phase 1. (10-12-2026)
 - LPDU Draws: Tenstrike Hatch links are assigned by the shortest total walk, re-checked while players move into their links, and the link search retries if the links are not there yet. (10-12-2026)
