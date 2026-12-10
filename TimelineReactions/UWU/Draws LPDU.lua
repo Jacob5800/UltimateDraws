@@ -4215,8 +4215,97 @@ local tbl =
 				version = 2,
 			},
 		},
+
+		{
+			data =
+			{
+				actions =
+				{
+
+					{
+						data =
+						{
+							aType = "ACR",
+							conditions =
+							{
+
+								{
+									"b3d7a1e4-6c28-4f95-8a0e-2d9c5f1b7e01",
+									true,
+								},
+
+								{
+									"c4e8b2f5-7d39-4a06-9b1f-3e0d6a2c8f12",
+									true,
+								},
+
+								{
+									"d5f9c3a6-8e4a-4b17-8c2a-4f1e7b3d9a23",
+									true,
+								},
+							},
+							gVar = "ACR_TensorNuke4_Hotbar_Sprint",
+							name = "Sprint",
+							uuid = "e6a0d4b7-9f5b-4c28-9d3b-5a2f8c4e0b34",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions =
+				{
+
+					{
+						data =
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "b3d7a1e4-6c28-4f95-8a0e-2d9c5f1b7e01",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Event",
+							dequeueIfLuaFalse = true,
+							eventArgType = 2,
+							name = "Garuda leaves",
+							uuid = "c4e8b2f5-7d39-4a06-9b1f-3e0d6a2c8f12",
+							version = 3,
+						},
+					},
+
+					{
+						data =
+						{
+							category = "Event",
+							dequeueIfLuaFalse = true,
+							eventArgOptionType = 2,
+							eventEntityContentID = 1644,
+							name = "Garuda",
+							uuid = "d5f9c3a6-8e4a-4b17-8c2a-4f1e7b3d9a23",
+							version = 3,
+						},
+					},
+				},
+				eventType = 26,
+				mechanicTime = 124,
+				name = "[UWU] Sprint at Garuda to Ifrit intermission",
+				timeRange = true,
+				timelineIndex = 26,
+				timerEndOffset = 26,
+				timerStartOffset = 4,
+				uuid = "f7b1e5c8-0a6c-4d39-8e4c-6b3a9d5f1c45",
+				version = 2,
+			},
+		},
 	},
-	[27] = 
+	[27] =
 	{
 		
 		{

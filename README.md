@@ -102,6 +102,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws: your ACR now uses Sprint during the Garuda to Ifrit intermission, as soon as Garuda disappears. (10-12-2026)
+
+- [AA] Autosim: Garuda and Titan are now worth nothing to AutoSim once they drop below 5% HP, so no resources are spent on them. The Magitek Bit and Lahabrea intermission is also worth nothing now (it was 1%). (10-12-2026)
+
 - [AA] Autosim: Bard no longer uses the 2-minute burst (cooldowns, songs, potion) during the intermission. It is held from the end of Titan and comes back when The Ultima Weapon appears, or after a wipe. (10-12-2026)
 
 - [AA] Autosim: Bard no longer DoTs the Magitek Bits or the Granite Gaols (Titan and Suppression). The two DoT blacklist entries are added at the start of a pull and removed again on a wipe, a countdown or leaving the duty, and only if AutoSim added them. (10-12-2026)
@@ -127,10 +131,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
   - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
   - New "Move out of Afterburn" call at 1128, and the 1208 green marker now also calls "Hide behind tanks".
   - Aetheric Boom is added to the Moogle Telegraphs blacklist. (03-12-2026)
-
-- LPDU draws: Ultimate Predation now shows the safe area as a green arena with every dash and AoE cut out, first for the first set of dashes, then for the second. From 1072 to 1080 the same kind of safe area shows during the middle rocks, Radiant Plumes and Landslides, from 1125 to 1130 during the Crimson Cyclones and Landslides, and from 1215 to 1230 during the Feather Rains, Great Whirlwinds, Aetherochemical Lasers and Landslides. R1 and R2 now get a "Dodge left, away from orb" call when the first Ultima orb appears. The "OT takes Homing: stay away" call is removed; the OT still gets the invuln call. (03-12-2026)
-
-- LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
 
 ### UCOB
 
