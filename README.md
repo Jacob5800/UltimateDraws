@@ -57,6 +57,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Bozja
 
+- Lost Spellforge is now cast automatically on you and on party members who are not healers or casters when your target has Magical Aversion. (10-12-2026)
 - Castrum Lacus Litore: Dawon's Obey marks are now drawn in order, his Pentagust cones are drawn from the start of the cast, and the plume areas are drawn after the Flutter knockback. Pentagust and Flutter are hidden from Moogle Telegraphs. (10-12-2026)
 - Lyon the Beast King: Winds' Peak is drawn only if you stand on Lyon's floor, so players at Dawon no longer see a circle that cannot hit them; it is hidden from Moogle Telegraphs. (10-12-2026)
 - Castrum Lacus Litore: Adrammelech's Fire IV is now hidden from Moogle Telegraphs too. (10-12-2026)
@@ -66,13 +67,13 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Castrum Lacus Litore: while Albeleo is invincible, targeting now switches to his adds and back to him when it ends (AutoSim plans that stretch as normal damage); Smart DoT is turned off for his fight and restored afterwards; one of his adds' Baleful Gaze now gets a Look away callout; the False Thunder cone is a little narrower. (09-12-2026)
 - Castrum Lacus Litore: Adrammelech's Warped Light charges are drawn in order; Brionac's orb shapes follow BossMod (donut or circle 6s before the burst, at the spot it will burst, re-timed by Pole Shift); the False Thunder cone uses BossMod's width; boss targeting switches to Brionac's Magitek Core when it is up on your floor; False Thunder and Lightning Shower are hidden from Moogle Telegraphs; AutoSim gets caster-downtime windows for the movement mechanics and a kill time for all four bosses. (09-12-2026)
 - Added The Battle of Castrum Lacus Litore: attack draws for the Gate (Helldivers, shown only on the floor you stand on), Brionac, Albeleo and Adrammelech, an AutoSim kill time for the Helldivers and Brionac, and for Adrammelech a stop on Fire IV (Pyretic) plus automatic Surecast or Arm's Length before the Water IV knockback. The Critical Engagement kill-time estimate no longer runs inside the raid. (09-12-2026)
-- Where Strode the Behemoth: Wild Horn, Thunderbolt and Zombie Breath are now drawn from the start of the cast, and Blazing Meteor shows the danger area with the safe spots behind the Bestial Corpses cut out. Trampled Under Hoof: you turn away from the Demonic Eye's gaze and get a Look away callout. Rise of the Robots: a callout tells you which numbered pad to stand on from your HP and the boss's math rule. (09-12-2026)
-- Added the Black Mage Lost Flare Star and Lost Font of Magic helpers from Zadnor. (09-12-2026)
-- Added attack draws for nine Southern Front Critical Engagements (Kill It with Fire, The Baying of the Hounds, Vigil for the Lost, The Shadow of Death's Hand, The Final Furlong, The Hunt for Red Choctober, Patriot Games, Metal Fox Chaos, Where Strode the Behemoth), the Of Steel and Flame FATE and the Lyon, Menenius and Dabog duels, plus red tinting of unusable actions in the Lost Finds Cache. Stacks aimed at a player follow that player. (09-12-2026)
-- Published a new Bozja general profile under Field duties for the Bozjan Southern Front: new FATEs are echoed in chat with a clickable map flag, and the AutoSim kill time is estimated for Critical Engagement bosses from how fast their HP drops. Both can be turned off in the Bozja Settings window. (09-12-2026)
 
 ### Zadnor
 
+- Dalriada now has its own folder with a subfolder per boss, plus an AutoSim kill time per boss (scaled by the HP it has left) and automatic targeting of the nearest boss on your floor. (10-12-2026)
+- Dalriada Diablo Armament: the four Ruinous Pseudomen dashes are drawn as soon as the cast starts, the Diabolic Gate arena edge is drawn, Advanced Death Ray and the Pillar of Shamash spread lines follow the marked players until they hit, the Pillar of Shamash line stack is drawn in green, and you stop moving and acting just before Acceleration Bomb goes off. (10-12-2026)
+- Dalriada Saunion: Mobile Crossray and Mobile Halo are drawn where Saunion will land. Dalriada D1: Surecast or Arm's Length is now also used before the North and South Wind knockbacks. (10-12-2026)
+- Lost Spellforge is now cast automatically on you and on party members who are not healers or casters when your target has Magical Aversion. Diabolic Gate, Aetheric Boom, Aetheric Explosion and Void Systems Overload are hidden from Moogle Telegraphs. (10-12-2026)
 - New FATEs are now echoed in chat with a clickable map flag when they spawn. This can be turned off in the new Zadnor Settings window. (09-12-2026)
 - With Diremite and Main: Hailfire lanes are now drawn from the boss to each marked player. The AutoSim kill time is now estimated automatically for Critical Engagement bosses from how fast their HP drops. (09-12-2026)
 - Spread and stack circles that are aimed at a player (Roxxor, Aethertide, Controlled Burn, Magitek Blaster, Levinbolt and similar) now follow that player until the cast resolves, while circles aimed at a spot on the ground stay put. (09-12-2026)
@@ -82,8 +83,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - A Familiar Face (4th-make Hashmal): the double exaflare of Intractable Land now shows the moving circles, the next four explosions of each line ahead of time. (09-12-2026)
 
 - The Lost Finds Cache window now tints the actions your job can't use (the ones the game marks with a red X) red, so they stand out at a glance. (09-12-2026)
-
-- Published a new Zadnor general profile under Field duties for Zadnor and Dalriada: automatic Lost Flare Star and Lost Font of Magic, draws per critical engagement, duel and Dalriada boss (one folder each), and automatic Surecast or Arm's Length shortly before knockbacks such as Looks to Die For, Tsunami and Turbine. (02-12-2026)
 
 ### Delubrum Reginae
 

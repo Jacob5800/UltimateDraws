@@ -1247,107 +1247,11 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal cones={[24363]=130,[24366]=130}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
-								true,
-							},
-						},
-						name = "Draw attack",
-						uuid = "3c5a189f-5733-29c4-a161-b0fd0bfa77ed",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24337]=true,[24345]=true,[24327]=true,[24334]=true,[24363]=true,[24366]=true,[24364]=true,[24357]=true,[24359]=true}\nreturn ids[eventArgs.aoeID]==true",
-						dequeueIfLuaFalse = true,
-						name = "This boss attack",
-						uuid = "7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Draws/Dalriada D1 Beasts",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D1 Beasts - draws",
-			uuid = "01c9c2d2-3119-5c92-9015-fc56db7213fc",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
 			displayPath = "Draws",
 			name = "Dalriada D3 Cuchulainn",
 			uuid = "56963179-3657-e7e2-87b1-95981e003f51",
 		},
 		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal cones={[23691]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"f0077166-34fd-f930-952d-69c33fff7f2d",
-								true,
-							},
-						},
-						name = "Draw attack",
-						uuid = "338d26aa-6b91-4cd2-bd7e-f647321f1246",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23685]=true,[23684]=true,[23687]=true,[23694]=true,[23692]=true,[23691]=true}\nreturn ids[eventArgs.aoeID]==true",
-						dequeueIfLuaFalse = true,
-						name = "This boss attack",
-						uuid = "f0077166-34fd-f930-952d-69c33fff7f2d",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Draws/Dalriada D3 Cuchulainn",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D3 Cuchulainn - draws",
-			uuid = "b349e7ae-25a4-0cdf-9f89-8504e3181894",
-			version = 2,
-		},
 	},
 	
 	{
@@ -1363,107 +1267,11 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal cones={[24018]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"ebafbea0-1837-25e3-88bf-480f75e6e33b",
-								true,
-							},
-						},
-						name = "Draw attack",
-						uuid = "f082d439-1ab6-a019-b23d-c826b9e217f6",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24004]=true,[24016]=true,[24018]=true,[24015]=true,[24014]=true,[23987]=true}\nreturn ids[eventArgs.aoeID]==true",
-						dequeueIfLuaFalse = true,
-						name = "This boss attack",
-						uuid = "ebafbea0-1837-25e3-88bf-480f75e6e33b",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Draws/Dalriada D4 Saunion and Dawon",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D4 Saunion and Dawon - draws",
-			uuid = "0884db83-eaa3-5339-8ce2-65f1bd0fb628",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
 			displayPath = "Draws",
 			name = "Dalriada D5 Diablo Armament",
 			uuid = "8be45d64-15d9-fb3a-88ea-6cfe60e875c3",
 		},
 		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local e=eventArgs\nlocal cones={[23737]=20,[23738]=20,[23739]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"564362e9-6a44-fdbe-ac0f-9873e25a2707",
-								true,
-							},
-						},
-						name = "Draw attack",
-						uuid = "2f58e749-ab13-fb30-8d65-109b9e6b9034",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24721]=true,[23718]=true,[23719]=true,[23720]=true,[23721]=true,[24722]=true,[23722]=true,[23723]=true,[24723]=true,[24995]=true,[24908]=true,[24911]=true,[23726]=true,[23728]=true,[23730]=true,[23746]=true,[23737]=true,[23738]=true,[23739]=true,[23744]=true,[23745]=true}\nreturn ids[eventArgs.aoeID]==true",
-						dequeueIfLuaFalse = true,
-						name = "This boss attack",
-						uuid = "564362e9-6a44-fdbe-ac0f-9873e25a2707",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Draws/Dalriada D5 Diablo Armament",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D5 Diablo Armament - draws",
-			uuid = "1d07713c-cb98-e7ec-a95e-b958357a3bbf",
-			version = 2,
-		},
 	},
 	
 	{
@@ -2133,107 +1941,11 @@ local tbl =
 	{
 		data = 
 		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
-								true,
-							},
-						},
-						name = "Store knockback time",
-						uuid = "2ec86cea-3ee3-90ab-b163-3831a740360d",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24341",
-						dequeueIfLuaFalse = true,
-						name = "Boss knockback",
-						uuid = "7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Knockbacks/Dalriada D1 Beasts",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D1 Turbine - knockback capture",
-			uuid = "702356a6-9e2c-7d49-acf2-256d1b98bd33",
-			version = 2,
-		},
-	},
-	
-	{
-		data = 
-		{
 			displayPath = "Knockbacks",
 			name = "Dalriada D5 Diablo Armament",
 			uuid = "f9d61ea4-c2b8-ef46-bff3-a8fbf185892f",
 		},
 		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
-								true,
-							},
-						},
-						name = "Store knockback time",
-						uuid = "566bb12e-7d44-c885-96fb-a7790ae2482e",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==23747",
-						dequeueIfLuaFalse = true,
-						name = "Boss knockback",
-						uuid = "ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
-						version = 3,
-					},
-				},
-			},
-			displayPath = "Knockbacks/Dalriada D5 Diablo Armament",
-			eventType = 18,
-			name = "[Zadnor CE] Dalriada D5 Deadly Dealing - knockback capture",
-			uuid = "ecaf499a-25d1-9296-9cc5-a8cfb31674dc",
-			version = 2,
-		},
 	},
 	
 	{
@@ -2387,7 +2099,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- CE kill time depends on how many players join, so it is estimated from how fast the boss HP drops.\nlocal A = TensorCore.API.TensorACR\nlocal now = Now()\nif not Player.incombat then\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nZadnorCEAutoSimDone = ZadnorCEAutoSimDone or {}\nlocal done = ZadnorCEAutoSimDone\nlocal s = ZadnorCEAutoSim\nlocal nm = s and s.id and TensorCore.mGetEntity(s.id)\nif s and (not nm or not nm.alive or not nm.hp or nm.hp.current <= 0) then\n  done[s.id] = now\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nif not s then\n  -- The highest-HP enemy in combat within 50y (CE bosses are far bigger than regular mobs).\n  for _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n    if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000)\n      and (not nm or e.hp.max > nm.hp.max) then\n      nm = e\n    end\n  end\n  if not nm then self.used = true return end\n  s = { id = nm.id, name = nm.name, samples = {} }\n  ZadnorCEAutoSim = s\n  local kill = A.getAutoSimTime() + math.max(15, nm.hp.percent * 1.2)\n  A.setAutoSimKillTime(kill)\n  s.kill, s.lastSet = kill, now\nend\nlocal pct = nm.hp.percent\nlocal list = s.samples\nlist[#list + 1] = { t = now, p = pct }\nwhile #list > 2 and now - list[1].t > 30000 do table.remove(list, 1) end\nlocal first = list[1]\nlocal span = (now - first.t) / 1000\nlocal rate = span > 0 and (first.p - pct) / span or 0\nif span >= 6 and rate > 0.02 and now - s.lastSet >= 4000 then\n  local remaining = math.max(5, math.min(900, pct / rate))\n  local kill = A.getAutoSimTime() + remaining\n  if math.abs(kill - s.kill) >= 3 then\n    A.setAutoSimKillTime(kill)\n    s.kill = kill\n  end\n  s.lastSet = now\nend\nself.used = true",
+						actionLua = "-- CE kill time depends on how many players join, so it is estimated from how fast the boss HP drops.\nlocal A = TensorCore.API.TensorACR\nlocal now = Now()\nif not Player.incombat then\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nZadnorCEAutoSimDone = ZadnorCEAutoSimDone or {}\nlocal done = ZadnorCEAutoSimDone\nlocal s = ZadnorCEAutoSim\nlocal nm = s and s.id and TensorCore.mGetEntity(s.id)\nif s and (not nm or not nm.alive or not nm.hp or nm.hp.current <= 0) then\n  done[s.id] = now\n  ZadnorCEAutoSim = nil\n  self.used = true\n  return\nend\nif not s then\n  -- Dalriada bosses have their own fixed kill times ([Dalriada] Boss AutoSim kill time)\n  local deep = Player.pos and Player.pos.y < -350\n  local d1 = {[10212]=true,[10207]=true,[10204]=true,[10205]=true}\n  local low = {[9564]=true,[10004]=true,[10000]=true,[9682]=true,[10192]=true,[10006]=true,[10007]=true}\n  -- The highest-HP enemy in combat within 50y (CE bosses are far bigger than regular mobs).\n  for _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n    if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000)\n      and not d1[e.contentid] and not (deep and low[e.contentid])\n      and (not nm or e.hp.max > nm.hp.max) then\n      nm = e\n    end\n  end\n  if not nm then self.used = true return end\n  s = { id = nm.id, name = nm.name, samples = {} }\n  ZadnorCEAutoSim = s\n  local kill = A.getAutoSimTime() + math.max(15, nm.hp.percent * 1.2)\n  A.setAutoSimKillTime(kill)\n  s.kill, s.lastSet = kill, now\nend\nlocal pct = nm.hp.percent\nlocal list = s.samples\nlist[#list + 1] = { t = now, p = pct }\nwhile #list > 2 and now - list[1].t > 30000 do table.remove(list, 1) end\nlocal first = list[1]\nlocal span = (now - first.t) / 1000\nlocal rate = span > 0 and (first.p - pct) / span or 0\nif span >= 6 and rate > 0.02 and now - s.lastSet >= 4000 then\n  local remaining = math.max(5, math.min(900, pct / rate))\n  local kill = A.getAutoSimTime() + remaining\n  if math.abs(kill - s.kill) >= 3 then\n    A.setAutoSimKillTime(kill)\n    s.kill = kill\n  end\n  s.lastSet = now\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -2414,7 +2126,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local m = Player and Player.localmapid\nif m ~= 975 then\n  ZadnorCEAutoSim = nil\n  ZadnorCEAutoSimDone = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif ZadnorCEAutoSim then return true end\nif not Player.incombat then return false end\n-- CE bosses are far bigger than regular Zadnor mobs (up to about 550k HP; Hedetet has 13M).\nlocal done = ZadnorCEAutoSimDone or {}\nlocal now = Now()\nfor _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000) then return true end\nend\nreturn false",
+						conditionLua = "local m = Player and Player.localmapid\nif m ~= 975 then\n  ZadnorCEAutoSim = nil\n  ZadnorCEAutoSimDone = nil\n  return false\nend\n-- Already tracking: keep running so the action can update or clear the state.\nif ZadnorCEAutoSim then return true end\nif not Player.incombat then return false end\n-- Dalriada bosses have their own fixed kill times ([Dalriada] Boss AutoSim kill time)\nlocal deep = Player.pos and Player.pos.y < -350\nlocal d1 = {[10212]=true,[10207]=true,[10204]=true,[10205]=true}\nlocal low = {[9564]=true,[10004]=true,[10000]=true,[9682]=true,[10192]=true,[10006]=true,[10007]=true}\n-- CE bosses are far bigger than regular Zadnor mobs (up to about 550k HP; Hedetet has 13M).\nlocal done = ZadnorCEAutoSimDone or {}\nlocal now = Now()\nfor _, e in pairs(EntityList('alive,attackable,incombat,maxdistance=50') or {}) do\n  if e.hp and e.hp.max >= 2000000 and not (done[e.id] and now - done[e.id] < 600000)\n    and not d1[e.contentid] and not (deep and low[e.contentid]) then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Zadnor, in combat with a CE-sized enemy, or tracking",
 						uuid = "d27886b0-de2d-edb6-a86a-f4d24cd5f76b",
@@ -2482,7 +2194,7 @@ local tbl =
 				},
 			},
 			displayPath = "Utility",
-			name = "[Utility] Zadnor - CE pop echo",
+			name = "[Utility] Zadnor - FATE pop echo",
 			throttleTime = 2000,
 			uuid = "4c36ea1a-73e3-31d7-8ccc-f61543c19816",
 			version = 2,
@@ -2534,6 +2246,1321 @@ local tbl =
 			eventType = 13,
 			name = "[Zadnor] Settings window",
 			uuid = "da0c5012-85a7-cc6c-8655-a09a504e8f0a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 20706,
+						conditions = 
+						{
+							
+							{
+								"17496cd4-b609-3aba-9fb7-072a2f8c3c3f",
+								true,
+							},
+							
+							{
+								"5e77f06f-2aff-30eb-8399-547e3087dc71",
+								true,
+							},
+							
+							{
+								"a1fd95c4-7f1e-5e85-b6f3-ff52a7bf1027",
+								true,
+							},
+							
+							{
+								"bc81f798-074b-9104-824a-142822cdc063",
+								true,
+							},
+						},
+						name = "Lost Spellforge",
+						targetType = "Detection Target",
+						uuid = "e20c464c-9fdf-380b-85bf-56b86a5ec9de",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "17496cd4-b609-3aba-9fb7-072a2f8c3c3f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "5e77f06f-2aff-30eb-8399-547e3087dc71",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local t = Player and Player:GetTarget()\nif not (t and t.buffs) then return false end\nfor _, b in pairs(t.buffs) do\n  if b.id == 2370 then return true end\nend\nreturn false",
+						name = "Target has Magical Aversion",
+						uuid = "a1fd95c4-7f1e-5e85-b6f3-ff52a7bf1027",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Party",
+						conditionType = 8,
+						jobIDList = 
+						{
+							1,
+							2,
+							3,
+							4,
+							5,
+							19,
+							20,
+							21,
+							22,
+							23,
+							29,
+							30,
+							31,
+							32,
+							34,
+							37,
+							38,
+							39,
+							41,
+						},
+						name = "Non-caster job",
+						partyTargetType = "Detection Target",
+						uuid = "06ef731d-8de8-5bc4-9593-26b805a36fff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						buffCheckType = 2,
+						buffID = 2338,
+						category = "Party",
+						name = "No Lost Spellforge",
+						partyTargetType = "Detection Target",
+						uuid = "42f0a168-c875-186c-9538-6d822b27a7ed",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"06ef731d-8de8-5bc4-9593-26b805a36fff",
+								true,
+							},
+							
+							{
+								"42f0a168-c875-186c-9538-6d822b27a7ed",
+								true,
+							},
+						},
+						filterTargetType = "Party",
+						name = "Needs Spellforge",
+						uuid = "bc81f798-074b-9104-824a-142822cdc063",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Zadnor] Lost Spellforge (non-casters, Magical Aversion target)",
+			throttleTime = 1000,
+			uuid = "4415ee21-323f-9fa4-acce-388f1ec4cdd9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "",
+			name = "Dalriada",
+			uuid = "0ac12958-84a8-92c7-a5ec-3da85d6043a9",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "D1 Beasts",
+			uuid = "13ec8f66-79f4-4f8b-9c59-b552eefcaddf",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[24363]=130,[24366]=130}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "3c5a189f-5733-29c4-a161-b0fd0bfa77ed",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24337]=true,[24345]=true,[24327]=true,[24334]=true,[24363]=true,[24366]=true,[24364]=true,[24357]=true,[24359]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D1 Beasts - draws",
+			uuid = "01c9c2d2-3119-5c92-9015-fc56db7213fc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "2ec86cea-3ee3-90ab-b163-3831a740360d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==24341",
+						dequeueIfLuaFalse = true,
+						name = "Boss knockback",
+						uuid = "7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D1 Turbine - knockback capture",
+			uuid = "702356a6-9e2c-7d49-acf2-256d1b98bd33",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- BossMod D1Beasts Wind: 40y knockback 0.7s after the 8s cast (log 10-12-2026: cast start 151.8, hit 160.3); feeds the Auto Arm's Length / Surecast reactions\ndata.zadnorKB={at=Now()+math.floor(eventArgs.channelTimeMax*1000)+700}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"e55c3619-0b1e-3fb2-bea7-06bc45898d87",
+								true,
+							},
+							
+							{
+								"ed45067f-dec6-2fb8-831e-768c47d16e43",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "ee24cd90-c297-5bb4-8bda-0b7e9fef761d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "e55c3619-0b1e-3fb2-bea7-06bc45898d87",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn id==24353 or id==24354",
+						dequeueIfLuaFalse = true,
+						name = "North or South Wind cast",
+						uuid = "ed45067f-dec6-2fb8-831e-768c47d16e43",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D1 Beasts",
+			eventType = 3,
+			name = "[Dalriada D1] North/South Wind - knockback capture",
+			uuid = "41546006-b3c0-dab5-a8d9-e0fe883d4445",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "D3 Cuchulainn",
+			uuid = "6fff061b-22ac-88fb-aaf6-0bbb91703019",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[23691]=120}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"f0077166-34fd-f930-952d-69c33fff7f2d",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "338d26aa-6b91-4cd2-bd7e-f647321f1246",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[23685]=true,[23684]=true,[23687]=true,[23694]=true,[23692]=true,[23691]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "f0077166-34fd-f930-952d-69c33fff7f2d",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D3 Cuchulainn",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D3 Cuchulainn - draws",
+			uuid = "b349e7ae-25a4-0cdf-9f89-8504e3181894",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "D4 Saunion and Dawon",
+			uuid = "d33b0ca4-a981-15ca-bd3a-7761c585749d",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[24018]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ebafbea0-1837-25e3-88bf-480f75e6e33b",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "f082d439-1ab6-a019-b23d-c826b9e217f6",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24004]=true,[24016]=true,[24018]=true,[24015]=true,[24014]=true,[23987]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "ebafbea0-1837-25e3-88bf-480f75e6e33b",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D4 Saunion and Dawon",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D4 Saunion and Dawon - draws",
+			uuid = "0884db83-eaa3-5339-8ce2-65f1bd0fb628",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal id=eventArgs.spellID\n-- BossMod D4SaunionDawon: 23993-23996 Halo and 23997-24000 Crossray = front, right, left, back; Saunion moves 18y that way and hits about 2.1s after the cast (log 10-12-2026)\nlocal dir=(id>=23997) and (id-23997) or (id-23993)\nlocal h=b.pos.h\nlocal fx,fz=math.sin(h),math.cos(h)\nlocal ox,oz\nif dir==0 then ox,oz=fx,fz\nelseif dir==1 then ox,oz=-fz,fx\nelseif dir==2 then ox,oz=fz,-fx\nelse ox,oz=-fx,-fz end\nlocal x,z=b.pos.x+ox*18,b.pos.z+oz*18\nlocal ms=math.floor(eventArgs.channelTimeMax*1000)+2300\nlocal drawer=TensorCore.getStaticDrawer(0x603333FF,2)\nif id>=23997 then\n for k=0,3 do drawer:addTimedRect(ms,x,b.pos.y,z,60,19,h+k*math.pi/2,0,false,true) end\nelse\n drawer:addTimedDonut(ms,x,b.pos.y,z,9,60,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"c7abb0ed-0ac8-1776-9bbb-41e3afef0d45",
+								true,
+							},
+							
+							{
+								"a488de65-fcd9-21eb-97f5-b31d7fd121ec",
+								true,
+							},
+						},
+						name = "Draw where Saunion lands",
+						uuid = "1197782c-dede-cf60-bf06-b3ed2ff327eb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "c7abb0ed-0ac8-1776-9bbb-41e3afef0d45",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.spellID\nreturn (id>=23993 and id<=24000)",
+						dequeueIfLuaFalse = true,
+						name = "Mobile Crossray or Halo direction cast",
+						uuid = "a488de65-fcd9-21eb-97f5-b31d7fd121ec",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D4 Saunion and Dawon",
+			eventType = 3,
+			name = "[Dalriada D4] Mobile Crossray and Mobile Halo - landing spot",
+			uuid = "0cf5738e-7639-0183-b9b9-1b507747cb98",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "Utility",
+			uuid = "a2cead74-3962-383d-87d0-72c47495ac2f",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Zadnor Reactions\"}\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"451aebbc-9113-f88d-b8dd-0e304421bb0c",
+								true,
+							},
+							
+							{
+								"ab7535ac-451f-a2e8-8886-1ce2213505db",
+								true,
+							},
+						},
+						name = "Apply Zadnor blacklist",
+						uuid = "fc7c5a03-7b20-23a9-9486-1300c1c24d83",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "451aebbc-9113-f88d-b8dd-0e304421bb0c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[23711]=\"Diabolic Gate\",[25028]=\"Diabolic Gate\",[23731]=\"Aetheric Boom\",[23732]=\"Aetheric Boom\",[23750]=\"Aetheric Explosion\",[23751]=\"Aetheric Explosion\",[23735]=\"Void Systems Overload\",[23736]=\"Void Systems Overload\",[25364]=\"Void Systems Overload\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Zadnor Reactions\" then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Blacklist needs update",
+						uuid = "ab7535ac-451f-a2e8-8886-1ce2213505db",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/Utility",
+			name = "[Utility] Zadnor Moogle Telegraphs blacklist",
+			throttleTime = 5000,
+			timeout = 1,
+			uuid = "2506023d-8b62-d2ff-9646-c91f3ccd89fa",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "D5 Diablo Armament",
+			uuid = "a5db1183-31b2-b836-b515-5808ca773b70",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e=eventArgs\nlocal cones={[23737]=20,[23738]=20,[23739]=20}\nlocal ms=math.floor(e.startTime+e.duration*1000-Now())\nif ms>0 then\n    local drawer=TensorCore.getStaticDrawer(0x603333FF,2)\n    if e.aoeCastType==13 then\n        drawer:addTimedCone(ms,e.x,e.y,e.z,e.aoeLength,math.rad(cones[e.aoeID] or 90),e.heading,0,false,true)\n    elseif e.aoeCastType==12 then\n        drawer:addTimedRect(ms,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\n    else\n        drawer:addTimedCircle(ms,e.x,e.y,e.z,e.aoeLength,0,false,true)\n    end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"564362e9-6a44-fdbe-ac0f-9873e25a2707",
+								true,
+							},
+						},
+						name = "Draw attack",
+						uuid = "2f58e749-ab13-fb30-8d65-109b9e6b9034",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nlocal ids={[24721]=true,[23718]=true,[23719]=true,[23720]=true,[23721]=true,[24722]=true,[23722]=true,[23723]=true,[24723]=true,[24995]=true,[24908]=true,[24911]=true,[23726]=true,[23728]=true,[23730]=true,[23746]=true,[23737]=true,[23738]=true,[23739]=true,[23744]=true,[23745]=true}\nreturn ids[eventArgs.aoeID]==true",
+						dequeueIfLuaFalse = true,
+						name = "This boss attack",
+						uuid = "564362e9-6a44-fdbe-ac0f-9873e25a2707",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D5 Diablo Armament - draws",
+			uuid = "1d07713c-cb98-e7ec-a95e-b958357a3bbf",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.zadnorKB={at=eventArgs.startTime+eventArgs.duration*1000}\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
+								true,
+							},
+						},
+						name = "Store knockback time",
+						uuid = "566bb12e-7d44-c885-96fb-a7790ae2482e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or eventArgs.friendly then return false end\nreturn eventArgs.aoeID==23747",
+						dequeueIfLuaFalse = true,
+						name = "Boss knockback",
+						uuid = "ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 18,
+			name = "[Zadnor CE] Dalriada D5 Deadly Dealing - knockback capture",
+			uuid = "ecaf499a-25d1-9296-9cc5-a8cfb31674dc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"85ea1019-f44d-11ba-b021-5862c2ddb571",
+								true,
+							},
+						},
+						name = "Stop movement and actions",
+						stopAllActions = true,
+						stopCasting = true,
+						uuid = "238f2871-93b5-70a6-9103-bfaa74ebc6be",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p=TensorCore.mGetPlayer()\nlocal b=p and TensorCore.getBuff(p,2657)\n-- hold until the bomb is gone, at the latest 2.5s after it should have gone off\nZadnorAccelHold={expires=Now()+math.floor(((b and b.duration) or 1)*1000)+2500}\nif p and p.alive and p:IsMoving() then p:Stop() end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"85ea1019-f44d-11ba-b021-5862c2ddb571",
+								true,
+							},
+						},
+						name = "Own the hold",
+						uuid = "98ba8f7a-eebf-5bb7-a7a6-943bcb53c3cb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=975 or not p.alive or ZadnorAccelHold then return false end\n-- Acceleration Bomb (2657) lasts 7s and punishes any movement or action when it runs out\nlocal b=TensorCore.getBuff(p,2657)\nreturn not not (b and b.duration<=1.0)",
+						dequeueIfLuaFalse = true,
+						name = "Acceleration Bomb about to go off",
+						uuid = "85ea1019-f44d-11ba-b021-5862c2ddb571",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			name = "[Dalriada D5] Acceleration Bomb - stop movement and actions",
+			throttleTime = 50,
+			uuid = "8e12c900-2857-f6c3-bce2-cc0fb113f5f5",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"0508cacd-1d9f-960f-965e-d7eaa3c51255",
+								true,
+							},
+						},
+						name = "Release owned stop",
+						resumeAllActions = true,
+						uuid = "e8b593a1-63f8-84f1-aae5-10f3096bbd2e",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "ZadnorAccelHold=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"0508cacd-1d9f-960f-965e-d7eaa3c51255",
+								true,
+							},
+						},
+						name = "Clear the hold",
+						uuid = "4a12566d-3ded-acce-8835-506b4e10c51c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local h=ZadnorAccelHold\nif not h then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not p or p.localmapid~=975 or not p.alive or Now()>=h.expires or not TensorCore.hasBuff(p,2657)",
+						dequeueIfLuaFalse = true,
+						name = "Release owned stop gate",
+						uuid = "0508cacd-1d9f-960f-965e-d7eaa3c51255",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			name = "[Dalriada D5] Acceleration Bomb - release owned stop",
+			throttleTime = 100,
+			uuid = "c8145987-bad8-e89b-acee-a88a1a59236c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal now=Now()\n-- BossMod D5DiabloArmament DiabolicGate: first dash from the boss 1.5s after the cast, then from the matching gate of the gate it passes through (100 long, 24 wide)\nlocal charges={{x=b.pos.x,z=b.pos.z,h=b.pos.h,at=now+math.floor(eventArgs.channelTimeMax*1000)+1500}}\nlocal gates={}\nfor cid=2011606,2011609 do\n for id,g in pairs(TensorCore.entityList('contentid='..cid) or {}) do\n  if g.pos then gates[#gates+1]={id=id,cid=cid,x=g.pos.x,z=g.pos.z,h=g.pos.h} end\n end\nend\ndata.zadnorPseudo={gates=#gates}\nlocal delays={3940,3050,4260}\nlocal src=charges[1]\nfor i=1,3 do\n if #gates<2 then break end\n local dx,dz=math.sin(src.h),math.cos(src.h)\n local across,best\n for _,g in ipairs(gates) do\n  local rx,rz=g.x-src.x,g.z-src.z\n  local along=rx*dx+rz*dz\n  if along>1 and math.abs(rx*dz-rz*dx)<=12 and (not best or along<best) then across,best=g,along end\n end\n if not across then break end\n local nxt\n for _,g in ipairs(gates) do if g.cid==across.cid and g.id~=across.id then nxt=g end end\n if not nxt then break end\n src={x=nxt.x,z=nxt.z,h=nxt.h,at=charges[#charges].at+delays[i]}\n charges[#charges+1]=src\nend\ndata.zadnorPseudo.charges=#charges\nlocal first=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal later=TensorCore.getStaticDrawer(0x303399FF,2)\nfor i,c in ipairs(charges) do\n local ms=c.at-now\n if ms>0 then (i==1 and first or later):addTimedRect(ms,c.x,b.pos.y,c.z,100,24,c.h,0,false,true) end\nend",
+						conditions = 
+						{
+							
+							{
+								"1a87bc09-ff5b-07fd-a703-8e6e4b748d91",
+								true,
+							},
+							
+							{
+								"c83bf81d-3574-7a9d-acc6-60e75dbc2419",
+								true,
+							},
+						},
+						name = "Predict the four dashes",
+						uuid = "b803cf53-d82e-bc03-9a52-ab98f6f3cf73",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\n-- BossMod PseudomenBounds: everything outside 17y of the arena centre is hit when Diabolic Gate finishes\nlocal ms=math.floor(eventArgs.channelTimeMax*1000)+300\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedDonut(ms,-720,b.pos.y,-760,17,60,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"1a87bc09-ff5b-07fd-a703-8e6e4b748d91",
+								true,
+							},
+							
+							{
+								"2eacc7be-3f2c-74d8-9eda-cf7a38fea371",
+								true,
+							},
+						},
+						name = "Arena shrinks to 17y",
+						uuid = "299abe95-6d5c-8280-9a4f-b8dc4b2d56f0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "1a87bc09-ff5b-07fd-a703-8e6e4b748d91",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==23712",
+						dequeueIfLuaFalse = true,
+						name = "Ruinous Pseudomen cast",
+						uuid = "c83bf81d-3574-7a9d-acc6-60e75dbc2419",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==25028",
+						dequeueIfLuaFalse = true,
+						name = "Diabolic Gate cast",
+						uuid = "2eacc7be-3f2c-74d8-9eda-cf7a38fea371",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 3,
+			name = "[Dalriada D5] Ruinous Pseudomen dashes and Diabolic Gate arena edge",
+			uuid = "80810f44-b0fa-60d8-a4fe-761ab891d38d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod D5DiabloArmament: marker 230, then 23749 (70 long, 8 wide) from Diablo to the marked player about 5.9s later (log 10-12-2026)\nlocal bossID\nfor _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=10007}) or {}) do\n if e.targetable and e.id then bossID=e.id break end\nend\nif not bossID then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedRectOnEnt(6300,bossID,70,8,eventArgs.entityID,0,true,false,true)",
+						conditions = 
+						{
+							
+							{
+								"2e60feea-29d1-1b5b-9d10-c1098c7fc336",
+								true,
+							},
+							
+							{
+								"501913b0-e393-7669-988e-065c77f6e811",
+								true,
+							},
+						},
+						name = "Draw line from Diablo to the target",
+						uuid = "7d394f5b-9736-a677-bcac-e744cd243249",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "2e60feea-29d1-1b5b-9d10-c1098c7fc336",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.markerID==230",
+						dequeueIfLuaFalse = true,
+						name = "Advanced Death Ray marker (230)",
+						uuid = "501913b0-e393-7669-988e-065c77f6e811",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 4,
+			name = "[Dalriada D5] Advanced Death Ray - line to the marked player",
+			uuid = "25014b3e-f5d9-5b03-8b40-6279a5d78618",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod D5DiabloArmament ShamashStack: 23741 picks the target, 23742 (70 long, 8 wide) hits from the same helper toward that player about 6.05s later (log 10-12-2026)\nTensorCore.getStaticDrawer(0x6033FF33,2):addTimedRectOnEnt(6200,eventArgs.entityID,70,8,eventArgs.targetID,0,true,false,true)",
+						conditions = 
+						{
+							
+							{
+								"4eda643a-b9c4-f278-ac9c-d35d46e266aa",
+								true,
+							},
+							
+							{
+								"a4a00314-5489-cb9d-8aef-cf1da4c201ab",
+								true,
+							},
+						},
+						name = "Draw green stack line",
+						uuid = "a516ad8a-65a0-ea70-a2d8-fda905110254",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "4eda643a-b9c4-f278-ac9c-d35d46e266aa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID==23741",
+						dequeueIfLuaFalse = true,
+						name = "Shamash stack target (23741)",
+						uuid = "a4a00314-5489-cb9d-8aef-cf1da4c201ab",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 2,
+			name = "[Dalriada D5] Pillar of Shamash - line stack (green)",
+			uuid = "35a66208-9e45-b42b-b150-745a28b5c19d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- BossMod D5DiabloArmament ShamashSpread: marker 23, then 23740 (70 long, 4 wide) from Diablo's centre toward each marked player 4.95s later (log 10-12-2026); the line follows the player until it drops\nlocal bossID\nfor _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=10007}) or {}) do\n if e.targetable and e.id then bossID=e.id break end\nend\nif not bossID then return end\nTensorCore.getStaticDrawer(0x603333FF,2):addTimedRectOnEnt(5100,bossID,70,4,eventArgs.entityID,0,true,false,true)",
+						conditions = 
+						{
+							
+							{
+								"06f579c0-3464-dee6-b99c-23e11e8674d8",
+								true,
+							},
+							
+							{
+								"c99df7f9-f2f1-8a6f-b7bd-a47e76c64e33",
+								true,
+							},
+						},
+						name = "Draw line from Diablo to the marked player",
+						uuid = "6c24f7f1-e592-0149-964a-99e0f6fb2599",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "06f579c0-3464-dee6-b99c-23e11e8674d8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.markerID==23",
+						dequeueIfLuaFalse = true,
+						name = "Shamash spread marker (23)",
+						uuid = "c99df7f9-f2f1-8a6f-b7bd-a47e76c64e33",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 4,
+			name = "[Dalriada D5] Pillar of Shamash - spread lines on marked players",
+			uuid = "adfe7025-b578-1366-9b37-3e2670fc4314",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			displayPath = "Dalriada",
+			name = "AutoSim",
+			uuid = "6986b47e-35e6-4d04-9dbc-53d5a0c87a98",
+		},
+		objectType = "folder",
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal t=TensorCore.mGetTarget()\nif not t or not t.hp then return end\n-- seconds from engaging to the kill, measured from the 10-12-2026 Dalriada clear (first to last player cast on each boss):\n-- D1 Blackburn 67, Augur 43, Alkonost 52, Carrion Crow 81; Scorpion 43, Cuchulainn 212, Satellite 73, Colossus Rubricatus 119; Saunion 284, Dawon 173; Diablo Armament 373\nlocal dur=({[10212]=67,[10207]=43,[10204]=52,[10205]=81,[9564]=43,[10004]=212,[10000]=73,[9682]=119,[10192]=284,[10006]=173,[10007]=373})[t.contentid]\nif not dur then return end\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<=0 then return end\n-- scale by HP left, so joining or retargeting mid-fight still gives a sensible kill time\napi.setAutoSimKillTime(now+math.max(5,dur*(t.hp.percent or 100)/100))\ndata.dalForecast=data.dalForecast or {}\ndata.dalForecast[t.id]=true",
+						conditions = 
+						{
+							
+							{
+								"8b354954-cddd-c713-8f11-f096337bc0e4",
+								true,
+							},
+							
+							{
+								"1a93c680-1dd0-bc92-811d-12eba6435d30",
+								true,
+							},
+							
+							{
+								"9998c15e-9909-5c87-b666-e61f670b1976",
+								true,
+							},
+						},
+						name = "Set the boss's kill time",
+						uuid = "9cd5166a-77be-f785-9753-976f74630f51",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "8b354954-cddd-c713-8f11-f096337bc0e4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "1a93c680-1dd0-bc92-811d-12eba6435d30",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.incombat or not p.pos then return false end\nlocal t=TensorCore.mGetTarget()\nif not t or not t.incombat or not t.alive or not t.attackable or not t.hp then return false end\nif data.dalForecast and data.dalForecast[t.id] then return false end\n-- D1 bosses have Dalriada-only IDs; the others also need you below the overworld (Dalriada floors sit at y -400 and -540)\nlocal d1={[10212]=true,[10207]=true,[10204]=true,[10205]=true}\nlocal low={[9564]=true,[10004]=true,[10000]=true,[9682]=true,[10192]=true,[10006]=true,[10007]=true}\nreturn not not (d1[t.contentid] or (low[t.contentid] and p.pos.y<-350))",
+						dequeueIfLuaFalse = true,
+						name = "Engaged a Dalriada boss not yet forecast",
+						uuid = "9998c15e-9909-5c87-b666-e61f670b1976",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/AutoSim",
+			name = "[Dalriada] Boss AutoSim kill time (fixed, scaled by HP left)",
+			throttleTime = 500,
+			uuid = "6c57f2a5-28be-fc7b-a508-bcda65deb48a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal id=data.dalWantId\nif id then Player:SetTarget(id) end",
+						conditions = 
+						{
+							
+							{
+								"234bda6d-6550-9d28-9a62-fad17df2ebc4",
+								true,
+							},
+							
+							{
+								"3aabaac7-4aa9-d46a-850e-3783e0106b12",
+								true,
+							},
+							
+							{
+								"e25970a5-1cd2-e770-8a9d-0fe7bb24a0e3",
+								true,
+							},
+						},
+						name = "Target the nearest Dalriada boss",
+						uuid = "24509e76-9813-54b9-ad0b-3e6749842f71",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Zadnor map",
+						uuid = "234bda6d-6550-9d28-9a62-fad17df2ebc4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
+						dequeueIfLuaFalse = true,
+						name = "AutoSim ACR ready",
+						uuid = "3aabaac7-4aa9-d46a-850e-3783e0106b12",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "data.dalWantId=nil\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat or not p.pos then return false end\n-- Dalriada bosses (same lists as the kill-time reaction); the non-D1 ones only count below the overworld\nlocal d1={[10212]=true,[10207]=true,[10204]=true,[10205]=true}\nlocal low={[9564]=true,[10004]=true,[10000]=true,[9682]=true,[10192]=true,[10006]=true,[10007]=true}\nif not next(d1) then return false end\nlocal deep=p.pos.y<-350\nlocal function boss(cid) return d1[cid] or (deep and low[cid]) end\n-- Invincibility (775) and untargetable phases are skipped; only bosses on your floor within 60y\nlocal function ok(e) return e and e.pos and e.alive and e.targetable and math.abs(e.pos.y-p.pos.y)<=6 and TensorCore.getDistance2d(p.pos,e.pos)<60 and not TensorCore.hasBuff(e,775) end\nlocal t=TensorCore.mGetTarget()\nif t and boss(t.contentid) and ok(t) then return false end\nlocal want,best\nfor cid in pairs(d1) do\n for _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=cid}) or {}) do\n  if ok(b) then local d=TensorCore.getDistance2d(p.pos,b.pos) if not best or d<best then want,best=b,d end end\n end\nend\nif deep then\n for cid in pairs(low) do\n  for _,b in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=cid}) or {}) do\n   if ok(b) then local d=TensorCore.getDistance2d(p.pos,b.pos) if not best or d<best then want,best=b,d end end\n  end\n end\nend\nif not want or not want.id then return false end\ndata.dalWantId=want.id\nreturn not (t and t.id==want.id)",
+						dequeueIfLuaFalse = true,
+						name = "Needs a different target",
+						uuid = "e25970a5-1cd2-e770-8a9d-0fe7bb24a0e3",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Dalriada/AutoSim",
+			name = "[Dalriada] Auto target the boss",
+			throttleTime = 1000,
+			uuid = "9b99cd9e-fb87-ee7e-aa55-cd51f531c7c2",
 			version = 2,
 		},
 	}, 

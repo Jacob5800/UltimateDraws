@@ -474,6 +474,163 @@ local tbl =
 	{
 		data = 
 		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 20706,
+						conditions = 
+						{
+							
+							{
+								"443a8ad0-9148-4ce8-bb47-5c53b0066f93",
+								true,
+							},
+							
+							{
+								"d2def0d4-a7bf-4dd0-bf04-946a2ac1a54f",
+								true,
+							},
+							
+							{
+								"e647fdb5-f51f-4aa0-ab5d-9deec2a7d240",
+								true,
+							},
+							
+							{
+								"a5217347-f534-4194-9ec8-a477502bbd9e",
+								true,
+							},
+						},
+						name = "Lost Spellforge",
+						targetType = "Detection Target",
+						uuid = "472a1b66-9030-4331-8a41-331af5b3d56c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 920,
+						name = "Bozjan Southern Front map",
+						uuid = "443a8ad0-9148-4ce8-bb47-5c53b0066f93",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "d2def0d4-a7bf-4dd0-bf04-946a2ac1a54f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local t = Player and Player:GetTarget()\nif not (t and t.buffs) then return false end\nfor _, b in pairs(t.buffs) do\n  if b.id == 2370 then return true end\nend\nreturn false",
+						name = "Target has Magical Aversion",
+						uuid = "e647fdb5-f51f-4aa0-ab5d-9deec2a7d240",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Party",
+						conditionType = 8,
+						jobIDList = 
+						{
+							1,
+							2,
+							3,
+							4,
+							5,
+							19,
+							20,
+							21,
+							22,
+							23,
+							29,
+							30,
+							31,
+							32,
+							34,
+							37,
+							38,
+							39,
+							41,
+						},
+						name = "Non-caster job",
+						partyTargetType = "Detection Target",
+						uuid = "9fe6fe5e-da54-4d5f-b3ba-8efeeb3ca143",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						buffCheckType = 2,
+						buffID = 2338,
+						category = "Party",
+						name = "No Lost Spellforge",
+						partyTargetType = "Detection Target",
+						uuid = "f6e67ca1-8f43-4c17-8ef5-6b904e54adad",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"9fe6fe5e-da54-4d5f-b3ba-8efeeb3ca143",
+								true,
+							},
+							
+							{
+								"f6e67ca1-8f43-4c17-8ef5-6b904e54adad",
+								true,
+							},
+						},
+						filterTargetType = "Party",
+						name = "Needs Spellforge",
+						uuid = "a5217347-f534-4194-9ec8-a477502bbd9e",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Utility",
+			name = "[Bozja] Lost Spellforge (non-casters, Magical Aversion target)",
+			throttleTime = 1000,
+			uuid = "f2a4ea5d-9dd0-42ce-ba8e-3ce36534e4f2",
+			version = 2,
+		},
+	},
+
+	{
+		data = 
+		{
 			displayPath = "",
 			name = "Draws",
 			uuid = "649a60d7-bdfe-118d-adcd-241f8a20565e",
