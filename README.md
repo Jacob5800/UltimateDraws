@@ -157,6 +157,9 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UCOB
 
+- LPDU Draws: the Tenstrike Earthshaker cones for you (green or red depending on whether the party stands in your cone) now show while Bahamut is untargetable. (10-12-2026)
+- LPDU Draws: the Liquid Hell puddle outlines and the "Next puddle" marker now disappear when Twintania leaves at the end of phase 1. (10-12-2026)
+- LPDU Draws: Tenstrike Hatch links are assigned by the shortest total walk, re-checked while players move into their links, and the link search retries if the links are not there yet. (10-12-2026)
 - [AA] Autosim: updated for the new TensorReactions buff event. Down for the Count stuns and Phoenix Blessing handling now start only when you gain the status, not again when it falls off, and the stun lasts the real debuff length. (08-12-2026)
 - LPDU Draws: updated for the new TensorReactions buff event. Hatch soak tracking (P1, Tenstrike and the adds phase) now counts a soak only when the debuff is gained, not again when it falls off. (08-12-2026)
 - LPDU draws: P2 Nael quotes and Fellruin Dynamo show danger and safe areas together. Fellruin spreads show party circles, Quickmarch Twisters mark confirmed drops, and unmarked Tenstrike players get a north arrow when waymark 4 is missing. (03-12-2026)
