@@ -3930,7 +3930,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
+						actionLua = "local blacklist=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\"}\nfor id,label in pairs(wanted) do\n blacklist[id]={label=label,source=\"Bozja Reactions\"}\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3970,7 +3970,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
+						conditionLua = "if not MoogleTelegraphs or not MoogleTelegraphs.Settings or not MoogleTelegraphs.Settings.aoeIDUserBlacklist then return false end\nlocal wanted={[20942]=\"False Thunder\",[20943]=\"False Thunder\",[21444]=\"Lightning Shower\",[21445]=\"Lightning Shower\",[20374]=\"Holy IV\",[20352]=\"Aero IV\",[20358]=\"Aero IV\",[20350]=\"Water IV\",[20556]=\"Water IV\",[20557]=\"Water IV\",[20356]=\"Water IV\",[21464]=\"Water IV\",[20858]=\"Molting Plumage\",[20856]=\"Frigid Pulse\",[20348]=\"Fire IV\",[20554]=\"Fire IV\",[21594]=\"Fire IV\",[21596]=\"Fire IV\"}\nfor id,label in pairs(wanted) do\n local entry=MoogleTelegraphs.Settings.aoeIDUserBlacklist[id]\n if not entry or entry.label~=label or entry.source~=\"Bozja Reactions\" then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Blacklist needs update",
 						uuid = "6c631d39-404d-fa85-b9e9-7ff8398ec124",
