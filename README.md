@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: Bard no longer uses the 2-minute burst (cooldowns, songs, potion) during the intermission. It is held from the end of Titan and comes back when The Ultima Weapon appears, or after a wipe. (10-12-2026)
+
 - [AA] Autosim: Bard no longer DoTs the Magitek Bits or the Granite Gaols (Titan and Suppression). The two DoT blacklist entries are added at the start of a pull and removed again on a wipe, a countdown or leaving the duty, and only if AutoSim added them. (10-12-2026)
 
 - [AA] Autosim: updated for the new TensorReactions buff event. Gaol and Fetters stun handling now starts only when you gain Fetters, not again when it falls off. (08-12-2026)
@@ -129,8 +131,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - LPDU draws: Ultimate Predation now shows the safe area as a green arena with every dash and AoE cut out, first for the first set of dashes, then for the second. From 1072 to 1080 the same kind of safe area shows during the middle rocks, Radiant Plumes and Landslides, from 1125 to 1130 during the Crimson Cyclones and Landslides, and from 1215 to 1230 during the Feather Rains, Great Whirlwinds, Aetherochemical Lasers and Landslides. R1 and R2 now get a "Dodge left, away from orb" call when the first Ultima orb appears. The "OT takes Homing: stay away" call is removed; the OT still gets the invuln call. (03-12-2026)
 
 - LPDU draws: the Garuda "Wait for Feather Rain" call now comes 0.5 seconds later, and the first Titan "Go opposite of Titan" call 0.5 seconds earlier. The Titan "Dodge 2x + landslides" call now comes the moment Weight of the Land starts casting. (03-12-2026)
-
-- LPDU draws: the Ifrit Eruption bait route for R1/R2 now places your first two Eruptions on your first nail and the last two on your front nail (relative), and the last arrow back to the group works again. The Ifrit "Stack" call now comes when the Flaming Crush stack marker appears. (03-12-2026)
 
 ### UCOB
 
