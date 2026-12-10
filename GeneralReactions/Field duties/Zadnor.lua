@@ -3699,7 +3699,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal now=Now()\n-- BossMod D5DiabloArmament DiabolicGate: first dash from the boss 1.5s after the cast, then from the matching gate of the gate it passes through (100 long, 24 wide)\nlocal charges={{x=b.pos.x,z=b.pos.z,h=b.pos.h,at=now+math.floor(eventArgs.channelTimeMax*1000)+1500}}\nlocal gates={}\nfor cid=2011606,2011609 do\n for id,g in pairs(TensorCore.entityList('contentid='..cid) or {}) do\n  if g.pos then gates[#gates+1]={id=id,cid=cid,x=g.pos.x,z=g.pos.z,h=g.pos.h} end\n end\nend\ndata.zadnorPseudo={gates=#gates}\nlocal delays={3940,3050,4260}\nlocal src=charges[1]\nfor i=1,3 do\n if #gates<2 then break end\n local dx,dz=math.sin(src.h),math.cos(src.h)\n local across,best\n for _,g in ipairs(gates) do\n  local rx,rz=g.x-src.x,g.z-src.z\n  local along=rx*dx+rz*dz\n  if along>1 and math.abs(rx*dz-rz*dx)<=12 and (not best or along<best) then across,best=g,along end\n end\n if not across then break end\n local nxt\n for _,g in ipairs(gates) do if g.cid==across.cid and g.id~=across.id then nxt=g end end\n if not nxt then break end\n src={x=nxt.x,z=nxt.z,h=nxt.h,at=charges[#charges].at+delays[i]}\n charges[#charges+1]=src\nend\ndata.zadnorPseudo.charges=#charges\nlocal first=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal later=TensorCore.getStaticDrawer(0x303399FF,2)\nfor i,c in ipairs(charges) do\n local ms=c.at-now\n if ms>0 then (i==1 and first or later):addTimedRect(ms,c.x,b.pos.y,c.z,100,24,c.h,0,false,true) end\nend",
+						actionLua = "self.used=true\nlocal b=TensorCore.mGetEntity(eventArgs.entityID)\nif not b or not b.pos then return end\nlocal now=Now()\n-- BossMod D5DiabloArmament DiabolicGate: first dash from the boss 1.5s after the cast, then from the matching gate of the gate it passes through (100 long, 24 wide)\nlocal charges={{x=b.pos.x,z=b.pos.z,h=b.pos.h,at=now+math.floor(eventArgs.channelTimeMax*1000)+1500}}\nlocal gates={}\nfor cid=2011606,2011609 do\n for id,g in pairs(TensorCore.entityList('contentid='..cid) or {}) do\n  if g.pos then gates[#gates+1]={id=id,cid=cid,x=g.pos.x,z=g.pos.z,h=g.pos.h} end\n end\nend\ndata.zadnorPseudo={gates=#gates}\nlocal delays={3940,3050,4260}\nlocal src=charges[1]\nfor i=1,3 do\n if #gates<2 then break end\n local dx,dz=math.sin(src.h),math.cos(src.h)\n local across,best\n for _,g in ipairs(gates) do\n  local rx,rz=g.x-src.x,g.z-src.z\n  local along=rx*dx+rz*dz\n  if along>1 and math.abs(rx*dz-rz*dx)<=12 and (not best or along<best) then across,best=g,along end\n end\n if not across then break end\n local nxt\n for _,g in ipairs(gates) do if g.cid==across.cid and g.id~=across.id then nxt=g end end\n if not nxt then break end\n src={x=nxt.x,z=nxt.z,h=nxt.h,at=charges[#charges].at+delays[i]}\n charges[#charges+1]=src\nend\ndata.zadnorPseudo.charges=#charges\n-- shared with the subtractive safe-area reaction (only when all four dashes were predicted)\nif #charges==4 then charges[4].final=true data.zadnorPseudo.list=charges end\nlocal first=TensorCore.getStaticDrawer(0x603333FF,2)\nlocal later=TensorCore.getStaticDrawer(0x303399FF,2)\nfor i,c in ipairs(charges) do\n local ms=c.at-now\n if ms>0 then (i==1 and first or later):addTimedRect(ms,c.x,b.pos.y,c.z,100,24,c.h,0,false,true) end\nend",
 						conditions = 
 						{
 							
@@ -3985,6 +3985,34 @@ local tbl =
 			eventType = 4,
 			name = "[Dalriada D5] Pillar of Shamash - spread lines on marked players",
 			uuid = "adfe7025-b578-1366-9b37-3e2670fc4314",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\n-- Shared with [Dalriada D5] Ruinous Pseudomen dashes: data.zadnorPseudo.list = 4 predicted dashes {x,z,h,at(ms)}, only set after the 23712 cast.\n-- Safe area = the 17y arena (BossMod PseudomenBounds, centre -720,-760) minus every dash that has not hit yet.\nlocal Z=data.zadnorPseudo\nlocal L=Z and Z.list\nif not L then return end\nlocal now=Now()\nlocal n=0\nfor i=1,#L do local c=L[i] if c.at+300>now then n=n+1 L[n]=c end end\nfor i=#L,n+1,-1 do L[i]=nil end\nif n==0 then Z.list=nil return end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.pos or p.localmapid~=975 then Z.list=nil return end\n-- the 4th dash (24911, 80 long, 4.2s) is not aligned with the gate: take its real position once it is channeling\nlocal last=L[n]\nif last.final and not last.live and now>last.at-4600 then\n for id,e in pairs(TensorCore.entityList('contentid=10007') or {}) do\n  local ci=e.castinginfo\n  if ci and ci.channelingid==24911 and ci.channeltime<ci.casttime and e.pos then\n   last.x,last.z,last.h,last.len,last.live=e.pos.x,e.pos.z,e.pos.h,80,true\n   break\n  end\n end\nend\nlocal ch=Argus2.getNextUnusedChannel(true)\nif not ch then return end\nlocal F=Argus2.RenderFlags\nlocal base=TensorCore.getStaticDrawer(0x5033FF33,2,ch,F.FLAG_OCCLUSION_BASE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\nlocal block=TensorCore.getStaticDrawer(0x00000000,0,ch,F.FLAG_OCCLUDE+F.FLAG_WARP_TERRAIN+F.FLAG_RENDER_UI)\nlocal y=p.pos.y\nbase:addCircle(-720,y,-760,17,false)\nfor i=1,n do local c=L[i]\n block:addRect(c.x,y,c.z,c.len or 100,24,c.h,false)\nend",
+						name = "Green 17y arena minus the four dashes",
+						uuid = "8a486c21-a9fd-fd14-92c5-85753735fe3a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			displayPath = "Dalriada/D5 Diablo Armament",
+			eventType = 12,
+			name = "[Dalriada D5] Ruinous Pseudomen - subtractive safe area",
+			uuid = "a7c9e135-2b45-9ce4-b7ad-21bf95e50353",
 			version = 2,
 		},
 	},
