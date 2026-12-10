@@ -2878,6 +2878,78 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local A=TensorCore.API.TensorACR\nlocal S=data.uwuAutoSim\nif not (S and S.dynamic and S.publish and A and A.getAutoSimTime) then return end\nlocal now=A.getAutoSimTime()\nfor _,id in ipairs({1644,1801}) do\n local key='lowHp'..id\n for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do\n  if e.alive and e.targetable and e.hp and e.hp.percent<5 then\n   local w=S.dynamic[key]\n   if not w then S.dynamic[key]={'BossModifier',now,now+8,0} else w[3]=now+8 end\n   S.publish()\n   break\n  end\n end\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"44e09ea2-a6bf-a2af-ac4f-da53ed1180ec",
+									true,
+								},
+								
+								{
+									"c3912287-d112-b512-aa83-7ed22f223efd",
+									true,
+								},
+							},
+							name = "Zero worth for boss below 5%",
+							uuid = "4fbba284-501c-b357-9af1-4907e817522a",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "44e09ea2-a6bf-a2af-ac4f-da53ed1180ec",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local S=data.uwuAutoSim\nif not (S and S.dynamic and S.publish) then return false end\nlocal A=TensorCore.API.TensorACR\nif not (A and A.getAutoSimTime) then return false end\nlocal now=A.getAutoSimTime()\nfor _,id in ipairs({1644,1801}) do\n local w=S.dynamic['lowHp'..id]\n if not w or w[3]-now<4 then\n  for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do\n   if e.alive and e.targetable and e.hp and e.hp.percent<5 then return true end\n  end\n end\nend\nreturn false",
+							dequeueIfLuaFalse = true,
+							name = "Garuda or Titan below 5%",
+							uuid = "c3912287-d112-b512-aa83-7ed22f223efd",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				loop = true,
+				mechanicTime = 9,
+				name = "[UWU] Boss worth 0 below 5% (Garuda, Titan)",
+				throttleTime = 250,
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 790,
+				timerStartOffset = -9,
+				uuid = "c0de2862-49b1-fc18-b149-6f040bae3a89",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Settings",
 				uuid = "bd1bf611-c87c-8bd4-b1ff-3978e266ed89",
@@ -3314,78 +3386,7 @@ local tbl =
 				version = 2,
 			},
 		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-					
-					{
-						data = 
-						{
-							aType = "Lua",
-							actionLua = "local A=TensorCore.API.TensorACR\nlocal S=data.uwuAutoSim\nif not (S and S.dynamic and S.publish and A and A.getAutoSimTime) then return end\nlocal now=A.getAutoSimTime()\nfor _,id in ipairs({1644,1801}) do\n local key='lowHp'..id\n for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do\n  if e.alive and e.targetable and e.hp and e.hp.percent<5 then\n   local w=S.dynamic[key]\n   if not w then S.dynamic[key]={'BossModifier',now,now+8,0} else w[3]=now+8 end\n   S.publish()\n   break\n  end\n end\nend\nself.used=true",
-							conditions = 
-							{
-								
-								{
-									"a2c4e6f8-1b3d-4f57-9a0c-7e5d3b1f9a61",
-									true,
-								},
-								
-								{
-									"b3d5f7a9-2c4e-4068-8b1d-8f6e4c2a0b72",
-									true,
-								},
-							},
-							name = "Zero worth for boss below 5%",
-							uuid = "c4e6a8b0-3d5f-4179-9c2e-9a7f5d3b1c83",
-							version = 2.1,
-						},
-					},
-				},
-				conditions = 
-				{
-					
-					{
-						data = 
-						{
-							category = "Self",
-							conditionType = 8,
-							dequeueIfLuaFalse = true,
-							localmapid = 777,
-							name = "UWU territory",
-							uuid = "a2c4e6f8-1b3d-4f57-9a0c-7e5d3b1f9a61",
-							version = 3,
-						},
-					},
-					
-					{
-						data = 
-						{
-							category = "Lua",
-							conditionLua = "local S=data.uwuAutoSim\nif not (S and S.dynamic and S.publish) then return false end\nlocal A=TensorCore.API.TensorACR\nif not (A and A.getAutoSimTime) then return false end\nlocal now=A.getAutoSimTime()\nfor _,id in ipairs({1644,1801}) do\n local w=S.dynamic['lowHp'..id]\n if not w or w[3]-now<4 then\n  for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do\n   if e.alive and e.targetable and e.hp and e.hp.percent<5 then return true end\n  end\n end\nend\nreturn false",
-							dequeueIfLuaFalse = true,
-							name = "Garuda or Titan below 5%",
-							uuid = "b3d5f7a9-2c4e-4068-8b1d-8f6e4c2a0b72",
-							version = 3,
-						},
-					},
-				},
-				displayPath = "AutoSim/Encounter events",
-				loop = true,
-				mechanicTime = 9,
-				name = "[UWU] Boss worth 0 below 5% (Garuda, Titan)",
-				throttleTime = 250,
-				timeRange = true,
-				timelineIndex = 2,
-				timerEndOffset = 790,
-				timerStartOffset = -9,
-				uuid = "d5f7b9c1-4e60-428a-8d3f-0b8a6e4c2d94",
-				version = 2,
-			},
-		},	},
+	},
 	[8] = 
 	{
 		
@@ -4223,7 +4224,7 @@ local tbl =
 			},
 		},
 	},
-	[34] =
+	[34] = 
 	{
 		
 		{
@@ -6212,6 +6213,78 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local B=_G.UWU_NailOptionsBackup\nif B then\n for k,v in pairs(B) do _G[k]=v end\n TensorCore.timelineLogToFile('[UWU Nails] fallback restored AoE options after nails\\n')\nend\n_G.UWU_NailOptionsBackup=nil\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"47273a3d-5abc-0c2b-bf19-521082edbb5a",
+									true,
+								},
+								
+								{
+									"bd28077b-3b9c-aefe-835a-c3fa3c00b3f0",
+									true,
+								},
+							},
+							name = "Restore AoE options (fallback)",
+							uuid = "a5a17782-9a6f-9751-84f7-0e2d33d19fe7",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "47273a3d-5abc-0c2b-bf19-521082edbb5a",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local B=_G.UWU_NailOptionsBackup\nif not B then return false end\nfor _,n in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=1186}) or {}) do\n if n.alive and n.targetable then return false end\nend\nfor k,v in pairs(B) do if _G[k]~=v then return true end end\nreturn false",
+							dequeueIfLuaFalse = true,
+							name = "AoE options still off, no live nails",
+							uuid = "bd28077b-3b9c-aefe-835a-c3fa3c00b3f0",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				loop = true,
+				mechanicTime = 328,
+				name = "[UWU] Nails - Fallback restore AoE options",
+				throttleTime = 500,
+				timeRange = true,
+				timelineIndex = 43,
+				timerEndOffset = 270,
+				timerStartOffset = 70,
+				uuid = "2c893aef-428a-ad32-94ae-708210b2afca",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Abilities",
 				uuid = "12230665-3e4c-1763-8965-bb062c8f1f55",
@@ -6400,76 +6473,7 @@ local tbl =
 				version = 2,
 			},
 		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-					
-					{
-						data = 
-						{
-							aType = "Lua",
-							actionLua = "local B=_G.UWU_NailOptionsBackup\nif B then\n for k,v in pairs(B) do _G[k]=v end\n TensorCore.timelineLogToFile('[UWU Nails] fallback restored AoE options after nails\\n')\nend\n_G.UWU_NailOptionsBackup=nil\nself.used=true",
-							conditions = 
-							{
-								
-								{
-									"a8c0e2f4-5b7d-4e91-9a3c-1d6f8b2e4a05",
-									true,
-								},
-								
-								{
-									"b9d1f3a5-6c8e-4fa2-8b4d-2e7a9c3f5b16",
-									true,
-								},
-							},
-							name = "Restore AoE options (fallback)",
-							uuid = "c0e2a4b6-7d9f-40b3-9c5e-3f8b0d4a6c27",
-							version = 2.1,
-						},
-					},
-				},
-				conditions = 
-				{
-					
-					{
-						data = 
-						{
-							category = "Self",
-							conditionType = 8,
-							dequeueIfLuaFalse = true,
-							localmapid = 777,
-							name = "UWU territory",
-							uuid = "a8c0e2f4-5b7d-4e91-9a3c-1d6f8b2e4a05",
-							version = 3,
-						},
-					},
-					
-					{
-						data = 
-						{
-							category = "Lua",
-							conditionLua = "local B=_G.UWU_NailOptionsBackup\nif not B then return false end\nfor _,n in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=1186}) or {}) do\n if n.alive and n.targetable then return false end\nend\nfor k,v in pairs(B) do if _G[k]~=v then return true end end\nreturn false",
-							dequeueIfLuaFalse = true,
-							name = "AoE options still off, no live nails",
-							uuid = "b9d1f3a5-6c8e-4fa2-8b4d-2e7a9c3f5b16",
-							version = 3,
-						},
-					},
-				},
-				displayPath = "AutoSim/Setup and cleanup",
-				loop = true,
-				mechanicTime = 328,
-				name = "[UWU] Nails - Fallback restore AoE options",
-				throttleTime = 500,
-				timeRange = true,
-				timelineIndex = 43,
-				timerEndOffset = 270,
-				timerStartOffset = 70,
-			},
-		},	},
+	},
 	[50] = 
 	{
 		
@@ -6478,7 +6482,7 @@ local tbl =
 			{
 				displayPath = "",
 				name = "AutoSim",
-				uuid = "83964137-7747-a69f-8a05-913acdbd2965",
+				uuid = "8c4b0e36-5a79-4d02-9f3c-0e7a1b2d4c61",
 			},
 			objectType = "folder",
 		},
@@ -6488,7 +6492,7 @@ local tbl =
 			{
 				displayPath = "AutoSim",
 				name = "Encounter events",
-				uuid = "0e1f1f55-7c5e-1a58-a119-aab342293d46",
+				uuid = "9d5c1f47-6b8a-4e13-8a4d-1f8b2c3e5d72",
 			},
 			objectType = "folder",
 		},
@@ -13374,28 +13378,33 @@ local tbl =
 				version = 2,
 			},
 		},
-
+		
 		{
-			data =
+			data = 
 			{
-				actions =
+				actions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							aType = "Lua",
 							actionLua = "if not _G.BrdUWUIntermissionHold then\n _G.BrdUWUIntermissionHold = {\n  cd = ACR_TensorRequiem4_CD,\n  songs = ACR_TensorRequiem4_Songs,\n  potion = ACR_TensorRequiem4_Potion\n }\nend\nACR_TensorRequiem4_CD = false\nACR_TensorRequiem4_Songs = false\nACR_TensorRequiem4_Potion = false\nself.used = true",
-							conditions =
+							conditions = 
 							{
-
+								
 								{
 									"3a5c8e71-2b94-4d06-b1f8-6e7d9a0c4b33",
 									true,
 								},
-
+								
 								{
 									"9e2f4b68-5a13-4c87-8d0e-1b6c7a3f2d44",
+									true,
+								},
+								
+								{
+									"6461d24d-62bc-4a59-aef9-e2b79b229a09",
 									true,
 								},
 							},
@@ -13404,11 +13413,11 @@ local tbl =
 						},
 					},
 				},
-				conditions =
+				conditions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 8,
@@ -13419,14 +13428,14 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 14,
 							dequeueIfLuaFalse = true,
-							jobIDList =
+							jobIDList = 
 							{
 								23,
 							},
@@ -13435,37 +13444,51 @@ local tbl =
 							version = 3,
 						},
 					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local function up(id)\n for _,e in pairs(TensorCore.getEntityGroupList('ContentID',{contentid=id}) or {}) do\n  if e.alive and e.targetable then return true end\n end\n return false\nend\nif up(2137) or up(1801) then return false end\nreturn not not (ACR_TensorRequiem4_CD or ACR_TensorRequiem4_Songs or ACR_TensorRequiem4_Potion)",
+							dequeueIfLuaFalse = true,
+							name = "Intermission and burst toggles on",
+							uuid = "6461d24d-62bc-4a59-aef9-e2b79b229a09",
+							version = 3,
+						},
+					},
 				},
+				loop = true,
 				mechanicTime = 768,
-				name = "[BRD UWU] Hold CD, Songs and Potion for the intermission",
+				name = "[BRD UWU] Hold CD, Songs and Potion during the intermission",
+				throttleTime = 500,
 				timeRange = true,
 				timelineIndex = 113,
-				timerEndOffset = 0,
-				timerStartOffset = -35,
+				timerEndOffset = 225,
+				timerStartOffset = -70,
 				uuid = "7c1e5d2a-4b8f-4a3e-9d61-2f0a8b3c5e11",
 				version = 2,
 			},
 		},
-
+		
 		{
-			data =
+			data = 
 			{
-				actions =
+				actions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							aType = "Lua",
 							actionLua = "local saved = _G.BrdUWUIntermissionHold\nif not saved then return end\nACR_TensorRequiem4_CD = saved.cd\nACR_TensorRequiem4_Songs = saved.songs\nACR_TensorRequiem4_Potion = saved.potion\n_G.BrdUWUIntermissionHold = nil\nself.used = true",
-							conditions =
+							conditions = 
 							{
-
+								
 								{
 									"2f6a9d04-7c51-4e83-b5a2-0d8c3e9f1b77",
 									true,
 								},
-
+								
 								{
 									"6d1c4e87-3b95-4a20-8f6e-7a2b9c5d0e88",
 									true,
@@ -13476,11 +13499,11 @@ local tbl =
 						},
 					},
 				},
-				conditions =
+				conditions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 8,
@@ -13491,14 +13514,14 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 14,
 							dequeueIfLuaFalse = true,
-							jobIDList =
+							jobIDList = 
 							{
 								23,
 							},
@@ -13521,7 +13544,7 @@ local tbl =
 			},
 		},
 	},
-	[114] =
+	[114] = 
 	{
 		
 		{
@@ -16373,36 +16396,36 @@ local tbl =
 				version = 2,
 			},
 		},
-
+		
 		{
-			data =
+			data = 
 			{
-				actions =
+				actions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							aType = "Lua",
 							actionLua = "local saved = _G.BrdUWUIntermissionHold\nif not saved then return end\nACR_TensorRequiem4_CD = saved.cd\nACR_TensorRequiem4_Songs = saved.songs\nACR_TensorRequiem4_Potion = saved.potion\n_G.BrdUWUIntermissionHold = nil\nself.used = true",
-							conditions =
+							conditions = 
 							{
-
+								
 								{
 									"0b7e5a39-4d82-4c16-9f3b-2e6a1d8c7bbb",
 									true,
 								},
-
+								
 								{
 									"a1c8f372-6e05-4b94-8d2a-5f9b3e0c1dcc",
 									true,
 								},
-
+								
 								{
 									"4e9d2b60-8a17-4c53-b0f6-1d3a7c5e9edd",
 									true,
 								},
-
+								
 								{
 									"d2a6c8f1-5b39-4e07-a9c4-8e1f0b3d6aee",
 									true,
@@ -16413,11 +16436,11 @@ local tbl =
 						},
 					},
 				},
-				conditions =
+				conditions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 8,
@@ -16428,14 +16451,14 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 14,
 							dequeueIfLuaFalse = true,
-							jobIDList =
+							jobIDList = 
 							{
 								23,
 							},
@@ -16444,9 +16467,9 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Event",
 							dequeueIfLuaFalse = true,
@@ -16456,9 +16479,9 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Event",
 							dequeueIfLuaFalse = true,
@@ -16483,7 +16506,7 @@ local tbl =
 			},
 		},
 	},
-	[144] =
+	[144] = 
 	{
 		
 		{
