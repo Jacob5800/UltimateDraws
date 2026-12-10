@@ -102,6 +102,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: after the Ifrit nails, your AoE options (AoE, Smart AoE, Smart DoT) are now switched back on by a fallback if the normal restore missed, so AoE no longer stays off for the rest of the pull. (10-12-2026)
+
+- [AA] Autosim: with the tethered Satin Plume setting on, targeting goes back to Garuda as soon as all four plumes are dead. (10-12-2026)
+
 - LPDU draws: your ACR now uses Sprint during the Garuda to Ifrit intermission, as soon as Garuda disappears. (10-12-2026)
 
 - [AA] Autosim: Garuda and Titan are now worth nothing to AutoSim once they drop below 5% HP, so no resources are spent on them. The Magitek Bit and Lahabrea intermission is also worth nothing now (it was 1%). (10-12-2026)
@@ -114,23 +118,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Draws LPDU: updated for the new TensorReactions buff event. Searing Wind circles, arrows and callouts now trigger only when the debuff is gained, not again when it falls off, and the circle lasts the full debuff. (08-12-2026)
 - AA AutoSim: cancelling and restarting the countdown no longer leaves AutoSim without the UWU fight plan, which could stop all reactions when the Ifrit nails spawn. The Titan triple gaol cleanup no longer errors after a countdown cancel. (07-12-2026)
 - LPDU draws: Moogle Telegraphs no longer draws Aerial Blast or Hellfire. The Searing Wind circle disappears as soon as the debuff ends early (end of Ifrit, start of Titan). The Landslide gap spot for jailed players is now purple. The Flaming Crush stack around 405 gets a green circle on the marked player. At 970 tanks get a reminder to move into position. (05-12-2026)
-- LPDU draws: Wicked Wheel shows a red circle around Garuda while she casts it; every Searing Wind player gets a red circle, with a lighter fill when it's you. (04-12-2026)
-- LPDU draws:
-  - Every Feather Rain now has a purple circle until it hits.
-  - Feather Rain warns earlier: when Garuda or a sister jumps, a purple circle marks where each party member stands, then switches to the real drop spots and disappears the moment each Feather Rain lands.
-  - Eruption baits (Ifrit and Ultima Suppression): the yellow ring now stays on each baiter for all four of their drops and disappears after their own 4th. Suppression follows all three baiters.
-  - Ultima Suppression green safe area now starts with the Eruptions (1202-1232), also cuts out the Mistral Song cones, and keeps the Aetherochemical Laser line cut out between the three lasers.
-  - Eruptions work like Liquid Hell: the yellow ring on each baiter is the preview, and every dropped Eruption is a red danger circle that fills in until it hits.
-  - Ultima phase: every damaging boss AoE (wheels, Eye of the Storm, cyclones, plumes, bombs, landslides, lasers, Light Pillars, Mistral Song) now has a danger draw in your Moogle Telegraphs colors that fills in until it hits, and the Light Pillar baiter gets a red ring until the 6th pillar drops.
-  - The melee light orb callout now only fires for the orb at the end of Titan, and only for melee DPS jobs.
-  - The "Bait Eruption" and "Move to edge" callouts now use TensorReactions' own alert text and voice, sized so they fit on screen.
-  - "Go opposite of Titan" shows a second earlier, and "Dodge 2x + landslides" now appears when Weight of the Land starts casting.
-  - Titan Landslide safe areas (671, 699, 727) now only cut out the Landslides actually being cast, so your real safe spot stays green, and the deadly arena edge is no longer shown as safe.
-  - Eruption baits: a yellow 8y ring follows each predicted baiter (the players farthest from Ifrit without Searing Wind) before the first Eruption, then stays on the actual baiters, so they can place the drops ahead of time.
-  - Green safe areas (every AoE cut out) now also show during the Titan Landslides at 671, 699 and 727 (not the gaol Landslides at 644), and at 1406-1410.
-  - At 1111 and 1223 a green stack circle follows the Flaming Crush marker until the stack hits.
-  - New "Move out of Afterburn" call at 1128, and the 1208 green marker now also calls "Hide behind tanks".
-  - Aetheric Boom is added to the Moogle Telegraphs blacklist. (03-12-2026)
 
 ### UCOB
 
