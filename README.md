@@ -102,7 +102,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
-- LPDU draws now show who is in position to intercept each Mistral Song during Suppression. Marked players keep their early arrow, and the late arrows after impact are gone. (12-12-2026)
+- LPDU draws show green Mistral Song lines for tank intercepts and red otherwise during Suppression. A non-tank in front gets one personal warning in the final two seconds. Marked players keep their early arrow, and the late arrows after impact are gone. (12-12-2026)
 
 - LPDU draws and Ultimate Settings now offer optional Suppression timers on each Eruption puddle. They count down to the estimated hit and are off by default. (12-12-2026)
 
