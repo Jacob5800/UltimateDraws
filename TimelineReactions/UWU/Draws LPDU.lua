@@ -15254,7 +15254,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local roster=AnyoneCore.Roster\nif roster.current()==nil or not roster.isReady() then return end\nlocal role=roster.mySlot()\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then self.used = true; return end\nlocal function point(x, z)\n    return { x = x, y = player.pos.y, z = z }\nend\nlocal stack = point(100.0, 90.5)\nlocal flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal duration = (role == \"R1\" or role == \"R2\") and 10000 or 20000\nlocal drawer = TensorCore.getCachedDrawer(0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2, nil, flag)\nlocal route\nlocal function keepDraw(drawID)\n    if route and drawID then route.drawIds[#route.drawIds + 1] = drawID end\nend\nlocal function drawTarget(target)\n    local from = { x = player.pos.x, y = player.pos.y, z = player.pos.z }\n    local distance = TensorCore.getDistance2d(from, target)\n    if distance and distance > 0.25 then\n        local tipLength = math.min(1.5, distance * 0.35)\n        keepDraw(drawer:addTimedArrow(duration, from.x, from.y, from.z,\n            TensorCore.getHeadingToTarget(from, target),\n            math.max(0.1, distance - tipLength), 1.0, tipLength, 2.3, 0, false, flag))\n    end\n    keepDraw(drawer:addTimedCircle(duration, target.x, target.y, target.z, 0.9, 0, false, true, flag))\nend\nif role == \"R1\" or role == \"R2\" then\n    route = {\n        role = role, step = 1, drawIds = {}, stack = stack,\n        waypoints = role == \"R2\" and {\n            point(102.8, 116.319), point(108.873, 112.2),\n            point(112.047, 104.112), point(114.885, 93.614)\n        } or {\n            point(99.382, 115.679), point(94.4075, 113.298),\n            point(87.663, 105.455), point(88.0292, 93.4309)\n        }\n    }\n    data.uwu_ultima_eruption_route = route\n    drawTarget(route.waypoints[1])\nelse\n    drawTarget(stack)\nend\nself.used = true",
+							actionLua = "local roster=AnyoneCore.Roster\nif roster.current()==nil or not roster.isReady() then return end\nlocal role=roster.mySlot()\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then self.used = true; return end\nlocal function point(x, z)\n    return { x = x, y = player.pos.y, z = z }\nend\nlocal stack = point(100.0, 90.5)\nlocal flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal duration = (role == \"R1\" or role == \"R2\") and 10000 or 20000\nlocal drawer = TensorCore.getCachedDrawer(0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2, nil, flag)\nlocal route\ndata.uwuPlumeArrow=nil\nlocal function keepDraw(drawID)\n    if route and drawID then route.drawIds[#route.drawIds + 1] = drawID end\nend\nlocal function drawTarget(target)\n    local from = { x = player.pos.x, y = player.pos.y, z = player.pos.z }\n    local distance = TensorCore.getDistance2d(from, target)\n    if distance and distance > 0.25 then\n        local tipLength = math.min(1.5, distance * 0.35)\n        data.uwuPlumeArrow=drawer:addTimedArrow(duration, from.x, from.y, from.z,\n            TensorCore.getHeadingToTarget(from, target),\n            math.max(0.1, distance - tipLength), 1.0, tipLength, 2.3, 0, false, flag)\n        keepDraw(data.uwuPlumeArrow)\n    end\n    keepDraw(drawer:addTimedCircle(duration, target.x, target.y, target.z, 0.9, 0, false, true, flag))\nend\nif role == \"R1\" or role == \"R2\" then\n    route = {\n        role = role, step = 1, drawIds = {}, stack = stack,\n        waypoints = role == \"R2\" and {\n            point(102.8, 116.319), point(108.873, 112.2),\n            point(112.047, 104.112), point(114.885, 93.614)\n        } or {\n            point(99.382, 115.679), point(94.4075, 113.298),\n            point(87.663, 105.455), point(88.0292, 93.4309)\n        }\n    }\n    data.uwu_ultima_eruption_route = route\n    drawTarget(route.waypoints[1])\nelse\n    drawTarget(stack)\nend\nself.used = true",
 							name = "Draw - south baits and north stack",
 							uuid = "b9824083-ecf4-61de-a220-85b7600a4819",
 							version = 2.1,
@@ -15347,7 +15347,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local route = data.uwu_ultima_eruption_route\nif not route or route.step >= 5 then self.used = true; return end\nif route.drawIds and Argus and Argus.deleteTimedShape then\n    for _, drawID in ipairs(route.drawIds) do\n        if drawID then pcall(Argus.deleteTimedShape, drawID) end\n    end\nend\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then self.used = true; return end\nlocal nextIndex = route.step + 1\nlocal target = nextIndex <= #route.waypoints and route.waypoints[nextIndex] or route.stack\nif not target then self.used = true; return end\nroute.step = nextIndex\nroute.drawIds = {}\nlocal duration = nextIndex == 5 and 15000 or 5000\nlocal from = { x = player.pos.x, y = player.pos.y, z = player.pos.z }\nlocal flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal drawer = TensorCore.getCachedDrawer(0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2, nil, flag)\nlocal function keepDraw(drawID)\n    if drawID then route.drawIds[#route.drawIds + 1] = drawID end\nend\nlocal distance = TensorCore.getDistance2d(from, target)\nif distance and distance > 0.25 then\n    local tipLength = math.min(1.5, distance * 0.35)\n    keepDraw(drawer:addTimedArrow(duration, from.x, from.y, from.z, TensorCore.getHeadingToTarget(from, target),\n        math.max(0.1, distance - tipLength), 1.0, tipLength, 2.3, 0, false, flag))\nend\nkeepDraw(drawer:addTimedCircle(duration, target.x, target.y, target.z, 0.9, 0, false, true, flag))\nself.used = true",
+							actionLua = "local route = data.uwu_ultima_eruption_route\nif not route or route.step >= 5 then self.used = true; return end\nif route.drawIds and Argus and Argus.deleteTimedShape then\n    for _, drawID in ipairs(route.drawIds) do\n        if drawID then pcall(Argus.deleteTimedShape, drawID) end\n    end\nend\nlocal player = TensorCore.mGetPlayer()\nif not player or not player.pos then self.used = true; return end\nlocal nextIndex = route.step + 1\nlocal target = nextIndex <= #route.waypoints and route.waypoints[nextIndex] or route.stack\nif not target then self.used = true; return end\nroute.step = nextIndex\nroute.drawIds = {}\nlocal duration = nextIndex == 5 and 15000 or 5000\nlocal from = { x = player.pos.x, y = player.pos.y, z = player.pos.z }\nlocal flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal drawer = TensorCore.getCachedDrawer(0xFF66FF99, 0xFF00AA66, 0xFF006644, 0xFFFFFFFF, 2, nil, flag)\ndata.uwuPlumeArrow=nil\nlocal function keepDraw(drawID)\n    if drawID then route.drawIds[#route.drawIds + 1] = drawID end\nend\nlocal distance = TensorCore.getDistance2d(from, target)\nif distance and distance > 0.25 then\n    local tipLength = math.min(1.5, distance * 0.35)\n    data.uwuPlumeArrow=drawer:addTimedArrow(duration, from.x, from.y, from.z, TensorCore.getHeadingToTarget(from, target),\n        math.max(0.1, distance - tipLength), 1.0, tipLength, 2.3, 0, false, flag)\n        keepDraw(data.uwuPlumeArrow)\nend\nkeepDraw(drawer:addTimedCircle(duration, target.x, target.y, target.z, 0.9, 0, false, true, flag))\nself.used = true",
 							conditions = 
 							{
 								
@@ -15679,6 +15679,25 @@ local tbl =
 							},
 							name = "Out, dodge landslides",
 							uuid = "f418b503-cd8b-acf8-8704-d349b2c82717",
+							version = 2.1,
+						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "if eventArgs and eventArgs.spellID==11105 and data.uwuPlumeArrow then\n Argus.deleteTimedShape(data.uwuPlumeArrow)\n data.uwuPlumeArrow=nil\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"3b6a59fb-92a5-703a-94b8-2f7adc029658",
+									true,
+								},
+							},
+							name = "Clear pre-Plume arrow on impact",
+							uuid = "2a7b5929-a9de-1ca1-a1ce-4696e68f4975",
 							version = 2.1,
 						},
 					},
@@ -16694,6 +16713,66 @@ local tbl =
 				timerEndOffset = 2,
 				timerStartOffset = -2,
 				uuid = "fda8e372-542e-5232-afb4-f8c917c90143",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws - Ultima",
+				uuid = "196ad890-ef9f-b3ae-a996-b86f3702e2b5",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws - Ultima",
+				eventType = 12,
+				execute = "if not Player or Player.localmapid~=777 or data.uwuLaterViscousHit then return end\nlocal bosses=TensorCore.getEntityGroupList(\"ContentID\",{contentid=2137})\nif not bosses then return end\nfor _,boss in pairs(bosses) do\n if boss.targetable and boss.attackable and boss.targetid and boss.targetid>0 and boss.targetid<0x40000000 then\n  local target=TensorCore.mGetEntity(boss.targetid)\n  if target and target.pos and target.alive~=false then\n   local ring=TensorCore.getCachedDrawer(0x3500DCFF,0x3500DCFF,0xFF00DCFF,0xFF00DCFF,3)\n   ring:addCircle(target.pos.x,0.05,target.pos.z,2,false)\n   return\n  end\n end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1082,
+				name = "[Draw][LPDU][Ultima] Viscous Aetheroplasm - Post-Predation spread",
+				timeRange = true,
+				timelineIndex = 141,
+				timerEndOffset = 1,
+				timerStartOffset = -4,
+				uuid = "bdb7211d-ee29-0ac1-be5c-48ea11a77010",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws - Ultima",
+				eventType = 2,
+				execute = "if eventArgs and eventArgs.spellID==11129 and eventArgs.entityContentID==2137 then\n data.uwuLaterViscousHit=true\nend\nself.used=true",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1082,
+				name = "[Draw][LPDU][Ultima] Viscous Aetheroplasm - Clear spread on hit",
+				timeRange = true,
+				timelineIndex = 141,
+				timerEndOffset = 1,
+				timerStartOffset = -4,
+				uuid = "f01b0115-815f-743a-b932-a98a52fb38cf",
 				version = 2,
 			},
 		},

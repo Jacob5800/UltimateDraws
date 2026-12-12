@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- After Predation, LPDU draws clear the movement arrow when Radiant Plume hits and show a yellow 2-yalm circle around Ultima's target until Viscous Aetheroplasm hits. (12-12-2026)
+
 - LPDU draws now give a short MOVE callout for each of the two early Feather Rain waves during Suppression. Titan retains the Geocrush arrow without the Opposite of purple callout. (12-12-2026)
 
 - LPDU draws mark the Light Pillar baiter in yellow and each drop in red. The baiter gets movement cues and estimated impact timers. Non-tanks see Mistral danger areas and escape arrows that favor marker 3 for Eruption and gaol players when clear. (12-12-2026)
@@ -119,8 +121,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - [AA] Autosim: after the Ifrit nails, your AoE options (AoE, Smart AoE, Smart DoT) are now switched back on by a fallback if the normal restore missed, so AoE no longer stays off for the rest of the pull. (10-12-2026)
 
 - [AA] Autosim: with the tethered Satin Plume setting on, targeting goes back to Garuda as soon as all four plumes are dead. (10-12-2026)
-
-- LPDU draws: your ACR now uses Sprint during the Garuda to Ifrit intermission, as soon as Garuda disappears. (10-12-2026)
 
 ### UCOB
 
