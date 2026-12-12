@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws mark the Light Pillar baiter in yellow and each drop in red. The baiter gets movement cues and estimated impact timers. Non-tanks see Mistral danger areas and escape arrows that favor marker 3 for Eruption and gaol players when clear. (12-12-2026)
+
 - LPDU draws show green Mistral Song lines for tank intercepts and red otherwise during Suppression. A non-tank in front gets one personal warning in the final two seconds. Marked players keep their early arrow, and the late arrows after impact are gone. (12-12-2026)
 
 - LPDU draws and Ultimate Settings now offer optional Suppression timers on each Eruption puddle. They count down to the estimated hit and are off by default. (12-12-2026)
@@ -119,8 +121,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - LPDU draws: your ACR now uses Sprint during the Garuda to Ifrit intermission, as soon as Garuda disappears. (10-12-2026)
 
 - [AA] Autosim: Garuda and Titan are now worth nothing to AutoSim once they drop below 5% HP, so no resources are spent on them. The Magitek Bit and Lahabrea intermission is also worth nothing now (it was 1%). (10-12-2026)
-
-- [AA] Autosim: Bard no longer uses the 2-minute burst (cooldowns, songs, potion) during the intermission. It is switched off as soon as Titan is gone for good and kept off the whole time, then comes back when The Ultima Weapon appears, or after a wipe. (10-12-2026)
 
 ### UCOB
 
