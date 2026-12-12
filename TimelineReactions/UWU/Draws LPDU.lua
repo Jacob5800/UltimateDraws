@@ -20204,6 +20204,17 @@ local tbl =
 							version = 2.1,
 						},
 					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "if eventArgs and eventArgs.markerID==16 and eventArgs.entityID then\n local now=Now()\n local s=data.uwuSuppressionSong\n if not s or now<s.start or now-s.start>6000 then\n  s={start=now,marks={},done={}}\n  data.uwuSuppressionSong=s\n end\n s.marks[eventArgs.entityID]=true\nend\nself.used=true",
+							name = "Track both Mistral markers",
+							uuid = "3e4fe4b6-c609-0941-8921-195537bc5303",
+							version = 2.1,
+						},
+					},
 				},
 				conditions = 
 				{
@@ -20222,11 +20233,12 @@ local tbl =
 				},
 				displayPath = "Draws - Ultima",
 				eventType = 4,
+				loop = true,
 				mechanicTime = 1206,
 				name = "[Draw][LPDU][Ultima] Suppression Mistral Marker",
 				timeRange = true,
 				timelineIndex = 190,
-				timerEndOffset = 7,
+				timerEndOffset = 2,
 				timerStartOffset = -6,
 				uuid = "3cb81888-ca79-b686-9da1-17dda5a531b1",
 				version = 2,
@@ -20864,6 +20876,16 @@ local tbl =
 		{
 			data = 
 			{
+				displayPath = "",
+				name = "Draws - Ultima",
+				uuid = "df4d59c0-8ae7-8778-9b04-b2ce4f2b1d46",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
 				actions = 
 				{
 					
@@ -20881,7 +20903,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal hit=false\nfor _,id in pairs(eventArgs.hitTargets or {}) do\n if id==player.id then hit=true break end\nend\nif not hit then self.used=true return end\nlocal dest={x=100,y=player.pos.y,z=114}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.5,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFB6E0FF,0xFF55AAFF,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(6000,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nAnyoneCore.addTimedWorldText(6000,\"MISTRAL: BEHIND TANKS\",{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFB6E0FF,true,1.1)\nself.used=true",
+							actionLua = "local s=data.uwuSuppressionSong\nif s and eventArgs and eventArgs.spellID==11083 then\n local cid=eventArgs.entityContentID\n if cid==1645 or cid==1646 then s.done[cid]=true end\n if s.done[1645] and s.done[1646] then data.uwuSuppressionSong=nil end\nend\nself.used=true",
 							conditions = 
 							{
 								
@@ -20891,7 +20913,7 @@ local tbl =
 								},
 							},
 							displayPath = "Draws - Garuda",
-							name = "Mistral Role Guide",
+							name = "Clear resolved sister",
 							uuid = "0c71ed8e-6930-bf1d-a08d-22281c26bb71",
 							version = 2.1,
 						},
@@ -20904,7 +20926,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return (eventArgs.spellID==11074 or eventArgs.spellID==11083) and (eventArgs.entityContentID==1644 or eventArgs.entityContentID==1645 or eventArgs.entityContentID==1646)",
+							conditionLua = "return data.uwuSuppressionSong~=nil and eventArgs.spellID==11083 and (eventArgs.entityContentID==1645 or eventArgs.entityContentID==1646)",
 							dequeueIfLuaFalse = true,
 							name = "Mistral Song Cast",
 							uuid = "475e1b23-d512-8066-9f60-9601bf7b919b",
@@ -20912,14 +20934,15 @@ local tbl =
 						},
 					},
 				},
-				displayPath = "Draws - Garuda",
+				displayPath = "Draws - Ultima",
 				eventType = 2,
+				loop = true,
 				mechanicTime = 1210,
-				name = "[Draw][LPDU][Garuda] Mistral Song 1210",
+				name = "[Draw][LPDU][Ultima] Clear resolved Mistral lines",
 				timeRange = true,
 				timelineIndex = 192,
-				timerEndOffset = 5,
-				timerStartOffset = -1,
+				timerEndOffset = 3,
+				timerStartOffset = -4,
 				uuid = "f9368301-3ca4-ce8e-a6c2-60106ed2083f",
 				version = 2,
 			},
@@ -21017,6 +21040,16 @@ local tbl =
 		{
 			data = 
 			{
+				displayPath = "",
+				name = "Draws - Ultima",
+				uuid = "312e1955-5500-9326-9160-b7cb2ff029ee",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
 				actions = 
 				{
 					
@@ -21029,50 +21062,21 @@ local tbl =
 						},
 						objectType = "folder",
 					},
-					
-					{
-						data = 
-						{
-							aType = "Lua",
-							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal hit=false\nfor _,id in pairs(eventArgs.hitTargets or {}) do\n if id==player.id then hit=true break end\nend\nif not hit then self.used=true return end\nlocal dest={x=100,y=player.pos.y,z=114}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.5,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFB6E0FF,0xFF55AAFF,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(6000,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nAnyoneCore.addTimedWorldText(6000,\"MISTRAL: BEHIND TANKS\",{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFB6E0FF,true,1.1)\nself.used=true",
-							conditions = 
-							{
-								
-								{
-									"c76708b0-b9fe-edd9-a35f-222944a5aeb8",
-									true,
-								},
-							},
-							displayPath = "Draws - Garuda",
-							name = "Mistral Role Guide",
-							uuid = "b3c7bf1d-8e0a-71f2-98e1-65ee44c54944",
-							version = 2.1,
-						},
-					},
 				},
 				conditions = 
 				{
-					
-					{
-						data = 
-						{
-							category = "Lua",
-							conditionLua = "return (eventArgs.spellID==11074 or eventArgs.spellID==11083) and (eventArgs.entityContentID==1644 or eventArgs.entityContentID==1645 or eventArgs.entityContentID==1646)",
-							dequeueIfLuaFalse = true,
-							name = "Mistral Song Cast",
-							uuid = "c76708b0-b9fe-edd9-a35f-222944a5aeb8",
-							version = 3,
-						},
-					},
 				},
-				displayPath = "Draws - Garuda",
-				eventType = 2,
+				displayPath = "Draws - Ultima",
+				eventType = 12,
+				execute = "if not Player or Player.localmapid~=777 then return end\nlocal s=data.uwuSuppressionSong\nif not s then return end\nlocal age=Now()-s.start\nif age<0 or age>=5400 then data.uwuSuppressionSong=nil return end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal marks={}\nfor id in pairs(s.marks) do\n local e=TensorCore.mGetEntity(id)\n if e and e.pos then marks[#marks+1]=e.pos end\nend\nif #marks==0 then return end\n-- BossMod P4MistralSong: closest interceptor inside either marked half-plane.\nlocal function draw(cid)\n if s.done[cid] then return end\n local group=TensorCore.getEntityGroupList(\"ContentID\",{contentid=cid})\n if not group then return end\n for _,sister in pairs(group) do\n  local a=sister.pos\n  if a then\n   local best,dist=nil,1600\n   for _,e in pairs(party) do\n    if type(e)==\"table\" and e.pos and e.alive~=false then\n     local b=e.pos\n     local x,z=b.x-a.x,b.z-a.z\n     local d=x*x+z*z\n     if d<=dist then\n      for _,q in ipairs(marks) do\n       if x*(q.x-a.x)+z*(q.z-a.z)>=0 then best,dist=b,d break end\n      end\n     end\n    end\n   end\n   if best and dist>0.001 then\n    local drawer=TensorCore.getCachedDrawer(0xFF3333FF,0xFF3333FF,0xFF3333FF,0xFF000000,3)\n    drawer:addLine(a.x,a.y+0.8,a.z,best.x,best.y+0.8,best.z,4)\n   end\n  end\n end\nend\ndraw(1645)\ndraw(1646)",
+				executeType = 2,
+				loop = true,
 				mechanicTime = 1212,
-				name = "[Draw][LPDU][Garuda] Mistral Song 1212",
+				name = "[Draw][LPDU][Ultima] Mistral intercept lines",
 				timeRange = true,
 				timelineIndex = 193,
-				timerEndOffset = 5,
-				timerStartOffset = -1,
+				timerEndOffset = 1,
+				timerStartOffset = -10,
 				uuid = "4aa8fdd2-7302-2d45-89b5-899a63b270c0",
 				version = 2,
 			},

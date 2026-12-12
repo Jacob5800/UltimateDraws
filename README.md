@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws now show who is in position to intercept each Mistral Song during Suppression. Marked players keep their early arrow, and the late arrows after impact are gone. (12-12-2026)
+
 - LPDU draws and Ultimate Settings now offer optional Suppression timers on each Eruption puddle. They count down to the estimated hit and are off by default. (12-12-2026)
 
 - LPDU draws now show yellow circles for R1 and R2 starting at C during Ultima. Each Eruption stays marked until it resolves. (12-12-2026)
@@ -119,8 +121,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - [AA] Autosim: Garuda and Titan are now worth nothing to AutoSim once they drop below 5% HP, so no resources are spent on them. The Magitek Bit and Lahabrea intermission is also worth nothing now (it was 1%). (10-12-2026)
 
 - [AA] Autosim: Bard no longer uses the 2-minute burst (cooldowns, songs, potion) during the intermission. It is switched off as soon as Titan is gone for good and kept off the whole time, then comes back when The Ultima Weapon appears, or after a wipe. (10-12-2026)
-
-- [AA] Autosim: Bard no longer DoTs the Magitek Bits or the Granite Gaols (Titan and Suppression). The two DoT blacklist entries are added at the start of a pull and removed again on a wipe, a countdown or leaving the duty, and only if AutoSim added them. (10-12-2026)
 
 ### UCOB
 
