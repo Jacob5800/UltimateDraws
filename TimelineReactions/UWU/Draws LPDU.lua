@@ -4215,30 +4215,30 @@ local tbl =
 				version = 2,
 			},
 		},
-
+		
 		{
-			data =
+			data = 
 			{
-				actions =
+				actions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							aType = "ACR",
-							conditions =
+							conditions = 
 							{
-
+								
 								{
 									"b3d7a1e4-6c28-4f95-8a0e-2d9c5f1b7e01",
 									true,
 								},
-
+								
 								{
 									"c4e8b2f5-7d39-4a06-9b1f-3e0d6a2c8f12",
 									true,
 								},
-
+								
 								{
 									"d5f9c3a6-8e4a-4b17-8c2a-4f1e7b3d9a23",
 									true,
@@ -4252,11 +4252,11 @@ local tbl =
 						},
 					},
 				},
-				conditions =
+				conditions = 
 				{
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Self",
 							conditionType = 8,
@@ -4267,9 +4267,9 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Event",
 							dequeueIfLuaFalse = true,
@@ -4279,9 +4279,9 @@ local tbl =
 							version = 3,
 						},
 					},
-
+					
 					{
-						data =
+						data = 
 						{
 							category = "Event",
 							dequeueIfLuaFalse = true,
@@ -4305,7 +4305,7 @@ local tbl =
 			},
 		},
 	},
-	[27] =
+	[27] = 
 	{
 		
 		{
@@ -15481,7 +15481,7 @@ local tbl =
 				{
 				},
 				eventType = 12,
-				execute = "local n=2\nlocal now=Now()\nif self.lt and now-self.lt>12000 then self.lock=nil self.lt=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nif not self.lock then\n  local erup={}\n  for _,a in ipairs(Argus.getCurrentAOEs()) do if a.aoeID==11098 then erup[#erup+1]=a end end\n  if #erup>0 then\n    local lock,used={},{}\n    for i=1,math.min(#erup,n) do\n      local best,bd\n      for _,e in ipairs(ents) do\n        if not used[e.id] then\n          local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n          if not bd or d<bd then best,bd=e,d end\n        end\n      end\n      if best then used[best.id]=true lock[#lock+1]=best.id end\n    end\n    self.lock=lock self.lt=now\n  end\nend\nlocal targets={}\nif self.lock then\n  for _,id in ipairs(self.lock) do local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(n,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
+				execute = "local K=\"1059\"\n-- every live Eruption AoE: yellow circle at its landing spot until it hits\nlocal aoes=Argus.getCurrentAOEs() or {}\nlocal erup={}\nfor _,a in ipairs(aoes) do if a.aoeID==11098 and a.x and a.z then erup[#erup+1]=a end end\nlocal dz=TensorCore.getCachedDrawer(0x5500DCFF,0x5500DCFF,0xFF00DCFF,0xFF00DCFF,2)\nfor _,a in ipairs(erup) do dz:addCircle(a.x,a.y or 0,a.z,(a.aoeLength and a.aoeLength>0) and a.aoeLength or 8,false) end\n-- baiter lock kept in pull data so it survives every frame for drops 2-4\ndata.uwu_erup_lock=data.uwu_erup_lock or {}\nlocal L=data.uwu_erup_lock[K]\nlocal now=Now()\nif L and now-L.t>16000 then data.uwu_erup_lock[K]=nil L=nil end\nlocal party=TensorCore.getEntityGroupList(\"Party\")\nif not party then return end\nlocal ents={}\nfor _,e in pairs(party) do if type(e)==\"table\" and e.pos and e.alive~=false then ents[#ents+1]=e end end\nlocal roster=AnyoneCore and AnyoneCore.Roster\nif not L and roster and roster.current() and roster.isReady() then\n  local a,b=roster.idOf(\"R1\"),roster.idOf(\"R2\")\n  if a and b and a~=0 and b~=0 and a~=b then\n    L={ids={a,b},t=now,seen={},cnt={}}\n    data.uwu_erup_lock[K]=L\n  end\nend\nif not L and #erup>0 then\n  local ids,used={},{}\n  for i=1,math.min(#erup,2) do\n    local best,bd\n    for _,e in ipairs(ents) do\n      if not used[e.id] then\n        local d=TensorCore.getDistance2d(e.pos,{x=erup[i].x,y=0,z=erup[i].z})\n        if not bd or d<bd then best,bd=e,d end\n      end\n    end\n    if best then used[best.id]=true ids[#ids+1]=best.id end\n  end\n  L={ids=ids,t=now,seen={},cnt={}}\n  data.uwu_erup_lock[K]=L\nend\n-- per-baiter count: each new drop goes to the nearest locked baiter; their ring goes after their own 4th\nif L then\n  L.seen=L.seen or {} L.cnt=L.cnt or {}\n  for _,a in ipairs(erup) do\n    local k=math.floor(a.x*2+0.5)..\":\"..math.floor(a.z*2+0.5)\n    if not L.seen[k] then\n      L.seen[k]=true\n      local best,bd\n      for _,id in ipairs(L.ids) do\n        local e=TensorCore.mGetEntity(id)\n        if e and e.pos then\n          local d=TensorCore.getDistance2d(e.pos,{x=a.x,y=0,z=a.z})\n          if not bd or d<bd then best,bd=id,d end\n        end\n      end\n      if best then L.cnt[best]=(L.cnt[best] or 0)+1 end\n    end\n  end\nend\nlocal targets={}\nif L then\n  for _,id in ipairs(L.ids) do\n    if (L.cnt[id] or 0)<4 then local e=TensorCore.mGetEntity(id) if e and e.pos then targets[#targets+1]=e end end\n  end\nelse\n  local src\n  local ifr=TensorCore.getEntityGroupList(\"ContentID\",{contentid=1185})\n  if ifr then for _,e in pairs(ifr) do if e.pos then src=e break end end end\n  if not src then return end\n  local list={}\n  for _,e in ipairs(ents) do\n    if not TensorCore.hasBuff(e,1578) then list[#list+1]={e=e,d=TensorCore.getDistance2d(e.pos,src.pos)} end\n  end\n  table.sort(list,function(a,b) return a.d>b.d end)\n  for i=1,math.min(2,#list) do targets[#targets+1]=list[i].e end\nend\nlocal drawer=TensorCore.getCachedDrawer(0x2200DCFF,0x2200DCFF,0xFF00DCFF,0xFF00DCFF,3)\nfor _,e in ipairs(targets) do drawer:addCircle(e.pos.x,e.pos.y,e.pos.z,8,false) end\n",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1059,

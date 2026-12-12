@@ -102,6 +102,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws now show yellow circles for R1 and R2 starting at C during Ultima. Each Eruption stays marked until it resolves. (12-12-2026)
+
 - [AA] Autosim: casters no longer start casts on a late Satin Plume below 25% HP and go back to Garuda instead, so fewer casts are lost when the plume dies. Caster movement is now expected a bit earlier for the Feather Rain baits at the end of Garuda, and for longer during Titan's middle mechanics and late rocks and Landslides, so fewer casts get cut short by moving. (11-12-2026)
 
 - [AA] Autosim: when Ifrit is pushed before his second dash, AutoSim now treats his exit as the end of the Ifrit phase instead of waiting for him to come back, so the timing toward Titan is right. Black Mage's Manaward for Aerial Blast, Earthen Fury and the Ultima opening now has a few more seconds to go off, and is skipped if Manaward was already used. (11-12-2026)
@@ -119,7 +121,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - [AA] Autosim: Bard no longer DoTs the Magitek Bits or the Granite Gaols (Titan and Suppression). The two DoT blacklist entries are added at the start of a pull and removed again on a wipe, a countdown or leaving the duty, and only if AutoSim added them. (10-12-2026)
 
 - [AA] Autosim: updated for the new TensorReactions buff event. Gaol and Fetters stun handling now starts only when you gain Fetters, not again when it falls off. (08-12-2026)
-- Draws LPDU: updated for the new TensorReactions buff event. Searing Wind circles, arrows and callouts now trigger only when the debuff is gained, not again when it falls off, and the circle lasts the full debuff. (08-12-2026)
 
 ### UCOB
 
