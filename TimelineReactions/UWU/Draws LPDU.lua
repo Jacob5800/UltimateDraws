@@ -11754,6 +11754,7 @@ local tbl =
 				conditions = 
 				{
 				},
+				enabled = false,
 				mechanicTime = 684,
 				name = "MOVE!",
 				timelineIndex = 95,
@@ -21115,7 +21116,7 @@ local tbl =
 						data = 
 						{
 							aType = "Alert",
-							alertDuration = 2500,
+							alertDuration = 1200,
 							alertPriority = 3,
 							alertScale = 0.89999997615814,
 							alertTTS = true,
@@ -21157,7 +21158,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "return eventArgs and eventArgs.aoeID == 11085 and eventArgs.contentID == 1644 and eventArgs.friendly == false",
+							conditionLua = "return not not (eventArgs and eventArgs.aoeID==11085 and eventArgs.contentID==1644 and eventArgs.friendly==false)",
 							dequeueIfLuaFalse = true,
 							name = "Feather Rain AOE",
 							uuid = "f08dd1d3-c4f8-adda-a645-30c6651f7f70",
@@ -21169,7 +21170,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "if self.claimed then return true end\nlocal stamp=eventArgs.startTime\nlocal previous=data.uwu_lpdu_suppression_feather_stamp\n-- A volley creates one AOE per player. Its entries share a start time (or differ\n-- by a few milliseconds); the next volley is a separate cast about 0.85s later.\nif previous and math.abs(stamp-previous)<500 then return false end\ndata.uwu_lpdu_suppression_feather_stamp=stamp\nself.claimed=true\nreturn true",
+							conditionLua = "local stamp=eventArgs and eventArgs.startTime\nif type(stamp)~=\"number\" then return false end\nif self.claimedStamp==stamp then return true end\nlocal previous=data.uwu_lpdu_suppression_feather_stamp\n-- Group the per-player AoEs, allowing a later volley within this same window.\nif previous and math.abs(stamp-previous)<500 then return false end\ndata.uwu_lpdu_suppression_feather_stamp=stamp\nself.claimedStamp=stamp\nreturn true",
 							dequeueIfLuaFalse = true,
 							name = "One alert per volley",
 							uuid = "aef26f3f-0ab8-a50b-87a7-6d165b9afdc4",
@@ -21179,9 +21180,10 @@ local tbl =
 				},
 				displayPath = "Draws - Garuda",
 				eventType = 18,
+				loop = true,
 				mechanicTime = 1215,
 				name = "[LPDU] Suppression - Feather Rain Move",
-				throttleTime = 1000,
+				throttleTime = 500,
 				timeRange = true,
 				timelineIndex = 194,
 				timerEndOffset = 2,
