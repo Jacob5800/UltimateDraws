@@ -8284,6 +8284,71 @@ local tbl =
 			uuid = "eb4e2179-0f2b-1260-9e18-ade3d74bd7c1",
 			version = 2,
 		},
+	},	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Sweet Steel: uncast frontal cleave, BossMod AOEShapeCone(7.4, 45 deg half-angle)\nlocal e=data.clavigerId and TensorCore.mGetEntity(data.clavigerId)\nif e and e.alive and e.pos then TensorCore.getMoogleDrawer():addCone(e.pos.x,e.pos.y,e.pos.z,7.4,math.rad(90),e.pos.h) end\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"2bbd05d9-32ad-4c12-ba86-3ad157b3d992",
+								true,
+							},
+							
+							{
+								"30e038cb-d247-4e4a-bf92-229c4af79def",
+								true,
+							},
+						},
+						name = "Draw Sweet Steel cone",
+						uuid = "87426e6f-1177-4187-98a1-7aaa35dfe4fc",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1040,
+						name = "Duty 1040",
+						uuid = "2bbd05d9-32ad-4c12-ba86-3ad157b3d992",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local L=LevellingDungeons\nif not (L and L.settings and L.settings.draws) then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.incombat then data.clavigerId=nil return false end\nlocal e=data.clavigerId and TensorCore.mGetEntity(data.clavigerId)\nif e and e.alive and e.contentid==423 then return true end\ndata.clavigerId=nil\n-- rescan at most once a second while Manor Claviger is not found\nif data.clavigerScanAt and Now()-data.clavigerScanAt<1000 then return false end\ndata.clavigerScanAt=Now()\nlocal list=TensorCore.getEntityGroupList(\"ContentID\",{contentid=423})\nif list then for _,x in pairs(list) do if x.alive then data.clavigerId=x.id return true end end end\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Manor Claviger alive in combat",
+						uuid = "30e038cb-d247-4e4a-bf92-229c4af79def",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Haukke Manor/Manor Claviger/Draws",
+			eventType = 12,
+			name = "Sweet Steel cleave",
+			uuid = "740bb79b-6dd6-4850-98b0-3f0b5a3add55",
+			version = 2,
+		},
 	},
 	
 	{

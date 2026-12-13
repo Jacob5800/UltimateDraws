@@ -200,6 +200,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- levelling dungeons: Haukke Manor's Manor Claviger now shows its Sweet Steel frontal cleave (90° cone) while you are in combat with it. (13-12-2026)
 - levelling dungeons, highleveldungeons, dungeon lol: Haukke Manor no longer holds offensive cooldowns (added to the "Dungeons without cooldown holds" list, ticked by default). (13-12-2026)
 - levelling dungeons: in Halatali, AutoSim now switches to Tangata's adds when they are up, Noxius first, then Damantus. (13-12-2026)
 - levelling dungeons, highleveldungeons, dungeon lol: new "Dungeons without cooldown holds" list in the Wait for full pull settings. Sastasha, Copperbell Mines, Halatali and Toto-Rak are ticked by default; in a ticked dungeon there are no cooldown holds and the Wait for full pull option is hidden. (13-12-2026)
