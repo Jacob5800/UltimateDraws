@@ -200,6 +200,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- levelling dungeons, highleveldungeons, dungeon lol: new "Dungeons without cooldown holds" list in the Wait for full pull settings. Sastasha, Copperbell Mines, Halatali and Toto-Rak are ticked by default; in a ticked dungeon there are no cooldown holds and the Wait for full pull option is hidden. (13-12-2026)
 - levelling dungeons: The Thousand Maws of Toto-Rak no longer holds offensive cooldowns, at the start of a pull, on the last pack or near an enemy's death. (13-12-2026)
 - levelling dungeons: Sastasha and Copperbell Mines no longer hold offensive cooldowns, at the start of a pull, on the last pack or near an enemy's death. (11-12-2026)
 - levelling dungeons: added Sastasha. It draws Chopper's Charged Whisker and Denn the Orcatoothed's Hydroball. AutoSim targets Chopper, Captain Madison (both fights) and Denn when the fight starts and estimates each kill time. (11-12-2026)
