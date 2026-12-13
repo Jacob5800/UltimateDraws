@@ -361,6 +361,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Added Hells' Kier: Suzaku attack draws, spread circles and tower markers, knockback, tankbuster and tether callouts, automatic Arm's Length or Surecast for Ruthless Refrain, boss targeting, an AutoSim forecast and a Scarlet Lady DoT blacklist for Bard, Black Mage and Samurai. (27-11-2026)
 
 ### Normal raids
+- Added Eden's Verse: Iconoclasm (E7N), by Masado: safe-area draw with portal tracking, Silver Sledge / Silver Shot tankbuster circles, a line to the tethered tank for Stygian Stake, and the drawn lanes hidden in Moogle Telegraphs while you are in the fight. (13-12-2026)
 - Added Alphascape V2.0 (O10N, Midgardsormr): early previews of the Out, In and Cross spin results, Earth Shaker cones, Akh Morn stack, Thunderstorm, Horrid Roar, Dry Ice puddles with their growth, Exaflare lines and Akh Rhai circles, Cauterize and Scarlet Thread lanes, callouts for Earth Shaker, Dry Ice and Thin Ice, boss targeting before the pull and after the dragon phase, AutoSim timing with that downtime, and Moogle telegraphs hidden for the drawn attacks and raidwides. (09-12-2026)
 - Added Asphodelos: The Second Circle (P2N, Hippokampos): Cataract, Dissociation, Eruption and Flood draws, a stack circle for Doubled Impact, callouts, Arm's Length for Shockwave, boss targeting, AutoSim timing, and Moogle telegraphs hidden for the arena-wide circles. (08-12-2026)
 - Honey B. Lovely (M2N): the Call Me Honey AoE is now hidden in Moogle Telegraphs. (08-12-2026)
