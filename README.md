@@ -89,7 +89,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Eureka
 
-- Ovni (Hydatos): added draws for Rock Hard, Torrential Torment, Megastorm, Concussive Oscillation and Ion Shower, and Dispel L is now cast automatically on Ovni whenever it has Damage Up. (13-12-2026)
+- Ovni (Hydatos): added draws for Rock Hard, Torrential Torment, Megastorm, Concussive Oscillation and Ion Shower (the circle stays on the marked player until the last Ion Storm), and Dispel L is now cast automatically on Ovni whenever it has Damage Up. (13-12-2026)
 - NM AutoSim (Pyros, Hydatos): with an AutoSim ACR, the NM's kill time is now estimated live from how fast its HP drops, so cooldowns are planned for the actual fight length. (08-12-2026)
 - Frostmane and King Goldemar (Hydatos): added draws for the claw and tail cones, Heavy Tail Swing, Brutal Beast Charge, Dunur Strike and Hellclap, and hid Moogle's telegraphs for them. (06-12-2026)
 - Daphne (Hydatos): added draws for Roiling Reach (cross), Upburst and Wallop (tentacles), and hid Moogle's telegraphs for them. (06-12-2026)

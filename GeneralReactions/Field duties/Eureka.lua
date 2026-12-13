@@ -3552,7 +3552,7 @@ local tbl =
 					data =
 					{
 						aType = "Lua",
-						actionLua = "-- Ion Shower: circle on the targeted player (radius estimated, only the target was hit in the 13-12-2026 log).\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 0.4) * 1000, eventArgs.targetID, 20, 0, false)\nself.used = true\n",
+						actionLua = "-- Ion Shower marks a player (marker 111); Ion Storm then hits around that player 3 times,\n-- about 6.3, 8.5 and 10.7 s after Ion Shower lands (hits seen at 12 and 19.6y). Keep a 20y circle on them until the last one.\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 11.5) * 1000, eventArgs.targetID, 20, 0, false)\nself.used = true\n",
 						conditions =
 						{
 
