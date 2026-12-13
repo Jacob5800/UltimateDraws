@@ -3475,6 +3475,168 @@ local tbl =
 			version = 2,
 		},
 	},
+
+	{
+		data =
+		{
+			actions =
+			{
+
+				{
+					data =
+					{
+						aType = "Lua",
+						actionLua = "-- Ovni ground/self AoEs from the AoE-create record (shapes confirmed in the 13-12-2026 log).\nlocal d = TensorCore.getMoogleDrawer()\nlocal id = eventArgs.aoeID\nlocal t = (eventArgs.duration + 0.4) * 1000\nif id == 14786 then\n  -- Rock Hard: 8y circle at the targeted location.\n  d:addTimedCircle(t, eventArgs.x, eventArgs.y, eventArgs.z, 8, 0, false)\nelseif id == 14785 then\n  -- Torrential Torment: 56y, 45 degree frontal cone.\n  d:addTimedCone(t, eventArgs.x, eventArgs.y, eventArgs.z, 56, math.rad(45), eventArgs.heading, 0, false)\nelseif id == 14784 then\n  -- Megastorm (after Pull of the Void): 5-40y donut, stay close to Ovni.\n  d:addTimedDonutOnEnt(t, eventArgs.entityID, 5, 40, 0, false)\nelseif id == 14783 then\n  -- Concussive Oscillation (after Pull of the Void): 24y circle, get out.\n  d:addTimedCircle(t, eventArgs.x, eventArgs.y, eventArgs.z, 24, 0, false)\nend\nself.used = true\n",
+						conditions =
+						{
+
+							{
+								"96339982-f1e7-4025-9a8b-3a1a827b3f2e",
+								true,
+							},
+
+							{
+								"7bab90a8-219a-43fa-9290-1facbe000069",
+								true,
+							},
+						},
+						name = "Draw Ovni AoE",
+						uuid = "9b12e9ff-bfdc-475b-b5fb-a0645408b3f1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions =
+			{
+
+				{
+					data =
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "In Hydatos",
+						uuid = "96339982-f1e7-4025-9a8b-3a1a827b3f2e",
+						version = 3,
+					},
+				},
+
+				{
+					data =
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.aoeID\nreturn eventArgs.contentID == 8060 and (id == 14783 or id == 14784 or id == 14785 or id == 14786)",
+						dequeueIfLuaFalse = true,
+						name = "Ovni AoE",
+						uuid = "7bab90a8-219a-43fa-9290-1facbe000069",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 18,
+			name = "[Hydatos] Ovni - AoE draws",
+			uuid = "d51608c8-9947-4589-9940-c088280ac931",
+			version = 2,
+		},
+	},
+
+	{
+		data =
+		{
+			actions =
+			{
+
+				{
+					data =
+					{
+						aType = "Lua",
+						actionLua = "-- Ion Shower: circle on the targeted player (radius estimated, only the target was hit in the 13-12-2026 log).\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 0.4) * 1000, eventArgs.targetID, 20, 0, false)\nself.used = true\n",
+						conditions =
+						{
+
+							{
+								"a9b47712-aca9-4082-ada1-11b83a450845",
+								true,
+							},
+						},
+						name = "Draw Ion Shower circle",
+						uuid = "68de6f3f-3806-4e4f-a315-21a1bacf8b03",
+						version = 2.1,
+					},
+				},
+			},
+			conditions =
+			{
+
+				{
+					data =
+					{
+						category = "Lua",
+						conditionLua = "return Player.localmapid == 827 and eventArgs.spellID == 14787",
+						dequeueIfLuaFalse = true,
+						name = "Hydatos, Ion Shower cast",
+						uuid = "a9b47712-aca9-4082-ada1-11b83a450845",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			eventType = 3,
+			name = "[Hydatos] Ovni - Ion Shower",
+			uuid = "0e77a518-28a5-4da4-b3ef-71aa2268c552",
+			version = 2,
+		},
+	},
+
+	{
+		data =
+		{
+			actions =
+			{
+
+				{
+					data =
+					{
+						aType = "Lua",
+						actionLua = "local id = EurekaHydatosOvniDispelTarget\nlocal a = id and ActionList:Get(1, 12979)\nif a and a:IsReady(id) then a:Cast(id) end\nself.used = true\n",
+						conditions =
+						{
+
+							{
+								"7cfd3c74-2a73-41dd-a7dc-f42027be1a34",
+								true,
+							},
+						},
+						name = "Cast Dispel L on Ovni",
+						uuid = "3f6c2a51-8b0e-4d7a-9c1e-5a2b7d4e6f80",
+						version = 2.1,
+					},
+				},
+			},
+			conditions =
+			{
+
+				{
+					data =
+					{
+						category = "Lua",
+						conditionLua = "-- True only in Hydatos while a live, targetable Ovni in Dispel L range has Damage Up (1766).\nEurekaHydatosOvniDispelTarget = nil\nif Player.localmapid ~= 827 then return false end\nfor _, e in pairs(TensorCore.entityList('contentid=8060')) do\n  if e.alive and e.targetable and e.distance2d and e.distance2d <= 33 and TensorCore.hasAnyBuff(e, 1766) then\n    EurekaHydatosOvniDispelTarget = e.id\n    return true\n  end\nend\nreturn false",
+						name = "Ovni has Damage Up",
+						uuid = "7cfd3c74-2a73-41dd-a7dc-f42027be1a34",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Eureka Hydatos",
+			loop = true,
+			name = "[Hydatos] Ovni - Dispel L on Damage Up",
+			throttleTime = 500,
+			uuid = "b2e4d6f8-1a3c-4e5f-8a7b-9c0d1e2f3a4b",
+			version = 2,
+		},
+	},
 	
 	{
 		data = 

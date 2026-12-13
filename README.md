@@ -89,6 +89,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Eureka
 
+- Ovni (Hydatos): added draws for Rock Hard, Torrential Torment, Megastorm, Concussive Oscillation and Ion Shower, and Dispel L is now cast automatically on Ovni whenever it has Damage Up. (13-12-2026)
 - NM AutoSim (Pyros, Hydatos): with an AutoSim ACR, the NM's kill time is now estimated live from how fast its HP drops, so cooldowns are planned for the actual fight length. (08-12-2026)
 - Frostmane and King Goldemar (Hydatos): added draws for the claw and tail cones, Heavy Tail Swing, Brutal Beast Charge, Dunur Strike and Hellclap, and hid Moogle's telegraphs for them. (06-12-2026)
 - Daphne (Hydatos): added draws for Roiling Reach (cross), Upburst and Wallop (tentacles), and hid Moogle's telegraphs for them. (06-12-2026)
@@ -98,7 +99,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Provenance Watcher (Hydatos): added draws for The Scarlet Whisper, The Scarlet Price, Euhedral Swat, Pillar Pierce, Pillar Impact and Thunderstorm, and hid Moogle's telegraphs for them. (05-12-2026)
 - Spirit Dart L (Pyros, Hydatos): a new toggle in the forecast window casts it on your target when the target doesn't already have Spirit Dart. Targets below a max-HP threshold (500k minimum, adjustable upward) are skipped. (05-12-2026)
 - Demonic Flame: hid Moogle's telegraph. (05-12-2026)
-- Flauros (Pyros): you automatically face away during Erratic Blaster and get control back once it resolves. (05-12-2026)
 
 ### UWU
 
