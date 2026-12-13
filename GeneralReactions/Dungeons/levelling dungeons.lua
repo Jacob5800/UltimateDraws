@@ -7859,6 +7859,71 @@ local tbl =
 			uuid = "21a5d037-9c84-0a5f-b69d-59e21b444730",
 			version = 2,
 		},
+	},	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "if data.tangataAddPick then Player:SetTarget(data.tangataAddPick) end\ndata.tangataAddPick=nil\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"165bcf60-57d1-4cc8-8c40-744ae214a810",
+								true,
+							},
+							
+							{
+								"4c732e26-d1a4-4408-9624-0782e2805cd6",
+								true,
+							},
+						},
+						name = "Target add",
+						uuid = "cbe17eb8-813b-442b-b2a8-86cb4891228f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1245,
+						name = "Duty 1245",
+						uuid = "165bcf60-57d1-4cc8-8c40-744ae214a810",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat then return false end\nlocal L=LevellingDungeons\nif not (L and L.settings and L.settings.autoSim) then return false end\n-- Noxius (1195) before Damantus (1187)\nlocal rank={[1195]=2,[1187]=1}\nlocal cur=TensorCore.mGetTarget()\nlocal have=cur and cur.alive and cur.attackable and rank[cur.contentid] or 0\nlocal best,bestRank\nTensorCore.forEachEntity(\"alive,targetable,attackable\",function(id)\n local e=TensorCore.mGetEntity(id)\n local r=e and rank[e.contentid]\n if r and e.pos and (e.pos.x-p.pos.x)^2+(e.pos.z-p.pos.z)^2<=1600 and (not bestRank or r>bestRank) then best,bestRank=id,r end\nend)\nif best and bestRank>have then data.tangataAddPick=best return true end\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Higher-priority add alive",
+						uuid = "4c732e26-d1a4-4408-9624-0782e2805cd6",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Halatali/Tangata/AutoSim",
+			name = "Switch to adds: Noxius > Damantus",
+			throttleTime = 500,
+			uuid = "3e254e99-2029-4942-ab23-138698933c8e",
+			version = 2,
+		},
 	},
 	
 	{
