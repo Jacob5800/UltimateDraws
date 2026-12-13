@@ -144,6 +144,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TEA
 
+- AutoSim: Bard and Black Mage now keep their DoTs on Brute Justice through all of P2, including at P2 start, instead of waiting until the bosses come back together. (13-12-2026)
 - LPDU Draws: the Bard Warden's Paean cleanse for Throttle now works with TensorRequiem3 as well as TensorRequiem4, picking the one you have selected. (09-12-2026)
 - LPDU Draws: updated for the new TensorReactions buff event. BJCC Compressed Water handoffs now follow the player who receives the debuff, so the previous holder losing it no longer counts as a handoff. (08-12-2026)
 - AutoSim: phase lengths (Living Liquid push, both P2 bosses dead, Alexander Prime push, Perfect Alexander kill) can now be changed in Ultimate Settings > TEA > AutoSim. Off by default, so the current timings stay unless you turn it on. (03-12-2026)
