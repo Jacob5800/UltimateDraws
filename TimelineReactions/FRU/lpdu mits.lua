@@ -19859,6 +19859,76 @@ local tbl =
 			},
 		},
 	},
+	[151] = 
+	{
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "ACR",
+							conditions = 
+							{
+								
+								{
+									"eb75ce74-9709-bc2b-9d91-e53b66a83e6e",
+									true,
+								},
+								
+								{
+									"73b74dd6-8361-d433-905a-c1c016816fc9",
+									true,
+								},
+							},
+							gVar = "ACR_RikuMNK3_Hotbar_Thunderclap",
+							uuid = "b41bbe90-9901-9a55-99d0-f6069d4c8bd7",
+							variableTogglesType = 2,
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "MONK",
+							name = "Monk",
+							uuid = "eb75ce74-9709-bc2b-9d91-e53b66a83e6e",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Only dash when the current target is the attackable boss, never a party member.\nlocal t = Player:GetTarget()\nreturn not not (t and t.contentid == 9832 and t.attackable and t.alive)",
+							name = "Target is Oracle of Darkness",
+							uuid = "73b74dd6-8361-d433-905a-c1c016816fc9",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 647.2,
+				name = "Thunderclap to boss after knockback [MNK]",
+				timeRange = true,
+				timelineIndex = 151,
+				timerEndOffset = 6,
+				timerStartOffset = 2,
+				uuid = "245fe3fb-1bf1-5363-9726-5a6fa9872b8f",
+				version = 2,
+			},
+		},
+	},
 	[153] = 
 	{
 		

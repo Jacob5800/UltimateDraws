@@ -2009,103 +2009,6 @@ local tbl =
 							{
 								
 								{
-									"f5a1514d-a163-844b-a439-c1d42f8d0c5b",
-									true,
-								},
-							},
-							gVar = "ACR_TensorViper4_KBCancel",
-							uuid = "abdf82ef-c981-59f5-9ca5-bfd79a06d9d0",
-							version = 2.1,
-						},
-					},
-				},
-				conditions = 
-				{
-					
-					{
-						data = 
-						{
-							category = "Self",
-							conditionType = 13,
-							jobValue = "VIPER",
-							name = "Viper",
-							uuid = "f5a1514d-a163-844b-a439-c1d42f8d0c5b",
-							version = 3,
-						},
-					},
-				},
-				mechanicTime = 647.2,
-				name = "antikb on [VPR]",
-				timelineIndex = 151,
-				timerOffset = -4,
-				uuid = "1af8f122-8936-89ff-8aca-82f390493f0c",
-				version = 2,
-			},
-		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-					
-					{
-						data = 
-						{
-							aType = "ACR",
-							conditions = 
-							{
-								
-								{
-									"609b5cb5-1133-f4e7-b2c7-de77838cc109",
-									true,
-								},
-							},
-							gVar = "ACR_TensorViper4_KBCancel",
-							gVarValue = 2,
-							uuid = "ebd730ef-d598-4de3-95e7-30132df06c02",
-							version = 2.1,
-						},
-					},
-				},
-				conditions = 
-				{
-					
-					{
-						data = 
-						{
-							category = "Self",
-							conditionType = 13,
-							jobValue = "VIPER",
-							name = "Viper",
-							uuid = "609b5cb5-1133-f4e7-b2c7-de77838cc109",
-							version = 3,
-						},
-					},
-				},
-				mechanicTime = 647.2,
-				name = "antikb off [VPR]",
-				timelineIndex = 151,
-				timerOffset = 2,
-				uuid = "34f6e2f9-b8d1-92ca-aa69-832fab12f4c8",
-				version = 2,
-			},
-		},
-		
-		{
-			data = 
-			{
-				actions = 
-				{
-					
-					{
-						data = 
-						{
-							aType = "ACR",
-							conditions = 
-							{
-								
-								{
 									"f7424359-e976-2eaf-a5d4-13e2916f0c9f",
 									true,
 								},
@@ -2204,6 +2107,72 @@ local tbl =
 				timelineIndex = 151,
 				timerOffset = 2,
 				uuid = "7a77527d-41d8-6053-ab81-a89481528060",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Darkest Dance knockback lands ~647.0 and players finish flying by ~649.0 (3 logged pulls); dash back in once.\nACR_TensorViper4_Hotbar_Slither = true\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"a0a15d30-6632-1f0a-8eeb-fb17cb485419",
+									true,
+								},
+								
+								{
+									"e7faaecd-5bd1-9745-a11b-15a03ab23483",
+									true,
+								},
+							},
+							uuid = "3f22821f-d852-f5ee-bf20-995c6596980f",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 13,
+							jobValue = "VIPER",
+							name = "Viper",
+							uuid = "a0a15d30-6632-1f0a-8eeb-fb17cb485419",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "-- Only dash when the current target is the attackable boss, never a party member.\nlocal t = Player:GetTarget()\nreturn not not (t and t.contentid == 9832 and t.attackable and t.alive)",
+							name = "Target is Oracle of Darkness",
+							uuid = "e7faaecd-5bd1-9745-a11b-15a03ab23483",
+							version = 3,
+						},
+					},
+				},
+				mechanicTime = 647.2,
+				name = "Slither to boss after knockback [VPR]",
+				timeRange = true,
+				timelineIndex = 151,
+				timerEndOffset = 6,
+				timerStartOffset = 2,
+				uuid = "cd48c606-bd96-4012-ba81-1f787b59ff9a",
 				version = 2,
 			},
 		},

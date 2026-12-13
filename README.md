@@ -253,29 +253,11 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### FRU
 
+- P3 Darkest Dance: after the knockback, Viper (AA AutoSim) uses Slither and Monk (LPDU mits) uses Thunderclap to get back to the boss, only while the Oracle of Darkness is your target. Viper no longer toggles its knockback-cancel setting for this knockback. (13-12-2026)
 - AA AutoSim: the default P1 kill time is now 151s from the pull (was about 155.6s). The P1 slider in the "FRU AutoSim" and Ultimate Settings windows now shows the time from the pull instead of from Fatebreaker's return; your saved value carries over. The default P4 HP lock is now 10s after the Crystallize Time return (was about 14.3s). Viper values the intermission raid buff window at 1.25 (was 1.2). (09-12-2026)
 - LPDU strats: on-screen callouts now use the TensorCore alert text (same wording, timing and spoken callouts as before), matching the other ultimates. (08-12-2026)
 - LPDU strats: updated for the new TensorReactions buff event. The Crystallize Time Rewind guidance now clears only when your Rewind position is recorded, not when that status later falls off. (08-12-2026)
 - AA AutoSim: Viper values the intermission raid buff window at 1.2 (was 1.1). (04-12-2026)
-- LPDU draws: the debug log now also lists the profiles your timeline and general reaction profiles inherit, once per pull, next to the Party Roster state. (02-12-2026)
-
-- AutoSim: Bard now turns both AOE and Smart AOE back on when P3 starts, and a failsafe turns them on again after the intermission if either is still off. (02-12-2026)
-
-- LPDU draws: the debug log now also records which ACR you are using (for example TensorRequiem4 for ACR4), once per pull, next to the Party Roster state. (02-12-2026)
-
-- LPDU draws: the Party Roster state is now written to the debug log once per pull, to help diagnose missing role guidance. (01-12-2026)
-
-- LPDU P5: the subtractive exaflare safe area is a brighter green with an outline and is no longer washed out by spell effects. The doubled "dark first / light first" callout during Paradise Regained is gone; the draws are unchanged. (01-12-2026)
-
-- LPDU Darklit Dragonsong: the Spirit Taker spread now shows a single callout instead of two; the spot draw is unchanged. (01-12-2026)
-
-- LPDU Diamond Dust, Axe Kick (out): the move-in countdown for cone baiters now ends as soon as Axe Kick resolves, about a second earlier, and "Swap in" is called then instead of after the cone. The old timing left players standing in the first icicles too long. Marked players now get the center arrow only after their puddle drops, and their puddle countdown ends slightly later in the in pattern to match the drop. The center arrow for the others appears right after the kick. (30-11-2026)
-
-- LPDU: new optional "Warn about roster role mismatches" setting under General in the FRU settings (off by default). It lists any job sitting in another role's roster slot before the pull and calls it out at the P3 Apocalypse water swap, because a wrong roster order makes the swap draws wrong. (30-11-2026)
-
-- AutoSim: Bard now turns Smart AOE off for the intermission and back on when P3 starts. (29-11-2026)
-
-- AutoSim: the "FRU AutoSim" kill time window now hides 15 seconds into the pull, like the other FRU settings windows. (27-11-2026)
 
 ### M1S
 
