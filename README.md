@@ -254,6 +254,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### FRU
 
+- AA AutoSim: the safety margin around the P4 HP lock is now about 4.2s (was about 4.7s), matching AA's own profile. (13-12-2026)
 - P3 Darkest Dance: after the knockback, Viper (AA AutoSim) uses Slither and Monk (LPDU mits) uses Thunderclap to get back to the boss, only while the Oracle of Darkness is your target. Viper no longer toggles its knockback-cancel setting for this knockback. (13-12-2026)
 - AA AutoSim: the default P1 kill time is now 151s from the pull (was about 155.6s). The P1 slider in the "FRU AutoSim" and Ultimate Settings windows now shows the time from the pull instead of from Fatebreaker's return; your saved value carries over. The default P4 HP lock is now 10s after the Crystallize Time return (was about 14.3s). Viper values the intermission raid buff window at 1.25 (was 1.2). (09-12-2026)
 - LPDU strats: on-screen callouts now use the TensorCore alert text (same wording, timing and spoken callouts as before), matching the other ultimates. (08-12-2026)
