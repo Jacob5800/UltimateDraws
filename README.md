@@ -200,6 +200,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- levelling dungeons: Haukke Manor's Lady Amandine now turns you away from the Sentry for the end of its Petrifying Eye gaze, then releases your facing. (13-12-2026)
 - levelling dungeons, highleveldungeons, dungeon lol: Brayflox's Longstop no longer holds offensive cooldowns (added to the "Dungeons without cooldown holds" list, ticked by default). (13-12-2026)
 - levelling dungeons: Haukke Manor's Manor Claviger now shows its Sweet Steel frontal cleave (90° cone) while you are in combat with it. (13-12-2026)
 - levelling dungeons, highleveldungeons, dungeon lol: Haukke Manor no longer holds offensive cooldowns (added to the "Dungeons without cooldown holds" list, ticked by default). (13-12-2026)
