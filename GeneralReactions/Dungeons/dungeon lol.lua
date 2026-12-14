@@ -10566,6 +10566,11 @@ local tbl =
 						{
 							
 							{
+								"45d141c6-fa1a-4134-b98c-c18275aca67a",
+								true,
+							},
+							
+							{
 								"7b2a94df-e9d7-cb82-bee2-87b73d8e63cd",
 								true,
 							},
@@ -10587,6 +10592,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Clyteum scanner animation",
 						uuid = "7b2a94df-e9d7-cb82-bee2-87b73d8e63cd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1345,
+						name = "Map 1345",
+						uuid = "45d141c6-fa1a-4134-b98c-c18275aca67a",
 						version = 3,
 					},
 				},
@@ -10790,6 +10808,11 @@ local tbl =
 						{
 							
 							{
+								"ccfa4de4-9656-4dd0-aadb-08b1b9d89345",
+								true,
+							},
+							
+							{
 								"b4e51e09-0903-a550-9292-19965249d71c",
 								true,
 							},
@@ -10827,6 +10850,19 @@ local tbl =
 						conditionLua = "local boss = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = boss and boss.castinginfo\nreturn cast ~= nil and cast.channelingid == 48931\n    and cast.channeltime >= eventArgs.channelTimeMax - 0.35\n    and cast.channeltime <= eventArgs.channelTimeMax",
 						name = "Final 0.35s of the live cast",
 						uuid = "f09fbc71-2365-9408-95b8-b7ce6f8fc208",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1345,
+						name = "Map 1345",
+						uuid = "ccfa4de4-9656-4dd0-aadb-08b1b9d89345",
 						version = 3,
 					},
 				},
