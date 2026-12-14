@@ -267,6 +267,11 @@ local tbl =
 						{
 							
 							{
+								"ea82b4f8-5ea6-47a8-9689-e78d835b1016",
+								true,
+							},
+							
+							{
 								"a4a6fff7-9d92-159c-876c-44f4bdb2e7dd",
 								true,
 							},
@@ -288,6 +293,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "a4a6fff7-9d92-159c-876c-44f4bdb2e7dd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "ea82b4f8-5ea6-47a8-9689-e78d835b1016",
 						version = 3,
 					},
 				},
@@ -325,6 +343,11 @@ local tbl =
 						{
 							
 							{
+								"d0a7b15d-ac03-4b72-88d4-801f44f1378e",
+								true,
+							},
+							
+							{
 								"58724f55-20e0-13bb-ad93-95ec8b4da3c1",
 								true,
 							},
@@ -346,6 +369,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "58724f55-20e0-13bb-ad93-95ec8b4da3c1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "d0a7b15d-ac03-4b72-88d4-801f44f1378e",
 						version = 3,
 					},
 				},
@@ -383,6 +419,11 @@ local tbl =
 						{
 							
 							{
+								"c81acab1-5657-41a5-b0f7-f02074431603",
+								true,
+							},
+							
+							{
 								"9d81a96b-aeb4-9e78-af18-2c7c6f4749b2",
 								true,
 							},
@@ -404,6 +445,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "9d81a96b-aeb4-9e78-af18-2c7c6f4749b2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "c81acab1-5657-41a5-b0f7-f02074431603",
 						version = 3,
 					},
 				},
@@ -431,6 +485,11 @@ local tbl =
 						{
 							
 							{
+								"77eab9b2-6527-4fc3-afde-e629264ee52b",
+								true,
+							},
+							
+							{
 								"f9475f1f-e25b-8be7-b484-e5aa5926737a",
 								true,
 							},
@@ -452,6 +511,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hailfire marker 1-4",
 						uuid = "f9475f1f-e25b-8be7-b484-e5aa5926737a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "77eab9b2-6527-4fc3-afde-e629264ee52b",
 						version = 3,
 					},
 				},
@@ -489,6 +561,11 @@ local tbl =
 						{
 							
 							{
+								"c18c8a52-7634-4718-b1c5-2d9391b7468e",
+								true,
+							},
+							
+							{
 								"1aa3e182-1bd1-cd7e-8dd2-f7be67492717",
 								true,
 							},
@@ -510,6 +587,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "1aa3e182-1bd1-cd7e-8dd2-f7be67492717",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "c18c8a52-7634-4718-b1c5-2d9391b7468e",
 						version = 3,
 					},
 				},
@@ -547,6 +637,11 @@ local tbl =
 						{
 							
 							{
+								"8b6aa661-41be-4b48-89dc-1203548159b1",
+								true,
+							},
+							
+							{
 								"2f6d1e81-84a0-9237-ba2f-bede42138892",
 								true,
 							},
@@ -568,6 +663,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "2f6d1e81-84a0-9237-ba2f-bede42138892",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "8b6aa661-41be-4b48-89dc-1203548159b1",
 						version = 3,
 					},
 				},
@@ -605,6 +713,11 @@ local tbl =
 						{
 							
 							{
+								"97153be0-bc1f-4380-a3cb-12be52c7f585",
+								true,
+							},
+							
+							{
 								"e687a8c8-a3c5-d0ae-bed6-8e5d117e5ddb",
 								true,
 							},
@@ -626,6 +739,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "e687a8c8-a3c5-d0ae-bed6-8e5d117e5ddb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "97153be0-bc1f-4380-a3cb-12be52c7f585",
 						version = 3,
 					},
 				},
@@ -663,6 +789,11 @@ local tbl =
 						{
 							
 							{
+								"86979d3d-54e9-4077-ad69-4ae77b16067b",
+								true,
+							},
+							
+							{
 								"a928173e-bce8-45ec-a45d-aff288a824e5",
 								true,
 							},
@@ -684,6 +815,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "a928173e-bce8-45ec-a45d-aff288a824e5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "86979d3d-54e9-4077-ad69-4ae77b16067b",
 						version = 3,
 					},
 				},
@@ -721,6 +865,11 @@ local tbl =
 						{
 							
 							{
+								"c1382aa3-d0ba-4e2e-abc5-634b0a29da0b",
+								true,
+							},
+							
+							{
 								"b33b8cb1-65ad-5ac6-8ebd-e9c697b5eaed",
 								true,
 							},
@@ -742,6 +891,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "b33b8cb1-65ad-5ac6-8ebd-e9c697b5eaed",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "c1382aa3-d0ba-4e2e-abc5-634b0a29da0b",
 						version = 3,
 					},
 				},
@@ -779,6 +941,11 @@ local tbl =
 						{
 							
 							{
+								"7205cc82-6635-45af-a2d1-eb8d5b499065",
+								true,
+							},
+							
+							{
 								"d0fee26b-d5ac-43dd-bba5-b8aa1b51fc76",
 								true,
 							},
@@ -800,6 +967,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "d0fee26b-d5ac-43dd-bba5-b8aa1b51fc76",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "7205cc82-6635-45af-a2d1-eb8d5b499065",
 						version = 3,
 					},
 				},
@@ -903,6 +1083,11 @@ local tbl =
 						{
 							
 							{
+								"bbd965d4-1625-4a16-a2ac-9b19a669a5f6",
+								true,
+							},
+							
+							{
 								"2e5d4ae4-cb5b-38d9-a707-9f64aa83c113",
 								true,
 							},
@@ -924,6 +1109,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "2e5d4ae4-cb5b-38d9-a707-9f64aa83c113",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "bbd965d4-1625-4a16-a2ac-9b19a669a5f6",
 						version = 3,
 					},
 				},
@@ -1027,6 +1225,11 @@ local tbl =
 						{
 							
 							{
+								"d65316dd-1665-494f-99f4-4fbf3c6ad526",
+								true,
+							},
+							
+							{
 								"50264f3e-bd50-1e9a-80ca-148b12a90cc4",
 								true,
 							},
@@ -1048,6 +1251,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "50264f3e-bd50-1e9a-80ca-148b12a90cc4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "d65316dd-1665-494f-99f4-4fbf3c6ad526",
 						version = 3,
 					},
 				},
@@ -1085,6 +1301,11 @@ local tbl =
 						{
 							
 							{
+								"78a877ed-c266-405e-ac7a-1c03d8dcc34a",
+								true,
+							},
+							
+							{
 								"a4758618-35b6-49e3-b40c-557d50fcd5ea",
 								true,
 							},
@@ -1106,6 +1327,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "a4758618-35b6-49e3-b40c-557d50fcd5ea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "78a877ed-c266-405e-ac7a-1c03d8dcc34a",
 						version = 3,
 					},
 				},
@@ -1143,6 +1377,11 @@ local tbl =
 						{
 							
 							{
+								"f6a04f8f-643e-4eae-8a44-5560c6d83487",
+								true,
+							},
+							
+							{
 								"9649cb9f-ba11-51eb-a159-6e6688164d2e",
 								true,
 							},
@@ -1164,6 +1403,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "9649cb9f-ba11-51eb-a159-6e6688164d2e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "f6a04f8f-643e-4eae-8a44-5560c6d83487",
 						version = 3,
 					},
 				},
@@ -1201,6 +1453,11 @@ local tbl =
 						{
 							
 							{
+								"339a7688-82c6-48de-bf0a-281be1306bbe",
+								true,
+							},
+							
+							{
 								"8596f2c0-2b81-23d3-95c1-bc7c689e95ea",
 								true,
 							},
@@ -1222,6 +1479,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "8596f2c0-2b81-23d3-95c1-bc7c689e95ea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "339a7688-82c6-48de-bf0a-281be1306bbe",
 						version = 3,
 					},
 				},
@@ -1375,6 +1645,11 @@ local tbl =
 						{
 							
 							{
+								"7874fa14-57b0-456d-a6a0-88a839fd5fb1",
+								true,
+							},
+							
+							{
 								"b9ba5e28-fa3a-9c1d-8329-41472af9bf57",
 								true,
 							},
@@ -1396,6 +1671,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "b9ba5e28-fa3a-9c1d-8329-41472af9bf57",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "7874fa14-57b0-456d-a6a0-88a839fd5fb1",
 						version = 3,
 					},
 				},
@@ -1423,6 +1711,11 @@ local tbl =
 						{
 							
 							{
+								"43bf8f55-98e7-4752-93ff-ddc868089564",
+								true,
+							},
+							
+							{
 								"4bb8ccde-b010-0697-8a13-b8cdce099eb1",
 								true,
 							},
@@ -1444,6 +1737,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "4bb8ccde-b010-0697-8a13-b8cdce099eb1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "43bf8f55-98e7-4752-93ff-ddc868089564",
 						version = 3,
 					},
 				},
@@ -1481,6 +1787,11 @@ local tbl =
 						{
 							
 							{
+								"73b20066-efcf-4f36-b046-b87601e2f599",
+								true,
+							},
+							
+							{
 								"9312d659-ec2b-0f25-a1a2-02a49278f345",
 								true,
 							},
@@ -1502,6 +1813,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "9312d659-ec2b-0f25-a1a2-02a49278f345",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "73b20066-efcf-4f36-b046-b87601e2f599",
 						version = 3,
 					},
 				},
@@ -1539,6 +1863,11 @@ local tbl =
 						{
 							
 							{
+								"7e45a061-4613-4aea-8723-114096e2b287",
+								true,
+							},
+							
+							{
 								"a71efbcb-5b41-4391-a0a5-52dd3159eecb",
 								true,
 							},
@@ -1560,6 +1889,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This CE attack",
 						uuid = "a71efbcb-5b41-4391-a0a5-52dd3159eecb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "7e45a061-4613-4aea-8723-114096e2b287",
 						version = 3,
 					},
 				},
@@ -1587,6 +1929,11 @@ local tbl =
 						{
 							
 							{
+								"31f2818c-b15a-4426-8f0d-fcda78b7339f",
+								true,
+							},
+							
+							{
 								"6f8a6d6f-a7c9-dae9-a25d-e84e8514d23f",
 								true,
 							},
@@ -1608,6 +1955,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "6f8a6d6f-a7c9-dae9-a25d-e84e8514d23f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "31f2818c-b15a-4426-8f0d-fcda78b7339f",
 						version = 3,
 					},
 				},
@@ -1721,6 +2081,11 @@ local tbl =
 						{
 							
 							{
+								"69518838-4461-4145-beef-7fceb9e4f2bc",
+								true,
+							},
+							
+							{
 								"d80d5399-b3d9-c6ae-90e1-628975d93483",
 								true,
 							},
@@ -1742,6 +2107,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "d80d5399-b3d9-c6ae-90e1-628975d93483",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "69518838-4461-4145-beef-7fceb9e4f2bc",
 						version = 3,
 					},
 				},
@@ -1779,6 +2157,11 @@ local tbl =
 						{
 							
 							{
+								"5b75dbba-2199-4462-9b5a-5e6c77cb64a4",
+								true,
+							},
+							
+							{
 								"bca0f412-6956-c1c1-9f0e-50912e1942e9",
 								true,
 							},
@@ -1800,6 +2183,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "bca0f412-6956-c1c1-9f0e-50912e1942e9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "5b75dbba-2199-4462-9b5a-5e6c77cb64a4",
 						version = 3,
 					},
 				},
@@ -1837,6 +2233,11 @@ local tbl =
 						{
 							
 							{
+								"841b444f-29bd-43e9-8cdf-78568c57d23a",
+								true,
+							},
+							
+							{
 								"cba424cf-aa63-2c7f-9ee1-f53c36204ba2",
 								true,
 							},
@@ -1858,6 +2259,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "cba424cf-aa63-2c7f-9ee1-f53c36204ba2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "841b444f-29bd-43e9-8cdf-78568c57d23a",
 						version = 3,
 					},
 				},
@@ -1895,6 +2309,11 @@ local tbl =
 						{
 							
 							{
+								"e1af94c4-fd52-4f73-b7c5-da303b455c6e",
+								true,
+							},
+							
+							{
 								"3af1a93d-b860-b332-8051-541206fd3057",
 								true,
 							},
@@ -1916,6 +2335,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "CE knockback",
 						uuid = "3af1a93d-b860-b332-8051-541206fd3057",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "e1af94c4-fd52-4f73-b7c5-da303b455c6e",
 						version = 3,
 					},
 				},
@@ -2442,6 +2874,11 @@ local tbl =
 						{
 							
 							{
+								"97c5b9db-0393-4283-86a4-b2fe54f78203",
+								true,
+							},
+							
+							{
 								"7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
 								true,
 							},
@@ -2463,6 +2900,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This boss attack",
 						uuid = "7a0be7fb-b0ac-5682-b39b-ca1aec10eac6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "97c5b9db-0393-4283-86a4-b2fe54f78203",
 						version = 3,
 					},
 				},
@@ -2490,6 +2940,11 @@ local tbl =
 						{
 							
 							{
+								"a7547186-990d-4131-a850-4834b1f27ba3",
+								true,
+							},
+							
+							{
 								"7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
 								true,
 							},
@@ -2511,6 +2966,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Boss knockback",
 						uuid = "7d842786-2f7c-d9be-a2e5-caa314e2dc9f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "a7547186-990d-4131-a850-4834b1f27ba3",
 						version = 3,
 					},
 				},
@@ -2604,6 +3072,11 @@ local tbl =
 						{
 							
 							{
+								"2ae9bddc-b7e6-4ad1-a43a-2ee0e1e81adf",
+								true,
+							},
+							
+							{
 								"abbbd162-8173-468f-9b6e-c377428d1a19",
 								true,
 							},
@@ -2625,6 +3098,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ballistic Impact marker 261",
 						uuid = "abbbd162-8173-468f-9b6e-c377428d1a19",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "2ae9bddc-b7e6-4ad1-a43a-2ee0e1e81adf",
 						version = 3,
 					},
 				},
@@ -2719,6 +3205,11 @@ local tbl =
 						{
 							
 							{
+								"fc4bf2b9-076a-48a6-8fb6-22e4d987e300",
+								true,
+							},
+							
+							{
 								"6b8a8b8d-5b1f-a089-92ee-549cf441c2e4",
 								true,
 							},
@@ -2740,6 +3231,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Terminus Est 24327 in Zadnor",
 						uuid = "6b8a8b8d-5b1f-a089-92ee-549cf441c2e4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "fc4bf2b9-076a-48a6-8fb6-22e4d987e300",
 						version = 3,
 					},
 				},
@@ -2786,6 +3290,11 @@ local tbl =
 						{
 							
 							{
+								"3ee159ec-ef02-4116-b3e9-1939c2e2e4b2",
+								true,
+							},
+							
+							{
 								"5f0ccf6a-c36a-664f-8507-dc92050abb9a",
 								true,
 							},
@@ -2807,6 +3316,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Beast cast in Zadnor",
 						uuid = "5f0ccf6a-c36a-664f-8507-dc92050abb9a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "3ee159ec-ef02-4116-b3e9-1939c2e2e4b2",
 						version = 3,
 					},
 				},
@@ -2834,6 +3356,11 @@ local tbl =
 						{
 							
 							{
+								"ae4b5243-83ee-4b98-834b-3b446a0058f6",
+								true,
+							},
+							
+							{
 								"94933bbc-1383-89e3-add3-71432a85962d",
 								true,
 							},
@@ -2855,6 +3382,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Vortical Orb in Zadnor",
 						uuid = "94933bbc-1383-89e3-add3-71432a85962d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "ae4b5243-83ee-4b98-834b-3b446a0058f6",
 						version = 3,
 					},
 				},
@@ -2911,6 +3451,11 @@ local tbl =
 						{
 							
 							{
+								"3636a762-ecac-45ef-8eb2-eea6016998b5",
+								true,
+							},
+							
+							{
 								"f0077166-34fd-f930-952d-69c33fff7f2d",
 								true,
 							},
@@ -2932,6 +3477,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This boss attack",
 						uuid = "f0077166-34fd-f930-952d-69c33fff7f2d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "3636a762-ecac-45ef-8eb2-eea6016998b5",
 						version = 3,
 					},
 				},
@@ -2997,6 +3555,11 @@ local tbl =
 						{
 							
 							{
+								"dca20230-2272-491d-9d4f-9420747680c6",
+								true,
+							},
+							
+							{
 								"56c3b0cc-0221-2aa5-8bfc-edaa004dd15c",
 								true,
 							},
@@ -3018,6 +3581,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ambient Pulsation 23694 in Zadnor",
 						uuid = "56c3b0cc-0221-2aa5-8bfc-edaa004dd15c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "dca20230-2272-491d-9d4f-9420747680c6",
 						version = 3,
 					},
 				},
@@ -3093,6 +3669,11 @@ local tbl =
 						{
 							
 							{
+								"dec7f185-73fa-4674-9730-5fa3621334ad",
+								true,
+							},
+							
+							{
 								"ebafbea0-1837-25e3-88bf-480f75e6e33b",
 								true,
 							},
@@ -3114,6 +3695,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This boss attack",
 						uuid = "ebafbea0-1837-25e3-88bf-480f75e6e33b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "dec7f185-73fa-4674-9730-5fa3621334ad",
 						version = 3,
 					},
 				},
@@ -3473,6 +4067,11 @@ local tbl =
 						{
 							
 							{
+								"0e9053c1-07dd-4439-8fa7-edac34cd034e",
+								true,
+							},
+							
+							{
 								"564362e9-6a44-fdbe-ac0f-9873e25a2707",
 								true,
 							},
@@ -3494,6 +4093,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "This boss attack",
 						uuid = "564362e9-6a44-fdbe-ac0f-9873e25a2707",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "0e9053c1-07dd-4439-8fa7-edac34cd034e",
 						version = 3,
 					},
 				},
@@ -3521,6 +4133,11 @@ local tbl =
 						{
 							
 							{
+								"cc67b230-ddf7-48a5-bc7f-fab3a821c784",
+								true,
+							},
+							
+							{
 								"ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
 								true,
 							},
@@ -3542,6 +4159,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Boss knockback",
 						uuid = "ffbb4f83-c87d-281e-9941-81bd4ba13d3e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "cc67b230-ddf7-48a5-bc7f-fab3a821c784",
 						version = 3,
 					},
 				},
@@ -4266,6 +4896,11 @@ local tbl =
 						{
 							
 							{
+								"af92e80b-ba47-4cf0-96e2-54274fc4e31d",
+								true,
+							},
+							
+							{
 								"e71eee99-ca96-e51e-aadf-73ff5c39e74e",
 								true,
 							},
@@ -4287,6 +4922,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Map effect 26/27 near the corridor",
 						uuid = "e71eee99-ca96-e51e-aadf-73ff5c39e74e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "af92e80b-ba47-4cf0-96e2-54274fc4e31d",
 						version = 3,
 					},
 				},

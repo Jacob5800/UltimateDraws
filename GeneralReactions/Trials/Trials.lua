@@ -46,6 +46,11 @@ local tbl =
 						{
 							
 							{
+								"b384ef8a-48e8-4003-9d9d-912d86efd939",
+								true,
+							},
+							
+							{
 								"480e86f2-fc78-4b3c-83f9-8292036a890a",
 								true,
 							},
@@ -84,6 +89,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "480e86f2-fc78-4b3c-83f9-8292036a890a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1045,
+						name = "Map 1045",
+						uuid = "b384ef8a-48e8-4003-9d9d-912d86efd939",
 						version = 3,
 					},
 				},
@@ -396,6 +414,11 @@ local tbl =
 						{
 							
 							{
+								"9f462e96-82f4-41ca-8d13-edd460be62ea",
+								true,
+							},
+							
+							{
 								"577be2cb-953b-df47-9ae0-09df1ba9f177",
 								true,
 							},
@@ -418,6 +441,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Infernal Nail appeared",
 						uuid = "577be2cb-953b-df47-9ae0-09df1ba9f177",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1045,
+						name = "Map 1045",
+						uuid = "9f462e96-82f4-41ca-8d13-edd460be62ea",
 						version = 3,
 					},
 				},
@@ -466,6 +502,11 @@ local tbl =
 						{
 							
 							{
+								"aa257d55-3c0e-4701-b1b5-e69596cd7f5a",
+								true,
+							},
+							
+							{
 								"6e003151-3320-cff7-8ffd-8061dc861eac",
 								true,
 							},
@@ -488,6 +529,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "6e003151-3320-cff7-8ffd-8061dc861eac",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 293,
+						name = "Map 293",
+						uuid = "aa257d55-3c0e-4701-b1b5-e69596cd7f5a",
 						version = 3,
 					},
 				},
@@ -586,6 +640,11 @@ local tbl =
 						{
 							
 							{
+								"a85d27e5-4959-4f6e-857e-ecfc6590d4f3",
+								true,
+							},
+							
+							{
 								"52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
 								true,
 							},
@@ -608,6 +667,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Heart or gaol appeared",
 						uuid = "52c8f3ca-7259-0f5c-bf53-199c9f5adf7b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 293,
+						name = "Map 293",
+						uuid = "a85d27e5-4959-4f6e-857e-ecfc6590d4f3",
 						version = 3,
 					},
 				},
@@ -644,6 +716,11 @@ local tbl =
 						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings and settings.DutyHelper then settings.DutyHelper.enabled = false end\nif settings and settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"28ee9158-a397-4cdc-807a-1219f449e1b5",
+								true,
+							},
 							
 							{
 								"d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
@@ -684,6 +761,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "d7f9ffe8-648c-457c-b55a-39dd88ecd2c7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 293,
+						name = "Map 293",
+						uuid = "28ee9158-a397-4cdc-807a-1219f449e1b5",
 						version = 3,
 					},
 				},
@@ -1046,6 +1136,11 @@ local tbl =
 						{
 							
 							{
+								"6dbee6fa-3e6c-40b2-a7a9-f72649ab4ca1",
+								true,
+							},
+							
+							{
 								"3ccd38c1-351a-4afb-82b2-6cff45ff2491",
 								true,
 							},
@@ -1083,6 +1178,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "3ccd38c1-351a-4afb-82b2-6cff45ff2491",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 368,
+						name = "Map 368",
+						uuid = "6dbee6fa-3e6c-40b2-a7a9-f72649ab4ca1",
 						version = 3,
 					},
 				},
@@ -1175,6 +1283,11 @@ local tbl =
 						{
 							
 							{
+								"3b918c8e-c593-480b-9257-6e813bd9726d",
+								true,
+							},
+							
+							{
 								"c1224438-496d-4dc8-b110-2b3b0a48624e",
 								true,
 							},
@@ -1212,6 +1325,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "c1224438-496d-4dc8-b110-2b3b0a48624e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 368,
+						name = "Map 368",
+						uuid = "3b918c8e-c593-480b-9257-6e813bd9726d",
 						version = 3,
 					},
 				},
@@ -1269,6 +1395,11 @@ local tbl =
 						{
 							
 							{
+								"800fc4dd-5de4-4d61-932e-35ffa9913384",
+								true,
+							},
+							
+							{
 								"0b2a1c8d-a557-bdc5-b2a6-d3f5fde5ce7b",
 								true,
 							},
@@ -1290,6 +1421,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "0b2a1c8d-a557-bdc5-b2a6-d3f5fde5ce7b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 369,
+						name = "Map 369",
+						uuid = "800fc4dd-5de4-4d61-932e-35ffa9913384",
 						version = 3,
 					},
 				},
@@ -1317,6 +1461,11 @@ local tbl =
 						{
 							
 							{
+								"b0c71bda-9f0f-47ca-a9bb-53d9c10bf257",
+								true,
+							},
+							
+							{
 								"b557d1fd-b523-d122-bf18-84cac0ba0b65",
 								true,
 							},
@@ -1338,6 +1487,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "b557d1fd-b523-d122-bf18-84cac0ba0b65",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 369,
+						name = "Map 369",
+						uuid = "b0c71bda-9f0f-47ca-a9bb-53d9c10bf257",
 						version = 3,
 					},
 				},
@@ -1425,6 +1587,11 @@ local tbl =
 						{
 							
 							{
+								"49b238c0-a7a6-40c0-838d-e96dc89330d2",
+								true,
+							},
+							
+							{
 								"6705835a-daa3-404a-bde9-e5cc097311e1",
 								true,
 							},
@@ -1462,6 +1629,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "6705835a-daa3-404a-bde9-e5cc097311e1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 369,
+						name = "Map 369",
+						uuid = "49b238c0-a7a6-40c0-838d-e96dc89330d2",
 						version = 3,
 					},
 				},
@@ -1554,6 +1734,11 @@ local tbl =
 						{
 							
 							{
+								"aeaee070-aefc-4b4d-b082-7764854003a4",
+								true,
+							},
+							
+							{
 								"0b2fc359-11a0-48ae-846a-589434ca23f8",
 								true,
 							},
@@ -1591,6 +1776,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "0b2fc359-11a0-48ae-846a-589434ca23f8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 369,
+						name = "Map 369",
+						uuid = "aeaee070-aefc-4b4d-b082-7764854003a4",
 						version = 3,
 					},
 				},
@@ -1752,6 +1950,11 @@ local tbl =
 						{
 							
 							{
+								"b69824c8-c02c-4f63-8aed-36c2019fa5ed",
+								true,
+							},
+							
+							{
 								"0cfe2165-1e85-42b3-b3e3-f4606b5c232f",
 								true,
 							},
@@ -1792,6 +1995,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							364,
+							1067,
+						},
+						name = "Maps 364/1067",
+						uuid = "b69824c8-c02c-4f63-8aed-36c2019fa5ed",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "A Realm Reborn/Thornmarch (Hard)/AutoSim",
 			eventType = 3,
@@ -1827,6 +2047,11 @@ local tbl =
 						{
 							
 							{
+								"b662833f-b3a2-421f-bfe2-b74c0e28e3ae",
+								true,
+							},
+							
+							{
 								"92821842-4c92-6fc5-b76a-89017119b74d",
 								true,
 							},
@@ -1848,6 +2073,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked moogle attack",
 						uuid = "92821842-4c92-6fc5-b76a-89017119b74d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							364,
+							1067,
+						},
+						name = "Maps 364/1067",
+						uuid = "b662833f-b3a2-421f-bfe2-b74c0e28e3ae",
 						version = 3,
 					},
 				},
@@ -1876,6 +2118,11 @@ local tbl =
 						{
 							
 							{
+								"ac9c36b4-56f1-4c77-aab9-4e3dde8fc636",
+								true,
+							},
+							
+							{
 								"3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
 								true,
 							},
@@ -1897,6 +2144,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Stack marker",
 						uuid = "3dc2cc82-f7c0-746a-88e8-b22be3bab9eb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							364,
+							1067,
+						},
+						name = "Maps 364/1067",
+						uuid = "ac9c36b4-56f1-4c77-aab9-4e3dde8fc636",
 						version = 3,
 					},
 				},
@@ -1945,6 +2209,11 @@ local tbl =
 						{
 							
 							{
+								"10dbf641-5df4-44b2-b9a3-df91ef95d580",
+								true,
+							},
+							
+							{
 								"6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
 								true,
 							},
@@ -1966,6 +2235,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "6e554ae3-eac3-7c0a-8f9b-74556c2cbeff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 374,
+						name = "Map 374",
+						uuid = "10dbf641-5df4-44b2-b9a3-df91ef95d580",
 						version = 3,
 					},
 				},
@@ -2001,6 +2283,11 @@ local tbl =
 						actionLua = "local settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"e6a9cdcb-bb9d-4628-98fa-c1a43b435890",
+								true,
+							},
 							
 							{
 								"0f899eac-8ac7-4f88-af35-2f7bb953e75e",
@@ -2040,6 +2327,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "0f899eac-8ac7-4f88-af35-2f7bb953e75e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 374,
+						name = "Map 374",
+						uuid = "e6a9cdcb-bb9d-4628-98fa-c1a43b435890",
 						version = 3,
 					},
 				},
@@ -2132,6 +2432,11 @@ local tbl =
 						{
 							
 							{
+								"2f1a97ef-b699-446a-9144-6a130ac1fae4",
+								true,
+							},
+							
+							{
 								"8e22e5db-18b4-4744-97a4-096fe250ac3f",
 								true,
 							},
@@ -2169,6 +2474,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "8e22e5db-18b4-4744-97a4-096fe250ac3f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 374,
+						name = "Map 374",
+						uuid = "2f1a97ef-b699-446a-9144-6a130ac1fae4",
 						version = 3,
 					},
 				},
@@ -2275,6 +2593,11 @@ local tbl =
 						{
 							
 							{
+								"7ade9eb2-56af-4835-9ca1-f40cad91083d",
+								true,
+							},
+							
+							{
 								"c1dd3f0d-aefc-4775-91f4-575d6cf1441b",
 								true,
 							},
@@ -2315,6 +2638,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "7ade9eb2-56af-4835-9ca1-f40cad91083d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
 			eventType = 18,
@@ -2337,6 +2673,11 @@ local tbl =
 						actionLua = "data.bismarckClouds=data.bismarckClouds or {}\ndata.bismarckClouds[eventArgs.entityID]=true\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"6dfaba4f-6442-44ff-b2e8-d1ca6ac3942c",
+								true,
+							},
 							
 							{
 								"f7231332-1fbb-40e9-886b-7fb447d8c9a7",
@@ -2379,6 +2720,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "6dfaba4f-6442-44ff-b2e8-d1ca6ac3942c",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Heavensward/The Limitless Blue (Hard)/Draws",
 			eventType = 5,
@@ -2401,6 +2755,11 @@ local tbl =
 						actionLua = "local clouds=data.bismarckClouds\nif clouds then clouds[eventArgs.entityID]=nil end\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"e3c9c08e-72ba-4411-83c3-13c034873c57",
+								true,
+							},
 							
 							{
 								"79f0aec6-ee2b-4474-99bf-d4c8ab152695",
@@ -2440,6 +2799,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "79f0aec6-ee2b-4474-99bf-d4c8ab152695",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "e3c9c08e-72ba-4411-83c3-13c034873c57",
 						version = 3,
 					},
 				},
@@ -2532,6 +2904,11 @@ local tbl =
 						{
 							
 							{
+								"dd97abac-4007-48d1-9909-8a17a94ea653",
+								true,
+							},
+							
+							{
 								"d2201162-2b87-4ed9-9ad9-72b105722679",
 								true,
 							},
@@ -2569,6 +2946,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "d2201162-2b87-4ed9-9ad9-72b105722679",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "dd97abac-4007-48d1-9909-8a17a94ea653",
 						version = 3,
 					},
 				},
@@ -2799,6 +3189,11 @@ local tbl =
 						{
 							
 							{
+								"17921782-1a84-4a2b-a139-e1f569511155",
+								true,
+							},
+							
+							{
 								"e56c520e-405b-4279-94ad-fbe019487e7e",
 								true,
 							},
@@ -2852,6 +3247,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "e56c520e-405b-4279-94ad-fbe019487e7e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "17921782-1a84-4a2b-a139-e1f569511155",
 						version = 3,
 					},
 				},
@@ -2957,6 +3365,11 @@ local tbl =
 						{
 							
 							{
+								"63e350d5-b835-4e98-9361-aefaa8af238b",
+								true,
+							},
+							
+							{
 								"fa293c26-0c25-2cc7-a3b8-3d6076d13161",
 								true,
 							},
@@ -2978,6 +3391,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "fa293c26-0c25-2cc7-a3b8-3d6076d13161",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "63e350d5-b835-4e98-9361-aefaa8af238b",
 						version = 3,
 					},
 				},
@@ -3055,6 +3481,11 @@ local tbl =
 						{
 							
 							{
+								"1d6f62f6-d86f-487f-bf8a-54ff29751e06",
+								true,
+							},
+							
+							{
 								"f792ee1c-2fb8-27bd-8ff5-6847c3484a5b",
 								true,
 							},
@@ -3076,6 +3507,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "f792ee1c-2fb8-27bd-8ff5-6847c3484a5b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "1d6f62f6-d86f-487f-bf8a-54ff29751e06",
 						version = 3,
 					},
 				},
@@ -3113,6 +3557,11 @@ local tbl =
 						{
 							
 							{
+								"3346da53-df59-4d7f-80e0-05610e05dea9",
+								true,
+							},
+							
+							{
 								"2c450b9e-a8aa-4ba7-a5e8-f69feee5d512",
 								true,
 							},
@@ -3135,6 +3584,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "2c450b9e-a8aa-4ba7-a5e8-f69feee5d512",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "3346da53-df59-4d7f-80e0-05610e05dea9",
 						version = 3,
 					},
 				},
@@ -3161,6 +3623,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"fa78925b-cf01-4348-8d9b-9110e51f0002",
+								true,
+							},
 							
 							{
 								"a93a096b-4913-5324-ba92-a3c33039dd31",
@@ -3205,6 +3672,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "fa78925b-cf01-4348-8d9b-9110e51f0002",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Heavensward/The Singularity Reactor/King Thordan/Mitigations",
 			eventType = 2,
@@ -3241,6 +3721,11 @@ local tbl =
 						{
 							
 							{
+								"5415271e-d14f-4fc2-9851-d301298bb169",
+								true,
+							},
+							
+							{
 								"cfea4685-40c8-4cbf-9ce9-5d0623aaa32d",
 								true,
 							},
@@ -3262,6 +3747,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "cfea4685-40c8-4cbf-9ce9-5d0623aaa32d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "5415271e-d14f-4fc2-9851-d301298bb169",
 						version = 3,
 					},
 				},
@@ -3298,6 +3796,11 @@ local tbl =
 						actionLua = "gStartCombat = false\nlocal settings = AnyoneCore and AnyoneCore.Settings\nif settings then\n    if settings.DutyHelper then settings.DutyHelper.enabled = false end\n    if settings.PrepullHelper then settings.PrepullHelper.enabled = false end\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"e266c5a4-c4a8-487e-9706-7541f8173f2e",
+								true,
+							},
 							
 							{
 								"c60ccf03-bc7f-402a-9833-246180d8b84b",
@@ -3337,6 +3840,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "c60ccf03-bc7f-402a-9833-246180d8b84b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "e266c5a4-c4a8-487e-9706-7541f8173f2e",
 						version = 3,
 					},
 				},
@@ -3429,6 +3945,11 @@ local tbl =
 						{
 							
 							{
+								"99714238-b7ab-4693-a26c-ef1c32f9ccd3",
+								true,
+							},
+							
+							{
 								"7718fcb1-0c3a-41b5-ac6a-a1f1f9822cd8",
 								true,
 							},
@@ -3466,6 +3987,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "7718fcb1-0c3a-41b5-ac6a-a1f1f9822cd8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 437,
+						name = "Map 437",
+						uuid = "99714238-b7ab-4693-a26c-ef1c32f9ccd3",
 						version = 3,
 					},
 				},
@@ -3843,6 +4377,11 @@ local tbl =
 						{
 							
 							{
+								"97b39678-a2e4-423f-84cd-b7439d50b2a4",
+								true,
+							},
+							
+							{
 								"b429a032-75da-413b-bfc6-76c36b7c4e92",
 								true,
 							},
@@ -3880,6 +4419,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "b429a032-75da-413b-bfc6-76c36b7c4e92",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 576,
+						name = "Map 576",
+						uuid = "97b39678-a2e4-423f-84cd-b7439d50b2a4",
 						version = 3,
 					},
 				},
@@ -3972,6 +4524,11 @@ local tbl =
 						{
 							
 							{
+								"7a0af7ef-65b7-4c1f-9574-906e8ba2e129",
+								true,
+							},
+							
+							{
 								"9e5cf351-74f2-47fc-acaa-87c71881a129",
 								true,
 							},
@@ -4009,6 +4566,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "9e5cf351-74f2-47fc-acaa-87c71881a129",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 576,
+						name = "Map 576",
+						uuid = "7a0af7ef-65b7-4c1f-9574-906e8ba2e129",
 						version = 3,
 					},
 				},
@@ -4143,6 +4713,11 @@ local tbl =
 						{
 							
 							{
+								"e7a0b2a7-358b-4139-98f1-52f16dc001bf",
+								true,
+							},
+							
+							{
 								"2f769289-01d4-4a63-a695-20bc00696d9a",
 								true,
 							},
@@ -4180,6 +4755,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "2f769289-01d4-4a63-a695-20bc00696d9a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 637,
+						name = "Map 637",
+						uuid = "e7a0b2a7-358b-4139-98f1-52f16dc001bf",
 						version = 3,
 					},
 				},
@@ -4272,6 +4860,11 @@ local tbl =
 						{
 							
 							{
+								"41cb40bd-1798-4d7c-95bc-58a41ee8d8f7",
+								true,
+							},
+							
+							{
 								"bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
 								true,
 							},
@@ -4309,6 +4902,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "bd16fbc8-1a3f-4cdc-a3ac-102253dcef7b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 637,
+						name = "Map 637",
+						uuid = "41cb40bd-1798-4d7c-95bc-58a41ee8d8f7",
 						version = 3,
 					},
 				},
@@ -4453,6 +5059,11 @@ local tbl =
 						{
 							
 							{
+								"5d3231eb-fc1c-4e72-9ccb-24c39ee1bf95",
+								true,
+							},
+							
+							{
 								"868aab54-7675-42d2-b7e9-781013ad4835",
 								true,
 							},
@@ -4490,6 +5101,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "868aab54-7675-42d2-b7e9-781013ad4835",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 674,
+						name = "Map 674",
+						uuid = "5d3231eb-fc1c-4e72-9ccb-24c39ee1bf95",
 						version = 3,
 					},
 				},
@@ -4582,6 +5206,11 @@ local tbl =
 						{
 							
 							{
+								"8910e736-82ed-4ddc-bff7-5483c6ec22de",
+								true,
+							},
+							
+							{
 								"a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
 								true,
 							},
@@ -4619,6 +5248,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "a8d8c1cf-05c0-40b4-bb3d-2249f94f025e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 674,
+						name = "Map 674",
+						uuid = "8910e736-82ed-4ddc-bff7-5483c6ec22de",
 						version = 3,
 					},
 				},
@@ -4753,6 +5395,11 @@ local tbl =
 						{
 							
 							{
+								"e5527aa3-75de-4212-ab07-8bfe063911f9",
+								true,
+							},
+							
+							{
 								"e8611e68-7796-4fb6-be3e-e6946d3b6159",
 								true,
 							},
@@ -4790,6 +5437,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "e8611e68-7796-4fb6-be3e-e6946d3b6159",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 679,
+						name = "Map 679",
+						uuid = "e5527aa3-75de-4212-ab07-8bfe063911f9",
 						version = 3,
 					},
 				},
@@ -4882,6 +5542,11 @@ local tbl =
 						{
 							
 							{
+								"ac6e07bd-d8b9-4733-83a8-cebd2fda89ba",
+								true,
+							},
+							
+							{
 								"b79ed46b-0951-4ae0-9c11-411742581d23",
 								true,
 							},
@@ -4919,6 +5584,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "b79ed46b-0951-4ae0-9c11-411742581d23",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 679,
+						name = "Map 679",
+						uuid = "ac6e07bd-d8b9-4733-83a8-cebd2fda89ba",
 						version = 3,
 					},
 				},
@@ -5053,6 +5731,11 @@ local tbl =
 						{
 							
 							{
+								"42523340-c6f1-4e82-a3df-ea99e3697023",
+								true,
+							},
+							
+							{
 								"382dee37-344a-4825-b8cf-145b04e4d9ca",
 								true,
 							},
@@ -5090,6 +5773,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "382dee37-344a-4825-b8cf-145b04e4d9ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 746,
+						name = "Map 746",
+						uuid = "42523340-c6f1-4e82-a3df-ea99e3697023",
 						version = 3,
 					},
 				},
@@ -5182,6 +5878,11 @@ local tbl =
 						{
 							
 							{
+								"46313cbc-0f9d-40a5-b245-673a96e376a7",
+								true,
+							},
+							
+							{
 								"5bbeff6a-d297-490e-84ee-5a67648ab841",
 								true,
 							},
@@ -5219,6 +5920,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "5bbeff6a-d297-490e-84ee-5a67648ab841",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 746,
+						name = "Map 746",
+						uuid = "46313cbc-0f9d-40a5-b245-673a96e376a7",
 						version = 3,
 					},
 				},
@@ -5334,6 +6048,11 @@ local tbl =
 						{
 							
 							{
+								"da20eb54-6456-4a0f-9a03-e3e6829bbdd2",
+								true,
+							},
+							
+							{
 								"37e5ea6d-7a67-4487-8bb6-13b658244e08",
 								true,
 							},
@@ -5371,6 +6090,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "37e5ea6d-7a67-4487-8bb6-13b658244e08",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 778,
+						name = "Map 778",
+						uuid = "da20eb54-6456-4a0f-9a03-e3e6829bbdd2",
 						version = 3,
 					},
 				},
@@ -5463,6 +6195,11 @@ local tbl =
 						{
 							
 							{
+								"0b4cd1ae-4e7e-45b9-828d-87b6d74b6b11",
+								true,
+							},
+							
+							{
 								"b97c3ded-876d-40a0-a047-ab028729618f",
 								true,
 							},
@@ -5500,6 +6237,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "b97c3ded-876d-40a0-a047-ab028729618f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 778,
+						name = "Map 778",
+						uuid = "0b4cd1ae-4e7e-45b9-828d-87b6d74b6b11",
 						version = 3,
 					},
 				},
@@ -5739,6 +6489,11 @@ local tbl =
 						{
 							
 							{
+								"73c1b884-0245-4a7e-ba3c-b06e32e1e2ae",
+								true,
+							},
+							
+							{
 								"e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
 								true,
 							},
@@ -5776,6 +6531,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "e8d49c84-a923-4c36-bf3b-b8825cf3b73d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "73c1b884-0245-4a7e-ba3c-b06e32e1e2ae",
 						version = 3,
 					},
 				},
@@ -5861,6 +6629,11 @@ local tbl =
 						{
 							
 							{
+								"d8509b38-3e7f-46f5-9e48-2ce4d656a01a",
+								true,
+							},
+							
+							{
 								"8e8be34d-8306-3a45-bf41-7c95600318ec",
 								true,
 							},
@@ -5882,6 +6655,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked Suzaku attack",
 						uuid = "8e8be34d-8306-3a45-bf41-7c95600318ec",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "d8509b38-3e7f-46f5-9e48-2ce4d656a01a",
 						version = 3,
 					},
 				},
@@ -5959,6 +6745,11 @@ local tbl =
 						{
 							
 							{
+								"8b59f8a9-1ded-4754-b7ec-12799fc446d7",
+								true,
+							},
+							
+							{
 								"33f152e3-ffd2-889e-b1c4-891f36ae867a",
 								true,
 							},
@@ -5980,6 +6771,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Called Suzaku cast",
 						uuid = "33f152e3-ffd2-889e-b1c4-891f36ae867a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "8b59f8a9-1ded-4754-b7ec-12799fc446d7",
 						version = 3,
 					},
 				},
@@ -6145,6 +6949,11 @@ local tbl =
 						{
 							
 							{
+								"dc941acd-17b1-4b0c-9406-284df3fa776c",
+								true,
+							},
+							
+							{
 								"476c04ab-4d94-66ca-b037-afc88fb07ab5",
 								true,
 							},
@@ -6166,6 +6975,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Lady tethered to self",
 						uuid = "476c04ab-4d94-66ca-b037-afc88fb07ab5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "dc941acd-17b1-4b0c-9406-284df3fa776c",
 						version = 3,
 					},
 				},
@@ -6194,6 +7016,11 @@ local tbl =
 						{
 							
 							{
+								"1c5029ea-56a3-402a-914f-9a4c34aaa5bd",
+								true,
+							},
+							
+							{
 								"1dc26fe1-376e-dfe5-b058-38faf69c05bd",
 								true,
 							},
@@ -6215,6 +7042,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Arrow floor object",
 						uuid = "1dc26fe1-376e-dfe5-b058-38faf69c05bd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "1c5029ea-56a3-402a-914f-9a4c34aaa5bd",
 						version = 3,
 					},
 				},
@@ -6350,6 +7190,11 @@ local tbl =
 						{
 							
 							{
+								"fc096e7d-d3f5-425e-95b3-1e5f874e39f0",
+								true,
+							},
+							
+							{
 								"f919a51d-d944-22ea-b0e9-b7aed2f08eed",
 								true,
 							},
@@ -6371,6 +7216,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ruthless Refrain channel",
 						uuid = "f919a51d-d944-22ea-b0e9-b7aed2f08eed",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "fc096e7d-d3f5-425e-95b3-1e5f874e39f0",
 						version = 3,
 					},
 				},
@@ -6563,6 +7421,11 @@ local tbl =
 						{
 							
 							{
+								"95597d81-2d74-418d-9bb8-19da2aa78857",
+								true,
+							},
+							
+							{
 								"e768c5e7-b91c-42a4-8f5a-28ab3109a470",
 								true,
 							},
@@ -6600,6 +7463,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "e768c5e7-b91c-42a4-8f5a-28ab3109a470",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 846,
+						name = "Map 846",
+						uuid = "95597d81-2d74-418d-9bb8-19da2aa78857",
 						version = 3,
 					},
 				},
@@ -6692,6 +7568,11 @@ local tbl =
 						{
 							
 							{
+								"d222d37f-2d82-4c58-b20e-3ffe301cb73e",
+								true,
+							},
+							
+							{
 								"fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
 								true,
 							},
@@ -6729,6 +7610,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "fbc1517f-f98b-4c70-8d66-d89446ffcb4b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 846,
+						name = "Map 846",
+						uuid = "d222d37f-2d82-4c58-b20e-3ffe301cb73e",
 						version = 3,
 					},
 				},
@@ -6903,6 +7797,11 @@ local tbl =
 						{
 							
 							{
+								"45e3766b-d210-4871-bc36-25fd423fe2f0",
+								true,
+							},
+							
+							{
 								"67f33296-533f-a0be-8920-ddeb186e4951",
 								true,
 							},
@@ -6924,6 +7823,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "67f33296-533f-a0be-8920-ddeb186e4951",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 846,
+						name = "Map 846",
+						uuid = "45e3766b-d210-4871-bc36-25fd423fe2f0",
 						version = 3,
 					},
 				},
@@ -7001,6 +7913,11 @@ local tbl =
 						{
 							
 							{
+								"6a61d00e-4a8a-40dd-8dde-be0fb74c0b1a",
+								true,
+							},
+							
+							{
 								"6e6e32c7-9af4-1025-b8e7-946d9a9265ed",
 								true,
 							},
@@ -7022,6 +7939,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "6e6e32c7-9af4-1025-b8e7-946d9a9265ed",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 846,
+						name = "Map 846",
+						uuid = "6a61d00e-4a8a-40dd-8dde-be0fb74c0b1a",
 						version = 3,
 					},
 				},
@@ -8348,6 +9278,11 @@ local tbl =
 						{
 							
 							{
+								"9c7550d8-f056-4df8-918b-9a4287516953",
+								true,
+							},
+							
+							{
 								"74b074ed-fc48-4ef8-a00a-ec51709ccaae",
 								true,
 							},
@@ -8404,6 +9339,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "9c7550d8-f056-4df8-918b-9a4287516953",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 2,
@@ -8426,6 +9374,11 @@ local tbl =
 						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\nlocal f=data.seatForecast\nif not f or Argus.getEntityModel(eventArgs.entityID)~=11742 then return end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" or t<=f.cutsceneEnd then return end\nf.returned=true\nf.publish(f.leave,f.cutsceneStart,f.cutsceneEnd,t,t+289)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"d3b8848c-90e9-40f2-8416-43e60f6a348a",
+								true,
+							},
 							
 							{
 								"71303667-0bb0-400e-b8ff-3bfaf61ef6f5",
@@ -8484,6 +9437,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "d3b8848c-90e9-40f2-8416-43e60f6a348a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 26,
@@ -8506,6 +9472,11 @@ local tbl =
 						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Log 22-11: boss untargetable at 136.907 s (model 11741), 8 s before the Absolute Teleport cast ends. An earlier pull left at 115.5 s.\nlocal f=data.seatForecast\nif not f or Argus.getEntityModel(eventArgs.entityID)~=11741 then return end\nlocal t=TensorCore.API.TensorACR.getAutoSimTime()\nif type(t)~=\"number\" or t<60 or t>210 then return end\nlocal offset=t-136.907\nf.synced=true\nf.leave=f.leave+offset\nf.cutsceneStart=f.cutsceneStart+offset\nf.cutsceneEnd=f.cutsceneEnd+offset\nf.resume=f.resume+offset\nf.publish(f.leave,f.cutsceneStart,f.cutsceneEnd,f.resume,585+offset)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"3bbb64df-1972-443d-aeb2-2de0f44de050",
+								true,
+							},
 							
 							{
 								"3ed35408-56ee-4c73-8a68-cb33350e653b",
@@ -8548,6 +9519,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "3bbb64df-1972-443d-aeb2-2de0f44de050",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/AutoSim",
 			eventType = 26,
@@ -8580,6 +9564,11 @@ local tbl =
 						actionLua = "local e=eventArgs\nlocal id=e.spellID\nif id==20242 or id==20243 then\n    data.seatImbued=id==20242 and \"stop\" or \"move\"\nelse\n    local mode\n    if id==20270 then mode=\"stop\"\n    elseif id==20269 then mode=\"move\"\n    else mode=data.seatImbued;data.seatImbued=nil end\n    if mode then\n        data.seatMotion={mode=mode,finish=Now()+(e.channelTimeMax+0.3)*1000}\n        AnyoneCore.Shotcall(mode==\"stop\" and \"Stop. No actions\" or \"Keep moving\",true,3,true)\n    end\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"e111d957-d809-4573-b661-e884716715a1",
+								true,
+							},
 							
 							{
 								"0ab388c4-2973-4725-abb3-3b4d6fe4eb04",
@@ -8619,6 +9608,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "0ab388c4-2973-4725-abb3-3b4d6fe4eb04",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "e111d957-d809-4573-b661-e884716715a1",
 						version = 3,
 					},
 				},
@@ -9030,6 +10032,11 @@ local tbl =
 						{
 							
 							{
+								"dd6e6e58-878d-4b5d-9624-0f105cc2df93",
+								true,
+							},
+							
+							{
 								"092e109b-2f60-413f-89c7-54aea660995b",
 								true,
 							},
@@ -9067,6 +10074,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty map",
 						uuid = "092e109b-2f60-413f-89c7-54aea660995b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "dd6e6e58-878d-4b5d-9624-0f105cc2df93",
 						version = 3,
 					},
 				},
@@ -9172,6 +10192,11 @@ local tbl =
 						{
 							
 							{
+								"7028a4f8-7e69-4c9b-b3c8-1599cf1a875f",
+								true,
+							},
+							
+							{
 								"b4adc4e5-6f4d-a043-9dfa-4ec420b9ff60",
 								true,
 							},
@@ -9193,6 +10218,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Suiton: San channel",
 						uuid = "b4adc4e5-6f4d-a043-9dfa-4ec420b9ff60",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "7028a4f8-7e69-4c9b-b3c8-1599cf1a875f",
 						version = 3,
 					},
 				},
@@ -9295,6 +10333,11 @@ local tbl =
 						{
 							
 							{
+								"ace596d9-af8f-404a-b6ac-a2facb76d287",
+								true,
+							},
+							
+							{
 								"887c3651-fe25-4795-ac19-420ee4d8592c",
 								true,
 							},
@@ -9335,6 +10378,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "ace596d9-af8f-404a-b6ac-a2facb76d287",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 18,
@@ -9357,6 +10413,11 @@ local tbl =
 						actionLua = "local e=eventArgs\nlocal stack=e.markerID==161\nlocal drawer=TensorCore.getStaticDrawer(stack and 0x8055FF55 or 0x803333FF,2)\ndrawer:addTimedCircleOnEnt(5100,e.entityID,stack and 6 or 20,0,false,true)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"1979718d-1d14-4083-805d-c8bb5c82e6a8",
+								true,
+							},
 							
 							{
 								"827cb46b-14d0-4a9f-b3a8-70ff3cc38d34",
@@ -9399,6 +10460,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "1979718d-1d14-4083-805d-c8bb5c82e6a8",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 4,
@@ -9421,6 +10495,11 @@ local tbl =
 						actionLua = "local e=eventArgs\nlocal ms=math.floor(e.channelTimeMax*1000)\nif ms>0 then\n    TensorCore.getStaticDrawer(0x803333FF,2):addTimedCircleOnEnt(ms,e.targetID,5,0,false,true)\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"c9a842ac-2cad-40d0-8d30-3fa97bc081e2",
+								true,
+							},
 							
 							{
 								"85472ab8-3ba0-43ff-af0d-b4066233d236",
@@ -9463,6 +10542,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "c9a842ac-2cad-40d0-8d30-3fa97bc081e2",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 3,
@@ -9485,6 +10577,11 @@ local tbl =
 						actionLua = "AnyoneCore.Shotcall(\"Tank limit break\",true,4,true)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"26dffd70-5fb2-42ba-a405-f0446f9a4061",
+								true,
+							},
 							
 							{
 								"5e69b879-baae-4cbd-9759-47bde939c4d5",
@@ -9527,6 +10624,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "26dffd70-5fb2-42ba-a405-f0446f9a4061",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Seat of Sacrifice/Draws",
 			eventType = 3,
@@ -9551,6 +10661,11 @@ local tbl =
 						{
 							
 							{
+								"55e426a7-788b-4b78-b602-8d67f554072e",
+								true,
+							},
+							
+							{
 								"0fafe383-58b3-e98f-ade8-bd346b10be33",
 								true,
 							},
@@ -9572,6 +10687,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tower map effect (indices 0-9, state 1/2)",
 						uuid = "0fafe383-58b3-e98f-ade8-bd346b10be33",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "55e426a7-788b-4b78-b602-8d67f554072e",
 						version = 3,
 					},
 				},
@@ -9599,6 +10727,11 @@ local tbl =
 						{
 							
 							{
+								"8e732e34-14ff-426f-9a7e-71c433702d2f",
+								true,
+							},
+							
+							{
 								"d70edafb-2f99-7d9b-bba3-2414aada3c78",
 								true,
 							},
@@ -9620,6 +10753,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Sword of Light charge (indices 20-23, state 2048/256)",
 						uuid = "d70edafb-2f99-7d9b-bba3-2414aada3c78",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "8e732e34-14ff-426f-9a7e-71c433702d2f",
 						version = 3,
 					},
 				},
@@ -9647,6 +10793,11 @@ local tbl =
 						{
 							
 							{
+								"40149186-515d-4c60-8b26-3a597d889a50",
+								true,
+							},
+							
+							{
 								"23dbb5e6-ca31-dfa1-8ad2-6ce855696adf",
 								true,
 							},
@@ -9668,6 +10819,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Radiant Braver marker",
 						uuid = "23dbb5e6-ca31-dfa1-8ad2-6ce855696adf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "40149186-515d-4c60-8b26-3a597d889a50",
 						version = 3,
 					},
 				},
@@ -9695,6 +10859,11 @@ local tbl =
 						{
 							
 							{
+								"1c0eb6ea-d592-4f4c-9cf5-d29892c07351",
+								true,
+							},
+							
+							{
 								"74e0a23c-9a93-3ac5-95d2-c495f9c75b58",
 								true,
 							},
@@ -9716,6 +10885,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Radiant Desperado marker cast",
 						uuid = "74e0a23c-9a93-3ac5-95d2-c495f9c75b58",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "1c0eb6ea-d592-4f4c-9cf5-d29892c07351",
 						version = 3,
 					},
 				},
@@ -9743,6 +10925,11 @@ local tbl =
 						{
 							
 							{
+								"efb50aff-a3ed-46a2-abf1-c4758066e65e",
+								true,
+							},
+							
+							{
 								"269d6d71-0e0c-2521-92c2-7cedf1f230b3",
 								true,
 							},
@@ -9764,6 +10951,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Spectral Egi tether 17",
 						uuid = "269d6d71-0e0c-2521-92c2-7cedf1f230b3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "efb50aff-a3ed-46a2-abf1-c4758066e65e",
 						version = 3,
 					},
 				},
@@ -9791,6 +10991,11 @@ local tbl =
 						{
 							
 							{
+								"f9992fda-efca-46ca-964f-9439b6c77fe4",
+								true,
+							},
+							
+							{
 								"7222a300-d4d2-a39b-9292-74fc2d84064f",
 								true,
 							},
@@ -9812,6 +11017,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Brimstone Earth",
 						uuid = "7222a300-d4d2-a39b-9292-74fc2d84064f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "f9992fda-efca-46ca-964f-9439b6c77fe4",
 						version = 3,
 					},
 				},
@@ -10021,6 +11239,11 @@ local tbl =
 						{
 							
 							{
+								"86566645-56f1-4edf-b8fa-ded0ec142249",
+								true,
+							},
+							
+							{
 								"5337074b-0b2a-4df8-a706-7b7969a70019",
 								true,
 							},
@@ -10058,6 +11281,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "5337074b-0b2a-4df8-a706-7b7969a70019",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 992,
+						name = "Map 992",
+						uuid = "86566645-56f1-4edf-b8fa-ded0ec142249",
 						version = 3,
 					},
 				},
@@ -10257,6 +11493,11 @@ local tbl =
 						{
 							
 							{
+								"83626fd8-a368-499f-bb2f-8850d58f1b79",
+								true,
+							},
+							
+							{
 								"dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
 								true,
 							},
@@ -10294,6 +11535,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "dd4db187-b4a2-4d8e-ab1b-1973cae1e462",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 997,
+						name = "Map 997",
+						uuid = "83626fd8-a368-499f-bb2f-8850d58f1b79",
 						version = 3,
 					},
 				},
@@ -10386,6 +11640,11 @@ local tbl =
 						{
 							
 							{
+								"79f6c07c-3bf9-4222-8088-388c1c022c95",
+								true,
+							},
+							
+							{
 								"6e899718-d338-4564-884c-7b4d1e7a5061",
 								true,
 							},
@@ -10423,6 +11682,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "6e899718-d338-4564-884c-7b4d1e7a5061",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 997,
+						name = "Map 997",
+						uuid = "79f6c07c-3bf9-4222-8088-388c1c022c95",
 						version = 3,
 					},
 				},
@@ -10470,6 +11742,11 @@ local tbl =
 						{
 							
 							{
+								"b8a409ff-af9f-490b-aae5-eda827ed08f3",
+								true,
+							},
+							
+							{
 								"43edd7b7-1a0f-23ae-a69f-6622a5f88e61",
 								true,
 							},
@@ -10507,6 +11784,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "43edd7b7-1a0f-23ae-a69f-6622a5f88e61",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1140,
+						name = "Map 1140",
+						uuid = "b8a409ff-af9f-490b-aae5-eda827ed08f3",
 						version = 3,
 					},
 				},
@@ -10599,6 +11889,11 @@ local tbl =
 						{
 							
 							{
+								"a0e98ef2-20cd-432d-8283-e2fda6871098",
+								true,
+							},
+							
+							{
 								"85780c91-ac39-d2ef-be51-322c4e67661f",
 								true,
 							},
@@ -10639,6 +11934,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1140,
+						name = "Map 1140",
+						uuid = "a0e98ef2-20cd-432d-8283-e2fda6871098",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
 			eventType = 3,
@@ -10661,6 +11969,11 @@ local tbl =
 						actionLua = "self.used=true\nlocal api=TensorCore.API.TensorACR\nlocal now=api.getAutoSimTime()\nif type(now)~='number' or now<80 or now>170 then return end\nif not eventArgs.isTargetable then data.golbezLeft=now end\nif data.golbezDown then pcall(api.removeAutoSimPhase,data.golbezDown) data.golbezDown=nil end\nlocal from=data.golbezLeft or 114\nif eventArgs.isTargetable then\n if now>from then data.golbezDown=api.addAutoSimPhase('FullDowntime',from,now) end\n api.setAutoSimKillTime(364+(now-129))\nelse\n data.golbezDown=api.addAutoSimPhase('FullDowntime',now,now+15)\nend",
 						conditions = 
 						{
+							
+							{
+								"0a600400-47c7-43de-9457-61484a513493",
+								true,
+							},
 							
 							{
 								"d18aa8f3-882a-2bb1-ae6b-aabb0082885d",
@@ -10704,6 +12017,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1140,
+						name = "Map 1140",
+						uuid = "0a600400-47c7-43de-9457-61484a513493",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Endwalker/The Voidcast Dais/AutoSim",
 			eventType = 26,
@@ -10738,6 +12064,11 @@ local tbl =
 						{
 							
 							{
+								"c9fada42-d844-4319-a0cd-08b792ccb708",
+								true,
+							},
+							
+							{
 								"89a0551a-f892-1eb8-b43c-f26a4d5f3fb8",
 								true,
 							},
@@ -10759,6 +12090,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "89a0551a-f892-1eb8-b43c-f26a4d5f3fb8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1140,
+						name = "Map 1140",
+						uuid = "c9fada42-d844-4319-a0cd-08b792ccb708",
 						version = 3,
 					},
 				},
@@ -11179,6 +12523,11 @@ local tbl =
 						{
 							
 							{
+								"003975d6-acd7-455e-90f9-9e0cf8589107",
+								true,
+							},
+							
+							{
 								"2af37073-fa09-4d5d-b298-c75578f31ae1",
 								true,
 							},
@@ -11216,6 +12565,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "2af37073-fa09-4d5d-b298-c75578f31ae1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1195,
+						name = "Map 1195",
+						uuid = "003975d6-acd7-455e-90f9-9e0cf8589107",
 						version = 3,
 					},
 				},
@@ -11308,6 +12670,11 @@ local tbl =
 						{
 							
 							{
+								"3532bf1f-390d-4ff0-acd9-2356adaeaaac",
+								true,
+							},
+							
+							{
 								"033749bf-b36e-4454-bbc5-820e475a02a0",
 								true,
 							},
@@ -11345,6 +12712,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "033749bf-b36e-4454-bbc5-820e475a02a0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1195,
+						name = "Map 1195",
+						uuid = "3532bf1f-390d-4ff0-acd9-2356adaeaaac",
 						version = 3,
 					},
 				},
@@ -11479,6 +12859,11 @@ local tbl =
 						{
 							
 							{
+								"d5add89d-2625-4cea-855e-8e36560d0537",
+								true,
+							},
+							
+							{
 								"d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
 								true,
 							},
@@ -11516,6 +12901,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "d47dadde-d3ed-4d8a-886d-7b51eea0f58f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1200,
+						name = "Map 1200",
+						uuid = "d5add89d-2625-4cea-855e-8e36560d0537",
 						version = 3,
 					},
 				},
@@ -11608,6 +13006,11 @@ local tbl =
 						{
 							
 							{
+								"cf27aefa-02b9-49de-bb41-a76a217b6cd3",
+								true,
+							},
+							
+							{
 								"d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
 								true,
 							},
@@ -11645,6 +13048,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "d5b2dfc4-3802-4b6c-97d5-3d9c3fa8792c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1200,
+						name = "Map 1200",
+						uuid = "cf27aefa-02b9-49de-bb41-a76a217b6cd3",
 						version = 3,
 					},
 				},
@@ -11779,6 +13195,11 @@ local tbl =
 						{
 							
 							{
+								"16045323-37e0-4730-b3e1-110b788fd2ed",
+								true,
+							},
+							
+							{
 								"1829b4b6-a3db-4865-beda-8b357aff6a54",
 								true,
 							},
@@ -11816,6 +13237,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "1829b4b6-a3db-4865-beda-8b357aff6a54",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1202,
+						name = "Map 1202",
+						uuid = "16045323-37e0-4730-b3e1-110b788fd2ed",
 						version = 3,
 					},
 				},
@@ -11908,6 +13342,11 @@ local tbl =
 						{
 							
 							{
+								"dee4afc7-439e-4524-81db-c7977339c688",
+								true,
+							},
+							
+							{
 								"3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
 								true,
 							},
@@ -11945,6 +13384,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "3a421a9a-5cbb-4741-b107-6aa8fa07ab77",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1202,
+						name = "Map 1202",
+						uuid = "dee4afc7-439e-4524-81db-c7977339c688",
 						version = 3,
 					},
 				},
@@ -12069,6 +13521,11 @@ local tbl =
 						{
 							
 							{
+								"03b9ad95-a469-40fc-a28b-136fd136ebf2",
+								true,
+							},
+							
+							{
 								"514830f5-4a56-480b-8652-d67c3765c316",
 								true,
 							},
@@ -12090,6 +13547,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Zelenia duty",
 						uuid = "514830f5-4a56-480b-8652-d67c3765c316",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "03b9ad95-a469-40fc-a28b-136fd136ebf2",
 						version = 3,
 					},
 				},
@@ -12137,6 +13607,11 @@ local tbl =
 						{
 							
 							{
+								"597414c3-0095-41a5-9dc6-eb6cc10bddcc",
+								true,
+							},
+							
+							{
 								"4642c59f-97c3-47bc-8969-75e97aedbcf3",
 								true,
 							},
@@ -12158,6 +13633,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Zelenia marker",
 						uuid = "4642c59f-97c3-47bc-8969-75e97aedbcf3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "597414c3-0095-41a5-9dc6-eb6cc10bddcc",
 						version = 3,
 					},
 				},
@@ -12186,6 +13674,11 @@ local tbl =
 						{
 							
 							{
+								"c858ab3f-8929-4711-b2d4-eea8421bdd04",
+								true,
+							},
+							
+							{
 								"42502bd4-0eb7-49f7-9074-0a162c34417f",
 								true,
 							},
@@ -12207,6 +13700,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Zelenia duty",
 						uuid = "42502bd4-0eb7-49f7-9074-0a162c34417f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "c858ab3f-8929-4711-b2d4-eea8421bdd04",
 						version = 3,
 					},
 				},
@@ -12235,6 +13741,11 @@ local tbl =
 						{
 							
 							{
+								"c7f1140e-4343-4837-9896-329c395ff748",
+								true,
+							},
+							
+							{
 								"1b865f9b-4c50-4e5a-b736-b0af27eb94de",
 								true,
 							},
@@ -12256,6 +13767,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Roseblood tether",
 						uuid = "1b865f9b-4c50-4e5a-b736-b0af27eb94de",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "c7f1140e-4343-4837-9896-329c395ff748",
 						version = 3,
 					},
 				},
@@ -12284,6 +13808,11 @@ local tbl =
 						{
 							
 							{
+								"c2ec229e-b90b-49c2-9eb3-d337fd833d95",
+								true,
+							},
+							
+							{
 								"68556221-2a24-4169-af67-84e56b4cf5e9",
 								true,
 							},
@@ -12305,6 +13834,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Shock or Stock cast",
 						uuid = "68556221-2a24-4169-af67-84e56b4cf5e9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "c2ec229e-b90b-49c2-9eb3-d337fd833d95",
 						version = 3,
 					},
 				},
@@ -12362,6 +13904,11 @@ local tbl =
 						{
 							
 							{
+								"2aa092fd-f740-4bc4-b5bd-e90431952227",
+								true,
+							},
+							
+							{
 								"2d374dcd-036d-4992-8754-4075242a04bc",
 								true,
 							},
@@ -12399,6 +13946,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "2d374dcd-036d-4992-8754-4075242a04bc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "2aa092fd-f740-4bc4-b5bd-e90431952227",
 						version = 3,
 					},
 				},
@@ -12491,6 +14051,11 @@ local tbl =
 						{
 							
 							{
+								"fd77f889-a6f4-4ab8-af3e-7a317ef63f0e",
+								true,
+							},
+							
+							{
 								"e1cf6a07-103e-495f-af6e-712f836fd28f",
 								true,
 							},
@@ -12528,6 +14093,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "e1cf6a07-103e-495f-af6e-712f836fd28f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1270,
+						name = "Map 1270",
+						uuid = "fd77f889-a6f4-4ab8-af3e-7a317ef63f0e",
 						version = 3,
 					},
 				},
@@ -12662,6 +14240,11 @@ local tbl =
 						{
 							
 							{
+								"fef2b2c3-c28d-4330-ac3a-76fbab9aa954",
+								true,
+							},
+							
+							{
 								"85b56ed8-7247-4070-af88-e6d3483e6055",
 								true,
 							},
@@ -12699,6 +14282,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "85b56ed8-7247-4070-af88-e6d3483e6055",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1295,
+						name = "Map 1295",
+						uuid = "fef2b2c3-c28d-4330-ac3a-76fbab9aa954",
 						version = 3,
 					},
 				},
@@ -12791,6 +14387,11 @@ local tbl =
 						{
 							
 							{
+								"e6fd8fe3-6c34-49fb-a1d7-451354f8563f",
+								true,
+							},
+							
+							{
 								"3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
 								true,
 							},
@@ -12828,6 +14429,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "3c7f3940-7a7a-4a9e-a2cf-062d7bb795cd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1295,
+						name = "Map 1295",
+						uuid = "e6fd8fe3-6c34-49fb-a1d7-451354f8563f",
 						version = 3,
 					},
 				},
@@ -13010,6 +14624,11 @@ local tbl =
 						{
 							
 							{
+								"2739fd22-2106-47dd-9719-d875c8e2d2b8",
+								true,
+							},
+							
+							{
 								"ba709533-28a3-40fa-8035-5d792ef6bacb",
 								true,
 							},
@@ -13047,6 +14666,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "ba709533-28a3-40fa-8035-5d792ef6bacb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1307,
+						name = "Map 1307",
+						uuid = "2739fd22-2106-47dd-9719-d875c8e2d2b8",
 						version = 3,
 					},
 				},
@@ -13139,6 +14771,11 @@ local tbl =
 						{
 							
 							{
+								"de4e5203-191d-407d-a738-43b1e5198575",
+								true,
+							},
+							
+							{
 								"1ad445f3-e52c-41ad-bb7c-a5a14c904730",
 								true,
 							},
@@ -13176,6 +14813,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "1ad445f3-e52c-41ad-bb7c-a5a14c904730",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1307,
+						name = "Map 1307",
+						uuid = "de4e5203-191d-407d-a738-43b1e5198575",
 						version = 3,
 					},
 				},
@@ -13310,6 +14960,11 @@ local tbl =
 						{
 							
 							{
+								"f632c3b9-1d98-4e7c-a88e-688427331746",
+								true,
+							},
+							
+							{
 								"af97b3d8-2143-4955-8b12-499306deaa46",
 								true,
 							},
@@ -13347,6 +15002,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "af97b3d8-2143-4955-8b12-499306deaa46",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1361,
+						name = "Map 1361",
+						uuid = "f632c3b9-1d98-4e7c-a88e-688427331746",
 						version = 3,
 					},
 				},
@@ -13439,6 +15107,11 @@ local tbl =
 						{
 							
 							{
+								"83cf6717-597e-452d-aec8-b479fe6f2f28",
+								true,
+							},
+							
+							{
 								"637db659-1c21-4a67-8ea5-46ea26bf28e6",
 								true,
 							},
@@ -13476,6 +15149,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "637db659-1c21-4a67-8ea5-46ea26bf28e6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1361,
+						name = "Map 1361",
+						uuid = "83cf6717-597e-452d-aec8-b479fe6f2f28",
 						version = 3,
 					},
 				},

@@ -27,6 +27,11 @@ local tbl =
 						{
 							
 							{
+								"59876d32-7ff6-43e3-80a8-f4cf6ccdba8d",
+								true,
+							},
+							
+							{
 								"4347332e-fe8f-3a5c-a089-ed22947c140b",
 								true,
 							},
@@ -64,6 +69,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "872acea7-1d08-8255-88b6-6447577e05c3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "59876d32-7ff6-43e3-80a8-f4cf6ccdba8d",
 						version = 3,
 					},
 				},
@@ -264,6 +282,11 @@ local tbl =
 						{
 							
 							{
+								"a661555b-ca0f-4f1b-aa2a-577785ab45ed",
+								true,
+							},
+							
+							{
 								"bbec6a95-f310-8be4-ac6e-699ae6bebdfa",
 								true,
 							},
@@ -285,6 +308,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and hostile AoE",
 						uuid = "bbec6a95-f310-8be4-ac6e-699ae6bebdfa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "a661555b-ca0f-4f1b-aa2a-577785ab45ed",
 						version = 3,
 					},
 				},
@@ -312,6 +348,11 @@ local tbl =
 						{
 							
 							{
+								"6d7cdc27-d42b-4604-a0b4-9907ef4e7f7e",
+								true,
+							},
+							
+							{
 								"0d6b9a22-6e6d-f19f-b713-e3b22177c17c",
 								true,
 							},
@@ -333,6 +374,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and tracked cast",
 						uuid = "0d6b9a22-6e6d-f19f-b713-e3b22177c17c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "6d7cdc27-d42b-4604-a0b4-9907ef4e7f7e",
 						version = 3,
 					},
 				},
@@ -410,6 +464,11 @@ local tbl =
 						{
 							
 							{
+								"0d78e62b-73e7-4d5a-957b-bd8282a1ff4f",
+								true,
+							},
+							
+							{
 								"82c2bc96-4f44-4fe8-8c43-9f84edd7c8a5",
 								true,
 							},
@@ -431,6 +490,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and chorus VFX",
 						uuid = "82c2bc96-4f44-4fe8-8c43-9f84edd7c8a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "0d78e62b-73e7-4d5a-957b-bd8282a1ff4f",
 						version = 3,
 					},
 				},
@@ -525,6 +597,11 @@ local tbl =
 						{
 							
 							{
+								"9fa90e57-4104-46af-9eed-be8536d52e5f",
+								true,
+							},
+							
+							{
 								"26a243b5-f9b1-e534-a6b8-ce33b0d6c718",
 								true,
 							},
@@ -546,6 +623,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and sphere primed",
 						uuid = "26a243b5-f9b1-e534-a6b8-ce33b0d6c718",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "9fa90e57-4104-46af-9eed-be8536d52e5f",
 						version = 3,
 					},
 				},
@@ -573,6 +663,11 @@ local tbl =
 						{
 							
 							{
+								"caea0367-d024-421c-b1ee-724a3b3d1e46",
+								true,
+							},
+							
+							{
 								"04484cc0-272e-cba0-96ff-2b8b029b1fc5",
 								true,
 							},
@@ -594,6 +689,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and carpet tether",
 						uuid = "04484cc0-272e-cba0-96ff-2b8b029b1fc5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "caea0367-d024-421c-b1ee-724a3b3d1e46",
 						version = 3,
 					},
 				},
@@ -621,6 +729,11 @@ local tbl =
 						{
 							
 							{
+								"41749bd3-9d50-4cde-a9a0-bbac696d6865",
+								true,
+							},
+							
+							{
 								"1775f91f-8f3a-68d6-b547-d136c00e4e9e",
 								true,
 							},
@@ -642,6 +755,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and debuff-dependent AoE",
 						uuid = "1775f91f-8f3a-68d6-b547-d136c00e4e9e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "41749bd3-9d50-4cde-a9a0-bbac696d6865",
 						version = 3,
 					},
 				},
@@ -669,6 +795,11 @@ local tbl =
 						{
 							
 							{
+								"c66f9714-e3fe-4a3a-912c-fa8dcf4ebd07",
+								true,
+							},
+							
+							{
 								"168f1671-3266-cc5f-887d-0e1e1a32021d",
 								true,
 							},
@@ -690,6 +821,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty, not a carpet tether",
 						uuid = "168f1671-3266-cc5f-887d-0e1e1a32021d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "c66f9714-e3fe-4a3a-912c-fa8dcf4ebd07",
 						version = 3,
 					},
 				},
@@ -781,6 +925,11 @@ local tbl =
 						{
 							
 							{
+								"8efe2b3f-e93f-400b-a48e-4ce8561e8ead",
+								true,
+							},
+							
+							{
 								"2b67f431-359b-1f09-ac2e-a8562fde9ced",
 								true,
 							},
@@ -802,6 +951,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and puddle",
 						uuid = "2b67f431-359b-1f09-ac2e-a8562fde9ced",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "8efe2b3f-e93f-400b-a48e-4ce8561e8ead",
 						version = 3,
 					},
 				},
@@ -878,6 +1040,11 @@ local tbl =
 						{
 							
 							{
+								"20509a45-05cb-45aa-a13c-d7c84eeb7c73",
+								true,
+							},
+							
+							{
 								"d4473357-8f2d-da7e-b98a-72b773b6a969",
 								true,
 							},
@@ -901,6 +1068,11 @@ local tbl =
 						alertText = "Stay away from your partner",
 						conditions = 
 						{
+							
+							{
+								"20509a45-05cb-45aa-a13c-d7c84eeb7c73",
+								true,
+							},
 							
 							{
 								"d4473357-8f2d-da7e-b98a-72b773b6a969",
@@ -940,6 +1112,19 @@ local tbl =
 						conditionLua = "return eventArgs.newTetherID==130",
 						name = "Near shackle",
 						uuid = "8ca700aa-bd5f-52d3-bba0-c86b222cd671",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "20509a45-05cb-45aa-a13c-d7c84eeb7c73",
 						version = 3,
 					},
 				},
@@ -1210,6 +1395,11 @@ local tbl =
 						{
 							
 							{
+								"044327e7-1c04-454c-95e6-72303609bd1a",
+								true,
+							},
+							
+							{
 								"bc64203b-9ed6-d892-abec-d9e8f846894f",
 								true,
 							},
@@ -1236,6 +1426,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "044327e7-1c04-454c-95e6-72303609bd1a",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "CM raidwide mitigation - Feint",
@@ -1257,6 +1460,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"d3c8396a-cb24-4886-bf45-22cd9574e0d0",
+								true,
+							},
 							
 							{
 								"184f4f6c-2622-748a-8a02-b0bbc1baa22e",
@@ -1285,6 +1493,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "d3c8396a-cb24-4886-bf45-22cd9574e0d0",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "CM raidwide mitigation - Addle",
@@ -1306,6 +1527,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"9f7f83f1-f788-4071-bdef-f591cb84404c",
+								true,
+							},
 							
 							{
 								"08ef1e41-2eff-ecac-b05c-7343cb8350bc",
@@ -1334,6 +1560,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "9f7f83f1-f788-4071-bdef-f591cb84404c",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "CM raidwide mitigation - Troubadour",
@@ -1358,6 +1597,11 @@ local tbl =
 						{
 							
 							{
+								"801890f2-55d4-4cb6-a20e-4bd5d0aaa4b8",
+								true,
+							},
+							
+							{
 								"1db299e6-db4c-94d6-9b9f-3fa13388c8b7",
 								true,
 							},
@@ -1379,6 +1623,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and carpet or Watersong",
 						uuid = "1db299e6-db4c-94d6-9b9f-3fa13388c8b7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "801890f2-55d4-4cb6-a20e-4bd5d0aaa4b8",
 						version = 3,
 					},
 				},
@@ -1551,6 +1808,11 @@ local tbl =
 						{
 							
 							{
+								"95e87270-b2a0-40b7-b25c-3b077d1d2f14",
+								true,
+							},
+							
+							{
 								"a0260526-74bd-24e8-a517-f38742cfc4e0",
 								true,
 							},
@@ -1572,6 +1834,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "a0260526-74bd-24e8-a517-f38742cfc4e0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "95e87270-b2a0-40b7-b25c-3b077d1d2f14",
 						version = 3,
 					},
 				},
@@ -1600,6 +1875,11 @@ local tbl =
 						{
 							
 							{
+								"d8c29409-5b94-4c0b-bce5-00451ab2c1bb",
+								true,
+							},
+							
+							{
 								"00746e6c-d310-5542-a570-31287465d9ee",
 								true,
 							},
@@ -1621,6 +1901,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "00746e6c-d310-5542-a570-31287465d9ee",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "d8c29409-5b94-4c0b-bce5-00451ab2c1bb",
 						version = 3,
 					},
 				},
@@ -1723,6 +2016,11 @@ local tbl =
 						{
 							
 							{
+								"608a7ca5-c5b6-429a-8594-964c8d6a9080",
+								true,
+							},
+							
+							{
 								"fc152d31-88b6-23e5-8a75-bce0f0dfe720",
 								true,
 							},
@@ -1744,6 +2042,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "fc152d31-88b6-23e5-8a75-bce0f0dfe720",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "608a7ca5-c5b6-429a-8594-964c8d6a9080",
 						version = 3,
 					},
 				},
@@ -1839,6 +2150,11 @@ local tbl =
 						{
 							
 							{
+								"82ca0b8f-d7b6-4bdb-b936-a1a12122c34a",
+								true,
+							},
+							
+							{
 								"acc8e060-3b7f-5631-84e1-e0885944dfb6",
 								true,
 							},
@@ -1860,6 +2176,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Third carpet sequence",
 						uuid = "acc8e060-3b7f-5631-84e1-e0885944dfb6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "82ca0b8f-d7b6-4bdb-b936-a1a12122c34a",
 						version = 3,
 					},
 				},
@@ -1888,6 +2217,11 @@ local tbl =
 						{
 							
 							{
+								"406d3f54-f5e1-45c5-8954-dd154031c5d8",
+								true,
+							},
+							
+							{
 								"fabd11ab-041c-22ab-83dd-71f5ad0c7fdc",
 								true,
 							},
@@ -1909,6 +2243,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "fabd11ab-041c-22ab-83dd-71f5ad0c7fdc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "406d3f54-f5e1-45c5-8954-dd154031c5d8",
 						version = 3,
 					},
 				},
@@ -1937,6 +2284,11 @@ local tbl =
 						{
 							
 							{
+								"cd07b156-244e-49a3-997d-44d676556a64",
+								true,
+							},
+							
+							{
 								"5935e68e-2844-7dcd-84a1-92d353cb021c",
 								true,
 							},
@@ -1958,6 +2310,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "5935e68e-2844-7dcd-84a1-92d353cb021c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "cd07b156-244e-49a3-997d-44d676556a64",
 						version = 3,
 					},
 				},
@@ -1986,6 +2351,11 @@ local tbl =
 						{
 							
 							{
+								"221db622-b045-4b96-9ecc-a683751ef4cf",
+								true,
+							},
+							
+							{
 								"9f03c4e9-1411-3347-b055-f5fd32b2df9e",
 								true,
 							},
@@ -2007,6 +2377,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "9f03c4e9-1411-3347-b055-f5fd32b2df9e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "221db622-b045-4b96-9ecc-a683751ef4cf",
 						version = 3,
 					},
 				},
@@ -2035,6 +2418,11 @@ local tbl =
 						{
 							
 							{
+								"723e8107-784c-4156-ad5d-0a350b527e11",
+								true,
+							},
+							
+							{
 								"dc84c87a-0aa7-98ad-a5b0-a4a4c4f055a5",
 								true,
 							},
@@ -2056,6 +2444,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "dc84c87a-0aa7-98ad-a5b0-a4a4c4f055a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "723e8107-784c-4156-ad5d-0a350b527e11",
 						version = 3,
 					},
 				},
@@ -2084,6 +2485,11 @@ local tbl =
 						{
 							
 							{
+								"886ac901-3cd2-48bc-8826-bc91e0559351",
+								true,
+							},
+							
+							{
 								"a5b2718a-aa97-095c-856a-43ffe315d7aa",
 								true,
 							},
@@ -2105,6 +2511,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "a5b2718a-aa97-095c-856a-43ffe315d7aa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "886ac901-3cd2-48bc-8826-bc91e0559351",
 						version = 3,
 					},
 				},
@@ -2454,6 +2873,11 @@ local tbl =
 						{
 							
 							{
+								"4d0894ec-a7bd-42ef-9840-ca6123bcf7f2",
+								true,
+							},
+							
+							{
 								"598e5a3b-f870-f829-a7f6-db6813824920",
 								true,
 							},
@@ -2475,6 +2899,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked step, not called yet",
 						uuid = "598e5a3b-f870-f829-a7f6-db6813824920",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "4d0894ec-a7bd-42ef-9840-ca6123bcf7f2",
 						version = 3,
 					},
 				},
@@ -2502,6 +2939,11 @@ local tbl =
 						{
 							
 							{
+								"1a96ea96-5caf-43b6-af5c-e9fa88e7b11e",
+								true,
+							},
+							
+							{
 								"09368f18-b7a4-b327-8fd6-7935962673ac",
 								true,
 							},
@@ -2523,6 +2965,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Waiting Wounds resolved or Silent Eight puddles dropped",
 						uuid = "09368f18-b7a4-b327-8fd6-7935962673ac",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "1a96ea96-5caf-43b6-af5c-e9fa88e7b11e",
 						version = 3,
 					},
 				},
@@ -2550,6 +3005,11 @@ local tbl =
 						{
 							
 							{
+								"56628666-5aa3-4e78-9207-60ff70d1808b",
+								true,
+							},
+							
+							{
 								"7b472b27-3f77-5af3-a542-b54ddaca1cde",
 								true,
 							},
@@ -2571,6 +3031,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Force of Will in 1317",
 						uuid = "7b472b27-3f77-5af3-a542-b54ddaca1cde",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "56628666-5aa3-4e78-9207-60ff70d1808b",
 						version = 3,
 					},
 				},
@@ -2597,6 +3070,11 @@ local tbl =
 						{
 							
 							{
+								"715068f7-560b-476b-82d6-d0481ef481e4",
+								true,
+							},
+							
+							{
 								"5a9876ea-3baf-1179-9caa-96062e8b8850",
 								true,
 							},
@@ -2618,6 +3096,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty, Malefic Portent cast",
 						uuid = "5a9876ea-3baf-1179-9caa-96062e8b8850",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "715068f7-560b-476b-82d6-d0481ef481e4",
 						version = 3,
 					},
 				},
@@ -2693,6 +3184,11 @@ local tbl =
 						{
 							
 							{
+								"16f219cb-479e-46b7-ba78-4ceaa66a3093",
+								true,
+							},
+							
+							{
 								"80c1dc43-1ca2-a5bc-b9cd-bd8e563ce2cf",
 								true,
 							},
@@ -2714,6 +3210,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty, Waiting Wounds circle",
 						uuid = "80c1dc43-1ca2-a5bc-b9cd-bd8e563ce2cf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "16f219cb-479e-46b7-ba78-4ceaa66a3093",
 						version = 3,
 					},
 				},
@@ -2741,6 +3250,11 @@ local tbl =
 						{
 							
 							{
+								"7ae1a90a-aa5d-4b73-b69b-7fab00bf09eb",
+								true,
+							},
+							
+							{
 								"1ecaed9e-ba8e-1ccf-87fd-0512e690fe58",
 								true,
 							},
@@ -2762,6 +3276,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty, L bar or wall shot",
 						uuid = "1ecaed9e-ba8e-1ccf-87fd-0512e690fe58",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "7ae1a90a-aa5d-4b73-b69b-7fab00bf09eb",
 						version = 3,
 					},
 				},
@@ -2789,6 +3316,11 @@ local tbl =
 						{
 							
 							{
+								"74c02a46-8580-4284-b021-079ca47de0f4",
+								true,
+							},
+							
+							{
 								"9af8a3d9-7b91-5d41-b976-b16e9e93ac70",
 								true,
 							},
@@ -2810,6 +3342,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "My chain 163 in MQ4",
 						uuid = "9af8a3d9-7b91-5d41-b976-b16e9e93ac70",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "74c02a46-8580-4284-b021-079ca47de0f4",
 						version = 3,
 					},
 				},
@@ -2836,6 +3381,11 @@ local tbl =
 						{
 							
 							{
+								"58d73933-b34c-4afa-a055-38897ff250ff",
+								true,
+							},
+							
+							{
 								"038c75fa-d6bd-15eb-b81c-66b7be0bc87f",
 								true,
 							},
@@ -2857,6 +3407,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Plummet 46727 telegraph in 1317",
 						uuid = "038c75fa-d6bd-15eb-b81c-66b7be0bc87f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "58d73933-b34c-4afa-a055-38897ff250ff",
 						version = 3,
 					},
 				},
@@ -2883,6 +3446,11 @@ local tbl =
 						{
 							
 							{
+								"389bc046-5dce-491b-b87e-1e93215a5aa4",
+								true,
+							},
+							
+							{
 								"87563bcc-e43d-c51c-b0b9-0e0135259a9c",
 								true,
 							},
@@ -2904,6 +3472,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Will line 47763 (MQ4 only)",
 						uuid = "87563bcc-e43d-c51c-b0b9-0e0135259a9c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "389bc046-5dce-491b-b87e-1e93215a5aa4",
 						version = 3,
 					},
 				},

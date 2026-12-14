@@ -26,7 +26,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### General profiles
 
-- Trials, Normal raids, Alliance raid, Advanced Variant, Mount Rokkon and high-level dungeon profiles: draws and mechanic reactions now check the duty first, so they no longer run their checks every frame or on every cast while you are elsewhere. Less CPU use outside those duties; nothing changes inside them. (14-12-2026)
+- Trials, Normal raids, Alliance raid, Variant, Advanced Variant, Criterion, Mount Rokkon, Sil'dihn, Zadnor, levelling and high-level dungeon profiles: draws and mechanic reactions now check the duty first, so they no longer run their checks every frame or on every cast while you are elsewhere. Less CPU use outside those duties; nothing changes inside them. (14-12-2026)
 
 - New "Fight Timer" general profile, inherited by the Trials, Normal raids, Alliance raid, dungeon and Ultimate Settings profiles: echoes the clear time, wipe time and your best time per duty in chat (also written to the fight log). In UCOB, UWU, TEA, DSR, TOP, FRU and DMU it also shows phase splits and your best time for each phase. Put "Fight Timer.lua" in your GeneralReactions folder next to the other profiles. The Sil'dihn, Mount Rokkon, Quantum 40 and Criterion-merchant profiles now inherit it too. So do the Variant, Advanced Variant and Delubrum Reginae profiles. If your profile inherits more than one of these, the timer still reports each pull and phase once. Trials, Normal raids and the dungeon profiles no longer inherit it; to use it there, add Fight Timer to that profile's inheritance yourself. The same now goes for the Alliance raid, Ultimate Settings and Variant profiles. (08-12-2026)
 

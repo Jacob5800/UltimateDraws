@@ -27454,6 +27454,11 @@ local tbl =
 						{
 							
 							{
+								"7aa5b0d2-af9f-4d46-8bb8-8f7d481ccc57",
+								true,
+							},
+							
+							{
 								"05a4be3b-b934-4da5-a745-8a131f15bd4e",
 								true,
 							},
@@ -27494,6 +27499,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1076,
+						name = "Map 1076",
+						uuid = "7aa5b0d2-af9f-4d46-8bb8-8f7d481ccc57",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "AutoSim / encounter settings",
 			eventType = 3,
@@ -27517,6 +27535,11 @@ local tbl =
 						actionLua = "local e = eventArgs\nlocal player = TensorCore.mGetPlayer()\nlocal api = TensorCore.API.TensorACR\nlocal now = api.getAutoSimTime()\nlocal remaining = (e.startTime - Now()) / 1000 + e.duration\nif not player or not player.pos or type(now) ~= \"number\" or now <= 0 or remaining <= 0.6 then\n    self.used = true\n    return\nend\nlocal start, finish\nif e.aoeID == 31107 then\n    -- Spread during the first part of the cast, then resume casting.\n    start, finish = now + 0.25, now + math.min(1.6, remaining - 0.35)\nelse\n    local origin = {x=e.x,y=player.pos.y,z=e.z}\n    local distance = TensorCore.getDistance2d(origin, player.pos)\n    local angle = TensorCore.getHeadingToTarget(origin, player.pos)\n    if distance <= e.aoeLength and (distance < 0.1 or math.cos(angle-e.heading) >= math.cos(math.pi/4)) then\n        start, finish = now + 0.15, now + math.min(1.5, remaining - 0.2)\n    end\nend\nif start and finish > start then\n    api.addAutoSimPhase(\"CasterDowntime\", start, finish)\nend\nself.used = true",
 						conditions = 
 						{
+							
+							{
+								"bc9ed36d-05af-4177-bb3b-d6fc2988081c",
+								true,
+							},
 							
 							{
 								"c73b538e-9c07-44b3-8c73-55a71e9d42ca",
@@ -27556,6 +27579,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "c73b538e-9c07-44b3-8c73-55a71e9d42ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1076,
+						name = "Map 1076",
+						uuid = "bc9ed36d-05af-4177-bb3b-d6fc2988081c",
 						version = 3,
 					},
 				},

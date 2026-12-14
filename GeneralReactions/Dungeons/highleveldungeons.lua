@@ -1792,6 +1792,11 @@ local tbl =
 						{
 							
 							{
+								"630cb604-ad94-4a01-a7c4-63d48b9a0655",
+								true,
+							},
+							
+							{
 								"4a3f6c78-48b4-7680-bb5e-3b62ce4bd890",
 								true,
 							},
@@ -1813,6 +1818,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "4a3f6c78-48b4-7680-bb5e-3b62ce4bd890",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							360,
+							460,
+						},
+						name = "Maps 360/460",
+						uuid = "630cb604-ad94-4a01-a7c4-63d48b9a0655",
 						version = 3,
 					},
 				},
@@ -2129,6 +2151,11 @@ local tbl =
 						{
 							
 							{
+								"540cffc7-106e-41dc-840d-bc5517d66b11",
+								true,
+							},
+							
+							{
 								"687846de-fb5f-e255-8a95-b20287b63269",
 								true,
 							},
@@ -2150,6 +2177,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "687846de-fb5f-e255-8a95-b20287b63269",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 373,
+						name = "Map 373",
+						uuid = "540cffc7-106e-41dc-840d-bc5517d66b11",
 						version = 3,
 					},
 				},
@@ -2938,6 +2978,11 @@ local tbl =
 						{
 							
 							{
+								"3d967d89-cef3-4f80-a8e1-2e987e8b7f7b",
+								true,
+							},
+							
+							{
 								"a293dbfc-0d6c-00c7-bcb2-08bcc30aebe3",
 								true,
 							},
@@ -2959,6 +3004,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "a293dbfc-0d6c-00c7-bcb2-08bcc30aebe3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1063,
+						name = "Map 1063",
+						uuid = "3d967d89-cef3-4f80-a8e1-2e987e8b7f7b",
 						version = 3,
 					},
 				},
@@ -3920,6 +3978,11 @@ local tbl =
 						{
 							
 							{
+								"611d7b25-67ff-47e6-b35c-38fd5bb756ae",
+								true,
+							},
+							
+							{
 								"df212625-3d4b-654c-b7f4-40136c819473",
 								true,
 							},
@@ -3941,6 +4004,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "df212625-3d4b-654c-b7f4-40136c819473",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 362,
+						name = "Map 362",
+						uuid = "611d7b25-67ff-47e6-b35c-38fd5bb756ae",
 						version = 3,
 					},
 				},
@@ -4238,6 +4314,11 @@ local tbl =
 						{
 							
 							{
+								"713fc215-68a4-48a0-9d60-8a208f43f1aa",
+								true,
+							},
+							
+							{
 								"44c8edd7-e7ea-1416-acd5-72b2c64928b4",
 								true,
 							},
@@ -4259,6 +4340,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "44c8edd7-e7ea-1416-acd5-72b2c64928b4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 557,
+						name = "Map 557",
+						uuid = "713fc215-68a4-48a0-9d60-8a208f43f1aa",
 						version = 3,
 					},
 				},
@@ -4521,6 +4615,11 @@ local tbl =
 						{
 							
 							{
+								"d6aea4ff-b6a6-4925-8d8f-223367b11bc0",
+								true,
+							},
+							
+							{
 								"4448676a-d70c-b3e5-9284-2084123a5fff",
 								true,
 							},
@@ -4542,6 +4641,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "4448676a-d70c-b3e5-9284-2084123a5fff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 510,
+						name = "Map 510",
+						uuid = "d6aea4ff-b6a6-4925-8d8f-223367b11bc0",
 						version = 3,
 					},
 				},
@@ -4843,6 +4955,11 @@ local tbl =
 						{
 							
 							{
+								"9f056c6f-f41c-4099-b275-48542da8a085",
+								true,
+							},
+							
+							{
 								"cd3fda66-5fd9-116f-b9a2-e4fea366d16d",
 								true,
 							},
@@ -4864,6 +4981,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "cd3fda66-5fd9-116f-b9a2-e4fea366d16d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 430,
+						name = "Map 430",
+						uuid = "9f056c6f-f41c-4099-b275-48542da8a085",
 						version = 3,
 					},
 				},
@@ -7329,6 +7459,11 @@ local tbl =
 						{
 							
 							{
+								"8e394823-dfe9-4cfc-990f-bd97e8475cd0",
+								true,
+							},
+							
+							{
 								"d6778de7-6371-6027-a476-06a85d1b52d3",
 								true,
 							},
@@ -7350,6 +7485,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Paglth'an trash telegraph gate",
 						uuid = "d6778de7-6371-6027-a476-06a85d1b52d3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 938,
+						name = "Map 938",
+						uuid = "8e394823-dfe9-4cfc-990f-bd97e8475cd0",
 						version = 3,
 					},
 				},
@@ -7377,6 +7525,11 @@ local tbl =
 						{
 							
 							{
+								"010c617f-410d-4401-b782-741e888c78f9",
+								true,
+							},
+							
+							{
 								"c7f1e6d5-94c7-0c2e-91b3-c497bc756dc7",
 								true,
 							},
@@ -7398,6 +7551,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Paglth'an Kan Rhai marker gate",
 						uuid = "c7f1e6d5-94c7-0c2e-91b3-c497bc756dc7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 938,
+						name = "Map 938",
+						uuid = "010c617f-410d-4401-b782-741e888c78f9",
 						version = 3,
 					},
 				},
@@ -7482,6 +7648,11 @@ local tbl =
 						{
 							
 							{
+								"e211191c-d5ba-4090-914e-d19aee5f95a4",
+								true,
+							},
+							
+							{
 								"7189e797-ae87-c52c-833f-bc2aade58913",
 								true,
 							},
@@ -7504,6 +7675,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=938 then return false end\nlocal e=eventArgs\nreturn data.paglthanBoss==10076 and e.entityContentID==10067 and e.spellID==23703",
 						name = "Ground-to-ground Ballistic - Arm’s Length gate",
 						uuid = "7189e797-ae87-c52c-833f-bc2aade58913",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 938,
+						name = "Map 938",
+						uuid = "e211191c-d5ba-4090-914e-d19aee5f95a4",
 						version = 3,
 					},
 				},
@@ -7755,6 +7939,11 @@ local tbl =
 						{
 							
 							{
+								"6978ddc6-a128-440c-9781-4acfdc679b85",
+								true,
+							},
+							
+							{
 								"b104be3d-82b4-073f-81f3-d69a184c8357",
 								true,
 							},
@@ -7776,6 +7965,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tracked attack",
 						uuid = "b104be3d-82b4-073f-81f3-d69a184c8357",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 884,
+						name = "Map 884",
+						uuid = "6978ddc6-a128-440c-9781-4acfdc679b85",
 						version = 3,
 					},
 				},
@@ -7909,6 +8111,11 @@ local tbl =
 						{
 							
 							{
+								"831d47b3-59e9-46fe-b9ca-e9b9976f7149",
+								true,
+							},
+							
+							{
 								"ff3b9e94-2249-99d7-b50e-b52018ff3520",
 								true,
 							},
@@ -7933,6 +8140,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 884,
+						name = "Map 884",
+						uuid = "831d47b3-59e9-46fe-b9ca-e9b9976f7149",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Shadowbringers/The Grand Cosmos/Mechanics",
 			eventType = 4,
@@ -7954,6 +8174,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"3ae33b27-ab0b-4caa-847b-dfd276c0d787",
+								true,
+							},
 							
 							{
 								"5584290a-8a4b-15ea-b66b-6286613a5642",
@@ -8011,6 +8236,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ireful Wind cast",
 						uuid = "5584290a-8a4b-15ea-b66b-6286613a5642",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 884,
+						name = "Map 884",
+						uuid = "3ae33b27-ab0b-4caa-847b-dfd276c0d787",
 						version = 3,
 					},
 				},

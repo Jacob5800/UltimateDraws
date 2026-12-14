@@ -27,6 +27,11 @@ local tbl =
 						{
 							
 							{
+								"6e2373b7-a22c-c28a-835a-8eb05d56905a",
+								true,
+							},
+							
+							{
 								"ac1a1ab2-6572-efe2-a975-da2a8a5c2412",
 								true,
 							},
@@ -64,6 +69,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "d85869c2-c051-aef0-afb3-ba7c25948a5f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "6e2373b7-a22c-c28a-835a-8eb05d56905a",
 						version = 3,
 					},
 				},
@@ -217,6 +235,11 @@ local tbl =
 						{
 							
 							{
+								"088534fb-4e52-1015-ae2f-75b5081b829e",
+								true,
+							},
+							
+							{
 								"9e0ed2ea-b416-a69c-a032-e54ec0ee8787",
 								true,
 							},
@@ -238,6 +261,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and hostile AoE",
 						uuid = "9e0ed2ea-b416-a69c-a032-e54ec0ee8787",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "088534fb-4e52-1015-ae2f-75b5081b829e",
 						version = 3,
 					},
 				},
@@ -383,6 +419,11 @@ local tbl =
 						{
 							
 							{
+								"e85a4b97-d04c-5c6c-a90a-a9c301252ee6",
+								true,
+							},
+							
+							{
 								"e083438e-9b49-668c-a696-835c1a47e4e7",
 								true,
 							},
@@ -404,6 +445,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and tracked cast",
 						uuid = "e083438e-9b49-668c-a696-835c1a47e4e7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "e85a4b97-d04c-5c6c-a90a-a9c301252ee6",
 						version = 3,
 					},
 				},
@@ -431,6 +485,11 @@ local tbl =
 						{
 							
 							{
+								"ea2662d2-9935-21a2-b0ab-3bd4a99dc6b3",
+								true,
+							},
+							
+							{
 								"1cdc1758-f928-7bcc-a2c4-51f7afcd5f2b",
 								true,
 							},
@@ -452,6 +511,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and chorus VFX",
 						uuid = "1cdc1758-f928-7bcc-a2c4-51f7afcd5f2b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "ea2662d2-9935-21a2-b0ab-3bd4a99dc6b3",
 						version = 3,
 					},
 				},
@@ -479,6 +551,11 @@ local tbl =
 						{
 							
 							{
+								"e3ef55bd-53a3-4728-9a97-6e6944765364",
+								true,
+							},
+							
+							{
 								"1ba4dd79-93f4-8740-8de2-5876ceae0a8c",
 								true,
 							},
@@ -500,6 +577,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and water orb",
 						uuid = "1ba4dd79-93f4-8740-8de2-5876ceae0a8c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "e3ef55bd-53a3-4728-9a97-6e6944765364",
 						version = 3,
 					},
 				},
@@ -527,6 +617,11 @@ local tbl =
 						{
 							
 							{
+								"0859272f-f01f-f2a3-8889-76d2c588e509",
+								true,
+							},
+							
+							{
 								"de6de6c8-729e-1a0e-b386-68aa62f9989e",
 								true,
 							},
@@ -548,6 +643,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and carpet tether",
 						uuid = "de6de6c8-729e-1a0e-b386-68aa62f9989e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "0859272f-f01f-f2a3-8889-76d2c588e509",
 						version = 3,
 					},
 				},
@@ -575,6 +683,11 @@ local tbl =
 						{
 							
 							{
+								"76871369-1584-6bbf-9ce7-fdb0e7d47f3c",
+								true,
+							},
+							
+							{
 								"2f718572-7746-d13c-8d82-bfb851d705e5",
 								true,
 							},
@@ -596,6 +709,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and debuff-dependent AoE",
 						uuid = "2f718572-7746-d13c-8d82-bfb851d705e5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "76871369-1584-6bbf-9ce7-fdb0e7d47f3c",
 						version = 3,
 					},
 				},
@@ -623,6 +749,11 @@ local tbl =
 						{
 							
 							{
+								"095625f6-adc0-35be-a4cc-d70854ed1c0e",
+								true,
+							},
+							
+							{
 								"ea8cfef6-6c8f-83a7-983a-215f4e73e89b",
 								true,
 							},
@@ -644,6 +775,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty",
 						uuid = "ea8cfef6-6c8f-83a7-983a-215f4e73e89b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "095625f6-adc0-35be-a4cc-d70854ed1c0e",
 						version = 3,
 					},
 				},
@@ -1025,6 +1169,11 @@ local tbl =
 						{
 							
 							{
+								"0a6bdb25-1a2f-d805-9d82-b08dffb57deb",
+								true,
+							},
+							
+							{
 								"46af9f69-a5cf-47bd-a306-02860d11b0f8",
 								true,
 							},
@@ -1046,6 +1195,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and puddle",
 						uuid = "46af9f69-a5cf-47bd-a306-02860d11b0f8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "0a6bdb25-1a2f-d805-9d82-b08dffb57deb",
 						version = 3,
 					},
 				},
@@ -1073,6 +1235,11 @@ local tbl =
 						{
 							
 							{
+								"b93ded0c-b698-27a8-b54a-8300c6d4f97a",
+								true,
+							},
+							
+							{
 								"50dcc816-7540-9dda-ae63-dfb789b3c47e",
 								true,
 							},
@@ -1094,6 +1261,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and edge puddles appear",
 						uuid = "50dcc816-7540-9dda-ae63-dfb789b3c47e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "b93ded0c-b698-27a8-b54a-8300c6d4f97a",
 						version = 3,
 					},
 				},
@@ -1262,6 +1442,11 @@ local tbl =
 						{
 							
 							{
+								"24563a61-88ff-4a1d-aab6-9726d304b866",
+								true,
+							},
+							
+							{
 								"2decb9b1-94c2-b01e-94dc-7e6b2a5770d7",
 								true,
 							},
@@ -1288,6 +1473,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "24563a61-88ff-4a1d-aab6-9726d304b866",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "AdvMT raidwide mitigation - Bard",
@@ -1309,6 +1507,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"439dd127-42fc-1925-a419-84a946c0e1a3",
+								true,
+							},
 							
 							{
 								"543f0f8c-eece-d2ff-9e31-4aa54edadabc",
@@ -1337,6 +1540,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "439dd127-42fc-1925-a419-84a946c0e1a3",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "AdvMT Tidal Wave immunity - Arm's Length",
@@ -1358,6 +1574,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"f6ebef0e-69d3-69bc-8eeb-6309ae1cebfe",
+								true,
+							},
 							
 							{
 								"eae7c895-4d32-263c-94cb-20ec44798b3e",
@@ -1386,6 +1607,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "f6ebef0e-69d3-69bc-8eeb-6309ae1cebfe",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "AdvMT raidwide mitigation - Addle",
@@ -1407,6 +1641,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"61289034-dc38-1fd2-9af7-2c2867b0226b",
+								true,
+							},
 							
 							{
 								"4454eb1f-b424-9c4e-ba54-be6782d942c0",
@@ -1435,6 +1674,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "61289034-dc38-1fd2-9af7-2c2867b0226b",
+						version = 3,
+					},
+				},
 			},
 			eventType = 3,
 			name = "AdvMT Tidal Wave immunity - Surecast",
@@ -1456,6 +1708,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"4f684f83-6f01-c3a0-880b-da436deb7e23",
+								true,
+							},
 							
 							{
 								"7a72e4aa-3272-f716-8ae6-8463f1502f06",
@@ -1481,6 +1738,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty, raidwide, melee",
 						uuid = "7a72e4aa-3272-f716-8ae6-8463f1502f06",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "4f684f83-6f01-c3a0-880b-da436deb7e23",
 						version = 3,
 					},
 				},

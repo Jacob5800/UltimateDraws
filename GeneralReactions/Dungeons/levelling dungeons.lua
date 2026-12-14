@@ -1770,6 +1770,11 @@ local tbl =
 						{
 							
 							{
+								"b0e6f13b-894f-47be-92b1-272ee30f87da",
+								true,
+							},
+							
+							{
 								"48993f6e-b7aa-4837-9609-302ac7669f0b",
 								true,
 							},
@@ -1791,6 +1796,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Nuisance marker",
 						uuid = "48993f6e-b7aa-4837-9609-302ac7669f0b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1194,
+						name = "Map 1194",
+						uuid = "b0e6f13b-894f-47be-92b1-272ee30f87da",
 						version = 3,
 					},
 				},
@@ -1819,6 +1837,11 @@ local tbl =
 						{
 							
 							{
+								"bb25d309-33da-4e42-bee7-935180653851",
+								true,
+							},
+							
+							{
 								"00f63eee-4aa2-459a-8b09-98ac6274cddd",
 								true,
 							},
@@ -1840,6 +1863,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bubble Bomb",
 						uuid = "00f63eee-4aa2-459a-8b09-98ac6274cddd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1194,
+						name = "Map 1194",
+						uuid = "bb25d309-33da-4e42-bee7-935180653851",
 						version = 3,
 					},
 				},
@@ -2420,6 +2456,11 @@ local tbl =
 						{
 							
 							{
+								"2ade62ae-d99c-4399-b3a4-f247ba3b4bf8",
+								true,
+							},
+							
+							{
 								"d0b53977-87ca-441a-9c23-e5772783dac9",
 								true,
 							},
@@ -2441,6 +2482,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Skullcrush cast",
 						uuid = "d0b53977-87ca-441a-9c23-e5772783dac9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1194,
+						name = "Map 1194",
+						uuid = "2ade62ae-d99c-4399-b3a4-f247ba3b4bf8",
 						version = 3,
 					},
 				},
@@ -2469,6 +2523,11 @@ local tbl =
 						{
 							
 							{
+								"ea69ee1d-d766-402f-be9c-d9f89c558986",
+								true,
+							},
+							
+							{
 								"14e39d93-ea61-48ad-aba6-3fef6b0fcdb6",
 								true,
 							},
@@ -2490,6 +2549,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ringing Blows cast",
 						uuid = "14e39d93-ea61-48ad-aba6-3fef6b0fcdb6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1194,
+						name = "Map 1194",
+						uuid = "ea69ee1d-d766-402f-be9c-d9f89c558986",
 						version = 3,
 					},
 				},
@@ -2518,6 +2590,11 @@ local tbl =
 						{
 							
 							{
+								"07514fc1-4df1-44d3-9e4e-179882157c52",
+								true,
+							},
+							
+							{
 								"1952ae9f-338a-4ee6-a89e-f2eef25c3ffe",
 								true,
 							},
@@ -2539,6 +2616,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Colossal Impact cast",
 						uuid = "1952ae9f-338a-4ee6-a89e-f2eef25c3ffe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1194,
+						name = "Map 1194",
+						uuid = "07514fc1-4df1-44d3-9e4e-179882157c52",
 						version = 3,
 					},
 				},
@@ -3495,6 +3585,11 @@ local tbl =
 						{
 							
 							{
+								"ae379a44-45d4-4525-a07f-a95be29b7342",
+								true,
+							},
+							
+							{
 								"3b09e99d-909c-45f9-9f77-163bb4c857e2",
 								true,
 							},
@@ -3516,6 +3611,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Writhing Riot attacks",
 						uuid = "3b09e99d-909c-45f9-9f77-163bb4c857e2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "ae379a44-45d4-4525-a07f-a95be29b7342",
 						version = 3,
 					},
 				},
@@ -3790,6 +3898,11 @@ local tbl =
 						{
 							
 							{
+								"22099e0c-2813-45b5-8ae4-f67a2074081b",
+								true,
+							},
+							
+							{
 								"be634fd5-347a-4b31-b745-35218f4eb4ca",
 								true,
 							},
@@ -3811,6 +3924,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Android appeared",
 						uuid = "be634fd5-347a-4b31-b745-35218f4eb4ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "22099e0c-2813-45b5-8ae4-f67a2074081b",
 						version = 3,
 					},
 				},
@@ -3839,6 +3965,11 @@ local tbl =
 						{
 							
 							{
+								"f8f4037d-ab64-41fc-aef8-88f7a8d6eee2",
+								true,
+							},
+							
+							{
 								"d816777f-c42f-4de3-b8b5-819e3cde7983",
 								true,
 							},
@@ -3860,6 +3991,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Deceiver attacks",
 						uuid = "d816777f-c42f-4de3-b8b5-819e3cde7983",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "f8f4037d-ab64-41fc-aef8-88f7a8d6eee2",
 						version = 3,
 					},
 				},
@@ -4230,6 +4374,11 @@ local tbl =
 						{
 							
 							{
+								"cc7a5896-e527-4a2a-b9fa-cfea36c76bdf",
+								true,
+							},
+							
+							{
 								"bd217950-cdfc-486a-9cc6-c93fcd2a57af",
 								true,
 							},
@@ -4251,6 +4400,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ambrose attacks",
 						uuid = "bd217950-cdfc-486a-9cc6-c93fcd2a57af",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "cc7a5896-e527-4a2a-b9fa-cfea36c76bdf",
 						version = 3,
 					},
 				},
