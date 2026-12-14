@@ -376,10 +376,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty",
+						localmapid = 1317,
+						name = "Map 1317",
 						uuid = "4aafa9c9-9d7f-5bc0-95c3-4491930af634",
 						version = 3,
 					},
@@ -459,6 +461,11 @@ local tbl =
 								"199b8f64-f978-5ae7-a14b-f1de53f382aa",
 								true,
 							},
+							
+							{
+								"897aa9f0-1f44-5374-b9d3-5f3480d6c337",
+								true,
+							},
 						},
 						name = "Store orb",
 						uuid = "e3259dca-73ae-97dc-99f6-c04df8b90f41",
@@ -472,11 +479,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and eventArgs.entityContentID==2015003",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and Hydrofall orb",
+						localmapid = 1317,
+						name = "Map 1317",
 						uuid = "199b8f64-f978-5ae7-a14b-f1de53f382aa",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID == 2015003",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "897aa9f0-1f44-5374-b9d3-5f3480d6c337",
 						version = 3,
 					},
 				},
@@ -696,6 +717,11 @@ local tbl =
 						{
 							
 							{
+								"d4b60b50-aa63-dfa9-896f-7071173af7cf",
+								true,
+							},
+							
+							{
 								"e728d0b5-cd48-2116-a90f-c0506aaf4fbe",
 								true,
 							},
@@ -716,6 +742,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nreturn p.incombat==true or next(CM_TetherDraw or {})~=nil",
 						name = "Duty in combat or tether draws left",
 						uuid = "e728d0b5-cd48-2116-a90f-c0506aaf4fbe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "d4b60b50-aa63-dfa9-896f-7071173af7cf",
 						version = 3,
 					},
 				},
@@ -928,6 +967,11 @@ local tbl =
 						{
 							
 							{
+								"7b5d78c7-a435-3adc-a3d2-390cc91a6d92",
+								true,
+							},
+							
+							{
 								"bffc06b4-059b-8b1c-a2cb-560a32337632",
 								true,
 							},
@@ -948,6 +992,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 or not data.cmTethers then return false end\nfor _,t in pairs(data.cmTethers) do\n    if t.id==371 and t.target==p.id and Now()-t.at<12000 then return true end\nend\nreturn false",
 						name = "Your Will tether",
 						uuid = "bffc06b4-059b-8b1c-a2cb-560a32337632",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "7b5d78c7-a435-3adc-a3d2-390cc91a6d92",
 						version = 3,
 					},
 				},
@@ -974,6 +1031,11 @@ local tbl =
 						{
 							
 							{
+								"87fb8b8b-bdfc-3acd-ad8f-0fca079a34b0",
+								true,
+							},
+							
+							{
 								"96c85527-1bea-4b7b-8d10-85da76a0b250",
 								true,
 							},
@@ -994,6 +1056,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nfor _,id in ipairs({2161,2162,2163,2164}) do\n    if TensorCore.hasBuff(p.id,id) then return true end\nend\nreturn false",
 						name = "You have a march debuff",
 						uuid = "96c85527-1bea-4b7b-8d10-85da76a0b250",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "87fb8b8b-bdfc-3acd-ad8f-0fca079a34b0",
 						version = 3,
 					},
 				},
@@ -1334,6 +1409,11 @@ local tbl =
 								"4b268bd4-76d4-58c5-a9f8-68e3a2292027",
 								true,
 							},
+							
+							{
+								"a76807b5-ae44-170f-b0aa-26cb7fe325ec",
+								true,
+							},
 						},
 						name = "Spread circles on everyone",
 						uuid = "d47b6e2a-5fb9-ff69-a0ce-199b2c6bf41e",
@@ -1347,11 +1427,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and eventArgs.spellID==45536",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and Scattered Kindling",
+						localmapid = 1317,
+						name = "Map 1317",
 						uuid = "4b268bd4-76d4-58c5-a9f8-68e3a2292027",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 45536,
+						name = "Mechanic ID",
+						uuid = "a76807b5-ae44-170f-b0aa-26cb7fe325ec",
 						version = 3,
 					},
 				},
@@ -1389,6 +1484,11 @@ local tbl =
 						{
 							
 							{
+								"179327cc-7e97-b05c-87d4-066a34dff6b9",
+								true,
+							},
+							
+							{
 								"f6cfc74c-7a95-b1d8-a72a-cf24abfb6cb4",
 								true,
 							},
@@ -1410,6 +1510,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Merchant and mechanic",
 						uuid = "f6cfc74c-7a95-b1d8-a72a-cf24abfb6cb4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "179327cc-7e97-b05c-87d4-066a34dff6b9",
 						version = 3,
 					},
 				},
@@ -1539,6 +1652,11 @@ local tbl =
 								"94da5503-f80e-c1a0-8341-11279501ee70",
 								true,
 							},
+							
+							{
+								"2f6e5538-6208-a3e0-9502-eac43916bac3",
+								true,
+							},
 						},
 						name = "Heaven markers",
 						uuid = "a2495f19-9aa6-3e56-9e61-e875f2d214ad",
@@ -1552,11 +1670,31 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and (eventArgs.markerID==332 or eventArgs.markerID==333 or eventArgs.markerID==652)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Merchant and mechanic",
+						localmapid = 1317,
+						name = "Map 1317",
 						uuid = "94da5503-f80e-c1a0-8341-11279501ee70",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							332,
+							333,
+							652,
+						},
+						name = "Mechanic ID",
+						uuid = "2f6e5538-6208-a3e0-9502-eac43916bac3",
 						version = 3,
 					},
 				},
@@ -1634,6 +1772,11 @@ local tbl =
 						{
 							
 							{
+								"4c66fde0-7d14-2ce4-845f-581cb5935050",
+								true,
+							},
+							
+							{
 								"3c657c1d-47c1-8377-8109-da4ab2112e09",
 								true,
 							},
@@ -1655,6 +1798,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active assignment on 1317",
 						uuid = "3c657c1d-47c1-8377-8109-da4ab2112e09",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "4c66fde0-7d14-2ce4-845f-581cb5935050",
 						version = 3,
 					},
 				},
@@ -1977,6 +2133,11 @@ local tbl =
 						{
 							
 							{
+								"632e3947-ab92-4919-9e3b-b609486b10ce",
+								true,
+							},
+							
+							{
 								"04efe0b0-cb7f-4888-85ee-9d49f195732a",
 								true,
 							},
@@ -1998,6 +2159,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active assignment on 1317",
 						uuid = "04efe0b0-cb7f-4888-85ee-9d49f195732a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "632e3947-ab92-4919-9e3b-b609486b10ce",
 						version = 3,
 					},
 				},
@@ -2084,6 +2258,11 @@ local tbl =
 						{
 							
 							{
+								"457b0e57-d19b-1f72-9c6b-423676050c7c",
+								true,
+							},
+							
+							{
 								"9f9049db-4ff3-edbf-b043-3c3550c46760",
 								true,
 							},
@@ -2104,6 +2283,19 @@ local tbl =
 						conditionLua = "if data.cmSafeArrows==nil then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317",
 						name = "Duty and safe spot pending",
 						uuid = "9f9049db-4ff3-edbf-b043-3c3550c46760",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "457b0e57-d19b-1f72-9c6b-423676050c7c",
 						version = 3,
 					},
 				},
@@ -2130,6 +2322,11 @@ local tbl =
 						{
 							
 							{
+								"ab9908e2-c565-208c-9fba-d0b556522f1d",
+								true,
+							},
+							
+							{
 								"4d157392-6639-1baa-adb1-9ec844a6c5d0",
 								true,
 							},
@@ -2154,6 +2351,19 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "ab9908e2-c565-208c-9fba-d0b556522f1d",
+						version = 3,
+					},
+				},
 			},
 			eventType = 12,
 			name = "CM water orb previews",
@@ -2161,51 +2371,7 @@ local tbl =
 			uuid = "934d593c-4b48-0711-9b22-5f5f6fa9c8f6",
 			version = 2,
 		},
-		
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						aType = "Lua",
-						actionLua = "local R=data.cmWheelR\nif not R then self.used=true return end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal live={}\nfor _,r in pairs(R) do\n if now<r.endAt+2600 then live[#live+1]=r end\nend\nif #live==0 then self.used=true return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif channel==1 then channel=Argus2.getNextUnusedChannel(true) end\nif not channel or channel<=1 then self.used=true return end\nlocal flags=Argus2.RenderFlags\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal y=p.pos.y\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\n-- Pari's square: x -780..-740, z -825..-785 (corner flames sit at +-10 from the centre -760,-805)\nsafe:addRect(-760,y,-825,40,40,0,false,baseFlags)\nlocal rot=data.cmWheelRot or {}\nfor _,r in ipairs(live) do\n -- the 40 x 4 rect from each flame hits when its cast ends (the 180 degree cone follows about 2.2 s later)\n if now<r.endAt+300 then mask:addRect(r.x,y,r.z,40,4,r.h,false,maskFlags) end\n -- BossMod WheelOfFireflight: cone centre = the rect's cast rotation +-90 degrees, 40 long, 180 degrees wide\n local rt=rot[r.id]\n if rt then mask:addCone(r.x,y,r.z,40,math.pi,r.h+rt,false,maskFlags) end\nend\n-- Scattered Kindling: a 6 y spread circle on every party member (hits with the cones)\nlocal ke=data.cmKindleEnd\nif ke and now<ke then\n for _,m in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if m.pos then mask:addCircle(m.pos.x,y,m.pos.z,6,false,maskFlags) end\n end\nend\nself.used=true",
-						conditions = 
-						{
-							
-							{
-								"872ee70f-f45e-4027-b0a1-a408f268a86f",
-								true,
-							},
-						},
-						name = "Carve Wheel of Fireflight rects, cones and spreads from the arena",
-						uuid = "6e35ada5-7a48-4906-bb95-3799c41333a7",
-						version = 2.1,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1317 then return false end\nlocal R=data.cmWheelR\nif not R then return false end\nlocal now=Now()\nfor _,r in pairs(R) do\n if now<r.endAt+2600 then return true end\nend\nreturn false",
-						dequeueIfLuaFalse = true,
-						name = "Wheel of Fireflight active",
-						uuid = "872ee70f-f45e-4027-b0a1-a408f268a86f",
-						version = 3,
-					},
-				},
-			},
-			eventType = 12,
-			name = "CM Pari Wheel of Fireflight safe area",
-			timeout = 1,
-			uuid = "12b6d73b-a62f-48dc-87d2-6274c9b80344",
-			version = 2,
-		},	},
+	},
 	
 	{
 		data = 
@@ -2220,6 +2386,11 @@ local tbl =
 						actionLua = "self.used=true\nlocal now=Now()\n-- the wave hitting next (from <= now < to, earliest first)\nlocal cur\nfor _,w in ipairs(data.cmSerenWaves) do\n    if now>=w.from and now<w.to and (not cur or w.to<cur.to) then cur=w end\nend\nif not cur then return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif channel==1 then channel=Argus2.getNextUnusedChannel(true) end\nif not channel or channel<=1 then return end\nlocal flags=Argus2.RenderFlags\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal y=TensorCore.mGetPlayer().pos.y\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\n-- Darya's square: x 355..395, z 510..550\nsafe:addRect(375,y,510,40,40,0,false,baseFlags)\nfor _,c in ipairs(cur.list) do\n    if cur.cid==14296 then\n        mask:addCone(c.x,y,c.z,20,math.pi,c.h,false,maskFlags)\n    elseif cur.cid==14297 then\n        mask:addCone(c.x,y,c.z,45,math.pi/3,c.h,false,maskFlags)\n    else\n        mask:addRect(c.x,y,c.z,40,8,c.h,false,maskFlags)\n    end\nend\n-- water tiles left by Aqua Spear are unsafe too (tracked by CM remember lingering puddles, same 8x8 shape as their red draw)\nfor _,pd in pairs(data.cmPuddles or {}) do\n    if pd.sq and now<pd.ends then mask:addRect(pd.x,y,pd.z-4,8,8,0,false,maskFlags) end\nend",
 						conditions = 
 						{
+							
+							{
+								"f83cda9c-df56-aeb0-b3b5-92646f769bbb",
+								true,
+							},
 							
 							{
 								"c008460f-0a01-f6d9-b300-d228df72deb4",
@@ -2243,6 +2414,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Later Serenade wave pending",
 						uuid = "c008460f-0a01-f6d9-b300-d228df72deb4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "f83cda9c-df56-aeb0-b3b5-92646f769bbb",
 						version = 3,
 					},
 				},
@@ -3063,6 +3247,11 @@ local tbl =
 								"4d350d8f-ed6c-c6b5-be94-79edffe97575",
 								true,
 							},
+							
+							{
+								"de9f94b0-b503-f003-8a6e-28c01bfc8e58",
+								true,
+							},
 						},
 						name = "Draw curse stack and spread",
 						uuid = "01e2344b-6e5f-07fb-b596-11bde47c1701",
@@ -3076,11 +3265,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1317 and eventArgs.spellID==45503",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Charming Baubles",
+						localmapid = 1317,
+						name = "Map 1317",
 						uuid = "4d350d8f-ed6c-c6b5-be94-79edffe97575",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 45503,
+						name = "Mechanic ID",
+						uuid = "de9f94b0-b503-f003-8a6e-28c01bfc8e58",
 						version = 3,
 					},
 				},
@@ -3089,6 +3293,73 @@ local tbl =
 			eventType = 2,
 			name = "CM Pari's Curse stack/spread",
 			uuid = "49c39cdc-c7cf-480c-a7a8-a7633428b0d9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local R=data.cmWheelR\nif not R then self.used=true return end\nlocal now=Now()\nlocal p=TensorCore.mGetPlayer()\nif not p then self.used=true return end\nlocal live={}\nfor _,r in pairs(R) do\n if now<r.endAt+2600 then live[#live+1]=r end\nend\nif #live==0 then self.used=true return end\nlocal channel=Argus2.getNextUnusedChannel(true)\nif channel==1 then channel=Argus2.getNextUnusedChannel(true) end\nif not channel or channel<=1 then self.used=true return end\nlocal flags=Argus2.RenderFlags\nlocal baseFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUSION_BASE\nlocal maskFlags=flags.FLAG_WARP_TERRAIN+flags.FLAG_OCCLUDE\nlocal y=p.pos.y\nlocal safe=TensorCore.getStaticDrawer(0x5000FF00,1,channel,baseFlags)\nlocal mask=TensorCore.getStaticDrawer(0xFFFFFFFF,0,channel,maskFlags)\n-- Pari's square: x -780..-740, z -825..-785 (corner flames sit at +-10 from the centre -760,-805)\nsafe:addRect(-760,y,-825,40,40,0,false,baseFlags)\nlocal rot=data.cmWheelRot or {}\nfor _,r in ipairs(live) do\n -- the 40 x 4 rect from each flame hits when its cast ends (the 180 degree cone follows about 2.2 s later)\n if now<r.endAt+300 then mask:addRect(r.x,y,r.z,40,4,r.h,false,maskFlags) end\n -- BossMod WheelOfFireflight: cone centre = the rect's cast rotation +-90 degrees, 40 long, 180 degrees wide\n local rt=rot[r.id]\n if rt then mask:addCone(r.x,y,r.z,40,math.pi,r.h+rt,false,maskFlags) end\nend\n-- Scattered Kindling: a 6 y spread circle on every party member (hits with the cones)\nlocal ke=data.cmKindleEnd\nif ke and now<ke then\n for _,m in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n  if m.pos then mask:addCircle(m.pos.x,y,m.pos.z,6,false,maskFlags) end\n end\nend\nself.used=true",
+						conditions = 
+						{
+							
+							{
+								"5e8a8db7-e2fe-3e66-a944-95347dfb6324",
+								true,
+							},
+							
+							{
+								"06861666-17b6-d561-a289-881a91cc760c",
+								true,
+							},
+						},
+						name = "Carve Wheel of Fireflight rects, cones and spreads from the arena",
+						uuid = "f03affbf-238d-f8e9-a280-470fb6007255",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "5e8a8db7-e2fe-3e66-a944-95347dfb6324",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local R=data.cmWheelR\nif not R then return false end\nlocal now=Now()\nfor _,r in pairs(R) do\n if now<r.endAt+2600 then return true end\nend\nreturn false",
+						dequeueIfLuaFalse = true,
+						name = "Wheel of Fireflight active",
+						uuid = "06861666-17b6-d561-a289-881a91cc760c",
+						version = 3,
+					},
+				},
+			},
+			displayPath = "Pari",
+			eventType = 12,
+			name = "CM Pari Wheel of Fireflight safe area",
+			timeout = 1,
+			uuid = "dbb90035-fd34-04f7-8581-541cc714c0e7",
 			version = 2,
 		},
 	}, 
