@@ -325,6 +325,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- AutoSim: fixed after today's TensorCore update. A late movement window was longer than TensorCore now allows, which made AutoSim stop with an error at that point in the fight; it now fits the limit. (14-12-2026)
 - Windurst: The Third Walk: AutoSim now loads each boss's kill time and movement windows as soon as the boss appears, before the pull, like Jeuno and San d'Oria. (09-12-2026)
 
 - San d'Oria, Eald'narche: Gaea Stream is now on the Moogle Telegraphs blacklist, so its lanes are no longer drawn twice. (09-12-2026)
