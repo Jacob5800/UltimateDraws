@@ -20,6 +20,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ## Changelog
 
+### DSR
+
+- LPDU draws now track Thunderstruck and Doom after a debuff read error, guide number 3 to the remaining P3 tower when both other lanes are clear, and keep P5 gaze lock active when the boss and eye are opposite each other. (14-12-2026)
+
 ### Deep Dungeons
 
 - Added boss draws and callouts for Palace of the Dead floors 10–40 and Pilgrim's Traverse floors 10–90. (01-12-2026)
