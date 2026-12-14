@@ -1067,9 +1067,15 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer();return p~=nil and (p.localmapid==1155 or p.localmapid==1156)",
+						conditionType = 12,
 						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
 						name = "Criterion / Savage only",
 						uuid = "ccc09005-36a3-08a7-a149-d3f382fef6ea",
 						version = 3,

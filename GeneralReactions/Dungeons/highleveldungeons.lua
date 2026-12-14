@@ -4915,6 +4915,11 @@ local tbl =
 								"b8e2797f-a88d-888e-a207-d7a48764c7c1",
 								true,
 							},
+							
+							{
+								"35c4c104-6fee-aa7e-b190-d8fb17208d99",
+								true,
+							},
 						},
 						endIfUsed = true,
 						name = "The Antitower hazard draws",
@@ -4929,11 +4934,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1111 and (eventArgs.aoeID == 5538 or eventArgs.aoeID == 5979 or eventArgs.aoeID == 5977 or eventArgs.aoeID == 31838 or eventArgs.aoeID == 31839 or eventArgs.aoeID == 31832 or eventArgs.aoeID == 5551 or eventArgs.aoeID == 5552))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1111,
+						name = "Map 1111",
 						uuid = "b8e2797f-a88d-888e-a207-d7a48764c7c1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id = eventArgs.aoeID\nreturn id == 5538 or id == 5979 or id == 5977 or id == 31838 or id == 31839 or id == 31832 or id == 5551 or id == 5552",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "35c4c104-6fee-aa7e-b190-d8fb17208d99",
 						version = 3,
 					},
 				},
@@ -4965,6 +4984,11 @@ local tbl =
 								"f89921ab-acf0-f948-ab65-0e8b685266d7",
 								true,
 							},
+							
+							{
+								"b7b20a48-9904-a4a4-ae87-de17399ddf16",
+								true,
+							},
 						},
 						endIfUsed = true,
 						name = "The Antitower mechanic cues",
@@ -4979,11 +5003,36 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1111 and (eventArgs.spellID == 5537 or eventArgs.spellID == 31833 or eventArgs.spellID == 31835 or eventArgs.spellID == 31837 or eventArgs.spellID == 5556 or eventArgs.spellID == 5557 or eventArgs.spellID == 5561))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1111,
+						name = "Map 1111",
 						uuid = "f89921ab-acf0-f948-ab65-0e8b685266d7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic ID",
+						spellIDList = 
+						{
+							5537,
+							31833,
+							31835,
+							31837,
+							5556,
+							5557,
+							5561,
+						},
+						uuid = "b7b20a48-9904-a4a4-ae87-de17399ddf16",
 						version = 3,
 					},
 				},

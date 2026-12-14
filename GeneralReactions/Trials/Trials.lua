@@ -255,6 +255,11 @@ local tbl =
 								"f9395f6e-3af5-50ea-8b91-773155b41fa8",
 								true,
 							},
+							
+							{
+								"da3ac6e4-2305-cf17-9892-76c2b9220ca0",
+								true,
+							},
 						},
 						endIfUsed = true,
 						name = "The Bowl of Embers hazard draws",
@@ -269,11 +274,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.aoeID == 733))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1045,
+						name = "Map 1045",
 						uuid = "f9395f6e-3af5-50ea-8b91-773155b41fa8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 733",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "da3ac6e4-2305-cf17-9892-76c2b9220ca0",
 						version = 3,
 					},
 				},
@@ -305,6 +324,11 @@ local tbl =
 								"e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
 								true,
 							},
+							
+							{
+								"29382cb3-cf46-feed-ad6b-6945bd3ef58e",
+								true,
+							},
 						},
 						endIfUsed = true,
 						name = "The Bowl of Embers mechanic cues",
@@ -319,11 +343,31 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 1045 and (eventArgs.spellID == 458 or eventArgs.spellID == 455))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1045,
+						name = "Map 1045",
 						uuid = "e274e473-cbf7-1ac9-b7bd-31e3a83d92fc",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic ID",
+						spellIDList = 
+						{
+							458,
+							455,
+						},
+						uuid = "29382cb3-cf46-feed-ad6b-6945bd3ef58e",
 						version = 3,
 					},
 				},
@@ -475,6 +519,11 @@ local tbl =
 								"daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
 								true,
 							},
+							
+							{
+								"91fbdc8e-7ba8-2db8-bbff-def3894b4093",
+								true,
+							},
 						},
 						endIfUsed = true,
 						name = "The Navel (Hard) mechanic cues",
@@ -489,11 +538,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid == 293 and eventArgs.spellID == 1365)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 293,
+						name = "Map 293",
 						uuid = "daf1a8a6-d546-799b-b2f1-afb7093bc8c8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 1365,
+						name = "Mechanic ID",
+						uuid = "91fbdc8e-7ba8-2db8-bbff-def3894b4093",
 						version = 3,
 					},
 				},
@@ -908,6 +972,11 @@ local tbl =
 								"6e152650-3c16-de28-9264-c0c340413fd3",
 								true,
 							},
+							
+							{
+								"90af84a3-d36a-d994-b0af-3a85847798fd",
+								true,
+							},
 						},
 						name = "Chimera hazard draws",
 						uuid = "4e226710-433d-13a0-b8f7-d4e02b1043f0",
@@ -921,11 +990,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 368 and (eventArgs.aoeID == 1106)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 368,
+						name = "Map 368",
 						uuid = "6e152650-3c16-de28-9264-c0c340413fd3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 1106",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "90af84a3-d36a-d994-b0af-3a85847798fd",
 						version = 3,
 					},
 				},
@@ -2384,6 +2467,11 @@ local tbl =
 						{
 							
 							{
+								"84733320-1472-a2d5-b189-cc21c7298643",
+								true,
+							},
+							
+							{
 								"0b9d1cfc-1173-0122-8ae2-5c956344cc75",
 								true,
 							},
@@ -2404,6 +2492,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckClouds~=nil and next(data.bismarckClouds)~=nil",
 						name = "Limitless Blue and cloud circles",
 						uuid = "0b9d1cfc-1173-0122-8ae2-5c956344cc75",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "84733320-1472-a2d5-b189-cc21c7298643",
 						version = 3,
 					},
 				},
@@ -2495,6 +2596,11 @@ local tbl =
 						{
 							
 							{
+								"e1dcc6bf-f3b5-c2f3-a252-0710a0062813",
+								true,
+							},
+							
+							{
 								"39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
 								true,
 							},
@@ -2515,6 +2621,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=436 then return false end\nreturn data.bismarckBoarding~=nil and not TensorCore.hasBuff(p,719)",
 						name = "Limitless Blue and boarding circle",
 						uuid = "39b0daa4-0eed-6e53-a0e9-ef4ab59d2264",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 436,
+						name = "Map 436",
+						uuid = "e1dcc6bf-f3b5-c2f3-a252-0710a0062813",
 						version = 3,
 					},
 				},
@@ -3650,6 +3769,11 @@ local tbl =
 								"c088c15d-e131-0562-84ce-2a3cc44fbce4",
 								true,
 							},
+							
+							{
+								"f89f2d17-c68b-9b89-8807-9aa34d236e94",
+								true,
+							},
 						},
 						name = "Sophia hazard draws",
 						uuid = "b8379734-8c03-07c1-b2c8-5318a44ef658",
@@ -3663,11 +3787,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 576 and (eventArgs.aoeID == 6515 or eventArgs.aoeID == 6524)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 576,
+						name = "Map 576",
 						uuid = "c088c15d-e131-0562-84ce-2a3cc44fbce4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 6515 or eventArgs.aoeID == 6524",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "f89f2d17-c68b-9b89-8807-9aa34d236e94",
 						version = 3,
 					},
 				},
@@ -3931,6 +4069,11 @@ local tbl =
 								"26847791-e9ea-f911-838e-e1a5bb3c9a27",
 								true,
 							},
+							
+							{
+								"a579249d-9fd1-be76-b707-cdb913ac7de3",
+								true,
+							},
 						},
 						name = "Zurvan hazard draws",
 						uuid = "ddfe17bb-c8e7-1ed2-ba5d-2cf1f9032515",
@@ -3944,11 +4087,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 637 and (eventArgs.aoeID == 7741 or eventArgs.aoeID == 7732 or eventArgs.aoeID == 7725)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 637,
+						name = "Map 637",
 						uuid = "26847791-e9ea-f911-838e-e1a5bb3c9a27",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 7741 or eventArgs.aoeID == 7732 or eventArgs.aoeID == 7725",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "a579249d-9fd1-be76-b707-cdb913ac7de3",
 						version = 3,
 					},
 				},
@@ -4222,6 +4379,11 @@ local tbl =
 								"9253793a-27e6-2ee2-b141-81ab718a8a1d",
 								true,
 							},
+							
+							{
+								"92c68683-5263-e008-b432-cc622c2e6111",
+								true,
+							},
 						},
 						name = "Susano hazard draws",
 						uuid = "4f9bcbcb-7ea1-1913-b974-6b5f646f6468",
@@ -4235,11 +4397,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 674 and (eventArgs.aoeID == 9631 or eventArgs.aoeID == 8227)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 674,
+						name = "Map 674",
 						uuid = "9253793a-27e6-2ee2-b141-81ab718a8a1d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 9631 or eventArgs.aoeID == 8227",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "92c68683-5263-e008-b432-cc622c2e6111",
 						version = 3,
 					},
 				},
@@ -4503,6 +4679,11 @@ local tbl =
 								"40fb1358-7094-1905-8f82-bbd7757f365f",
 								true,
 							},
+							
+							{
+								"ea76caf5-036e-15c4-ada7-9af2f275bfa0",
+								true,
+							},
 						},
 						name = "Shinryu hazard draws",
 						uuid = "61f46c32-59cc-0a15-9bb2-d205f8368bad",
@@ -4516,11 +4697,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 679 and (eventArgs.aoeID == 8732)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 679,
+						name = "Map 679",
 						uuid = "40fb1358-7094-1905-8f82-bbd7757f365f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 8732",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "ea76caf5-036e-15c4-ada7-9af2f275bfa0",
 						version = 3,
 					},
 				},
@@ -4784,6 +4979,11 @@ local tbl =
 								"9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
 								true,
 							},
+							
+							{
+								"d2ab4f48-2ff7-1b31-b68d-203b3abcfb8a",
+								true,
+							},
 						},
 						name = "Byakko hazard draws",
 						uuid = "e9b337bf-881e-b8be-8112-449516e9ab74",
@@ -4797,11 +4997,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 746 and (eventArgs.aoeID == 10793 or eventArgs.aoeID == 10796)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 746,
+						name = "Map 746",
 						uuid = "9dc9d066-eeeb-5ae4-b218-9ea3f97794cf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 10793 or eventArgs.aoeID == 10796",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "d2ab4f48-2ff7-1b31-b68d-203b3abcfb8a",
 						version = 3,
 					},
 				},
@@ -5797,6 +6011,11 @@ local tbl =
 								"ae360c53-c05c-7e84-9aab-2988ac79ce09",
 								true,
 							},
+							
+							{
+								"e57b1214-d706-64d3-be51-57a1075fb987",
+								true,
+							},
 						},
 						name = "Draw spread circle",
 						uuid = "77d4bc15-d3b5-7f68-98fe-5e8fd05b36f1",
@@ -5810,11 +6029,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.markerID==139)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Rekindle marker",
+						localmapid = 810,
+						name = "Map 810",
 						uuid = "ae360c53-c05c-7e84-9aab-2988ac79ce09",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventMarkerID = 139,
+						name = "Mechanic ID",
+						uuid = "e57b1214-d706-64d3-be51-57a1075fb987",
 						version = 3,
 					},
 				},
@@ -5846,6 +6080,11 @@ local tbl =
 								"c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
 								true,
 							},
+							
+							{
+								"7a00073a-96e7-fa07-a86f-be468bba0789",
+								true,
+							},
 						},
 						name = "Mark tower",
 						uuid = "78263fe0-81af-297a-bb57-bd5609498d4b",
@@ -5859,11 +6098,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==810 and eventArgs.entityContentID==2009599)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Tower appeared",
+						localmapid = 810,
+						name = "Map 810",
 						uuid = "c3c3f7d8-1517-091a-a8f3-1d6c226221c8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID == 2009599",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "7a00073a-96e7-fa07-a86f-be468bba0789",
 						version = 3,
 					},
 				},
@@ -6236,6 +6489,11 @@ local tbl =
 								"a890027a-83a6-3d50-8aa7-7c770158b7bd",
 								true,
 							},
+							
+							{
+								"6de35bef-7b15-cd82-ac66-ada668fb9d71",
+								true,
+							},
 						},
 						name = "Innocence hazard draws",
 						uuid = "482eec6b-50b8-8d45-b51b-e6dd109b193e",
@@ -6249,11 +6507,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 846 and (eventArgs.aoeID == 16029 or eventArgs.aoeID == 16051)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 846,
+						name = "Map 846",
 						uuid = "a890027a-83a6-3d50-8aa7-7c770158b7bd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 16029 or eventArgs.aoeID == 16051",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "6de35bef-7b15-cd82-ac66-ada668fb9d71",
 						version = 3,
 					},
 				},
@@ -9567,6 +9839,11 @@ local tbl =
 						{
 							
 							{
+								"22b57694-3d7c-446c-a2e9-f9064c7b93b6",
+								true,
+							},
+							
+							{
 								"41b8c5cd-3594-fd20-9e50-3acddc138c1c",
 								true,
 							},
@@ -9587,6 +9864,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=922 then return false end\nlocal b=data.seatBaits\nreturn b~=nil and #b>0",
 						name = "Active bait or puddle",
 						uuid = "41b8c5cd-3594-fd20-9e50-3acddc138c1c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 922,
+						name = "Map 922",
+						uuid = "22b57694-3d7c-446c-a2e9-f9064c7b93b6",
 						version = 3,
 					},
 				},
@@ -9657,6 +9947,11 @@ local tbl =
 								"94b3fdc0-883b-fe0e-8056-5f586ad0b151",
 								true,
 							},
+							
+							{
+								"25c854e8-1139-77ec-b86a-6bfbc30a93fc",
+								true,
+							},
 						},
 						name = "Zodiark hazard draws",
 						uuid = "83f4fab6-7ff4-85bf-9774-6698d4e52ac6",
@@ -9670,11 +9965,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 992 and (eventArgs.aoeID == 26571)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 992,
+						name = "Map 992",
 						uuid = "94b3fdc0-883b-fe0e-8056-5f586ad0b151",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 26571",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "25c854e8-1139-77ec-b86a-6bfbc30a93fc",
 						version = 3,
 					},
 				},
@@ -9874,6 +10183,11 @@ local tbl =
 								"0162789a-331f-dfbe-946c-9e520128ea45",
 								true,
 							},
+							
+							{
+								"d56d8468-216b-984b-ba81-929097f97c57",
+								true,
+							},
 						},
 						name = "Endsinger hazard draws",
 						uuid = "efc27816-b88c-5ded-86a4-c1d7c03364b1",
@@ -9887,11 +10201,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 997 and (eventArgs.aoeID == 26158 or eventArgs.aoeID == 26171 or eventArgs.aoeID == 26174 or eventArgs.aoeID == 26179 or eventArgs.aoeID == 26180 or eventArgs.aoeID == 26188 or eventArgs.aoeID == 26182 or eventArgs.aoeID == 26619)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 997,
+						name = "Map 997",
 						uuid = "0162789a-331f-dfbe-946c-9e520128ea45",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 26158 or eventArgs.aoeID == 26171 or eventArgs.aoeID == 26174 or eventArgs.aoeID == 26179 or eventArgs.aoeID == 26180 or eventArgs.aoeID == 26188 or eventArgs.aoeID == 26182 or eventArgs.aoeID == 26619",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "d56d8468-216b-984b-ba81-929097f97c57",
 						version = 3,
 					},
 				},
@@ -10461,6 +10789,11 @@ local tbl =
 								"de6a5c1e-16b7-152a-af67-cfb68c33e11e",
 								true,
 							},
+							
+							{
+								"7a6a1a35-bc4f-98f4-b1de-f26252c1228a",
+								true,
+							},
 						},
 						name = "Callout",
 						uuid = "76331a41-7fca-5516-805f-f712e72a5228",
@@ -10474,11 +10807,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and eventArgs.spellID==33922)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Eventide Fall",
+						localmapid = 1140,
+						name = "Map 1140",
 						uuid = "de6a5c1e-16b7-152a-af67-cfb68c33e11e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 33922,
+						name = "Mechanic ID",
+						uuid = "7a6a1a35-bc4f-98f4-b1de-f26252c1228a",
 						version = 3,
 					},
 				},
@@ -10519,6 +10867,11 @@ local tbl =
 								"6327a3be-3f9a-ec16-bb90-1e46fe8d6144",
 								true,
 							},
+							
+							{
+								"48af1f96-388d-048c-ae3a-036a9eb786c5",
+								true,
+							},
 						},
 						name = "Remember hit time",
 						uuid = "f70169e4-40ca-e307-8e27-39ae98d66629",
@@ -10532,11 +10885,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1140 and eventArgs.markerID==476)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Knockback marker",
+						localmapid = 1140,
+						name = "Map 1140",
 						uuid = "6327a3be-3f9a-ec16-bb90-1e46fe8d6144",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventMarkerID = 476,
+						name = "Mechanic ID",
+						uuid = "48af1f96-388d-048c-ae3a-036a9eb786c5",
 						version = 3,
 					},
 				},
@@ -10737,6 +11105,11 @@ local tbl =
 								"fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
 								true,
 							},
+							
+							{
+								"a70d699e-c36a-986f-b51d-0c257fcc6aeb",
+								true,
+							},
 						},
 						name = "Valigarmanda hazard draws",
 						uuid = "9fb77021-2c82-58f5-9eae-ba57a37a95f7",
@@ -10750,11 +11123,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1195 and (eventArgs.aoeID == 36169 or eventArgs.aoeID == 36168)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1195,
+						name = "Map 1195",
 						uuid = "fdb5f7a7-bfbe-4c70-b0c2-b25fba9c359a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 36169 or eventArgs.aoeID == 36168",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "a70d699e-c36a-986f-b51d-0c257fcc6aeb",
 						version = 3,
 					},
 				},
@@ -11018,6 +11405,11 @@ local tbl =
 								"a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
 								true,
 							},
+							
+							{
+								"4ec24538-98f7-a60f-b098-db72e8511a11",
+								true,
+							},
 						},
 						name = "Zoraal Ja hazard draws",
 						uuid = "ea35f8b0-4202-e8d7-82ad-95f9ddd58663",
@@ -11031,11 +11423,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1200 and (eventArgs.aoeID == 38184 or eventArgs.aoeID == 37712)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1200,
+						name = "Map 1200",
 						uuid = "a6b3887d-224d-ae56-bfb2-c9b73c5c2c66",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 38184 or eventArgs.aoeID == 37712",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "4ec24538-98f7-a60f-b098-db72e8511a11",
 						version = 3,
 					},
 				},
@@ -11299,6 +11705,11 @@ local tbl =
 								"de0c5ca1-8195-1c22-8510-de34ce9c2507",
 								true,
 							},
+							
+							{
+								"f7b83bf6-a77c-660b-bd46-0a37fc7874c9",
+								true,
+							},
 						},
 						name = "Queen Eternal hazard draws",
 						uuid = "be5d627f-5e55-479f-942c-7a065d3a262a",
@@ -11312,11 +11723,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1202 and (eventArgs.aoeID == 36632)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1202,
+						name = "Map 1202",
 						uuid = "de0c5ca1-8195-1c22-8510-de34ce9c2507",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 36632",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "f7b83bf6-a77c-660b-bd46-0a37fc7874c9",
 						version = 3,
 					},
 				},
@@ -11580,6 +12005,11 @@ local tbl =
 								"78bcba3d-1b5e-d042-907b-486b802d7282",
 								true,
 							},
+							
+							{
+								"da93655a-ae9b-ae22-90fc-d44d48e9119d",
+								true,
+							},
 						},
 						name = "Zelenia hazard draws",
 						uuid = "88912cac-b52e-c3cc-8ac2-c00c9ad41a61",
@@ -11593,11 +12023,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1270 and (eventArgs.aoeID == 43112 or eventArgs.aoeID == 43074)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1270,
+						name = "Map 1270",
 						uuid = "78bcba3d-1b5e-d042-907b-486b802d7282",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 43112 or eventArgs.aoeID == 43074",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "da93655a-ae9b-ae22-90fc-d44d48e9119d",
 						version = 3,
 					},
 				},
@@ -12144,6 +12588,11 @@ local tbl =
 								"4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
 								true,
 							},
+							
+							{
+								"40a2427f-c88c-bcc6-abcf-7d61340ad4a5",
+								true,
+							},
 						},
 						name = "Necron hazard draws",
 						uuid = "c6eb9e4d-2f61-c7eb-9d63-f60e58acd533",
@@ -12157,11 +12606,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1295 and (eventArgs.aoeID == 44523 or eventArgs.aoeID == 44611 or eventArgs.aoeID == 44526 or eventArgs.aoeID == 44817)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1295,
+						name = "Map 1295",
 						uuid = "4dda3ab7-32b3-f831-97ff-2aed9f3cba8d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 44523 or eventArgs.aoeID == 44611 or eventArgs.aoeID == 44526 or eventArgs.aoeID == 44817",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "40a2427f-c88c-bcc6-abcf-7d61340ad4a5",
 						version = 3,
 					},
 				},
@@ -12473,6 +12936,11 @@ local tbl =
 								"d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
 								true,
 							},
+							
+							{
+								"bda1f8af-fea4-66a5-a4df-6e962c9031b8",
+								true,
+							},
 						},
 						name = "Doomtrain hazard draws",
 						uuid = "e7030f92-d937-ba2b-b389-a50dcd6c390e",
@@ -12486,11 +12954,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1307 and (eventArgs.aoeID == 45659 or eventArgs.aoeID == 45654)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1307,
+						name = "Map 1307",
 						uuid = "d6b1ea3e-4ee9-51aa-bd4f-d8080cfd30a7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 45659 or eventArgs.aoeID == 45654",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "bda1f8af-fea4-66a5-a4df-6e962c9031b8",
 						version = 3,
 					},
 				},
@@ -12754,6 +13236,11 @@ local tbl =
 								"5d5147ba-b276-82b1-8534-d2315d398b62",
 								true,
 							},
+							
+							{
+								"2b7530dc-9a6e-0959-9c5b-ca17e0d98995",
+								true,
+							},
 						},
 						name = "Enuo hazard draws",
 						uuid = "a2d818d6-1911-78ae-80c5-0895c1bf622c",
@@ -12767,11 +13254,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1361 and (eventArgs.aoeID == 49933 or eventArgs.aoeID == 49949 or eventArgs.aoeID == 49958 or eventArgs.aoeID == 49934)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1361,
+						name = "Map 1361",
 						uuid = "5d5147ba-b276-82b1-8534-d2315d398b62",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 49933 or eventArgs.aoeID == 49949 or eventArgs.aoeID == 49958 or eventArgs.aoeID == 49934",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "2b7530dc-9a6e-0959-9c5b-ca17e0d98995",
 						version = 3,
 					},
 				},

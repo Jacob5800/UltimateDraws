@@ -7133,10 +7133,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1248)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "In Jeuno",
+						localmapid = 1248,
+						name = "Map 1248",
 						uuid = "d990375a-2b61-7398-86fd-0fbf1e2c4d9a",
 						version = 3,
 					},
@@ -11446,6 +11448,11 @@ local tbl =
 								"084924dd-9f35-1025-8602-fcbf618d38e2",
 								true,
 							},
+							
+							{
+								"44d65ce3-54ee-0eb8-8613-9e6a6adbd879",
+								true,
+							},
 						},
 						name = "Draw Crimson Riddle cone",
 						uuid = "385574ce-58f6-7488-8eac-267ac5cd72ad",
@@ -11459,11 +11466,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.localmapid == 1304 and (eventArgs.aoeID == 45044 or eventArgs.aoeID == 45045)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and mechanic",
+						localmapid = 1304,
+						name = "Map 1304",
 						uuid = "084924dd-9f35-1025-8602-fcbf618d38e2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID == 45044 or eventArgs.aoeID == 45045",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "44d65ce3-54ee-0eb8-8613-9e6a6adbd879",
 						version = 3,
 					},
 				},
@@ -14963,6 +14984,11 @@ local tbl =
 						{
 							
 							{
+								"431f2ef0-1981-4b3d-b913-d3fe121bef9a",
+								true,
+							},
+							
+							{
 								"37244f4a-5f33-bf17-937a-64bb07cc309c",
 								true,
 							},
@@ -14983,6 +15009,19 @@ local tbl =
 						conditionLua = "local s=data.a23Swipes\nif not s or not s.queue[1] then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or (p.pos.x+230)^2+(p.pos.z+172)^2>46^2 then return false end\nlocal s=data.a23Swipes\nlocal wave=s and s.queue[1]\nif not wave then return false end\nlocal remaining=wave.deadline-Now()\nreturn p.incombat and p.alive and remaining<=3050 and remaining>=-700",
 						name = "Superior Flight Units arena and mechanic",
 						uuid = "37244f4a-5f33-bf17-937a-64bb07cc309c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "431f2ef0-1981-4b3d-b913-d3fe121bef9a",
 						version = 3,
 					},
 				},
@@ -15392,6 +15431,11 @@ local tbl =
 						{
 							
 							{
+								"ac37f756-3f54-452a-ad1e-7892f9809e6f",
+								true,
+							},
+							
+							{
 								"0badbf09-c20b-ca47-a15f-27a7bd02e05f",
 								true,
 							},
@@ -15412,6 +15456,19 @@ local tbl =
 						conditionLua = "local orbs=data.puppetsEnergyOrbs\nif not orbs or not next(orbs) then return false end\nlocal player=TensorCore.mGetPlayer()\nif not player or player.localmapid~=917 or not player.pos then return false end\nlocal p=player.pos\nreturn (p.x-200)^2+(p.z+100)^2<=36^2 or\n (math.abs(p.x-200)<=30 and p.z>=-505 and p.z<=-275)",
 						name = "Heavy Artillery Unit arena and mechanic",
 						uuid = "0badbf09-c20b-ca47-a15f-27a7bd02e05f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "ac37f756-3f54-452a-ad1e-7892f9809e6f",
 						version = 3,
 					},
 				},
@@ -15583,6 +15640,11 @@ local tbl =
 						{
 							
 							{
+								"a247f7e5-6718-d2f1-a5db-32bb8caab8f2",
+								true,
+							},
+							
+							{
 								"4d12e9bd-37f3-971b-a069-497dbb793f52",
 								true,
 							},
@@ -15604,6 +15666,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Laser Turret active",
 						uuid = "4d12e9bd-37f3-971b-a069-497dbb793f52",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "a247f7e5-6718-d2f1-a5db-32bb8caab8f2",
 						version = 3,
 					},
 				},
@@ -15679,6 +15754,11 @@ local tbl =
 						{
 							
 							{
+								"738f5f01-045b-d8a9-b202-eef8a6ee984f",
+								true,
+							},
+							
+							{
 								"769e0c7e-6952-37c8-a06c-432436bc55ea",
 								true,
 							},
@@ -15700,6 +15780,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Pod hazards active",
 						uuid = "769e0c7e-6952-37c8-a06c-432436bc55ea",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "738f5f01-045b-d8a9-b202-eef8a6ee984f",
 						version = 3,
 					},
 				},
@@ -15937,6 +16030,11 @@ local tbl =
 						{
 							
 							{
+								"4eb7ad6d-aa0a-5be9-8de2-86bd35ce943a",
+								true,
+							},
+							
+							{
 								"aa213839-4002-ec06-bd93-43254403487b",
 								true,
 							},
@@ -15957,6 +16055,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nlocal s=data.compoundSpin\nreturn p.alive and p.incombat and s~=nil and #s.casts>=4 and s.expires>Now()",
 						name = "The Compound arena and mechanic",
 						uuid = "aa213839-4002-ec06-bd93-43254403487b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "4eb7ad6d-aa0a-5be9-8de2-86bd35ce943a",
 						version = 3,
 					},
 				},
@@ -15984,6 +16095,11 @@ local tbl =
 						{
 							
 							{
+								"45a475be-11af-9c01-8fc0-c6a8e837a8b6",
+								true,
+							},
+							
+							{
 								"cc994298-347f-5787-9759-55a3d74b7634",
 								true,
 							},
@@ -16004,6 +16120,19 @@ local tbl =
 						conditionLua = "local s=data.compoundBlade\nif not s or not (s.mechanical or s.prime) or (not s.destination and not (s.mechanical or s.prime)) or (s.nextHit or 0)<=Now() then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nreturn p.alive and p.incombat",
 						name = "The Compound arena and mechanic",
 						uuid = "cc994298-347f-5787-9759-55a3d74b7634",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 917,
+						name = "Map 917",
+						uuid = "45a475be-11af-9c01-8fc0-c6a8e837a8b6",
 						version = 3,
 					},
 				},
@@ -17135,10 +17264,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==966\n",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Tower at Paradigm's Breach only",
+						localmapid = 966,
+						name = "Map 966",
 						uuid = "1dd25f85-324e-f8b5-ba70-19d70a88c884",
 						version = 3,
 					},
@@ -17183,10 +17314,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==966\n",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Tower at Paradigm's Breach only",
+						localmapid = 966,
+						name = "Map 966",
 						uuid = "9a9e228c-2ecf-40c6-9150-547fadaa29bc",
 						version = 3,
 					},
@@ -17475,6 +17608,11 @@ local tbl =
 						{
 							
 							{
+								"0cec3324-3315-b3e6-b73c-8a6021dc61bc",
+								true,
+							},
+							
+							{
 								"daf28094-e2a3-9851-a23c-efbeb7077e34",
 								true,
 							},
@@ -17496,6 +17634,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Knave of Hearts arena in combat",
 						uuid = "daf28094-e2a3-9851-a23c-efbeb7077e34",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "0cec3324-3315-b3e6-b73c-8a6021dc61bc",
 						version = 3,
 					},
 				},
@@ -17523,6 +17674,11 @@ local tbl =
 						{
 							
 							{
+								"25e9487c-842d-d14a-837f-f30d532a956c",
+								true,
+							},
+							
+							{
 								"246ac6e8-5b24-a201-8eee-449d0ec0b369",
 								true,
 							},
@@ -17544,6 +17700,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Knave arena in combat",
 						uuid = "246ac6e8-5b24-a201-8eee-449d0ec0b369",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "25e9487c-842d-d14a-837f-f30d532a956c",
 						version = 3,
 					},
 				},
@@ -17763,6 +17932,11 @@ local tbl =
 						{
 							
 							{
+								"df0aff81-e255-2c4f-ad19-773502c917f1",
+								true,
+							},
+							
+							{
 								"69b62cf5-a7e4-ba29-8d1b-72275cf42f8a",
 								true,
 							},
@@ -17784,6 +17958,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Spread circles active",
 						uuid = "69b62cf5-a7e4-ba29-8d1b-72275cf42f8a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "df0aff81-e255-2c4f-ad19-773502c917f1",
 						version = 3,
 					},
 				},
@@ -18234,6 +18421,11 @@ local tbl =
 						{
 							
 							{
+								"db233e75-b492-5b0f-92d2-54e9f8345b26",
+								true,
+							},
+							
+							{
 								"bbebf700-1d0a-e187-82c8-801d45136dff",
 								true,
 							},
@@ -18255,6 +18447,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hansel and Gretel arena in combat",
 						uuid = "bbebf700-1d0a-e187-82c8-801d45136dff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "db233e75-b492-5b0f-92d2-54e9f8345b26",
 						version = 3,
 					},
 				},
@@ -18282,6 +18487,11 @@ local tbl =
 						{
 							
 							{
+								"2ea479a5-db3c-cc78-b3ff-71a8a24a5a74",
+								true,
+							},
+							
+							{
 								"652ed4f9-a67b-957d-bca5-45235437d328",
 								true,
 							},
@@ -18303,6 +18513,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hansel and Gretel arena in combat",
 						uuid = "652ed4f9-a67b-957d-bca5-45235437d328",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "2ea479a5-db3c-cc78-b3ff-71a8a24a5a74",
 						version = 3,
 					},
 				},
@@ -18426,6 +18649,11 @@ local tbl =
 						{
 							
 							{
+								"e5ef26c7-82a7-378b-b610-24818f69809c",
+								true,
+							},
+							
+							{
 								"effbb9da-e70f-fba3-990b-03eeddc1f917",
 								true,
 							},
@@ -18447,6 +18675,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hansel and Gretel arena in combat",
 						uuid = "effbb9da-e70f-fba3-990b-03eeddc1f917",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "e5ef26c7-82a7-378b-b610-24818f69809c",
 						version = 3,
 					},
 				},
@@ -18474,6 +18715,11 @@ local tbl =
 						{
 							
 							{
+								"a6bd727a-012f-0e8d-a210-8914f43c8b0b",
+								true,
+							},
+							
+							{
 								"d49b82ee-7d1f-ca3f-997f-58ab0bc82953",
 								true,
 							},
@@ -18495,6 +18741,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hansel and Gretel arena",
 						uuid = "d49b82ee-7d1f-ca3f-997f-58ab0bc82953",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "a6bd727a-012f-0e8d-a210-8914f43c8b0b",
 						version = 3,
 					},
 				},
@@ -19478,6 +19737,11 @@ local tbl =
 						{
 							
 							{
+								"af6e83d8-c9b3-731e-a027-1eb1e462b2a2",
+								true,
+							},
+							
+							{
 								"4033ce5f-20ec-55e1-9086-4afc0b8f280b",
 								true,
 							},
@@ -19499,6 +19763,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Option on and cones pending",
 						uuid = "4033ce5f-20ec-55e1-9086-4afc0b8f280b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "af6e83d8-c9b3-731e-a027-1eb1e462b2a2",
 						version = 3,
 					},
 				},
@@ -20153,6 +20430,11 @@ local tbl =
 						{
 							
 							{
+								"a84be9aa-a04c-01dd-985f-e104fd65f30c",
+								true,
+							},
+							
+							{
 								"404e77c4-35dd-8522-900e-26df31cab2b6",
 								true,
 							},
@@ -20174,6 +20456,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Xun-Zi and Meng-Zi arena in combat",
 						uuid = "404e77c4-35dd-8522-900e-26df31cab2b6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "a84be9aa-a04c-01dd-985f-e104fd65f30c",
 						version = 3,
 					},
 				},
@@ -20391,6 +20686,11 @@ local tbl =
 						{
 							
 							{
+								"0828b3fb-916f-51a1-8a3e-faf0a2873e30",
+								true,
+							},
+							
+							{
 								"cf78453b-1283-6808-b79a-d50f5a0a7024",
 								true,
 							},
@@ -20412,6 +20712,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "False Idol and Her Inflorescence arena in combat",
 						uuid = "cf78453b-1283-6808-b79a-d50f5a0a7024",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "0828b3fb-916f-51a1-8a3e-faf0a2873e30",
 						version = 3,
 					},
 				},
@@ -20439,6 +20752,11 @@ local tbl =
 						{
 							
 							{
+								"fa9f4930-04db-d768-8545-f647492a494e",
+								true,
+							},
+							
+							{
 								"27daf1e9-a943-6d35-b1d7-90ebf7dc7812",
 								true,
 							},
@@ -20460,6 +20778,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "False Idol arena",
 						uuid = "27daf1e9-a943-6d35-b1d7-90ebf7dc7812",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "fa9f4930-04db-d768-8545-f647492a494e",
 						version = 3,
 					},
 				},
@@ -20487,6 +20818,11 @@ local tbl =
 						{
 							
 							{
+								"77f95b1b-6909-9e33-b24c-f9f9819b172e",
+								true,
+							},
+							
+							{
 								"7019f4a4-c803-658e-b719-22fb71283b99",
 								true,
 							},
@@ -20508,6 +20844,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "False Idol arena",
 						uuid = "7019f4a4-c803-658e-b719-22fb71283b99",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "77f95b1b-6909-9e33-b24c-f9f9819b172e",
 						version = 3,
 					},
 				},
@@ -20631,6 +20980,11 @@ local tbl =
 						{
 							
 							{
+								"181a1656-385a-dd8a-9e80-d4029b4fd85b",
+								true,
+							},
+							
+							{
 								"c1a40d9f-5872-9df6-aa3c-22e9ca11ee22",
 								true,
 							},
@@ -20652,6 +21006,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Beams pending",
 						uuid = "c1a40d9f-5872-9df6-aa3c-22e9ca11ee22",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "181a1656-385a-dd8a-9e80-d4029b4fd85b",
 						version = 3,
 					},
 				},
@@ -20823,6 +21190,11 @@ local tbl =
 						{
 							
 							{
+								"ee2575e5-754b-8af7-a16e-bfbc7e0cbfdb",
+								true,
+							},
+							
+							{
 								"e7d33db0-de3b-de8f-80ab-4a9d8ea32f7c",
 								true,
 							},
@@ -20844,6 +21216,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Signal lanes pending",
 						uuid = "e7d33db0-de3b-de8f-80ab-4a9d8ea32f7c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 966,
+						name = "Map 966",
+						uuid = "ee2575e5-754b-8af7-a16e-bfbc7e0cbfdb",
 						version = 3,
 					},
 				},
@@ -22182,6 +22567,11 @@ local tbl =
 						{
 							
 							{
+								"db854e1f-3e31-7f2a-90cd-a924ea487014",
+								true,
+							},
+							
+							{
 								"7f414bfa-69cd-b643-bae6-16ba0227cf44",
 								true,
 							},
@@ -22201,6 +22591,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and (data.orbonneRuination and data.orbonneRuination.expires))",
 						dequeueIfLuaFalse = true,
 						uuid = "7f414bfa-69cd-b643-bae6-16ba0227cf44",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "db854e1f-3e31-7f2a-90cd-a924ea487014",
 						version = 3,
 					},
 				},
@@ -22685,6 +23088,11 @@ local tbl =
 						{
 							
 							{
+								"ccbf8ae6-0e8f-7f5c-a157-636c7786abc8",
+								true,
+							},
+							
+							{
 								"cffa9d40-ffe8-1a39-8fd9-3c90457140fd",
 								true,
 							},
@@ -22704,6 +23112,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and OrbonneHalidomSwordSettings)",
 						dequeueIfLuaFalse = true,
 						uuid = "cffa9d40-ffe8-1a39-8fd9-3c90457140fd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "ccbf8ae6-0e8f-7f5c-a157-636c7786abc8",
 						version = 3,
 					},
 				},
@@ -22939,6 +23360,11 @@ local tbl =
 						{
 							
 							{
+								"0e172230-41b9-1639-9aa4-7a56e792c714",
+								true,
+							},
+							
+							{
 								"fdd20870-352b-cdc7-9739-b26768b586ca",
 								true,
 							},
@@ -22958,6 +23384,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+586)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500 and (data.orbonneBoltMasks))",
 						dequeueIfLuaFalse = true,
 						uuid = "fdd20870-352b-cdc7-9739-b26768b586ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "0e172230-41b9-1639-9aa4-7a56e792c714",
 						version = 3,
 					},
 				},
@@ -23031,6 +23470,11 @@ local tbl =
 						{
 							
 							{
+								"a17cc3d5-9132-8b1c-b95a-913de8aeb06c",
+								true,
+							},
+							
+							{
 								"0aa73497-5f5f-2967-95bb-8a18218a8564",
 								true,
 							},
@@ -23050,6 +23494,19 @@ local tbl =
 						conditionLua = "if not data.orbonneHolySword then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.alive and p.pos and math.abs(p.pos.y+602)<3 and (p.pos.x+600)^2+(p.pos.z+600)^2<2500)",
 						dequeueIfLuaFalse = true,
 						uuid = "0aa73497-5f5f-2967-95bb-8a18218a8564",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "a17cc3d5-9132-8b1c-b95a-913de8aeb06c",
 						version = 3,
 					},
 				},
@@ -23123,6 +23580,11 @@ local tbl =
 						{
 							
 							{
+								"716fc499-3ebe-401f-a94d-ecbf262925de",
+								true,
+							},
+							
+							{
 								"0ed2f2e8-5649-891a-9c6d-3abbc470fe22",
 								true,
 							},
@@ -23142,6 +23604,19 @@ local tbl =
 						conditionLua = "local settings=OrbonneHalidomSwordSettings\nif not settings or settings.values.ruinationPreview~=true then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+602)<3 and (data.orbonneCidRuination and data.orbonneCidRuination.x))",
 						dequeueIfLuaFalse = true,
 						uuid = "0ed2f2e8-5649-891a-9c6d-3abbc470fe22",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "716fc499-3ebe-401f-a94d-ecbf262925de",
 						version = 3,
 					},
 				},
@@ -23814,6 +24289,11 @@ local tbl =
 						{
 							
 							{
+								"57dd8be7-d406-aef4-9d6e-203697a601d6",
+								true,
+							},
+							
+							{
 								"f0bc2dd9-ac56-8156-8b77-7c97462a2b02",
 								true,
 							},
@@ -23833,6 +24313,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==826 and p.pos and math.abs(p.pos.y+600)<3 and (p.pos.x-600)^2+(p.pos.z+600)^2<2200 and (data.orbonneGrandCross))",
 						dequeueIfLuaFalse = true,
 						uuid = "f0bc2dd9-ac56-8156-8b77-7c97462a2b02",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 826,
+						name = "Map 826",
+						uuid = "57dd8be7-d406-aef4-9d6e-203697a601d6",
 						version = 3,
 					},
 				},
@@ -25516,6 +26009,11 @@ local tbl =
 						{
 							
 							{
+								"566c94f1-c95c-e553-8f27-4d6024f543ea",
+								true,
+							},
+							
+							{
 								"ad7ef3bb-a764-caa5-8239-d67769215d53",
 								true,
 							},
@@ -25537,6 +26035,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Serial-jointed Command Model arena",
 						uuid = "ad7ef3bb-a764-caa5-8239-d67769215d53",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "566c94f1-c95c-e553-8f27-4d6024f543ea",
 						version = 3,
 					},
 				},
@@ -25612,6 +26123,11 @@ local tbl =
 						{
 							
 							{
+								"90aa8a2d-e006-87a2-875d-01355a87f95d",
+								true,
+							},
+							
+							{
 								"3f590443-c901-e82f-9858-9506988f215c",
 								true,
 							},
@@ -25633,6 +26149,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Energy Assault pending",
 						uuid = "3f590443-c901-e82f-9858-9506988f215c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "90aa8a2d-e006-87a2-875d-01355a87f95d",
 						version = 3,
 					},
 				},
@@ -25756,6 +26285,11 @@ local tbl =
 						{
 							
 							{
+								"804fcfdc-d12f-12a8-8185-44972a908e7f",
+								true,
+							},
+							
+							{
 								"73ac56dc-d6c2-5ee4-874d-8dc3f9fb0c29",
 								true,
 							},
@@ -25777,6 +26311,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Laser window open",
 						uuid = "73ac56dc-d6c2-5ee4-874d-8dc3f9fb0c29",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "804fcfdc-d12f-12a8-8185-44972a908e7f",
 						version = 3,
 					},
 				},
@@ -25900,6 +26447,11 @@ local tbl =
 						{
 							
 							{
+								"b4a3e24e-0116-7f50-bd0e-1bc9182fa7d7",
+								true,
+							},
+							
+							{
 								"91aafb5a-629e-e891-ac7b-4e988836e8a8",
 								true,
 							},
@@ -25921,6 +26473,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Circles pending",
 						uuid = "91aafb5a-629e-e891-ac7b-4e988836e8a8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "b4a3e24e-0116-7f50-bd0e-1bc9182fa7d7",
 						version = 3,
 					},
 				},
@@ -26156,6 +26721,11 @@ local tbl =
 						{
 							
 							{
+								"d03ca394-f312-08d4-8972-8bc9f12b7ce1",
+								true,
+							},
+							
+							{
 								"99f1f54b-d28a-54ba-b4d2-04e595436370",
 								true,
 							},
@@ -26177,6 +26747,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Rings pending",
 						uuid = "99f1f54b-d28a-54ba-b4d2-04e595436370",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "d03ca394-f312-08d4-8972-8bc9f12b7ce1",
 						version = 3,
 					},
 				},
@@ -26268,10 +26851,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "In the Copied Factory",
+						localmapid = 882,
+						name = "Map 882",
 						uuid = "b708e104-3263-2a92-8c79-294c76b6a299",
 						version = 3,
 					},
@@ -26301,6 +26886,11 @@ local tbl =
 						{
 							
 							{
+								"e9a34513-a389-fa2a-84eb-e884943677b2",
+								true,
+							},
+							
+							{
 								"72e24977-7246-9000-8a60-8dd71075870d",
 								true,
 							},
@@ -26322,6 +26912,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Airdrops active and option on",
 						uuid = "72e24977-7246-9000-8a60-8dd71075870d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "e9a34513-a389-fa2a-84eb-e884943677b2",
 						version = 3,
 					},
 				},
@@ -26366,10 +26969,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "In the Copied Factory",
+						localmapid = 882,
+						name = "Map 882",
 						uuid = "13604ca4-c7ba-7951-a6d3-11e17d33fdc9",
 						version = 3,
 					},
@@ -26402,6 +27007,11 @@ local tbl =
 								"8055eaf6-6d06-30de-b6d3-fc84a8117717",
 								true,
 							},
+							
+							{
+								"f3bb959e-b9f0-a9b9-a75b-62d90d8feb81",
+								true,
+							},
 						},
 						name = "Forget burst orb",
 						uuid = "1d5939f5-e6c3-a6b7-aefd-957e4cde6465",
@@ -26415,11 +27025,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and eventArgs.spellID==18717)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Orb burst",
+						localmapid = 882,
+						name = "Map 882",
 						uuid = "8055eaf6-6d06-30de-b6d3-fc84a8117717",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 18717,
+						name = "Mechanic ID",
+						uuid = "f3bb959e-b9f0-a9b9-a75b-62d90d8feb81",
 						version = 3,
 					},
 				},
@@ -26595,6 +27220,11 @@ local tbl =
 						{
 							
 							{
+								"9d8e8472-aecb-9762-8e21-765720dfc1f0",
+								true,
+							},
+							
+							{
 								"6594461f-5153-fbaf-b60b-ae791ae6bdb1",
 								true,
 							},
@@ -26616,6 +27246,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Pattern known",
 						uuid = "6594461f-5153-fbaf-b60b-ae791ae6bdb1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "9d8e8472-aecb-9762-8e21-765720dfc1f0",
 						version = 3,
 					},
 				},
@@ -26690,6 +27333,11 @@ local tbl =
 						{
 							
 							{
+								"dd051ef7-f4ee-b171-8a66-35377424e1d4",
+								true,
+							},
+							
+							{
 								"f3ee05f2-8e75-76f1-bce1-81ffdf6a1ac8",
 								true,
 							},
@@ -26709,6 +27357,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and p.pos and (p.pos.x+805)^2+(p.pos.z+240)^2<4900 and data.cfHobbesRings)",
 						dequeueIfLuaFalse = true,
 						uuid = "f3ee05f2-8e75-76f1-bce1-81ffdf6a1ac8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "dd051ef7-f4ee-b171-8a66-35377424e1d4",
 						version = 3,
 					},
 				},
@@ -26828,6 +27489,11 @@ local tbl =
 						{
 							
 							{
+								"fd4bc874-c149-7a63-9c64-beb9438a80ba",
+								true,
+							},
+							
+							{
 								"a947fcac-984e-847e-9cf0-766e9350becd",
 								true,
 							},
@@ -26847,6 +27513,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and p.pos and (p.pos.x+805)^2+(p.pos.z+240)^2<4900 and (data.cfHobbesCombat and data.cfHobbesCombat.untilTime))",
 						dequeueIfLuaFalse = true,
 						uuid = "a947fcac-984e-847e-9cf0-766e9350becd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "fd4bc874-c149-7a63-9c64-beb9438a80ba",
 						version = 3,
 					},
 				},
@@ -26877,6 +27556,11 @@ local tbl =
 								"a38d971c-73b6-ee83-8ddb-cde59c5aadb5",
 								true,
 							},
+							
+							{
+								"acc134b4-a74c-42b7-8465-7a587b4ebc2a",
+								true,
+							},
 						},
 						uuid = "1aa41fb6-1456-5b07-b7f1-9bf04f341532",
 						version = 2.1,
@@ -26889,10 +27573,25 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and (eventArgs.a1==5))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
 						uuid = "a38d971c-73b6-ee83-8ddb-cde59c5aadb5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.a1 == 5",
+						dequeueIfLuaFalse = true,
+						name = "Mechanic ID",
+						uuid = "acc134b4-a74c-42b7-8465-7a587b4ebc2a",
 						version = 3,
 					},
 				},
@@ -26923,6 +27622,11 @@ local tbl =
 								"43b57839-e4de-2a03-8b6e-98a3c824cd28",
 								true,
 							},
+							
+							{
+								"0fe7003a-f215-7ff9-a1d5-ed1593db4b2c",
+								true,
+							},
 						},
 						uuid = "77d10490-7a57-dca5-a5d8-06fa5ad86064",
 						version = 2.1,
@@ -26935,10 +27639,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and (eventArgs.spellID==18458))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
 						uuid = "43b57839-e4de-2a03-8b6e-98a3c824cd28",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 18458,
+						name = "Mechanic ID",
+						uuid = "0fe7003a-f215-7ff9-a1d5-ed1593db4b2c",
 						version = 3,
 					},
 				},
@@ -26966,6 +27686,11 @@ local tbl =
 						{
 							
 							{
+								"2db12964-0466-7458-86a1-6d45f55d0398",
+								true,
+							},
+							
+							{
 								"6fcd1876-2489-c549-85b4-40ce2c51b8ac",
 								true,
 							},
@@ -26985,6 +27710,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and (data.cfHobbesCargo))",
 						dequeueIfLuaFalse = true,
 						uuid = "6fcd1876-2489-c549-85b4-40ce2c51b8ac",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "2db12964-0466-7458-86a1-6d45f55d0398",
 						version = 3,
 					},
 				},
@@ -27106,6 +27844,11 @@ local tbl =
 						{
 							
 							{
+								"0c85ff6a-c32f-926c-a9e5-1e053c276236",
+								true,
+							},
+							
+							{
 								"e49293a5-e40a-54e1-8854-dc8b8fea37e8",
 								true,
 							},
@@ -27125,6 +27868,19 @@ local tbl =
 						conditionLua = "if not data.cfGoliathChases then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and p.pos and (p.pos.x+780)^2+(p.pos.z-555)^2<1600 and data.cfGoliathChases)",
 						dequeueIfLuaFalse = true,
 						uuid = "e49293a5-e40a-54e1-8854-dc8b8fea37e8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "0c85ff6a-c32f-926c-a9e5-1e053c276236",
 						version = 3,
 					},
 				},
@@ -27198,6 +27954,11 @@ local tbl =
 						{
 							
 							{
+								"f0e33cc2-f70a-dbac-ab92-771cf4643d73",
+								true,
+							},
+							
+							{
 								"5f5310a7-581b-ed5a-903c-c5dbc21740c2",
 								true,
 							},
@@ -27217,6 +27978,19 @@ local tbl =
 						conditionLua = "if not data.cfFlightBombing then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and p.pos and (p.pos.x+780)^2+(p.pos.z-555)^2<1600 and data.cfFlightBombing)",
 						dequeueIfLuaFalse = true,
 						uuid = "5f5310a7-581b-ed5a-903c-c5dbc21740c2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "f0e33cc2-f70a-dbac-ab92-771cf4643d73",
 						version = 3,
 					},
 				},
@@ -27336,6 +28110,11 @@ local tbl =
 						{
 							
 							{
+								"cfa5f331-27f1-66f7-a929-5f83c78879ac",
+								true,
+							},
+							
+							{
 								"2085f7ad-50ad-4552-9d45-a907c7c57537",
 								true,
 							},
@@ -27355,6 +28134,19 @@ local tbl =
 						conditionLua = "if not data.cfFlightImpact then return false end\nlocal p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==882 and p.pos and (p.pos.x+780)^2+(p.pos.z-555)^2<1600 and data.cfFlightImpact)",
 						dequeueIfLuaFalse = true,
 						uuid = "2085f7ad-50ad-4552-9d45-a907c7c57537",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "cfa5f331-27f1-66f7-a929-5f83c78879ac",
 						version = 3,
 					},
 				},
@@ -27430,6 +28222,11 @@ local tbl =
 						{
 							
 							{
+								"905cfb5f-1dc6-a880-80a2-cebaeee57686",
+								true,
+							},
+							
+							{
 								"1dcb9d69-e8ad-42b8-80f3-8bac8e4b82f5",
 								true,
 							},
@@ -27451,6 +28248,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Marx Smash pending",
 						uuid = "1dcb9d69-e8ad-42b8-80f3-8bac8e4b82f5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "905cfb5f-1dc6-a880-80a2-cebaeee57686",
 						version = 3,
 					},
 				},
@@ -27670,6 +28480,11 @@ local tbl =
 						{
 							
 							{
+								"6704e3c0-9241-4f75-b876-e5095b5ddcbe",
+								true,
+							},
+							
+							{
 								"2f39382a-fd6a-bb1a-935f-648c543751b0",
 								true,
 							},
@@ -27691,6 +28506,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Engels circles pending",
 						uuid = "2f39382a-fd6a-bb1a-935f-648c543751b0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "6704e3c0-9241-4f75-b876-e5095b5ddcbe",
 						version = 3,
 					},
 				},
@@ -27766,6 +28594,11 @@ local tbl =
 						{
 							
 							{
+								"5521c735-bd64-2e81-9c4d-67a94ec5adab",
+								true,
+							},
+							
+							{
 								"2d1b08f0-0f9d-5681-a7d8-6b8ed6ed6923",
 								true,
 							},
@@ -27787,6 +28620,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Guiding",
 						uuid = "2d1b08f0-0f9d-5681-a7d8-6b8ed6ed6923",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "5521c735-bd64-2e81-9c4d-67a94ec5adab",
 						version = 3,
 					},
 				},
@@ -28024,6 +28870,11 @@ local tbl =
 						{
 							
 							{
+								"481d97da-7112-57e4-a6da-330141914d5c",
+								true,
+							},
+							
+							{
 								"591ae269-fdfd-2521-b8f0-dc2ecee55b86",
 								true,
 							},
@@ -28045,6 +28896,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Cranes pending",
 						uuid = "591ae269-fdfd-2521-b8f0-dc2ecee55b86",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "481d97da-7112-57e4-a6da-330141914d5c",
 						version = 3,
 					},
 				},
@@ -28168,6 +29032,11 @@ local tbl =
 						{
 							
 							{
+								"acf241f7-adff-0f54-944f-bf79e660c53a",
+								true,
+							},
+							
+							{
 								"b702407a-6a53-c5f8-b75c-623cdcfe8454",
 								true,
 							},
@@ -28189,6 +29058,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Airstrike pending",
 						uuid = "b702407a-6a53-c5f8-b75c-623cdcfe8454",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "acf241f7-adff-0f54-944f-bf79e660c53a",
 						version = 3,
 					},
 				},
@@ -28312,6 +29194,11 @@ local tbl =
 						{
 							
 							{
+								"eb63a13c-c8e6-7991-a47d-9a89d53d6bb4",
+								true,
+							},
+							
+							{
 								"814da6c4-84ed-9dc8-95b8-6e91dda40940",
 								true,
 							},
@@ -28333,6 +29220,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hack pending",
 						uuid = "814da6c4-84ed-9dc8-95b8-6e91dda40940",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "eb63a13c-c8e6-7991-a47d-9a89d53d6bb4",
 						version = 3,
 					},
 				},
@@ -28456,6 +29356,11 @@ local tbl =
 						{
 							
 							{
+								"3ab4c5e6-7298-baf7-aa67-83e4f16ea91e",
+								true,
+							},
+							
+							{
 								"b0c41151-978a-1fa5-aefb-42a820daae92",
 								true,
 							},
@@ -28477,6 +29382,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tiles pending",
 						uuid = "b0c41151-978a-1fa5-aefb-42a820daae92",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 882,
+						name = "Map 882",
+						uuid = "3ab4c5e6-7298-baf7-aa67-83e4f16ea91e",
 						version = 3,
 					},
 				},
@@ -29043,6 +29961,11 @@ local tbl =
 						{
 							
 							{
+								"4ac9f87d-d256-f27d-a886-21dbecaa76ed",
+								true,
+							},
+							
+							{
 								"e5baf0cd-2382-f31e-89da-88f6dc41d283",
 								true,
 							},
@@ -29064,6 +29987,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active Mateus state",
 						uuid = "e5baf0cd-2382-f31e-89da-88f6dc41d283",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 734,
+						name = "Map 734",
+						uuid = "4ac9f87d-d256-f27d-a886-21dbecaa76ed",
 						version = 3,
 					},
 				},
@@ -29875,6 +30811,11 @@ local tbl =
 						{
 							
 							{
+								"703c6278-d21e-a7cf-9451-163f5e1644c0",
+								true,
+							},
+							
+							{
 								"83e6a18d-481d-2917-979f-a452cf27f078",
 								true,
 							},
@@ -29896,6 +30837,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active Rofocale state",
 						uuid = "83e6a18d-481d-2917-979f-a452cf27f078",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 734,
+						name = "Map 734",
+						uuid = "703c6278-d21e-a7cf-9451-163f5e1644c0",
 						version = 3,
 					},
 				},
@@ -30595,6 +31549,11 @@ local tbl =
 								"e21b809f-b613-88f4-b7b6-a45c94d59a2e",
 								true,
 							},
+							
+							{
+								"51cd4f04-9ad9-6c18-a773-9b387ae830f2",
+								true,
+							},
 						},
 						name = "Remember hit time",
 						uuid = "b3942c04-3b13-cde6-b8f4-4e28368fae54",
@@ -30608,11 +31567,31 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and (eventArgs.spellID==50481 or eventArgs.spellID==50349))",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Knockback cast",
+						localmapid = 1368,
+						name = "Map 1368",
 						uuid = "e21b809f-b613-88f4-b7b6-a45c94d59a2e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic ID",
+						spellIDList = 
+						{
+							50481,
+							50349,
+						},
+						uuid = "51cd4f04-9ad9-6c18-a773-9b387ae830f2",
 						version = 3,
 					},
 				},
@@ -30707,6 +31686,11 @@ local tbl =
 								"4738a326-b3ff-a9d0-919f-78b9ab0ed9b2",
 								true,
 							},
+							
+							{
+								"a9f3dbf7-426b-0028-bc46-fda034637645",
+								true,
+							},
 						},
 						name = "Record look-away gaze",
 						uuid = "059e07b1-c67f-bea0-a021-fc99207e5d4e",
@@ -30720,11 +31704,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn not not (p and p.localmapid==1368 and eventArgs.spellID==50102)",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Petrifaction cast",
+						localmapid = 1368,
+						name = "Map 1368",
 						uuid = "4738a326-b3ff-a9d0-919f-78b9ab0ed9b2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 50102,
+						name = "Mechanic ID",
+						uuid = "a9f3dbf7-426b-0028-bc46-fda034637645",
 						version = 3,
 					},
 				},

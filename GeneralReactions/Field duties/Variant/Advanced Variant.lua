@@ -281,10 +281,12 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1316",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty",
+						localmapid = 1316,
+						name = "Map 1316",
 						uuid = "48f6a1fb-596f-66b4-88eb-a42b848e2a8a",
 						version = 3,
 					},
@@ -316,6 +318,11 @@ local tbl =
 								"1b515162-4dc9-e0ba-9fa4-b742ba1e0f3f",
 								true,
 							},
+							
+							{
+								"4329c9d4-3487-0efa-9c52-ccd1879bc0e3",
+								true,
+							},
 						},
 						name = "Draw tankbuster line",
 						uuid = "7c53968d-8f63-5ba6-8f73-c8876d0a8a97",
@@ -329,11 +336,26 @@ local tbl =
 				{
 					data = 
 					{
-						category = "Lua",
+						category = "Self",
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1316 and eventArgs.spellID==45836",
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						name = "Duty and Hydrocannon",
+						localmapid = 1316,
+						name = "Map 1316",
 						uuid = "1b515162-4dc9-e0ba-9fa4-b742ba1e0f3f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventSpellID = 45836,
+						name = "Mechanic ID",
+						uuid = "4329c9d4-3487-0efa-9c52-ccd1879bc0e3",
 						version = 3,
 					},
 				},
@@ -649,6 +671,11 @@ local tbl =
 						{
 							
 							{
+								"6f43aa98-525f-0864-ac9a-4c9543cb0aa1",
+								true,
+							},
+							
+							{
 								"23ff9506-1af7-3d9b-937f-cb911ec83e29",
 								true,
 							},
@@ -669,6 +696,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1316 and p.incombat==true",
 						name = "Duty in combat",
 						uuid = "23ff9506-1af7-3d9b-937f-cb911ec83e29",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "6f43aa98-525f-0864-ac9a-4c9543cb0aa1",
 						version = 3,
 					},
 				},
@@ -743,6 +783,11 @@ local tbl =
 						{
 							
 							{
+								"b7606d78-a9e2-8242-ba8a-84f67bfcb495",
+								true,
+							},
+							
+							{
 								"63eb56b0-5f44-436e-846b-2c93167a6e73",
 								true,
 							},
@@ -763,6 +808,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nreturn p~=nil and p.localmapid==1316 and data.advWave~=nil and Now()<data.advWave.ends",
 						name = "Wave incoming",
 						uuid = "63eb56b0-5f44-436e-846b-2c93167a6e73",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "b7606d78-a9e2-8242-ba8a-84f67bfcb495",
 						version = 3,
 					},
 				},
@@ -789,6 +847,11 @@ local tbl =
 						{
 							
 							{
+								"88c76c85-cfcd-ec46-8b4a-64bb6045529e",
+								true,
+							},
+							
+							{
 								"632f8306-b4c0-7770-a6cb-cc43a27fecbd",
 								true,
 							},
@@ -809,6 +872,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1316 then return false end\nfor _,id in ipairs({2161,2162,2163,2164}) do\n    if TensorCore.hasBuff(p.id,id) then return true end\nend\nreturn false",
 						name = "You have a march debuff",
 						uuid = "632f8306-b4c0-7770-a6cb-cc43a27fecbd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "88c76c85-cfcd-ec46-8b4a-64bb6045529e",
 						version = 3,
 					},
 				},
@@ -1123,6 +1199,11 @@ local tbl =
 						{
 							
 							{
+								"44c0d172-9058-2e6e-86c1-5ac4a6ecef92",
+								true,
+							},
+							
+							{
 								"74dec07b-0ce9-dfb4-a618-147664ca0cb5",
 								true,
 							},
@@ -1143,6 +1224,19 @@ local tbl =
 						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=1316 or not data.advTethers then return false end\nfor _,t in pairs(data.advTethers) do\n    if t.id==371 and t.target==p.id and Now()-t.at<12000 then return true end\nend\nreturn false",
 						name = "Your Will tether",
 						uuid = "74dec07b-0ce9-dfb4-a618-147664ca0cb5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1316,
+						name = "Map 1316",
+						uuid = "44c0d172-9058-2e6e-86c1-5ac4a6ecef92",
 						version = 3,
 					},
 				},
