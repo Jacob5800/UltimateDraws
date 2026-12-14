@@ -9081,6 +9081,11 @@ local tbl =
 						{
 							
 							{
+								"4f77e418-7f10-473f-a577-b275fe4cb6ac",
+								true,
+							},
+							
+							{
 								"179c8e88-dbed-1d5f-a599-bb721a7113e0",
 								true,
 							},
@@ -9101,6 +9106,19 @@ local tbl =
 						conditionLua = "return Player.localmapid == 1126 and eventArgs.spellID == 33342",
 						name = "Aetherfont, Waterspout",
 						uuid = "179c8e88-dbed-1d5f-a599-bb721a7113e0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1126,
+						name = "Map 1126",
+						uuid = "4f77e418-7f10-473f-a577-b275fe4cb6ac",
 						version = 3,
 					},
 				},

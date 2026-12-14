@@ -3138,6 +3138,11 @@ local tbl =
 						{
 							
 							{
+								"c4457057-11dd-4d63-aefa-ba21b4c0476a",
+								true,
+							},
+							
+							{
 								"1f7c96a3-b45d-1c29-806e-ee1a834b252a",
 								true,
 							},
@@ -3159,6 +3164,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ballistic Impact 24334 with squares queued",
 						uuid = "1f7c96a3-b45d-1c29-806e-ee1a834b252a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "c4457057-11dd-4d63-aefa-ba21b4c0476a",
 						version = 3,
 					},
 				},
@@ -4848,6 +4866,11 @@ local tbl =
 						{
 							
 							{
+								"62b648d7-65e4-4d4a-b4a3-c9d20ad95851",
+								true,
+							},
+							
+							{
 								"d1b93e80-190d-e66f-a261-019fb83c8676",
 								true,
 							},
@@ -4869,6 +4892,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Panel group 16/17 on/off near the corridor",
 						uuid = "d1b93e80-190d-e66f-a261-019fb83c8676",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 975,
+						name = "Map 975",
+						uuid = "62b648d7-65e4-4d4a-b4a3-c9d20ad95851",
 						version = 3,
 					},
 				},

@@ -7640,6 +7640,11 @@ local tbl =
 						{
 							
 							{
+								"edcd5484-dcfd-4f85-b774-20e112a5858a",
+								true,
+							},
+							
+							{
 								"05cad586-26af-f808-bfcb-cd2284af7f81",
 								true,
 							},
@@ -7677,6 +7682,19 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "05cad586-26af-f808-bfcb-cd2284af7f81",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 905,
+						name = "Map 905",
+						uuid = "edcd5484-dcfd-4f85-b774-20e112a5858a",
 						version = 3,
 					},
 				},

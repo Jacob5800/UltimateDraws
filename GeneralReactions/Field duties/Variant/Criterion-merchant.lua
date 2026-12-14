@@ -3529,6 +3529,11 @@ local tbl =
 						{
 							
 							{
+								"701f86c1-8cbc-404c-b306-36c75c8db978",
+								true,
+							},
+							
+							{
 								"28284d54-e0c9-9b26-9939-db2d0bbbaea5",
 								true,
 							},
@@ -3550,6 +3555,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and Pari casts",
 						uuid = "28284d54-e0c9-9b26-9939-db2d0bbbaea5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "701f86c1-8cbc-404c-b306-36c75c8db978",
 						version = 3,
 					},
 				},
@@ -3625,6 +3643,11 @@ local tbl =
 						{
 							
 							{
+								"c8a0a783-ed61-46e9-8614-e5ac61da65cf",
+								true,
+							},
+							
+							{
 								"c4cb09a3-50b1-4dc3-ab51-4c751a71145f",
 								true,
 							},
@@ -3646,6 +3669,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and Heaven icon",
 						uuid = "c4cb09a3-50b1-4dc3-ab51-4c751a71145f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "c8a0a783-ed61-46e9-8614-e5ac61da65cf",
 						version = 3,
 					},
 				},
@@ -3673,6 +3709,11 @@ local tbl =
 						{
 							
 							{
+								"47b25fc6-1530-4cec-a2ad-c1281687da76",
+								true,
+							},
+							
+							{
 								"45a27900-4f7d-b1a9-b91d-007c067ecd70",
 								true,
 							},
@@ -3694,6 +3735,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and Heaven cast",
 						uuid = "45a27900-4f7d-b1a9-b91d-007c067ecd70",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "47b25fc6-1530-4cec-a2ad-c1281687da76",
 						version = 3,
 					},
 				},
@@ -3721,6 +3775,11 @@ local tbl =
 						{
 							
 							{
+								"c6d76f9e-cc92-46a9-8499-d88d9dc97871",
+								true,
+							},
+							
+							{
 								"116f6bcf-0012-1cc3-a401-ebb019fbb9b3",
 								true,
 							},
@@ -3742,6 +3801,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and Fireflight",
 						uuid = "116f6bcf-0012-1cc3-a401-ebb019fbb9b3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "c6d76f9e-cc92-46a9-8499-d88d9dc97871",
 						version = 3,
 					},
 				},
@@ -3768,6 +3840,11 @@ local tbl =
 						{
 							
 							{
+								"384b0785-742b-447f-ab96-ca674ea31d53",
+								true,
+							},
+							
+							{
 								"088f20c2-afa0-8fe3-be71-00f2f14144b1",
 								true,
 							},
@@ -3789,6 +3866,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and spark/pillar AoE",
 						uuid = "088f20c2-afa0-8fe3-be71-00f2f14144b1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1317,
+						name = "Map 1317",
+						uuid = "384b0785-742b-447f-ab96-ca674ea31d53",
 						version = 3,
 					},
 				},

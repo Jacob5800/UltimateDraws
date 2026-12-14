@@ -5990,6 +5990,11 @@ local tbl =
 						{
 							
 							{
+								"e03c6caa-5bda-4bc0-b8c8-ba1fb0d3f3ee",
+								true,
+							},
+							
+							{
 								"e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
 								true,
 							},
@@ -6011,6 +6016,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Duty and mechanic",
 						uuid = "e20dbb7f-bbea-f2b5-9dd6-4f994bfe79f0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 778,
+						name = "Map 778",
+						uuid = "e03c6caa-5bda-4bc0-b8c8-ba1fb0d3f3ee",
 						version = 3,
 					},
 				},
@@ -6696,6 +6714,11 @@ local tbl =
 						{
 							
 							{
+								"b5df8a8a-52c4-40b1-9dd5-983b460ec27b",
+								true,
+							},
+							
+							{
 								"8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
 								true,
 							},
@@ -6717,6 +6740,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Drawn plume left",
 						uuid = "8bd95f54-f917-b9d9-a792-6588a6ec7fc7",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "b5df8a8a-52c4-40b1-9dd5-983b460ec27b",
 						version = 3,
 					},
 				},
@@ -7083,6 +7119,11 @@ local tbl =
 						{
 							
 							{
+								"37432316-d701-4175-9b6e-c9bd92e40ccd",
+								true,
+							},
+							
+							{
 								"63b6201e-7991-8948-8663-bd855d801885",
 								true,
 							},
@@ -7104,6 +7145,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Echo reached a spot",
 						uuid = "63b6201e-7991-8948-8663-bd855d801885",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 810,
+						name = "Map 810",
+						uuid = "37432316-d701-4175-9b6e-c9bd92e40ccd",
 						version = 3,
 					},
 				},
@@ -7980,6 +8034,11 @@ local tbl =
 						{
 							
 							{
+								"4c95a949-db61-453e-b6ec-21f5d17ab1db",
+								true,
+							},
+							
+							{
 								"c1595129-0b8b-cd75-a71a-583a66f6971b",
 								true,
 							},
@@ -8001,6 +8060,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Venery tethers a Shame",
 						uuid = "c1595129-0b8b-cd75-a71a-583a66f6971b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 846,
+						name = "Map 846",
+						uuid = "4c95a949-db61-453e-b6ec-21f5d17ab1db",
 						version = 3,
 					},
 				},

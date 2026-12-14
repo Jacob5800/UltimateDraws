@@ -2204,6 +2204,11 @@ local tbl =
 						{
 							
 							{
+								"742fddef-9dc3-4cae-8f23-01a4522b3e2d",
+								true,
+							},
+							
+							{
 								"33195c54-fa29-cee0-b7c6-810e8e371873",
 								true,
 							},
@@ -2264,6 +2269,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Not Puff 4",
 						uuid = "8fee7c81-5855-7459-88d0-11c7b23e2f53",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "742fddef-9dc3-4cae-8f23-01a4522b3e2d",
 						version = 3,
 					},
 				},
@@ -2464,6 +2486,11 @@ local tbl =
 						{
 							
 							{
+								"cce4a104-e9b3-4008-9bda-c340823008a6",
+								true,
+							},
+							
+							{
 								"27e03684-4be4-e52c-8e20-354bd68998bb",
 								true,
 							},
@@ -2520,6 +2547,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "cce4a104-e9b3-4008-9bda-c340823008a6",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie/Fresh Puff 1",
 			eventType = 25,
@@ -2572,6 +2616,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal boss=TensorCore.mGetEntity(eventArgs.entityID)\nif s and boss then\n local point={x=boss.pos.x-math.sin(boss.pos.h)*3.5,y=boss.pos.y,z=boss.pos.z-math.cos(boss.pos.h)*3.5}\n s.guide(point,5000,'Stack behind boss',s.hazards(false))\n AnyoneCore.Shotcall('Stack behind boss',true,4,false)\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"08a15002-97b2-41ef-8422-8a2d4142ece6",
+								true,
+							},
 							
 							{
 								"32704b00-2603-fe60-a662-9e9f26055051",
@@ -2630,6 +2679,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "08a15002-97b2-41ef-8422-8a2d4142ece6",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie/Fresh Puff 1",
 			eventType = 3,
@@ -2682,6 +2748,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not s.boss or not player then self.used=true;return end\nlocal green=s.plan1()\nif not green then s.clear();self.used=true;return end\nlocal dx,dz=green.pos.x-s.boss.pos.x,green.pos.z-s.boss.pos.z\nlocal distance=math.sqrt(dx*dx+dz*dz)\nif distance<1 then self.used=true;return end\nlocal offset=eventArgs.targetID==player.id and 2.5 or -2.5\nlocal target={x=green.pos.x+dx/distance*offset,y=green.pos.y,z=green.pos.z+dz/distance*offset}\ns.guide(target,8500,eventArgs.targetID==player.id and 'Behind green puff' or 'Line stack',{},true)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"9722f832-1ee5-448b-82b4-950f80b50188",
+								true,
+							},
 							
 							{
 								"0eb8e1c1-9755-216e-a799-037630da66c9",
@@ -2737,6 +2808,23 @@ local tbl =
 						displayPath = "Sildihn criterion/Silkie/Fresh Puff 1",
 						name = "Fresh Puff 1 Slippery Soap",
 						uuid = "0eb8e1c1-9755-216e-a799-037630da66c9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "9722f832-1ee5-448b-82b4-950f80b50188",
 						version = 3,
 					},
 				},
@@ -3118,6 +3206,11 @@ local tbl =
 						{
 							
 							{
+								"9b1f04cd-8d74-4397-8a64-b230d448f353",
+								true,
+							},
+							
+							{
 								"84a743ea-eae8-ab3b-885f-aaec5aed2727",
 								true,
 							},
@@ -3180,6 +3273,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "9b1f04cd-8d74-4397-8a64-b230d448f353",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 3,
@@ -3203,6 +3313,11 @@ local tbl =
 						actionLua = "local caster=TensorCore.mGetEntity(eventArgs.entityID)\nif not caster or not caster.pos then self.used=true;return end\nlocal duration=math.max(1,(eventArgs.channelTimeMax+(((eventArgs.spellID==30557 or eventArgs.spellID==30592) or eventArgs.spellID==30592) and .3 or 0))*1000)\nlocal drawer=TensorCore.getStaticDrawer(0x403333FF,2)\nif (eventArgs.spellID==30568 or eventArgs.spellID==30603) then\n drawer:addTimedCross(duration,caster.pos.x,caster.pos.y+.05,caster.pos.z,120,10,caster.pos.h,0,false,true)\nelseif (eventArgs.spellID==30569 or eventArgs.spellID==30604) then\n drawer:addTimedDonut(duration,caster.pos.x,caster.pos.y+.05,caster.pos.z,5,60,0,false,true)\nelse\n drawer:addTimedCone(duration,caster.pos.x,caster.pos.y+.05,caster.pos.z,60,math.pi/4,caster.pos.h,0,false,true)\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"aef2f8ce-118a-4e69-b441-999554bf9f7f",
+								true,
+							},
 							
 							{
 								"86d3ebc1-edd8-4c17-9ef2-14d3f11ebd47",
@@ -3254,6 +3369,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Silkie or puff helper",
 						uuid = "14cc418a-7461-bd76-baae-422d212fff74",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "aef2f8ce-118a-4e69-b441-999554bf9f7f",
 						version = 3,
 					},
 				},
@@ -3422,6 +3554,11 @@ local tbl =
 						{
 							
 							{
+								"1115fe1b-a490-432a-9ba3-0ddf42f1258d",
+								true,
+							},
+							
+							{
 								"1519c0d0-0779-8cc7-ad97-910717f8c4eb",
 								true,
 							},
@@ -3494,6 +3631,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "1115fe1b-a490-432a-9ba3-0ddf42f1258d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 3,
@@ -3517,6 +3671,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal helper=TensorCore.mGetEntity(eventArgs.entityID)\nif not s or not helper or not s.boss then self.used=true;return end\nlocal boss=s.boss\nlocal hazards=s.hazards(false)\nhazards[#hazards+1]={kind='cone',x=helper.pos.x,z=helper.pos.z,h=helper.pos.h,angle=math.pi*1.25}\nlocal choices={}\nif s.phase==4 and s.mode==1 then\n -- A five-yalm tile corner, on the safe flank, common to all four players.\n if s.p4Bait then\n  local safeSide=math.sin(helper.pos.h)>0 and -1 or 1\n  -- Small lateral step in the pocket behind the north-positioned boss.\n  local point\n  if safeSide==1 then\n   point={x=-328.17,y=471,z=-165.17}\n  else\n   point={x=-342.06,y=471,z=-165.67}\n  end\n  if math.abs(point.x-s.center.x)<=19 and math.abs(point.z-s.center.z)<=19 then choices[#choices+1]=point end\n end\nelse\n for _,side in ipairs({-1,1}) do\n  choices[#choices+1]={x=boss.pos.x+side*math.cos(boss.pos.h)*5,y=boss.pos.y,z=boss.pos.z-side*math.sin(boss.pos.h)*5}\n end\nend\nif s.phase==4 and s.mode==1 then s.p4AcrossSide=math.sin(helper.pos.h)>0 and -1 or 1 end\nlocal chosen=s.pick(choices,hazards,boss.pos)\nif not chosen then s.lastP4Blocked={time=GUI:GetTime(),phase=s.phase,reason='Bait intersects last swipe',bait=s.p4Bait,helper={x=helper.pos.x,z=helper.pos.z,h=helper.pos.h}};s.clear();self.used=true;return end\ns.side=chosen.x>=boss.pos.x and 1 or -1\ns.sweepGoal=chosen\nif s.phase==4 and s.mode==1 then s.p4AcrossPoint=chosen end\ns.sweepUntil=GUI:GetTime()+eventArgs.channelTimeMax\nif s.phase==4 and s.mode==0 then\n local puff=TensorCore.mGetEntity(s.tethers[TensorCore.mGetPlayer().id] or 0)\n if puff then\n  -- The puff jumps ten yalms; stand just to its safe side, not at its landing spot.\n  s.guide({x=puff.pos.x+s.side*1.5,y=puff.pos.y,z=puff.pos.z},eventArgs.channelTimeMax*1000,'Send puff sideways',{},true)\n end\nelse\n s.guide(chosen,(eventArgs.channelTimeMax+(s.phase==4 and s.mode==1 and 3 or 0))*1000,s.phase==4 and s.mode==1 and 'Safe side' or 'Safe flank',hazards)\nend\nlocal direction=s.side==1 and 'Right' or 'Left'\nif s.phase==4 and s.mode==1 then AnyoneCore.Shotcall(s.p4AcrossSide==-1 and 'Left' or 'Right',true,4,false) else AnyoneCore.Shotcall(s.phase==1 and (direction..', stack') or direction,true,4,false) end\nself.used=true\n",
 						conditions = 
 						{
+							
+							{
+								"202179a1-1fcd-45d0-b34f-e16ab2a7407f",
+								true,
+							},
 							
 							{
 								"a6cbabdf-8f0f-17c2-b165-8a1fc097b094",
@@ -3583,6 +3742,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "202179a1-1fcd-45d0-b34f-e16ab2a7407f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 3,
@@ -3606,6 +3782,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not player or not s.boss or s.phase~=4 or not s.geometryReady then self.used=true;return end\ns.tethers[eventArgs.newTargetID]=eventArgs.sourceEntityID\nif eventArgs.newTargetID~=player.id then self.used=true;return end\nlocal puff=TensorCore.mGetEntity(eventArgs.sourceEntityID)\nlocal sweeping=s.sweepUntil and GUI:GetTime()<s.sweepUntil\nlocal channel=s.boss.castinginfo.channelingid\nif s.mode==1 then\n -- Tethers can arrive after Squeaky Clean has started: never send players back under the boss then.\n if not sweeping and (channel~=30545 and channel~=30580) and (channel~=30546 and channel~=30581) then\n  local x,y,z,active=Argus.getWaymarkInfo(1)\n  if active then s.p4Bait={x=x,y=s.boss.pos.y,z=math.max(s.center.z-19,z-.25)};s.guide(s.p4Bait,8000,'Bait behind A',{},true) end\n end\nelseif puff then\n if sweeping and s.side then s.guide({x=puff.pos.x+s.side*1.5,y=puff.pos.y,z=puff.pos.z},math.max(1,(s.sweepUntil-GUI:GetTime())*1000),'Send puff sideways',{},true)\n elseif (channel~=30545 and channel~=30580) and (channel~=30546 and channel~=30581) then s.guide(puff.pos,1500,'Your puff',{},true) end\nend\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"baf7f839-4538-4309-a845-350330e4581b",
+								true,
+							},
 							
 							{
 								"f9efbda1-0cf6-0ec9-817f-73bbd4cbb1d9",
@@ -3632,6 +3813,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "baf7f839-4538-4309-a845-350330e4581b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 15,
@@ -3655,6 +3853,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not s.boss or not player or s.phase~=4 then self.used=true;return end\nlocal hazards=s.hazards(true)\nlocal candidates={}\nif s.mode==1 and s.p4Bait then\n candidates[#candidates+1]={x=-334.85,y=471,z=-173.91}\nelse\n hazards[#hazards+1]={kind='donut',x=s.boss.pos.x,z=s.boss.pos.z,h=0}\n for x=-4,4,.5 do for z=-4,4,.5 do candidates[#candidates+1]={x=s.boss.pos.x+x,y=s.boss.pos.y,z=s.boss.pos.z+z} end end\nend\nlocal goal=s.pick(candidates,hazards,player.pos)\ns.lastP4Across={time=GUI:GetTime(),goal=goal,side=s.p4AcrossSide,hazardCount=#hazards}\nif s.guide(goal,6500,s.mode==1 and 'Max north' or 'Safe side',hazards) then AnyoneCore.Shotcall(s.mode==1 and 'North' or 'Safe side',true,3,false) end\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"1162571c-325c-472f-a3c2-916806e2381b",
+								true,
+							},
 							
 							{
 								"0525e6b9-1d71-1b12-95cb-862721819aee",
@@ -3721,6 +3924,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "1162571c-325c-472f-a3c2-916806e2381b",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 2,
@@ -3744,6 +3964,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not player or s.phase~=3 then self.used=true;return end\nlocal hoses={}\nfor _,hose in pairs(s.entities(11371) or {}) do\n if hose.pos and Argus.isEntityVisible(hose) then hoses[#hoses+1]={kind='water',x=hose.pos.x,z=hose.pos.z} end\nend\nif #hoses~=3 or not s.puffs or #s.puffs~=8 then self.used=true;return end\nlocal choices={}\nfor _,p in ipairs(s.puffs) do choices[#choices+1]={x=p.entity.pos.x,y=p.entity.pos.y,z=math.max(s.center.z-18,math.min(s.center.z+18,player.pos.z))} end\ns.guide(s.pick(choices,hoses,player.pos),12000,'No hose above',hoses)\nAnyoneCore.Shotcall('Safe lane',true,4,false)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"19bf5ca3-3767-4ab0-9200-5092a331bb92",
+								true,
+							},
 							
 							{
 								"d48d576f-8f66-72da-acb3-b11b8776f439",
@@ -3808,6 +4033,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "19bf5ca3-3767-4ab0-9200-5092a331bb92",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 3,
@@ -3835,6 +4077,11 @@ local tbl =
 						alertText = "Keep moving",
 						conditions = 
 						{
+							
+							{
+								"47d3a618-c542-4610-9e07-42afcef56c4f",
+								true,
+							},
 							
 							{
 								"b63b97cc-a2e7-fbbf-9c34-5b0f4062c41d",
@@ -3916,6 +4163,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "47d3a618-c542-4610-9e07-42afcef56c4f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 3,
@@ -3939,6 +4203,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nif s and s.boss then s.cardinal(s.boss,3500,\"Spread\") end\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"94eedac9-b6d3-4cb4-8125-096d54b25ef1",
+								true,
+							},
 							
 							{
 								"0466863e-85cd-68b5-a7bd-d902b6d7fca0",
@@ -3998,6 +4267,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "94eedac9-b6d3-4cb4-8125-096d54b25ef1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 8,
@@ -4023,6 +4309,11 @@ local tbl =
 						{
 							
 							{
+								"50a5432b-d12c-408f-9b58-b45a316cbe6d",
+								true,
+							},
+							
+							{
 								"a7ad5d8f-4285-9365-9bc0-c37cff252b0f",
 								true,
 							},
@@ -4044,6 +4335,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Silkie mechanic entity",
 						uuid = "a7ad5d8f-4285-9365-9bc0-c37cff252b0f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "50a5432b-d12c-408f-9b58-b45a316cbe6d",
 						version = 3,
 					},
 				},
@@ -4072,6 +4380,11 @@ local tbl =
 						{
 							
 							{
+								"bd6e759a-6271-4036-81ea-4ec815e33169",
+								true,
+							},
+							
+							{
 								"cbab5f8d-85b1-ce69-aa67-c120920abdbb",
 								true,
 							},
@@ -4093,6 +4406,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Silkie mechanic entity",
 						uuid = "cbab5f8d-85b1-ce69-aa67-c120920abdbb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "bd6e759a-6271-4036-81ea-4ec815e33169",
 						version = 3,
 					},
 				},
@@ -4121,6 +4451,11 @@ local tbl =
 						{
 							
 							{
+								"519e756a-8113-4c50-9b95-0d9969d86958",
+								true,
+							},
+							
+							{
 								"fc73aa84-5895-3035-a488-86e12d3d52a2",
 								true,
 							},
@@ -4142,6 +4477,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Silkie mechanic entity",
 						uuid = "fc73aa84-5895-3035-a488-86e12d3d52a2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "519e756a-8113-4c50-9b95-0d9969d86958",
 						version = 3,
 					},
 				},
@@ -4168,6 +4520,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nif not s or not s.boss then self.used=true;return end\nlocal unsafe,safe=s.plan1()\nif not unsafe then self.used=true;return end\nlocal key=tostring(unsafe.id)..':'..tostring(safe.id)\nif s.plan1Announced==key then self.used=true;return end\nlocal function direction(e)\n if e.pos.z<s.center.z then return 'North' end\n return e.pos.x>s.center.x and 'South-east' or 'South-west'\nend\ns.plan1Announced=key\ns.guide(unsafe.pos,9000,'Stack puff',{},true)\nAnyoneCore.Shotcall('Stack '..direction(unsafe),true,5,false)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"1da1c68f-d5a0-441f-b05b-14446f418b70",
+								true,
+							},
 							
 							{
 								"80e11448-fa90-c711-a523-c5618c57a94f",
@@ -4210,6 +4567,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "1da1c68f-d5a0-441f-b05b-14446f418b70",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 25,
@@ -4233,6 +4607,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not player then self.used=true;return end\nlocal tank=player.job==19 or player.job==21 or player.job==32 or player.job==37\nlocal side=s.tankSide\nif not side then self.used=true;return end\nlocal x=s.center.x-side*15\nif eventArgs.targetID==player.id then x=s.center.x-side*18\nelseif tank then x=s.center.x+side*16 end\ns.guide({x=x,y=player.pos.y,z=s.rowMid},eventArgs.spellID==31227 and 5500 or 1,'Line stack',{},true)\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"117a83bc-1326-4509-bdc5-e3560073cf36",
+								true,
+							},
 							
 							{
 								"18f32391-f903-d689-b85f-2235c65eaedd",
@@ -4292,6 +4671,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "117a83bc-1326-4509-bdc5-e3560073cf36",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 2,
@@ -4315,6 +4711,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal player=TensorCore.mGetPlayer()\nif not s or not s.boss or not player then self.used=true;return end\nlocal tank=TensorCore.mGetEntity(s.boss.targetid)\nif not tank or not (tank.job==19 or tank.job==21 or tank.job==32 or tank.job==37) then self.used=true;return end\nlocal hazards=s.hazards(true)\nlocal choices={}\nfor dx=-2,2,.5 do for dz=-2,2,.5 do\n local p={x=tank.pos.x+dx,y=tank.pos.y,z=tank.pos.z+dz}\n if math.abs(p.x-s.center.x)<=19 and math.abs(p.z-s.center.z)<=19 then choices[#choices+1]=p end\nend end\nif s.guide(s.pick(choices,hazards,tank.pos),12000,'Follow tank for IN',hazards) then AnyoneCore.Shotcall('Follow tank',true,4,false) end\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"352ab81a-69c0-473f-8c41-10089c189843",
+								true,
+							},
 							
 							{
 								"e3270fc8-c7e5-000d-9039-25d832e10410",
@@ -4396,6 +4797,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "352ab81a-69c0-473f-8c41-10089c189843",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Silkie",
 			eventType = 2,
@@ -4419,6 +4837,11 @@ local tbl =
 						actionLua = "local s=_G.JacobSilkieGuide\nlocal tank=TensorCore.mGetEntity(eventArgs.targetID)\nlocal player=TensorCore.mGetPlayer()\nif not s or not tank or not player then self.used=true;return end\ns.tankSide=tank.pos.x<s.center.x and -1 or 1\nlocal side=player.id==tank.id and s.tankSide or -s.tankSide\nlocal point={x=s.center.x+side*18,y=player.pos.y,z=s.rowMid}\nif s.guide(point,9000,'Opposite edges',{},true) then AnyoneCore.Shotcall(side<0 and 'West edge' or 'East edge',true,4,false) end\nself.used=true",
 						conditions = 
 						{
+							
+							{
+								"76943ebb-9e21-4bb5-9055-095c7b9b2581",
+								true,
+							},
 							
 							{
 								"72d683d2-7a5a-39b7-886b-89c3da29cda8",
@@ -4481,6 +4904,23 @@ local tbl =
 						conditionLua = "local s=_G.JacobSilkieGuide\nreturn s and s.geometryReady and s.phase==3 and s.rowMid~=nil",
 						name = "Puff 3 rows ready",
 						uuid = "521567a6-7f3e-21db-bc2b-99d57a6e9001",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "76943ebb-9e21-4bb5-9055-095c7b9b2581",
 						version = 3,
 					},
 				},
@@ -4578,6 +5018,11 @@ local tbl =
 						{
 							
 							{
+								"6b839737-7f6a-4ef9-b874-ecc46bb2e1f1",
+								true,
+							},
+							
+							{
 								"ef49e343-59a1-4da4-9f7e-f7da1099d17a",
 								true,
 							},
@@ -4638,6 +5083,23 @@ local tbl =
 						conditionLua = "local s=_G.JacobSilkieGuide\nif not s or not s.boss or s.phase~=3 then return false end\nlocal b=s.boss;local now=GUI:GetTime()\nlocal w=s.crossLanding\nif not w or now-w.sample>1 then\n s.clear();s.crossLanding={x=b.pos.x,z=b.pos.z,since=now,start=now,sample=now};return false\nend\nif (b.pos.x-w.x)^2+(b.pos.z-w.z)^2>.0025 then w.since=now end\nw.x=b.pos.x;w.z=b.pos.z;w.sample=now\nreturn now-w.start>=.8 and now-w.since>=.15",
 						name = "Puff 3 dash landing",
 						uuid = "a3411fd4-48d2-2bdd-a799-0685ccbc5c3d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "6b839737-7f6a-4ef9-b874-ecc46bb2e1f1",
 						version = 3,
 					},
 				},
@@ -12680,6 +13142,11 @@ local tbl =
 						{
 							
 							{
+								"01fdc376-0d47-4ea6-b080-2dce7dd2f832",
+								true,
+							},
+							
+							{
 								"00a2c59e-d02a-0e30-81e9-ac58e4422d6a",
 								true,
 							},
@@ -12887,6 +13354,23 @@ local tbl =
 						conditionLua = "if eventArgs.spellID==30544 then return true end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or e.castinginfo.channelingid~=30579 then return false end\nlocal start=GUI:GetTime()-e.castinginfo.channeltime\nlocal s=_G.JacobSilkieWashMit\nif not s or s.boss~=e.id or start<s.start-1 then s={boss=e.id,start=start,count=0};_G.JacobSilkieWashMit=s end\nif s.count==0 or math.abs(start-s.start)>1 then s.start=start;s.count=s.count+1 end\nreturn s.count%2==0",
 						name = "Savage wash rotation",
 						uuid = "0f28bc8d-327f-c821-a36d-98f891c20a7e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "01fdc376-0d47-4ea6-b080-2dce7dd2f832",
 						version = 3,
 					},
 				},
@@ -13154,6 +13638,11 @@ local tbl =
 						{
 							
 							{
+								"eba30ecb-4507-4cfe-96a1-534b31346020",
+								true,
+							},
+							
+							{
 								"6bb0467a-24a0-6da7-87e8-adcdb731abb4",
 								true,
 							},
@@ -13326,6 +13815,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "eba30ecb-4507-4cfe-96a1-534b31346020",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			eventType = 3,
@@ -13377,6 +13883,11 @@ local tbl =
 						actionID = 7535,
 						conditions = 
 						{
+							
+							{
+								"9f3ae53e-294d-406b-92b2-58c380933ca5",
+								true,
+							},
 							
 							{
 								"586d395d-f7af-e1d8-b683-150810bb4b3a",
@@ -13541,6 +14052,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "9f3ae53e-294d-406b-92b2-58c380933ca5",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			eventType = 3,
@@ -13592,6 +14120,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"a54852fb-1d81-46a8-9cb9-1e9519904a10",
+								true,
+							},
 							
 							{
 								"110ec150-54bc-273e-bc9c-286af454aaff",
@@ -13748,6 +14281,23 @@ local tbl =
 						conditionLua = "return eventArgs.spellID==30544",
 						name = "Savage wash rotation",
 						uuid = "ceaefc16-f44c-b8b2-b48d-75df59000cf9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "a54852fb-1d81-46a8-9cb9-1e9519904a10",
 						version = 3,
 					},
 				},
@@ -14064,6 +14614,11 @@ local tbl =
 						{
 							
 							{
+								"93ee510c-4229-44dd-9b70-859edb2bc7d5",
+								true,
+							},
+							
+							{
 								"23d45d22-e397-6abc-8019-e8bf3d980a07",
 								true,
 							},
@@ -14237,6 +14792,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "93ee510c-4229-44dd-9b70-859edb2bc7d5",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			eventType = 3,
@@ -14288,6 +14860,11 @@ local tbl =
 						actionID = 25868,
 						conditions = 
 						{
+							
+							{
+								"a63972a3-8fd3-4f91-b2a4-831545460a5a",
+								true,
+							},
 							
 							{
 								"f350cc5e-6c80-4cfe-9b1e-29f704d66afe",
@@ -14460,6 +15037,23 @@ local tbl =
 						conditionLua = "return eventArgs.spellID==30544",
 						name = "Savage wash rotation",
 						uuid = "3d214d98-44d6-7680-9dc7-318bf819e7fe",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "a63972a3-8fd3-4f91-b2a4-831545460a5a",
 						version = 3,
 					},
 				},
@@ -15097,6 +15691,11 @@ local tbl =
 						{
 							
 							{
+								"501fe0fe-7a81-4729-aa38-5b6e7bccbed8",
+								true,
+							},
+							
+							{
 								"20fb0895-01d9-8ec7-a099-88df8f26615c",
 								true,
 							},
@@ -15234,6 +15833,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "501fe0fe-7a81-4729-aa38-5b6e7bccbed8",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			enabled = false,
@@ -15286,6 +15902,11 @@ local tbl =
 						actionID = 3540,
 						conditions = 
 						{
+							
+							{
+								"843ee456-aa74-47ba-bf9b-e5f2f385a571",
+								true,
+							},
 							
 							{
 								"f1ebec50-a6ec-4b57-bc7f-62a8424b8443",
@@ -15445,6 +16066,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "843ee456-aa74-47ba-bf9b-e5f2f385a571",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			eventType = 3,
@@ -15496,6 +16134,11 @@ local tbl =
 						actionID = 16160,
 						conditions = 
 						{
+							
+							{
+								"90642cc7-c9af-4c83-842e-4b170e784380",
+								true,
+							},
 							
 							{
 								"7ed0152c-9a0d-d7c8-a9b7-5b880c40b530",
@@ -15655,6 +16298,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "90642cc7-c9af-4c83-842e-4b170e784380",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Silkie",
 			eventType = 3,
@@ -15706,6 +16366,11 @@ local tbl =
 						actionID = 16471,
 						conditions = 
 						{
+							
+							{
+								"dc2c831c-5133-4b5f-ab9b-5e3c13a4c6ea",
+								true,
+							},
 							
 							{
 								"92e8d5f5-72b2-2d31-8f4c-456f947e5df6",
@@ -15862,6 +16527,23 @@ local tbl =
 						conditionLua = "return eventArgs.spellID==30544",
 						name = "Savage wash rotation",
 						uuid = "ea0e4d0f-916f-3893-a049-a1f612e4e0dd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "dc2c831c-5133-4b5f-ab9b-5e3c13a4c6ea",
 						version = 3,
 					},
 				},
@@ -16356,6 +17038,11 @@ local tbl =
 						{
 							
 							{
+								"16b2df36-09df-462f-aa85-436afdff32e1",
+								true,
+							},
+							
+							{
 								"d363571b-c084-e255-857b-572bde920e74",
 								true,
 							},
@@ -16501,6 +17188,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "16b2df36-09df-462f-aa85-436afdff32e1",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			enabled = false,
@@ -16553,6 +17257,11 @@ local tbl =
 						actionID = 7549,
 						conditions = 
 						{
+							
+							{
+								"ac768763-5a70-4c30-958c-42abf7023930",
+								true,
+							},
 							
 							{
 								"eab126db-b91f-a8ca-a488-6d865eb7ed0f",
@@ -16744,6 +17453,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "ac768763-5a70-4c30-958c-42abf7023930",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -16795,6 +17521,11 @@ local tbl =
 						actionID = 7535,
 						conditions = 
 						{
+							
+							{
+								"cf3444af-305f-47cb-8df3-a39d9212199a",
+								true,
+							},
 							
 							{
 								"c1d83262-3ca6-7907-a2cb-0357282b1ae3",
@@ -16965,6 +17696,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "cf3444af-305f-47cb-8df3-a39d9212199a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -17016,6 +17764,11 @@ local tbl =
 						actionID = 7388,
 						conditions = 
 						{
+							
+							{
+								"b4fc9c64-d16b-40b8-a015-5f481a93439f",
+								true,
+							},
 							
 							{
 								"f0437824-d26a-f9c8-93f5-d9c7c28eb888",
@@ -17165,6 +17918,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "b4fc9c64-d16b-40b8-a015-5f481a93439f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -17216,6 +17986,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"ccef9577-1e9f-4380-94d0-249ee6326113",
+								true,
+							},
 							
 							{
 								"2a326423-ef84-0a54-aa1d-7f06c30eb496",
@@ -17368,6 +18143,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "ccef9577-1e9f-4380-94d0-249ee6326113",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -17419,6 +18211,11 @@ local tbl =
 						actionID = 25868,
 						conditions = 
 						{
+							
+							{
+								"0fd8a9a2-4076-4418-9d85-78fbfba8eaf3",
+								true,
+							},
 							
 							{
 								"67cae4f4-e5d5-d50e-9ef3-8422af269f92",
@@ -17569,6 +18366,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "0fd8a9a2-4076-4418-9d85-78fbfba8eaf3",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -17620,6 +18434,11 @@ local tbl =
 						actionID = 16012,
 						conditions = 
 						{
+							
+							{
+								"fa526799-70ce-443f-b75b-237583ab0bcd",
+								true,
+							},
 							
 							{
 								"e578fb26-8ee4-7fe1-a17c-06fdddfcd14a",
@@ -17770,6 +18589,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "fa526799-70ce-443f-b75b-237583ab0bcd",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -17821,6 +18657,11 @@ local tbl =
 						actionID = 7535,
 						conditions = 
 						{
+							
+							{
+								"f74d59e1-9b44-46fe-81b0-c8121b2acee6",
+								true,
+							},
 							
 							{
 								"d4aa7c61-32e9-4b13-8427-841929453a7b",
@@ -17969,6 +18810,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "f74d59e1-9b44-46fe-81b0-c8121b2acee6",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -18020,6 +18878,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"28313720-f4fa-4226-83f3-910eb7c9513d",
+								true,
+							},
 							
 							{
 								"2a11ccd3-d895-726b-983e-6d3a018f07c4",
@@ -18150,6 +19013,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "28313720-f4fa-4226-83f3-910eb7c9513d",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -18201,6 +19081,11 @@ local tbl =
 						actionID = 16538,
 						conditions = 
 						{
+							
+							{
+								"aee884b8-0666-4b7d-a17c-2032418fcbd9",
+								true,
+							},
 							
 							{
 								"31c61223-652f-2363-aea9-62efd9562b44",
@@ -18329,6 +19214,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "aee884b8-0666-4b7d-a17c-2032418fcbd9",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -18380,6 +19282,11 @@ local tbl =
 						actionID = 7535,
 						conditions = 
 						{
+							
+							{
+								"3d6f8935-cd47-4a6d-adae-0d959740b121",
+								true,
+							},
 							
 							{
 								"f9fb2f43-dd58-e316-8b63-13345c28e5c2",
@@ -18526,6 +19433,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "3d6f8935-cd47-4a6d-adae-0d959740b121",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -18577,6 +19501,11 @@ local tbl =
 						actionID = 7549,
 						conditions = 
 						{
+							
+							{
+								"6fd908ad-8a54-4809-8073-5cbf29db2a7b",
+								true,
+							},
 							
 							{
 								"364ade11-1eff-7d18-bd0a-366b1d3ba7b6",
@@ -18740,6 +19669,23 @@ local tbl =
 						displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 						name = "Near cast end",
 						uuid = "30f57e04-7187-2803-b1e5-a60501ea198d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "6fd908ad-8a54-4809-8073-5cbf29db2a7b",
 						version = 3,
 					},
 				},
@@ -19167,6 +20113,11 @@ local tbl =
 						{
 							
 							{
+								"48db94a8-aeb3-4c17-9ff0-d7e9d96f9a14",
+								true,
+							},
+							
+							{
 								"e99da686-5352-28a5-ba54-6edec387efa5",
 								true,
 							},
@@ -19312,6 +20263,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "48db94a8-aeb3-4c17-9ff0-d7e9d96f9a14",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -19363,6 +20331,11 @@ local tbl =
 						aType = "ACR",
 						conditions = 
 						{
+							
+							{
+								"245da053-c930-4557-8f2e-1dc396dfa027",
+								true,
+							},
 							
 							{
 								"f7e9738b-ea6c-b2bd-b488-093d4bc9a9c1",
@@ -19489,6 +20462,23 @@ local tbl =
 						displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 						name = "Sacred Soil ready",
 						uuid = "a923e778-263d-71d4-a867-de4b38c54f6d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "245da053-c930-4557-8f2e-1dc396dfa027",
 						version = 3,
 					},
 				},
@@ -19897,6 +20887,11 @@ local tbl =
 						{
 							
 							{
+								"73a6dfe3-6975-4d1a-ac46-b95491cce814",
+								true,
+							},
+							
+							{
 								"a7131293-fb57-5e45-b300-d1784e8693a7",
 								true,
 							},
@@ -20020,6 +21015,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "73a6dfe3-6975-4d1a-ac46-b95491cce814",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -20071,6 +21083,11 @@ local tbl =
 						actionID = 16015,
 						conditions = 
 						{
+							
+							{
+								"54ac1666-d3a1-4cf1-b8b8-f3e63d5d4a9f",
+								true,
+							},
 							
 							{
 								"a56f9dcd-19e2-5fa2-bcb1-ba46e62266a1",
@@ -20230,6 +21247,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "54ac1666-d3a1-4cf1-b8b8-f3e63d5d4a9f",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 2,
@@ -20281,6 +21315,11 @@ local tbl =
 						actionID = 16537,
 						conditions = 
 						{
+							
+							{
+								"76215d37-f2d2-44ff-9392-0c9c7d6aa7b4",
+								true,
+							},
 							
 							{
 								"0301c3c5-5f72-3015-acbf-4ab0fd83768b",
@@ -20411,6 +21450,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "76215d37-f2d2-44ff-9392-0c9c7d6aa7b4",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -20462,6 +21518,11 @@ local tbl =
 						actionID = 7437,
 						conditions = 
 						{
+							
+							{
+								"56e7e94e-f761-4feb-9b03-1cb08ce2566a",
+								true,
+							},
 							
 							{
 								"019db9db-c745-d311-ad3e-a4d6686da0bc",
@@ -20609,6 +21670,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "56e7e94e-f761-4feb-9b03-1cb08ce2566a",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -20660,6 +21738,11 @@ local tbl =
 						actionID = 16543,
 						conditions = 
 						{
+							
+							{
+								"18a03978-994d-4d20-8d2a-65e45e5f4518",
+								true,
+							},
 							
 							{
 								"2a0f5e1e-4414-9624-afb2-8ef6cfbeef53",
@@ -20813,6 +21896,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "18a03978-994d-4d20-8d2a-65e45e5f4518",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -20864,6 +21964,11 @@ local tbl =
 						actionID = 3540,
 						conditions = 
 						{
+							
+							{
+								"45661c90-de35-4872-9824-78bbf0045d08",
+								true,
+							},
 							
 							{
 								"782ef937-b652-5287-a4f4-d4604c3b5942",
@@ -21013,6 +22118,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "45661c90-de35-4872-9824-78bbf0045d08",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -21064,6 +22186,11 @@ local tbl =
 						actionID = 16160,
 						conditions = 
 						{
+							
+							{
+								"1c58d0fc-476d-411e-a96c-11eafe416976",
+								true,
+							},
 							
 							{
 								"96ef73b0-d94f-36ab-b626-04135e3772a3",
@@ -21213,6 +22340,23 @@ local tbl =
 						version = 3,
 					},
 				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "1c58d0fc-476d-411e-a96c-11eafe416976",
+						version = 3,
+					},
+				},
 			},
 			displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 			eventType = 3,
@@ -21264,6 +22408,11 @@ local tbl =
 						actionID = 16471,
 						conditions = 
 						{
+							
+							{
+								"b67dd567-f08b-4706-ad6e-8a8a4b1d7ce4",
+								true,
+							},
 							
 							{
 								"474c8b75-de50-3f45-918d-f3b952e27100",
@@ -21410,6 +22559,23 @@ local tbl =
 						displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 						name = "Before enrage",
 						uuid = "2e316f10-bb3a-c5ed-8c79-de8f5f82255c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "b67dd567-f08b-4706-ad6e-8a8a4b1d7ce4",
 						version = 3,
 					},
 				},
@@ -26870,6 +28036,11 @@ local tbl =
 						{
 							
 							{
+								"4a534ae1-abda-4946-a3ef-ed482abf4701",
+								true,
+							},
+							
+							{
 								"b6ef6d65-7031-49a2-b8e4-3dccaa185291",
 								true,
 							},
@@ -26891,6 +28062,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "In Sil'dihn criterion",
 						uuid = "b6ef6d65-7031-49a2-b8e4-3dccaa185291",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1075,
+							1076,
+						},
+						name = "Maps 1075/1076",
+						uuid = "4a534ae1-abda-4946-a3ef-ed482abf4701",
 						version = 3,
 					},
 				},

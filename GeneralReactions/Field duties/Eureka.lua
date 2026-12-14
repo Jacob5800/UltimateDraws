@@ -3555,6 +3555,11 @@ local tbl =
 						actionLua = "-- Ion Shower marks a player (marker 111); Ion Storm then hits around that player 3 times,\n-- about 6.3, 8.5 and 10.7 s after Ion Shower lands (hits seen at 12 and 19.6y). Keep a 20y circle on them until the last one.\nTensorCore.getMoogleDrawer():addTimedCircleOnEnt((eventArgs.channelTimeMax + 11.5) * 1000, eventArgs.targetID, 20, 0, false)\nself.used = true\n",
 						conditions =
 						{
+							
+							{
+								"c8469b05-fa0b-4bcc-a59e-7a07f9c5e932",
+								true,
+							},
 
 							{
 								"a9b47712-aca9-4082-ada1-11b83a450845",
@@ -3578,6 +3583,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Hydatos, Ion Shower cast",
 						uuid = "a9b47712-aca9-4082-ada1-11b83a450845",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "c8469b05-fa0b-4bcc-a59e-7a07f9c5e932",
 						version = 3,
 					},
 				},
@@ -3719,6 +3737,11 @@ local tbl =
 						{
 							
 							{
+								"fca9b894-8ffa-486e-b0ef-91ed12ea8d7b",
+								true,
+							},
+							
+							{
 								"fc180127-d9d5-d45a-b649-4cf61c645321",
 								true,
 							},
@@ -3739,6 +3762,19 @@ local tbl =
 						conditionLua = "return Player.localmapid == 827 and eventArgs.spellID == 14997",
 						name = "Hydatos, Ice and Levin cast",
 						uuid = "fc180127-d9d5-d45a-b649-4cf61c645321",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "fca9b894-8ffa-486e-b0ef-91ed12ea8d7b",
 						version = 3,
 					},
 				},
@@ -3766,6 +3802,11 @@ local tbl =
 						{
 							
 							{
+								"e7fad711-9544-41b4-94d9-b1f6e92120ae",
+								true,
+							},
+							
+							{
 								"927fa824-620c-a909-989c-64da9fa1849b",
 								true,
 							},
@@ -3786,6 +3827,19 @@ local tbl =
 						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15000 or id == 15001 or id == 14992 or id == 15344 or id == 15346)",
 						name = "Hydatos, Provenance Watcher cast",
 						uuid = "927fa824-620c-a909-989c-64da9fa1849b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "e7fad711-9544-41b4-94d9-b1f6e92120ae",
 						version = 3,
 					},
 				},
@@ -3813,6 +3867,11 @@ local tbl =
 						{
 							
 							{
+								"c1a77823-da10-4869-b3c8-73d0fd30ec46",
+								true,
+							},
+							
+							{
 								"97006fa2-3ee8-60d8-97ec-1f423b671bd3",
 								true,
 							},
@@ -3833,6 +3892,19 @@ local tbl =
 						conditionLua = "return Player.localmapid == 827 and eventArgs.aoeID == 15005",
 						name = "Hydatos, Thunderstorm",
 						uuid = "97006fa2-3ee8-60d8-97ec-1f423b671bd3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "c1a77823-da10-4869-b3c8-73d0fd30ec46",
 						version = 3,
 					},
 				},
@@ -3860,6 +3932,11 @@ local tbl =
 						{
 							
 							{
+								"5f62285e-2dd1-499e-8f7c-b57b0e9a752a",
+								true,
+							},
+							
+							{
 								"e988c87c-05dd-c16b-917d-94378876464b",
 								true,
 							},
@@ -3881,6 +3958,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Chilling Glare in Hydatos",
 						uuid = "e988c87c-05dd-c16b-917d-94378876464b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "5f62285e-2dd1-499e-8f7c-b57b0e9a752a",
 						version = 3,
 					},
 				},
@@ -3955,6 +4045,11 @@ local tbl =
 						{
 							
 							{
+								"c714bcd6-2824-4ff4-afb9-12f1cf8c555f",
+								true,
+							},
+							
+							{
 								"b8e496c1-2796-7e31-975f-ebee3a6df9fd",
 								true,
 							},
@@ -3975,6 +4070,19 @@ local tbl =
 						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15029 or id == 15025 or id == 15027)",
 						name = "Hydatos, Daphne cast",
 						uuid = "b8e496c1-2796-7e31-975f-ebee3a6df9fd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "c714bcd6-2824-4ff4-afb9-12f1cf8c555f",
 						version = 3,
 					},
 				},
@@ -4002,6 +4110,11 @@ local tbl =
 						{
 							
 							{
+								"8994261f-cfeb-4833-b98c-f93ab5c44b44",
+								true,
+							},
+							
+							{
 								"b3b5ec3e-4de2-5515-96ad-0250ff35d5d4",
 								true,
 							},
@@ -4022,6 +4135,19 @@ local tbl =
 						conditionLua = "local id = eventArgs.spellID\nreturn Player.localmapid == 827 and (id == 15336 or id == 15341 or id == 15337 or id == 15342 or id == 15343 or id == 14934)",
 						name = "Hydatos, Frostmane/Goldemar cast",
 						uuid = "b3b5ec3e-4de2-5515-96ad-0250ff35d5d4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "8994261f-cfeb-4833-b98c-f93ab5c44b44",
 						version = 3,
 					},
 				},
@@ -4049,6 +4175,11 @@ local tbl =
 						{
 							
 							{
+								"fa79eb5e-b192-4c69-880e-4a8ba7742d4a",
+								true,
+							},
+							
+							{
 								"db8c4a34-d0e6-f70e-9e5b-3e24fd07cd7a",
 								true,
 							},
@@ -4069,6 +4200,19 @@ local tbl =
 						conditionLua = "local id = eventArgs.aoeID\nreturn Player.localmapid == 827 and (id == 15478 or id == 14932)",
 						name = "Hydatos, charge or Dunur Strike",
 						uuid = "db8c4a34-d0e6-f70e-9e5b-3e24fd07cd7a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 827,
+						name = "Map 827",
+						uuid = "fa79eb5e-b192-4c69-880e-4a8ba7742d4a",
 						version = 3,
 					},
 				},
@@ -4280,6 +4424,11 @@ local tbl =
 						{
 							
 							{
+								"cac47ca4-a426-41a0-b966-d269f58b9088",
+								true,
+							},
+							
+							{
 								"9958ad1c-c31c-414a-a3dd-e3cffb36a2a6",
 								true,
 							},
@@ -4301,6 +4450,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Erratic Blaster in Pyros",
 						uuid = "9958ad1c-c31c-414a-a3dd-e3cffb36a2a6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 795,
+						name = "Map 795",
+						uuid = "cac47ca4-a426-41a0-b966-d269f58b9088",
 						version = 3,
 					},
 				},

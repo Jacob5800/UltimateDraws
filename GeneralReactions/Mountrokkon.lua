@@ -2494,6 +2494,11 @@ local tbl =
 						{
 							
 							{
+								"fe316b8b-26cc-45fd-b561-20789fd1643c",
+								true,
+							},
+							
+							{
 								"26cd045b-f45b-69f4-a4f2-8edc54367701",
 								true,
 							},
@@ -2539,6 +2544,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active Gorai limit cut",
 						uuid = "7db9b71a-a50e-2c24-b546-55ad55fefc4a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "fe316b8b-26cc-45fd-b561-20789fd1643c",
 						version = 3,
 					},
 				},
@@ -2895,6 +2917,11 @@ local tbl =
 						{
 							
 							{
+								"f9a6ed61-4c1d-4504-a11f-1f2c1860d28a",
+								true,
+							},
+							
+							{
 								"c58a6d07-a23a-bf30-b0c2-552b41847a67",
 								true,
 							},
@@ -2916,6 +2943,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Brazen Ballad pending",
 						uuid = "c58a6d07-a23a-bf30-b0c2-552b41847a67",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "f9a6ed61-4c1d-4504-a11f-1f2c1860d28a",
 						version = 3,
 					},
 				},
@@ -2944,6 +2988,11 @@ local tbl =
 						{
 							
 							{
+								"408d472b-598b-4016-b804-2bdee4ef405f",
+								true,
+							},
+							
+							{
 								"1e85be3f-819f-7d8f-bcd9-4924201606a9",
 								true,
 							},
@@ -2965,6 +3014,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Gorai exaflares pending",
 						uuid = "1e85be3f-819f-7d8f-bcd9-4924201606a9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "408d472b-598b-4016-b804-2bdee4ef405f",
 						version = 3,
 					},
 				},
@@ -2991,6 +3057,11 @@ local tbl =
 						actionLua = "self.used=true\nlocal s=data.jacobRokkon\nif s.pKey~=s.gOrderReadAt then s.pKey=s.gOrderReadAt;s.pWave=0;s.pLastBurst=nil;s.pCalled=nil end\n-- two towers burst together: count each wave once\nif s.pLastBurst and Now()-s.pLastBurst<1000 then return end\ns.pLastBurst=Now();s.pWave=s.pWave+1",
 						conditions = 
 						{
+							
+							{
+								"9f054afb-703e-45a7-b335-e72eb6c44eca",
+								true,
+							},
 							
 							{
 								"301bcbdd-75ee-c8e3-beb6-6d8eb0b947e7",
@@ -3039,6 +3110,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Malformed Prayer running",
 						uuid = "5fd9b38c-1d77-3d86-a886-6c0ac99eb4a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "9f054afb-703e-45a7-b335-e72eb6c44eca",
 						version = 3,
 					},
 				},
@@ -4402,6 +4490,11 @@ local tbl =
 						{
 							
 							{
+								"5390db9d-41bf-42b6-abf2-25ab609c7ae7",
+								true,
+							},
+							
+							{
 								"be0fba4c-cdbf-5a92-82bf-c90df9d28b5a",
 								true,
 							},
@@ -4423,6 +4516,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Cloud chain pending",
 						uuid = "be0fba4c-cdbf-5a92-82bf-c90df9d28b5a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "5390db9d-41bf-42b6-abf2-25ab609c7ae7",
 						version = 3,
 					},
 				},
@@ -4499,6 +4609,11 @@ local tbl =
 						{
 							
 							{
+								"5001f638-e50b-411a-a055-b0a8b1060b5b",
+								true,
+							},
+							
+							{
 								"0dd74ea6-3229-eccd-9b8b-c1e577c24258",
 								true,
 							},
@@ -4520,6 +4635,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ghosts active",
 						uuid = "0dd74ea6-3229-eccd-9b8b-c1e577c24258",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "5001f638-e50b-411a-a055-b0a8b1060b5b",
 						version = 3,
 					},
 				},
@@ -4548,6 +4680,11 @@ local tbl =
 						{
 							
 							{
+								"ce1630a0-0376-4a44-9d89-8b806b30db88",
+								true,
+							},
+							
+							{
 								"b4cdea21-dbe2-43b0-a509-33000249f5c6",
 								true,
 							},
@@ -4569,6 +4706,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Noble Pursuit pending",
 						uuid = "b4cdea21-dbe2-43b0-a509-33000249f5c6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "ce1630a0-0376-4a44-9d89-8b806b30db88",
 						version = 3,
 					},
 				},
@@ -4597,6 +4751,11 @@ local tbl =
 						{
 							
 							{
+								"d275c4ed-50a2-4912-9a4b-395bd1bb731e",
+								true,
+							},
+							
+							{
 								"fc1480a7-996c-9dae-b2c1-1302461948a6",
 								true,
 							},
@@ -4618,6 +4777,23 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Cloud lines pending",
 						uuid = "fc1480a7-996c-9dae-b2c1-1302461948a6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1155,
+							1156,
+						},
+						name = "Maps 1155/1156",
+						uuid = "d275c4ed-50a2-4912-9a4b-395bd1bb731e",
 						version = 3,
 					},
 				},

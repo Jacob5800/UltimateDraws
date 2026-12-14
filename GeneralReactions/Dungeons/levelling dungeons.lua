@@ -3652,6 +3652,11 @@ local tbl =
 						{
 							
 							{
+								"4ad3eaf8-cef4-4502-b79b-17d579f74e91",
+								true,
+							},
+							
+							{
 								"03c9020f-ca9d-4cff-abe7-5e7f6f9dcf3f",
 								true,
 							},
@@ -3673,6 +3678,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Writhing Riot queued",
 						uuid = "03c9020f-ca9d-4cff-abe7-5e7f6f9dcf3f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "4ad3eaf8-cef4-4502-b79b-17d579f74e91",
 						version = 3,
 					},
 				},
@@ -4051,6 +4069,11 @@ local tbl =
 						{
 							
 							{
+								"37b61b62-367f-4a9d-a6bd-7a1033be97e2",
+								true,
+							},
+							
+							{
 								"4c1b6370-d4cd-4af2-8355-70a80fa8a16d",
 								true,
 							},
@@ -4072,6 +4095,19 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Deceiver draws to clear",
 						uuid = "4c1b6370-d4cd-4af2-8355-70a80fa8a16d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1208,
+						name = "Map 1208",
+						uuid = "37b61b62-367f-4a9d-a6bd-7a1033be97e2",
 						version = 3,
 					},
 				},

@@ -544,6 +544,11 @@ local tbl =
 						{
 							
 							{
+								"f2d82571-843f-477f-a934-0df8e9a14794",
+								true,
+							},
+							
+							{
 								"f4c260ce-5982-faf7-8cbe-21ea12a692d4",
 								true,
 							},
@@ -587,6 +592,19 @@ local tbl =
 						displayPath = "Quantum40/Scourging Blaze",
 						name = "Active crystal creation",
 						uuid = "f4c260ce-5982-faf7-8cbe-21ea12a692d4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Map 1311",
+						uuid = "f2d82571-843f-477f-a934-0df8e9a14794",
 						version = 3,
 					},
 				},
