@@ -150,6 +150,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TEA
 
+- LPDU Draws: the P2 "Stack on" callout for passing Nisi to your partner during Enumeration now plays once instead of repeating every frame and filling the screen. (14-12-2026)
 - AutoSim: Bard and Black Mage now keep their DoTs on Brute Justice through all of P2, including at P2 start, instead of waiting until the bosses come back together. (13-12-2026)
 - LPDU Draws: the Bard Warden's Paean cleanse for Throttle now works with TensorRequiem3 as well as TensorRequiem4, picking the one you have selected. (09-12-2026)
 - LPDU Draws: updated for the new TensorReactions buff event. BJCC Compressed Water handoffs now follow the player who receives the debuff, so the previous holder losing it no longer counts as a handoff. (08-12-2026)
