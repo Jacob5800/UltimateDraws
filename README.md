@@ -269,6 +269,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### FRU
 
+- AA AutoSim: long downtime and Black Mage movement windows are now planned in full again instead of being cut short at TensorCore's new limit. For example, Black Mage now plans without Ley Lines for all of Ultimate Relativity, not just its first 8 seconds. (15-12-2026)
 - AA AutoSim: works again after today's TensorCore update. The AutoSim plan failed to load at the start of every pull, so jobs played without it (for example, Reaper never applied Death's Design and spent cooldowns it should have held). Downtime windows longer than TensorCore now allows are shortened to its limit. (14-12-2026)
 - AA AutoSim: the safety margin around the P4 HP lock is now about 4.2s (was about 4.7s), matching AA's own profile. (13-12-2026)
 - P3 Darkest Dance: after the knockback, Viper (AA AutoSim) uses Slither and Monk (LPDU mits) uses Thunderclap to get back to the boss, only while the Oracle of Darkness is your target. Viper no longer toggles its knockback-cancel setting for this knockback. (13-12-2026)
