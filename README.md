@@ -372,6 +372,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Shinryu Unreal
 
+- AA AutoSim: the default first phase length is now 312 seconds (was 276). If you changed this setting yourself, your value is kept. (15-12-2026)
 - AA AutoSim: burst now leans toward the final wings so they die before their casts finish. Adjust it with the new "Final wing priority (%)" slider (default 15, 0 turns it off). It also no longer saves anything for after Tidal Wave. (15-12-2026)
 - AA AutoSim: it now plans for a kill around 655s and corrects that at every phase change, instead of assuming about 8:30. It no longer treats the final wings as the end of the fight, so it should stop spending everything too early there. It also plans for hitting several enemies during the adds and when the Heart is up, and party buffs now count for +10% by default, in windows that follow Shinryu's return after the adds. Settings you changed yourself are kept. (15-12-2026)
 
