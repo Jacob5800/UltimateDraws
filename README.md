@@ -131,6 +131,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UCOB
 
+- [AA] Autosim: the "Prefer Phoenix-buffed Golden damage" option works again after the TensorCore update. Turning it on stopped the plan with an error. (15-12-2026)
 - LPDU Draws: the phase 4 adds Nael quote now draws the In/Out danger shape on Nael (circle or donut, with the safe area) and the spread circles around every player. (10-12-2026)
 - LPDU Draws: in Grand Octet the player without a marker is now sent to the middle once the last bait is placed, instead of keeping the rim arrow until the Twintania dive locks. (10-12-2026)
 - LPDU Draws: the Tenstrike Earthshaker cones for you (green or red depending on whether the party stands in your cone) now show while Bahamut is untargetable. (10-12-2026)
@@ -151,6 +152,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TEA
 
+- AutoSim: works again after the TensorCore update. Two phase transitions were longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 - LPDU Draws: the P2 "Stack on" callout for passing Nisi to your partner during Enumeration now plays once instead of repeating every frame and filling the screen. (14-12-2026)
 - AutoSim: Bard and Black Mage now keep their DoTs on Brute Justice through all of P2, including at P2 start, instead of waiting until the bosses come back together. (13-12-2026)
 - LPDU Draws: the Bard Warden's Paean cleanse for Throttle now works with TensorRequiem3 as well as TensorRequiem4, picking the one you have selected. (09-12-2026)
@@ -248,6 +250,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TOP
 
+- AutoSim: works again after the TensorCore update. A phase transition was longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 - LPDU draws: updated for the new TensorReactions buff event. Program Loop and Pantokrator numbers, Hello World roles and tether breaks, P2 glitch and P5 Delta/Sigma assignments now react only when a status is gained, not when it is refreshed or falls off. (08-12-2026)
 - AutoSim: phase lengths (Omega push, Omega-M and Omega-F deaths, P3 push, Alpha Omega kill) can now be changed in Ultimate Settings > TOP > AutoSim. Off by default, so the current timings stay unless you turn it on. (03-12-2026)
 - LPDU draws: all callouts now use TensorReactions' own alert text and voice instead of AnyoneCore, sized so long callouts fit on screen. (03-12-2026)
