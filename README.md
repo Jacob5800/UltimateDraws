@@ -370,6 +370,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 - New [AA] Autosim Doomtrain profile for Hell on Rails (Extreme) (timeline doomtrain-ex): AutoSim forecast with an adjustable kill time (hard enrage about 655 s), downtime for the three boss departures, the Aether orb intermission until Doomtrain is back in reach, and the later P2 departures, melee downtime for the Electray car at 1:32, caster downtime for the P2 movement, and party burst windows that wait for Doomtrain to return after the orb (adjustable strength). It also targets Doomtrain automatically, and on a countdown melee use True North and dash in when still out of melee range (Viper, Samurai, Reaper). Settings window out of combat. (06-12-2026)
 
+### Shinryu Unreal
+
+- AA AutoSim: it now plans for a kill around 655s and corrects that at every phase change, instead of assuming about 8:30. It no longer treats the final wings as the end of the fight, so it should stop spending everything too early there. It also plans for hitting several enemies during the adds and when the Heart is up, and party buffs now count for +10% by default, in windows that follow Shinryu's return after the adds. Settings you changed yourself are kept. (15-12-2026)
+
 ### EX8 Enuo
 
 - HectorEU: Samurai and Viper dash in at the start, Viper mitigation for Meteorain, Deep Freeze, Lightless World and Almagest, cooldowns held at 230 and released at 490, and drift holds through both Vacuums. Each Empty Shadow tower shows a countdown until it resolves. ACR3 profiles that use DoTs (BRD, WHM, BLM, SCH, AST, SAM, RPR, SGE) no longer DoT the Shadow adds or the Beacon in the Dark. (08-12-2026)
