@@ -179,9 +179,13 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### P8S
 
+- AutoSim: works again after the TensorCore update. The downtime between the two halves was longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
+
 - New AutoSim profile for the whole fight (both halves): targets Hephaistos at the start of each half, with melee True North and a gap closer before the pull. The AutoSim-only parts (target selection, helper disabling, True North and gap closer) only run on ACRs with AutoSim. New draws and callouts for everyone: your Into the Shadows cone preview, an automatic look-away from the two gorgon pairs, red circles that follow the tanks for Tyrant's Unholy Darkness, and Natural Alignment guidance with a stack/spread callout, a spread circle, an arrow to the middle for the stack, and callouts after each part resolves. Fire and Ice guidance uses fixed spots chosen with an EU/NA data centre toggle in the "[AA] Autosim P8S" window (NA: DPS west, alignment targets in the middle, tanks together east, all in the free lane between the End of Days clones). Tyrant's Flare calls "Stack together for puddle" and then "MOVE". Gorgon DoT blacklist for Bard, Black Mage, Samurai and Reaper, and Genesis of Flame, Aioniopyr and the other P8S telegraphs are on the Moogle Telegraphs blacklist. (07-12-2026)
 
 ### P12S
+
+- AutoSim: works again after the TensorCore update. The downtime between phase 1 and 2 was longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 
 - The red unsafe areas of Trinity of Souls now use the same red as the Moogle Telegraphs. (07-12-2026)
 
@@ -284,6 +288,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### M4S
 
+- New AA AutoSim profile for Wicked Thunder, for any job with AutoSim: plans the phase transition, melee downtime and caster movement, and re-times them from the boss's casts. (15-12-2026)
+
 - Sabertail exaflares: only the next two upcoming explosion circles per lane are shown, and each circle disappears as soon as its explosion goes off. (24-11-2026)
 
 - Electrope Edge 2: the partners (Four Star) arrow now sends each role slot (T1/T2, H1/H2, M1/M2, R1/R2) to its own spot for 2 or 3 hits instead of one spot per role group. (24-11-2026)
@@ -328,6 +334,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Jeuno, San d'Oria and Windurst trash: AutoSim no longer stops with an error when you reach a trash pack more than a minute into combat. (15-12-2026)
 - AutoSim: fixed after today's TensorCore update. A late movement window was longer than TensorCore now allows, which made AutoSim stop with an error at that point in the fight; it now fits the limit. (14-12-2026)
 - Windurst: The Third Walk: AutoSim now loads each boss's kill time and movement windows as soon as the boss appears, before the pull, like Jeuno and San d'Oria. (09-12-2026)
 
@@ -344,10 +351,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Windurst: The Third Walk: targets the boss at the pull and switches to the right adds (skipping shielded Gordius Systems, and following you between Shinryu's upper and lower floor with AoE off so it cannot cleave the other part), resyncs AutoSim when a boss returns, turns Duty Helper, Prepull Helper and Start Combat off, uses Surecast or Arm's Length before knockbacks, faces the right way for gazes, and stops or jumps for Shinryu's move icons. (08-12-2026)
 
 - Updated for the new TensorReactions buff event. Ark Angels assignment targeting and colour markers, the Red Girl hacking colour reminder and the Eald'narche AutoSim stun sync now react only when the status is gained, so losing an assignment no longer redraws its 10-minute marker. (08-12-2026)
-
-- Syrcus Tower: red cone in front of Amon for Coloratura. Bard, Black Mage, Samurai and Reaper no longer DoT Staff of Eldering, Doga's Clone, Unei's Clone, Clockwork Wright, Stonefall Circle, Experimental By-product #33/#66 or Kichiknebik. (06-12-2026)
-
-- San d'Oria: The Second Walk: red draws for Ultima and Omega (Tractor Beam, Citadel Buster, Ion Efflux, Surface Missile), Kam'lanaut (Sublime elements, Great Wheel, Elemental Resonance) and Ealdnarche (Cronos Sling, Warp lines, tiles, Duplicate crosses that follow the Visions of Paradise tile swap, plus a green safe area). Those attacks, Impact Roar, Shockwave, Enspirited Swordplay and Excelsior are on the Moogle Telegraphs blacklist. Gaea Stream previews no longer flicker, and the Ealdnarche AutoSim stun timing is corrected. (02-12-2026)
 
 ### EX1 Valigarmanda
 
