@@ -22,6 +22,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### DSR
 
+- AA AutoSim: the plan for P2 onwards works again after the TensorCore update. Some phase transitions were longer than TensorCore now allows, which stopped the whole plan from loading. (15-12-2026)
 - LPDU draws now show the P3 Gnash and Lash / Lash and Gnash in/out about 5 seconds before the first hit instead of at cast start. (14-12-2026)
 - LPDU draws now track Thunderstruck and Doom after a debuff read error, guide number 3 to the remaining P3 tower when both other lanes are clear, and keep P5 gaze lock active when the boss and eye are opposite each other. (14-12-2026)
 
