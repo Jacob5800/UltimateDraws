@@ -110,7 +110,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
-- UWU LPDU Suppression adds personal jail and Eruption dodge callouts, guides the third Eruption toward marker 3, shows 5-yalm moving Razor Plume warnings, and makes Aetherochemical Laser lanes easier to see with countdowns. (16-12-2026)
+- UWU LPDU Suppression adds personal jail and Eruption dodge callouts, keeps guiding confirmed Eruption baiters as they move toward marker 3, shows 5-yalm moving Razor Plume warnings, and makes Aetherochemical Laser lanes easier to see with countdowns. (16-12-2026)
 
 - After Predation, LPDU draws clear the movement arrow when Radiant Plume hits and show a yellow 2-yalm circle around Ultima's target until Viscous Aetheroplasm hits. (12-12-2026)
 
