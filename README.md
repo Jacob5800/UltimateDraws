@@ -110,6 +110,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- UWU LPDU Suppression adds personal jail and Eruption dodge callouts, guides the third Eruption toward marker 3, shows 5-yalm moving Razor Plume warnings, and makes Aetherochemical Laser lanes easier to see with countdowns. (16-12-2026)
+
 - After Predation, LPDU draws clear the movement arrow when Radiant Plume hits and show a yellow 2-yalm circle around Ultima's target until Viscous Aetheroplasm hits. (12-12-2026)
 
 - LPDU draws now give a short MOVE callout for each of the two early Feather Rain waves during Suppression. Titan retains the Geocrush arrow without the Opposite of purple callout. (12-12-2026)
@@ -127,8 +129,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - [AA] Autosim: when Ifrit is pushed before his second dash, AutoSim now treats his exit as the end of the Ifrit phase instead of waiting for him to come back, so the timing toward Titan is right. Black Mage's Manaward for Aerial Blast, Earthen Fury and the Ultima opening now has a few more seconds to go off, and is skipped if Manaward was already used. (11-12-2026)
 
 - [AA] Autosim: after the Ifrit nails, your AoE options (AoE, Smart AoE, Smart DoT) are now switched back on by a fallback if the normal restore missed, so AoE no longer stays off for the rest of the pull. (10-12-2026)
-
-- [AA] Autosim: with the tethered Satin Plume setting on, targeting goes back to Garuda as soon as all four plumes are dead. (10-12-2026)
 
 ### UCOB
 

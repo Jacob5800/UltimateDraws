@@ -1994,7 +1994,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Move under barrier",
-							alertVolume = 81,
 							uuid = "dcae8059-54d7-af3f-a3da-cce6291a52ce",
 							version = 2.1,
 						},
@@ -2725,7 +2724,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Move: Feather Rain",
-							alertVolume = 81,
 							conditions = 
 							{
 								
@@ -2879,7 +2877,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Move: Feather Rain",
-							alertVolume = 81,
 							conditions = 
 							{
 								
@@ -3723,7 +3720,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Move: Feather Rain",
-							alertVolume = 81,
 							conditions = 
 							{
 								
@@ -4321,7 +4317,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Kill adds & stack middle.",
-							alertVolume = 81,
 							uuid = "8d25e8ad-1263-0299-a7f1-51f9deed2666",
 							version = 2.1,
 						},
@@ -4556,7 +4551,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Move: Feather Rain",
-							alertVolume = 81,
 							conditions = 
 							{
 								
@@ -10190,7 +10184,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Dodge twice",
-							alertVolume = 81,
 							uuid = "ebb9c709-68be-a091-95d0-9aa3044dd1bd",
 							version = 2.1,
 						},
@@ -10306,7 +10299,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Go opposite of Titan ",
-							alertVolume = 81,
 							uuid = "1cf5df1d-68f6-aec1-b949-8f2e3f39e09a",
 							version = 2.1,
 						},
@@ -11745,7 +11737,6 @@ local tbl =
 							alertPriority = 3,
 							alertTTS = true,
 							alertText = "Opposite of purple",
-							alertVolume = 81,
 							uuid = "2b718efa-38a4-585d-a464-9e9b0cb10ef9",
 							version = 2.1,
 						},
@@ -14500,7 +14491,7 @@ local tbl =
 				},
 				displayPath = "Draws - Ultima LPDU",
 				eventType = 18,
-				execute = "-- Progressive danger draw (Moogle Telegraphs enemy colors) for each damaging boss AoE in the Ultima phase.\n-- Shapes from BossMod + fight log. Eruption (yellow) and Feather Rain (purple) have their own draws; raidwides skipped.\nlocal D={[11073]=1,[11084]=1,[11086]=1,[11090]=1,[11103]=1,[11105]=1,[11109]=1,[11114]=1,[11120]=1,[11121]=1,[11131]=1,[11134]=1,[11135]=1,[11139]=1,[11140]=1,[11141]=1,[11142]=1,[11150]=1,[11298]=1}\nlocal a=eventArgs\nif not D[a.aoeID] or a.friendly or not a.x or not a.z then self.used=true return end\nif a.aoeID==11139 then\n local now=Now()\n local P=data.uwu_pillar\n if not P or now<P.start or now-P.start>18000 then\n  P={n=0,start=now}\n  data.uwu_pillar=P\n end\n if P.n>=6 or (P.last and now-P.last<450) then self.used=true return end\n P.last=now\n P.n=P.n+1\n P.dest=nil\n -- Confirm from the first placed puddle if the opening spread was ambiguous.\n if P.n==1 or not P.id then\n  local id,d1,d2=nil,math.huge,math.huge\n  for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n   if type(e)==\"table\" and e.pos and e.alive~=false then\n    local dist=(e.pos.x-a.x)^2+(e.pos.z-a.z)^2\n    if dist<d1 then id,d2,d1=e.id,d1,dist elseif dist<d2 then d2=dist end\n   end\n  end\n  if id and d1<=9 and math.sqrt(d2)-math.sqrt(d1)>0.5 then P.id=id end\n end\n -- Six 11139 channels in 0117-777-1. First hit ~1.31s, later hits ~1s.\n local impact=P.n==1 and 1250 or 1000\n local red=TensorCore.getCachedDrawer(0x500000FF,0x500000FF,0xFF0000FF,0xFF0000FF,2)\n red:addTimedCircle(impact,a.x,0.05,a.z,3,0,false,true)\n if Player and P.id==Player.id then\n  if P.n==1 then TensorCore.addAlertText(1300,\"KEEP MOVING\",1,2,true,75) end\n  AnyoneCore.addWorldTextCountdown(impact,{x=a.x,y=0.5,z=a.z},0xFFFFFFFF,true,1.3)\n end\n self.used=true\n return\nend\nlocal ms=math.floor(((a.duration or 0)+(a.delay or 0))*1000)\nif ms<300 then ms=1000 end\nlocal dr=TensorCore.getMoogleDrawer()\nlocal y=a.y or 0\nif a.aoeID==11090 then\n -- Eye of the Storm: donut 12-25\n dr:addTimedDonut(ms,a.x,y,a.z,12,25,0,false,true)\nelseif a.aoeID==11150 then\n -- Mistral Song: 21.7y cone, 150 degrees\n dr:addTimedCone(ms,a.x,y,a.z,a.aoeLength,math.rad(150),a.heading,0,false,true)\nelseif a.aoeCastType==4 and a.aoeWidth>0 then\n dr:addTimedRect(ms,a.x,y,a.z,a.aoeLength,a.aoeWidth,a.heading,0,false,true)\nelseif a.aoeLength and a.aoeLength>0 then\n dr:addTimedCircle(ms,a.x,y,a.z,a.aoeLength,0,false,true)\nend\nself.used=true",
+				execute = "-- Progressive danger draw (Moogle Telegraphs enemy colors) for each damaging boss AoE in the Ultima phase.\n-- Shapes from BossMod + fight log. Eruption (yellow) and Feather Rain (purple) have their own draws; raidwides skipped.\nlocal D={[11073]=1,[11084]=1,[11086]=1,[11090]=1,[11103]=1,[11105]=1,[11109]=1,[11114]=1,[11120]=1,[11121]=1,[11131]=1,[11134]=1,[11135]=1,[11139]=1,[11140]=1,[11141]=1,[11142]=1,[11150]=1,[11298]=1}\nlocal a=eventArgs\nif not D[a.aoeID] or a.friendly or not a.x or not a.z then self.used=true return end\nif a.aoeID==11139 then\n local now=Now()\n local P=data.uwu_pillar\n if not P or now<P.start or now-P.start>18000 then\n  P={n=0,start=now}\n  data.uwu_pillar=P\n end\n if P.n>=6 or (P.last and now-P.last<450) then self.used=true return end\n P.last=now\n P.n=P.n+1\n P.dest=nil\n -- Confirm from the first placed puddle if the opening spread was ambiguous.\n if P.n==1 or not P.id then\n  local id,d1,d2=nil,math.huge,math.huge\n  for _,e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n   if type(e)==\"table\" and e.pos and e.alive~=false then\n    local dist=(e.pos.x-a.x)^2+(e.pos.z-a.z)^2\n    if dist<d1 then id,d2,d1=e.id,d1,dist elseif dist<d2 then d2=dist end\n   end\n  end\n  if id and d1<=9 and math.sqrt(d2)-math.sqrt(d1)>0.5 then P.id=id end\n end\n -- Six 11139 channels in 0117-777-1. First hit ~1.31s, later hits ~1s.\n local impact=P.n==1 and 1250 or 1000\n local red=TensorCore.getCachedDrawer(0x500000FF,0x500000FF,0xFF0000FF,0xFF0000FF,2)\n red:addTimedCircle(impact,a.x,0.05,a.z,3,0,false,true)\n if Player and P.id==Player.id then\n  if P.n==1 then TensorCore.addAlertText(1300,\"KEEP MOVING\",1,2,true,75) end\n  AnyoneCore.addWorldTextCountdown(impact,{x=a.x,y=0.5,z=a.z},0xFFFFFFFF,true,1.3)\n end\n self.used=true\n return\nend\nlocal ms=math.floor(((a.duration or 0)+(a.delay or 0))*1000)\nif ms<300 then ms=1000 end\nlocal dr=TensorCore.getMoogleDrawer()\nlocal y=a.y or 0\nif a.aoeID == 11140 or a.aoeID == 11141 or a.aoeID == 11142 then\n if a.contentID == 2137 and a.aoeCastType == 4 and a.aoeLength > 0 and a.aoeWidth > 0 then\n  local laser = TensorCore.getCachedDrawer(0x600000FF, 0xD00000FF, 0xFFFFFFFF, 0xFF000000, 4)\n  laser:addTimedRect(ms, a.x, y, a.z, a.aoeLength, a.aoeWidth, a.heading, 0, false, true)\n  AnyoneCore.addWorldTextCountdown(ms, {x=a.x, y=y+1.5, z=a.z}, 0xFFFFFFFF, true, 1.4)\n end\nelseif a.aoeID==11090 then\n -- Eye of the Storm: donut 12-25\n dr:addTimedDonut(ms,a.x,y,a.z,12,25,0,false,true)\nelseif a.aoeID==11150 then\n -- Mistral Song: 21.7y cone, 150 degrees\n dr:addTimedCone(ms,a.x,y,a.z,a.aoeLength,math.rad(150),a.heading,0,false,true)\nelseif a.aoeCastType==4 and a.aoeWidth>0 then\n dr:addTimedRect(ms,a.x,y,a.z,a.aoeLength,a.aoeWidth,a.heading,0,false,true)\nelseif a.aoeLength and a.aoeLength>0 then\n dr:addTimedCircle(ms,a.x,y,a.z,a.aoeLength,0,false,true)\nend\nself.used=true",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 1000,
@@ -20651,7 +20642,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "data.uwuSupJail = { untilT = Now() + 8000 }\nself.used = true",
+							actionLua = "local player = TensorCore.mGetPlayer()\nlocal target = eventArgs and eventArgs.targetID\nif not player or not target or target <= 0 then return end\nlocal now = Now()\nlocal previous = data.uwuSupJailTarget\nif not previous or now >= previous.untilT then\n    data.uwuSupJailTarget = { id = target, untilT = now + 8000 }\n    if target == player.id then\n        data.uwuSupJail = { untilT = now + 8000 }\n        TensorCore.addAlertText(3500, \"Jail - stay on 3\", 1, 2, true, 75)\n    end\nend\nself.used = true",
 							conditions = 
 							{
 								
@@ -20673,9 +20664,9 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local p = TensorCore.mGetPlayer()\nreturn not not (p and eventArgs and eventArgs.spellID == 11115 and eventArgs.entityContentID == 1801 and eventArgs.targetID == p.id)",
+							conditionLua = "return not not (eventArgs and eventArgs.spellID == 11115\n    and eventArgs.entityContentID == 1801 and eventArgs.targetID and eventArgs.targetID > 0)",
 							dequeueIfLuaFalse = true,
-							name = "Rock Throw targets me",
+							name = "Suppression Rock Throw target",
 							uuid = "31c17c72-8437-f4b9-9f9e-1ecf08cb2c21",
 							version = 3,
 						},
@@ -20791,7 +20782,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal stamp=eventArgs.startTime\nif stamp~=nil and data.uwu_suppression_eruption_last_start_time==stamp then self.used=true return end\nif stamp~=nil then data.uwu_suppression_eruption_last_start_time=stamp end\ndata.uwu_suppression_eruption_step=(data.uwu_suppression_eruption_step or 0)+1\nlocal step=data.uwu_suppression_eruption_step\nlocal x,z,label\nif step==1 then\n x=(eventArgs.x+100)*0.5;z=(eventArgs.z+100)*0.5;label=\"ERUPTION 1: MOVE HALFWAY IN\"\nelseif step==2 then\n x=100;z=100;label=\"ERUPTION 2: MOVE TO CENTER\"\nelseif step==3 then\n x=107.3;z=107.3;label=\"ERUPTION 3: MOVE TO SE\"\nelse\n self.used=true\n return\nend\nlocal dest={x=x,y=player.pos.y,z=z}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFFFC870,0xFFFF9A45,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(1800,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nAnyoneCore.addTimedWorldText(1800,label,{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFFFC870,true,1.1)\nself.used=true",
+							actionLua = "local player=TensorCore.mGetPlayer()\nif not player or not player.pos then self.used=true return end\nlocal stamp=eventArgs.startTime\n-- Only four distinct, correctly spaced personal puddles qualify for this cue.\nif stamp and (not eventArgs.targetAttach or eventArgs.targetAttach <= 0 or eventArgs.targetAttach == player.id) then\n    local chain = data.uwuSupPersonalEruptions\n    if not chain then\n        data.uwuSupPersonalEruptions = { last = stamp, count = 1 }\n    elseif stamp > chain.last + 500 and chain.count < 4 then\n        local gap = stamp - chain.last\n        if gap >= 1500 and gap <= 2500 then\n            chain.last = stamp\n            chain.count = chain.count + 1\n            local jail = data.uwuSupJailTarget\n            if chain.count == 4 and jail and Now() < jail.untilT and jail.id ~= player.id then\n                TensorCore.addAlertText(2200, \"Dodge north past B\", 1, 2, true, 75)\n            end\n        else\n            chain.count = 4\n        end\n    end\nend\n\nif stamp~=nil and data.uwu_suppression_eruption_last_start_time==stamp then self.used=true return end\nif stamp~=nil then data.uwu_suppression_eruption_last_start_time=stamp end\ndata.uwu_suppression_eruption_step=(data.uwu_suppression_eruption_step or 0)+1\nlocal step=data.uwu_suppression_eruption_step\nlocal x,z,label\nif step==1 then\n x=(eventArgs.x+100)*0.5;z=(eventArgs.z+100)*0.5;label=\"ERUPTION 1: MOVE HALFWAY IN\"\nelseif step==2 then\n x=100;z=100;label=\"ERUPTION 2: MOVE TO CENTER\"\nelseif step==3 then\n local mx, _, mz, active = Argus.getWaymarkInfo(7)\n if active and mx and mz then\n  local jail = data.uwuSupJailTarget\n  if jail and jail.id == player.id and Now() < jail.untilT then\n   self.used = true\n   return\n  end\n  x, z, label = mx, mz, \"ERUPTION 3: MOVE TO 3\"\n else\n  x, z, label = 107.3, 107.3, \"ERUPTION 3: MOVE TO SE\"\n end\nelse\n self.used=true\n return\nend\nlocal dest={x=x,y=player.pos.y,z=z}\nlocal distance=TensorCore.getDistance2d(player.pos,dest)\nif distance>0.2 then\n local tip=math.min(2.0,distance*0.35)\n local drawer=TensorCore.getCachedDrawer(0xFFFFC870,0xFFFF9A45,0xFFFFFFFF,0xFF000000,4)\n drawer:addTimedArrow(1800,player.pos.x,player.pos.y,player.pos.z,TensorCore.getHeadingToTarget(player.pos,dest),math.max(0.1,distance-tip),1.4,tip,3.0,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nAnyoneCore.addTimedWorldText(1800,label,{x=dest.x,y=dest.y+1.2,z=dest.z},0xFFFFC870,true,1.1)\nself.used=true",
 							conditions = 
 							{
 								
@@ -20824,6 +20815,7 @@ local tbl =
 				},
 				displayPath = "Draws - Ultima",
 				eventType = 18,
+				loop = true,
 				mechanicTime = 1207,
 				name = "[Draw][LPDU][Ultima] Suppression Eruption Route",
 				timeRange = true,
@@ -20936,6 +20928,91 @@ local tbl =
 				timerEndOffset = 7,
 				timerStartOffset = -8,
 				uuid = "3f6920c7-f04f-0b8e-9546-368d1b211c8d",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Draws - Ultima LPDU",
+				uuid = "4196afd6-943d-cfbc-8e6b-88a7c8b05af1",
+			},
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws - Ultima LPDU",
+				eventType = 5,
+				execute = "if not Player or Player.localmapid ~= 777 or not data then return end\nif eventArgs.entityContentID ~= 1647 or eventArgs.entityID <= 0 then return end\nlocal plumes = data.uwuSuppressionRazorPlumes\nif not plumes then\n    plumes = {}\n    data.uwuSuppressionRazorPlumes = plumes\nend\nplumes[eventArgs.entityID] = true",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1207,
+				name = "[LPDU] Suppression - Track Razor Plumes",
+				timeRange = true,
+				timelineIndex = 191,
+				timerEndOffset = 23,
+				timerStartOffset = -1,
+				uuid = "65d117fe-dbde-4178-958b-f99b84df2e93",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws - Ultima LPDU",
+				eventType = 2,
+				execute = "if not Player or Player.localmapid ~= 777 or not data then return end\nif eventArgs.spellID ~= 11075 or eventArgs.entityContentID ~= 1647 then return end\nlocal plumes = data.uwuSuppressionRazorPlumes\nif plumes then plumes[eventArgs.entityID] = nil end",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1207,
+				name = "[LPDU] Suppression - Clear resolved Featherlance",
+				timeRange = true,
+				timelineIndex = 191,
+				timerEndOffset = 23,
+				timerStartOffset = -1,
+				uuid = "990c1c22-93e5-3e72-bf2f-897c56c4c1e2",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
+				actions = 
+				{
+				},
+				conditions = 
+				{
+				},
+				displayPath = "Draws - Ultima LPDU",
+				eventType = 12,
+				execute = "if not Player or Player.localmapid ~= 777 or not data then return end\nlocal plumes = data.uwuSuppressionRazorPlumes\nif not plumes or not next(plumes) then return end\nlocal drawer = TensorCore.getCachedDrawer(0x350000FF, 0xAA3333FF, 0xFFFFFFFF, 0xFF000000, 3)\nfor id in pairs(plumes) do\n    local plume = TensorCore.mGetEntity(id)\n    if plume and plume.pos and plume.alive ~= false then\n        local pos = plume.pos\n        drawer:addCircle(pos.x, pos.y + 0.05, pos.z, 5, false)\n    end\nend",
+				executeType = 2,
+				loop = true,
+				mechanicTime = 1207,
+				name = "[LPDU] Suppression - Featherlance moving circles",
+				timeRange = true,
+				timelineIndex = 191,
+				timerEndOffset = 23,
+				timerStartOffset = -1,
+				uuid = "61924548-0d0b-9c28-9451-2de19bd4fa6a",
 				version = 2,
 			},
 		},
