@@ -2967,6 +2967,102 @@ local tbl =
 		{
 			data = 
 			{
+				actions = 
+				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "-- Near a primal's death AutoSim can cancel its own cast and start it again, over and over. A second cast start on the same boss within 1 s, while standing still, means that is happening.\n-- Three seconds of caster downtime make it use instants instead; a later restart extends it.\nlocal S=data.uwuAutoSim\nlocal id=eventArgs.targetID\nlocal now=Now()\nlocal r=S.bossRecast\nS.bossRecast={id=id,at=now}\nif r and r.id==id and now-r.at>50 and now-r.at<1000 and not Player:IsMoving() then\n local t=TensorCore.API.TensorACR.getAutoSimTime()\n S.dynamic.bossRecast={'CasterDowntime',t,t+3,1}\n S.publish()\n TensorCore.timelineLogToFile(\"[UWU] recast loop stopped on boss=\"..tostring(eventArgs.targetContentID)..\" time=\"..string.format(\"%.1f\",t)..\"\\n\")\nend\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"29f78c11-bcfd-49a6-986b-65cadc6684cd",
+									true,
+								},
+								
+								{
+									"e432e856-ccdd-4a1f-864b-d630d9992733",
+									true,
+								},
+								
+								{
+									"c57ce41d-d5b3-49d2-8791-2d053a4737ce",
+									true,
+								},
+							},
+							name = "Pause casts after a restart",
+							uuid = "9fed527c-c5b3-44e6-936b-bd068a4d117e",
+							version = 2.1,
+						},
+					},
+				},
+				conditions = 
+				{
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 8,
+							dequeueIfLuaFalse = true,
+							localmapid = 777,
+							name = "UWU territory",
+							uuid = "29f78c11-bcfd-49a6-986b-65cadc6684cd",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Self",
+							conditionType = 14,
+							dequeueIfLuaFalse = true,
+							jobIDList = 
+							{
+								25,
+								27,
+								35,
+								42,
+							},
+							name = "Caster DPS",
+							uuid = "e432e856-ccdd-4a1f-864b-d630d9992733",
+							version = 3,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "if eventArgs.entityID~=Player.id then return false end\nlocal c=eventArgs.targetContentID\nif c~=1644 and c~=1185 and c~=1801 then return false end\nlocal S=data.uwuAutoSim\nif not (S and S.dynamic and S.publish) then return false end\nlocal e=TensorCore.mGetEntity(eventArgs.targetID)\nreturn not not (e and e.alive and e.hp and e.hp.percent<=5)",
+							dequeueIfLuaFalse = true,
+							name = "Own cast on a primal at 5% or less",
+							uuid = "c57ce41d-d5b3-49d2-8791-2d053a4737ce",
+							version = 3,
+						},
+					},
+				},
+				displayPath = "AutoSim/Setup and cleanup",
+				eventType = 3,
+				loop = true,
+				mechanicTime = 9,
+				name = "[UWU] Casters - stop recast loop on a dying primal",
+				timeRange = true,
+				timelineIndex = 2,
+				timerEndOffset = 790,
+				timerStartOffset = -9,
+				uuid = "3f079407-4207-4357-a05e-2e0dc1443c78",
+				version = 2,
+			},
+		},
+		
+		{
+			data = 
+			{
 				displayPath = "AutoSim",
 				name = "Settings",
 				uuid = "bd1bf611-c87c-8bd4-b1ff-3978e266ed89",

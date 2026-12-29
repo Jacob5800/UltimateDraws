@@ -114,6 +114,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: caster DPS should no longer get stuck starting and cancelling the same cast when Garuda, Ifrit or Titan is about to die. When it happens below 5% HP, casts are paused for 3 seconds. (29-12-2026)
+
 - LPDU draws and Ultimate Settings: the Annihilation orb assignment dropdowns saved the wrong choice (picking M1 saved M2, picking MT saved OT). This is fixed; please check that yours are set correctly. They now also show on every job, so a caster in a melee slot can set them. (29-12-2026)
 
 - LPDU draws: at the first Annihilation orb, the melee who is not selected to soak now also gets the "Dodge left, away from orb" callout, like R1 and R2. That melee and R2 also get a green arrow to a safe spot on the left. (29-12-2026)
