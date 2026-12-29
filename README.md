@@ -308,6 +308,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Q40
 
+- Hellish Earth now shows a circle, arrow and callout for your role's spot before the pull: tank back left, melee front right, ranged front left, healer south. New "SPRINT" callout on the third Bounds of Sin, front/back spots for the partner stacks after it (tank and melee in front), and a Pilgrim's Potion reminder during Fevered Flame when you don't have it active. (29-12-2026)
 - Mitigations are now used automatically by role, following the Quantum Mitigations sheet: Feint, Addle, physical ranged party mitigation, Dismantle, Tempera Coat, Magick Barrier, and the tank's Reprisal and party mitigation. Pick your role or Off in the "Q40 - Spots and strategy" window; a caster playing as a fake melee can pick Melee. It is on by default, including for tanks. Healers are not included. (29-12-2026)
 - Feint, Addle and Dismantle now go on the correct boss (Eminent Grief or Devoured Eater), whichever one you have targeted, and the Pilgrim's Potion callout and Magick Barrier now come before the hit. (29-12-2026)
 - The Sin Bearer pass order now follows the DPS spots chosen in the "Q40 - Spots and strategy" window, so it also works with two melee or two ranged DPS. In that case, tanks and healers can pick who takes the melee spot in the same window. (29-12-2026)
@@ -317,7 +318,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Bounds of Sin: an arrow and circle now show your role's side. On the second and fourth Bounds, OUT names the side everyone goes to (for example "OUT - EAST"). (29-12-2026)
 - Spinelash: the stack behind the tank is now left after the first Bounds, right after the second, and middle after that. (29-12-2026)
 - The Exacrystal waymark callout now also says the direction, for example "2 (SE)". Tower, Blade and chain guidance follow your chosen spot. (29-12-2026)
-- The partner stack circle and countdown now also show when the party list is incomplete. The "NO DEBUFF" alert repeats at most once every 5 seconds. (29-12-2026)
 
 ### Mount Rokkon
 

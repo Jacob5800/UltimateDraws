@@ -3357,7 +3357,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "data.q40urgent=nil;data.q40urgentUntil=nil;data.q40chainGather=nil\nif data.q40pairCircle and data.q40pairCircle.handle then Argus.deleteTimedShape(data.q40pairCircle.handle)end\ndata.q40pairCircle=nil;data.q40stillActive=nil;data.q40drains=nil\ndata.q40preFlame=nil\nfor _,h in pairs(data.q40dpsShackleCircles or {})do Argus.deleteTimedShape(h)end\ndata.q40dpsShackleCircles=nil;data.q40dpsShackleTargets=nil\ndata.q40lateLight=nil\ndata.q40puddleSeen=nil;data.q40fireBait=nil;data.q40still=nil;data.q40hellishStart=nil;data.q40eruptionSoon=nil;data.q40moveCall=nil\nlocal s=data.quantum40_scourging;if s and s.preview then Argus.deleteTimedShape(s.preview)end\ndata.q40openingReminder=nil;data.q40blade=nil;data.q40flamebornAt=nil;data.q40flameTethers=nil\nlocal s=data.quantum40_scourging\nif s then for _,h in ipairs(s.handles or {}) do Argus.deleteTimedShape(h) end;for _,l in pairs(s.lines or {}) do for _,h in pairs(l.handles) do Argus.deleteTimedShape(h) end end end\nlocal b=data.q40bounds;if b then if b.towerArrow then Argus.deleteTimedShape(b.towerArrow) end;if b.towerCircle then Argus.deleteTimedShape(b.towerCircle) end end\nif data.q40sin and data.q40sin.circle then Argus.deleteTimedShape(data.q40sin.circle) end\nif data.q40stack then for _,key in ipairs({'circle','guideCircle','guideArrow'}) do local h=data.q40stack[key];if h then Argus.deleteTimedShape(h) end end end\ndata.q40spinelashCount=nil\ndata.quantum40_scourging=nil;data.q40bounds=nil;data.q40sin=nil;data.q40stack=nil;data.q40towers=nil\nlocal t=data.q40tankTower;if t then if t.arrow then Argus.deleteTimedShape(t.arrow) end;if t.circle then Argus.deleteTimedShape(t.circle) end end\nlocal t=data.q40chain;if t then if t.arrow then Argus.deleteTimedShape(t.arrow) end;if t.circle then Argus.deleteTimedShape(t.circle) end end\ndata.q40tankTower=nil;data.q40chain=nil;data.q40quadWave=nil;data.q40towerBlockUntil=nil;data.q40vengeanceWarn=nil;data.q40renderDirty=nil\nif data.q40shackle and data.q40shackle.circle then Argus.deleteTimedShape(data.q40shackle.circle) end\nif data.q40tailBeam then Argus.deleteTimedShape(data.q40tailBeam) end\ndata.q40shackle=nil;data.q40tailBeam=nil;data.q40pullDeadline=nil;data.q40eruptionLast=nil\ndata.q40sinPassOrder=nil\nself.used=true",
+						actionLua = "data.q40urgent=nil;data.q40urgentUntil=nil;data.q40chainGather=nil\nif data.q40pairCircle and data.q40pairCircle.handle then Argus.deleteTimedShape(data.q40pairCircle.handle)end\ndata.q40pairCircle=nil;data.q40stillActive=nil;data.q40drains=nil\ndata.q40preFlame=nil\nfor _,h in pairs(data.q40dpsShackleCircles or {})do Argus.deleteTimedShape(h)end\ndata.q40dpsShackleCircles=nil;data.q40dpsShackleTargets=nil\ndata.q40lateLight=nil\ndata.q40puddleSeen=nil;data.q40fireBait=nil;data.q40still=nil;data.q40hellishStart=nil;data.q40eruptionSoon=nil;data.q40moveCall=nil\nlocal s=data.quantum40_scourging;if s and s.preview then Argus.deleteTimedShape(s.preview)end\ndata.q40openingReminder=nil;data.q40blade=nil;data.q40flamebornAt=nil;data.q40flameTethers=nil\nlocal s=data.quantum40_scourging\nif s then for _,h in ipairs(s.handles or {}) do Argus.deleteTimedShape(h) end;for _,l in pairs(s.lines or {}) do for _,h in pairs(l.handles) do Argus.deleteTimedShape(h) end end end\nlocal b=data.q40bounds;if b then if b.towerArrow then Argus.deleteTimedShape(b.towerArrow) end;if b.towerCircle then Argus.deleteTimedShape(b.towerCircle) end end\nif data.q40sin and data.q40sin.circle then Argus.deleteTimedShape(data.q40sin.circle) end\nif data.q40stack then for _,key in ipairs({'circle','guideCircle','guideArrow'}) do local h=data.q40stack[key];if h then Argus.deleteTimedShape(h) end end end\ndata.q40spinelashCount=nil\nlocal r=data.q40roleSpot;if r then if r.arrow then Argus.deleteTimedShape(r.arrow) end;if r.circle then Argus.deleteTimedShape(r.circle) end end\ndata.q40roleSpot=nil;data.q40sprintSaid=nil;data.q40flamePotionAt=nil\ndata.quantum40_scourging=nil;data.q40bounds=nil;data.q40sin=nil;data.q40stack=nil;data.q40towers=nil\nlocal t=data.q40tankTower;if t then if t.arrow then Argus.deleteTimedShape(t.arrow) end;if t.circle then Argus.deleteTimedShape(t.circle) end end\nlocal t=data.q40chain;if t then if t.arrow then Argus.deleteTimedShape(t.arrow) end;if t.circle then Argus.deleteTimedShape(t.circle) end end\ndata.q40tankTower=nil;data.q40chain=nil;data.q40quadWave=nil;data.q40towerBlockUntil=nil;data.q40vengeanceWarn=nil;data.q40renderDirty=nil\nif data.q40shackle and data.q40shackle.circle then Argus.deleteTimedShape(data.q40shackle.circle) end\nif data.q40tailBeam then Argus.deleteTimedShape(data.q40tailBeam) end\ndata.q40shackle=nil;data.q40tailBeam=nil;data.q40pullDeadline=nil;data.q40eruptionLast=nil\ndata.q40sinPassOrder=nil\nself.used=true",
 						conditions = 
 						{
 							
@@ -3473,7 +3473,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then self.used=true return end\nif not Q40RoleConfig or not Q40RoleConfig.roles then return end\nlocal found=Q40RoleConfig.isMember(eventArgs.entityID)\nif found and (not data.q40pairCall or Now()-data.q40pairCall>3000) then data.q40pairCall=Now();TensorCore.addAlertText(4500,'STACK WITH PARTNER',1,2,false) end\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then self.used=true return end\nif not Q40RoleConfig or not Q40RoleConfig.roles then return end\nlocal found=Q40RoleConfig.isMember(eventArgs.entityID)\nif found and (not data.q40pairCall or Now()-data.q40pairCall>3000) then data.q40pairCall=Now();local b=data.q40bounds;local text='STACK WITH PARTNER';if b and b.n==3 then local k=Q40RoleConfig.roles()[p.id] or Q40RoleConfig.kind(p.job);text=(k=='tank' or k=='melee') and 'STACK WITH PARTNER - FRONT' or 'STACK WITH PARTNER - BACK' end;TensorCore.addAlertText(4500,text,1,2,true,75) end\nself.used=true",
 						conditions = 
 						{
 							
@@ -6005,6 +6005,256 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "7ae2e5ea-d21f-8269-8c0d-d8434ae694b3",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- The third Bounds pull has landed: everyone leaves for the chain waymarks.\ndata.q40sprintSaid = true\nlocal p = TensorCore.mGetPlayer()\nif p and p.alive then TensorCore.addAlertText(2500, \"SPRINT\", 1, 2, true, 75) end\nself.used = true",
+						conditions = 
+						{
+							{
+								"8c1dfe85-7176-5f08-a028-c2960ef1e38c",
+								true,
+							},
+							{
+								"f6babc4c-209f-5078-baaf-71ae8d812378",
+								true,
+							},
+						},
+						name = "Bounds 3 - Sprint callout",
+						uuid = "3b318bed-c9d5-5866-8b88-dcd3579e396d",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "8c1dfe85-7176-5f08-a028-c2960ef1e38c",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local b = data.q40bounds\nif not b or b.n ~= 3 or data.q40sprintSaid then return false end\nlocal e = Now() - b.at\nreturn e >= 3700 and e < 6000",
+						dequeueIfLuaFalse = true,
+						name = "Third Bounds pull landed",
+						uuid = "f6babc4c-209f-5078-baaf-71ae8d812378",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Bounds 3 - Sprint callout",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "38d2e5f8-3344-5c96-abcf-1a7c005dcd17",
+			version = 2.1,
+		},
+	},
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- 648 is Rehabilitation, the 30 second status the potion gives.\ndata.q40flamePotionAt = Now()\nTensorCore.addAlertText(2500, \"USE PILGRIM'S POTION\", 1, 2, true, 75)\nself.used = true",
+						conditions = 
+						{
+							{
+								"c5b9ce91-197a-5c80-8124-d5881860ef7a",
+								true,
+							},
+							{
+								"9ed782b9-0691-501a-ab80-db7e65278270",
+								true,
+							},
+						},
+						name = "Fevered Flame - Pilgrim's Potion reminder",
+						uuid = "0998fe6b-496a-51dd-898b-ad9ff3dab6bf",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "c5b9ce91-197a-5c80-8124-d5881860ef7a",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local t = tonumber(TensorReactions_CurrentCombatTimer) or 0\nif t < 360 or t > 388 then return false end\nif data.q40flamePotionAt and Now() - data.q40flamePotionAt < 10000 then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.alive == true and TensorCore.getBuff(p, 648) == nil",
+						dequeueIfLuaFalse = true,
+						name = "Fevered Flame without potion",
+						uuid = "9ed782b9-0691-501a-ab80-db7e65278270",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Fevered Flame - Pilgrim's Potion reminder",
+			throttleTime = 200,
+			timeout = 1,
+			uuid = "d4e32313-4faa-5d5e-bdcd-4886a9ca24c8",
+			version = 2.1,
+		},
+	},
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Shackles are being cast; the spots show once that cast is done, 5 seconds before Hellish Earth starts.\nif Q40RoleConfig == nil then return end\nlocal p = TensorCore.mGetPlayer()\nif not p then return end\nlocal k = Q40RoleConfig.roles()[p.id] or Q40RoleConfig.kind(p.job)\nlocal spots = {tank = {-618.5, -286.5, \"BACK LEFT CORNER\"}, melee = {-582, -313.5, \"FRONT RIGHT CORNER\"}, ranged = {-618, -313.5, \"FRONT LEFT CORNER\"}, healer = {-600, -286.5, \"SOUTH\"}}\nlocal s = spots[k]\nif s then\n    local at = Now() + eventArgs.channelTimeMax * 1000\n    data.q40roleSpot = {kind = \"hellish\", role = k, x = s[1], z = s[2], text = \"HELLISH EARTH - \" .. s[3], showAt = at, expires = at + 12000}\nend\nself.used = true",
+						conditions = 
+						{
+							{
+								"99cc1d17-cae1-5fd5-89de-27e6709aa9dc",
+								true,
+							},
+							{
+								"4bda28c3-7228-5585-9302-1f4eef43f7e3",
+								true,
+							},
+						},
+						name = "Hellish Earth - role spot",
+						uuid = "911544b1-454e-5202-9f58-7b0117013541",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "99cc1d17-cae1-5fd5-89de-27e6709aa9dc",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Shackles of Greater Sanctity",
+						spellIDList = 
+						{
+							44801,
+						},
+						uuid = "4bda28c3-7228-5585-9302-1f4eef43f7e3",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Shackles",
+			eventType = 3,
+			name = "[Quantum40] Hellish Earth - role spot",
+			timeout = 1,
+			uuid = "a1f40c23-d70c-5d26-b77e-11299063906d",
+			version = 2.1,
+		},
+	},
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local s, now = data.q40roleSpot, Now()\nlocal p = TensorCore.mGetPlayer()\nif not s then\n    -- Light/dark stacks after the third Bounds: tank+melee in front, healer+ranged behind.\n    local pair = data.q40pairCircle\n    if not p or not pair or not Q40RoleConfig then self.used = true return end\n    local k = Q40RoleConfig.roles()[p.id] or Q40RoleConfig.kind(p.job)\n    s = {kind = \"stack\", x = -600, z = (k == \"tank\" or k == \"melee\") and -306 or -299, showAt = now, expires = pair.expires}\n    data.q40roleSpot = s\nend\nlocal stop = s.expires\n-- The tank is taken from the corner a second before the pull reaches the others.\nif s.kind == \"hellish\" and data.q40pullDeadline then stop = math.min(stop, data.q40pullDeadline - (s.role == \"tank\" and 1000 or 0)) end\nif now >= stop or not p or not p.alive then\n    if s.arrow then Argus.deleteTimedShape(s.arrow) end\n    if s.circle then Argus.deleteTimedShape(s.circle) end\n    s.arrow, s.circle = nil, nil\n    if now >= stop then data.q40roleSpot = nil end\n    self.used = true\n    return\nend\nif s.text then\n    TensorCore.addAlertText(4000, s.text, 1, 2, true, 75)\n    s.text = nil\nend\nlocal ms = math.max(100, stop - now)\nlocal f = Argus2.RenderFlags.FLAG_RENDER_UI\nlocal drawer = TensorCore.getCachedFlatDrawer(0x4433FF33, 0x6633FF33, 0x8833FF33, 0xFF33FF33, 2, 1, f)\nif not s.circle then s.circle = drawer:addTimedCircle(ms, s.x, p.pos.y, s.z, 1, 0, false, true, f) end\nlocal pos = {x = s.x, y = p.pos.y, z = s.z}\nlocal d = TensorCore.getDistance2d(p.pos, pos)\nif d > .8 then\n    local h, len = TensorCore.getHeadingToTarget(p.pos, pos), math.max(.1, d - 1)\n    if s.arrow then drawer:updateTimedArrow(s.arrow, ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f)\n    else s.arrow = drawer:addTimedArrow(ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f) end\nelseif s.arrow then\n    Argus.deleteTimedShape(s.arrow)\n    s.arrow = nil\nend\nself.used = true",
+						conditions = 
+						{
+							{
+								"b8572514-8ba1-5177-af60-419f69c7f1ea",
+								true,
+							},
+							{
+								"1d51898e-8fae-587f-8fa5-3a2f192798a7",
+								true,
+							},
+						},
+						name = "Role spot - circle and arrow",
+						uuid = "67cc3fe2-b5f6-5562-a741-fafe04db8d9a",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "b8572514-8ba1-5177-af60-419f69c7f1ea",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if data.q40roleSpot ~= nil then return Now() >= data.q40roleSpot.showAt end\nlocal b, pair = data.q40bounds, data.q40pairCircle\nreturn Q40RoleConfig ~= nil and b ~= nil and b.n == 3 and pair ~= nil and Now() < pair.expires",
+						dequeueIfLuaFalse = true,
+						name = "Hellish Earth or final stacks",
+						uuid = "1d51898e-8fae-587f-8fa5-3a2f192798a7",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Role spot - circle and arrow",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "6dfed017-2e03-5657-a61c-51f36f44ef32",
 			version = 2.1,
 		},
 	},
