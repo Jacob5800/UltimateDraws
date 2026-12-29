@@ -110,25 +110,13 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws now show Ifrit's Crimson Cyclone dashes about 2 seconds earlier, before the cast starts. (29-12-2026)
+
+- LPDU draws now say "Left" or "Right" when Titan's five bombs land before Upheaval: the side with two bombs, as you face Titan. After the knockback they call "Bait to the sides". If you also use cactbot, turn off its "UWU Titan Bury Direction" trigger to avoid hearing the side twice. (29-12-2026)
+
+- LPDU draws: several callouts and draws work again after the TensorReactions update, including the Feather Rain move calls, the Upheaval knockback spot, the Annihilation orb cues and the Suppression safe area. (29-12-2026)
+
 - [AA] Autosim: casters now stop softening each Ifrit nail at 48% HP instead of 45%. Melee and physical ranged still stop at 40%. (27-12-2026)
-
-- UWU LPDU Suppression adds personal jail and Eruption dodge callouts, keeps guiding confirmed Eruption baiters as they move toward marker 3, shows 5-yalm moving Razor Plume warnings, and makes Aetherochemical Laser lanes easier to see with countdowns. (16-12-2026)
-
-- After Predation, LPDU draws clear the movement arrow when Radiant Plume hits and show a yellow 2-yalm circle around Ultima's target until Viscous Aetheroplasm hits. (12-12-2026)
-
-- LPDU draws now give a short MOVE callout for each of the two early Feather Rain waves during Suppression. Titan retains the Geocrush arrow without the Opposite of purple callout. (12-12-2026)
-
-- LPDU draws mark the Light Pillar baiter in yellow and each drop in red. The baiter gets movement cues and estimated impact timers. Non-tanks see Mistral danger areas and escape arrows that favor marker 3 for Eruption and gaol players when clear. (12-12-2026)
-
-- LPDU draws show green Mistral Song lines for tank intercepts and red otherwise during Suppression. A non-tank in front gets one personal warning in the final two seconds. Marked players keep their early arrow, and the late arrows after impact are gone. (12-12-2026)
-
-- LPDU draws and Ultimate Settings now offer optional Suppression timers on each Eruption puddle. They count down to the estimated hit and are off by default. (12-12-2026)
-
-- LPDU draws now show yellow circles for R1 and R2 starting at C during Ultima. Each Eruption stays marked until it resolves. (12-12-2026)
-
-- [AA] Autosim: casters no longer start casts on a late Satin Plume below 25% HP and go back to Garuda instead, so fewer casts are lost when the plume dies. Caster movement is now expected a bit earlier for the Feather Rain baits at the end of Garuda, and for longer during Titan's middle mechanics and late rocks and Landslides, so fewer casts get cut short by moving. (11-12-2026)
-
-- [AA] Autosim: when Ifrit is pushed before his second dash, AutoSim now treats his exit as the end of the Ifrit phase instead of waiting for him to come back, so the timing toward Titan is right. Black Mage's Manaward for Aerial Blast, Earthen Fury and the Ultima opening now has a few more seconds to go off, and is skipped if Manaward was already used. (11-12-2026)
 
 ### UCOB
 
