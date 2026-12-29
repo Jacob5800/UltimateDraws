@@ -13339,7 +13339,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Silkie",
 						name = "Near cast end",
 						uuid = "2de14d58-d694-f051-90e5-92aea9323c73",
@@ -17446,7 +17446,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 						name = "Near cast end",
 						uuid = "0143678b-150d-c15d-a97f-f442432595cf",
@@ -19665,7 +19665,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Gladiator of Sil'dih",
 						name = "Near cast end",
 						uuid = "30f57e04-7187-2803-b1e5-a60501ea198d",
@@ -22758,7 +22758,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Zeless Gah",
 						name = "Near cast end",
 						uuid = "e6ffb4a8-b4df-ee9c-8963-c35c9f09938a",
@@ -22946,7 +22946,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Zeless Gah",
 						name = "Near cast end",
 						uuid = "be3c559d-56ed-9290-99b6-1be8a121479f",
@@ -26218,7 +26218,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\nif self.castStart == nil then\n    self.castStart = Now()\nend\nlocal elapsed = TimeSince(self.castStart) / 1000\nreturn duration - elapsed <= 1.25",
+						conditionLua = "local duration = tonumber(eventArgs.channelTimeMax)\nif duration == nil or duration <= 0 then\n    return true\nend\n-- Time left comes from the caster's own cast bar.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nreturn duration - cast.channeltime <= 1.25",
 						displayPath = "Sildihn criterion/Mitigations/Zeless Gah",
 						name = "Near cast end",
 						uuid = "819e8d3f-508d-fb46-b6c8-e70812bfc9b1",

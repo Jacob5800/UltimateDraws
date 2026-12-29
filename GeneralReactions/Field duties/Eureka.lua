@@ -1062,7 +1062,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- The pull comes 13.2s after Darkness and the knockback about 4s later.\nself.t = self.t or Now()\nreturn Now() - self.t >= 11500",
+						conditionLua = "-- The pull comes 13.2s after Darkness and the knockback about 4s later.\nlocal s = data.pyros_darkness\nif not s or s.id ~= eventArgs.entityID or Now() - s.at > 20000 then\n  s = {id = eventArgs.entityID, at = Now()}\n  data.pyros_darkness = s\nend\nlocal waited = Now() - s.at\nreturn waited >= 11500",
 						name = "11.5s after",
 						uuid = "9b3a9f1e-bc83-92c2-be3d-8b3ea4086def",
 						version = 3,
@@ -1073,7 +1073,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- From 12.4s, interrupt a hard cast only if Surecast/Arm's Length is ready and the cast would run past the pull.\nself.t = self.t or Now()\nif Now() - self.t < 12400 or Now() - self.t > 13000 then return false end\nlocal c = Player.castinginfo\nif not c or c.channelingid == 0 or (c.casttime - c.channeltime) < 0.4 then return false end\nfor _, id in ipairs({7559, 7548}) do\n  local a = ActionList:Get(1, id)\n  if a and a.usable and not a.isoncd then return true end\nend\nreturn false",
+						conditionLua = "-- From 12.4s, interrupt a hard cast only if Surecast/Arm's Length is ready and the cast would run past the pull.\nlocal s = data.pyros_darkness\nif not s or s.id ~= eventArgs.entityID or Now() - s.at > 20000 then\n  s = {id = eventArgs.entityID, at = Now()}\n  data.pyros_darkness = s\nend\nlocal waited = Now() - s.at\nif waited < 12400 or waited > 13000 then return false end\nlocal c = Player.castinginfo\nif not c or c.channelingid == 0 or (c.casttime - c.channeltime) < 0.4 then return false end\nfor _, id in ipairs({7559, 7548}) do\n  local a = ActionList:Get(1, id)\n  if a and a.usable and not a.isoncd then return true end\nend\nreturn false",
 						name = "Cast blocks window",
 						uuid = "d2198364-a190-2186-b225-5d65efb38a37",
 						version = 3,
@@ -1840,7 +1840,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- From 1.8s into Howl, interrupt a hard cast only if Surecast/Arm's Length is ready and the cast would run past the knockback.\nself.t = self.t or Now()\nlocal waited = Now() - self.t\nif waited < 1800 or waited > 3000 then return false end\nlocal c = Player.castinginfo\nif not c or c.channelingid == 0 or (c.casttime - c.channeltime) < 0.4 then return false end\nfor _, id in ipairs({7559, 7548}) do\n  local a = ActionList:Get(1, id)\n  if a and a.usable and not a.isoncd then return true end\nend\nreturn false",
+						conditionLua = "-- From 1.8s into Howl, interrupt a hard cast only if Surecast/Arm's Length is ready and the cast would run past the knockback.\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID then return false end\nlocal waited = cast.channeltime * 1000\nif waited < 1800 or waited > 3000 then return false end\nlocal c = Player.castinginfo\nif not c or c.channelingid == 0 or (c.casttime - c.channeltime) < 0.4 then return false end\nfor _, id in ipairs({7559, 7548}) do\n  local a = ActionList:Get(1, id)\n  if a and a.usable and not a.isoncd then return true end\nend\nreturn false",
 						name = "Cast blocks window",
 						uuid = "30e886ab-38b9-0d2c-9048-a489de52f7f3",
 						version = 3,

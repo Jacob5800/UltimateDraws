@@ -1742,7 +1742,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local bombs = TensorCore.entityList('contentid=9841') or {}\nif not next(bombs) then return false end\n-- wait for Reversal of Forces to land (about 2.4s into this cast)\nself.t = self.t or Now()\nif Now() - self.t < 2700 then return false end\n-- reversed bombs show tether 16 / status 2447; a reversed player has status 2447\nlocal bombRev = false\nfor id in pairs(bombs) do\n  if TensorCore.hasBuff(id, 2447) then bombRev = true end\n  for _, t in pairs(Argus.getTethersOnEnt(id) or {}) do\n    if t.type == 16 then bombRev = true end\n  end\nend\nlocal meRev = TensorCore.hasBuff(Player.id, 2447) == true\nreturn bombRev ~= meRev",
+						conditionLua = "local bombs = TensorCore.entityList('contentid=9841') or {}\nif not next(bombs) then return false end\n-- wait for Reversal of Forces to land (about 2.4s into this cast)\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID or cast.channeltime < 2.7 then return false end\n-- reversed bombs show tether 16 / status 2447; a reversed player has status 2447\nlocal bombRev = false\nfor id in pairs(bombs) do\n  if TensorCore.hasBuff(id, 2447) then bombRev = true end\n  for _, t in pairs(Argus.getTethersOnEnt(id) or {}) do\n    if t.type == 16 then bombRev = true end\n  end\nend\nlocal meRev = TensorCore.hasBuff(Player.id, 2447) == true\nreturn bombRev ~= meRev",
 						name = "Bombs: go small",
 						uuid = "cfe11e6f-033d-5b41-b526-e5bfb7f83ef2",
 						version = 3,
@@ -1753,7 +1753,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local bombs = TensorCore.entityList('contentid=9841') or {}\nif not next(bombs) then return false end\nself.t = self.t or Now()\nif Now() - self.t < 2700 then return false end\nlocal bombRev = false\nfor id in pairs(bombs) do\n  if TensorCore.hasBuff(id, 2447) then bombRev = true end\n  for _, t in pairs(Argus.getTethersOnEnt(id) or {}) do\n    if t.type == 16 then bombRev = true end\n  end\nend\nlocal meRev = TensorCore.hasBuff(Player.id, 2447) == true\nreturn bombRev == meRev",
+						conditionLua = "local bombs = TensorCore.entityList('contentid=9841') or {}\nif not next(bombs) then return false end\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast = caster and caster.castinginfo\nif not cast or cast.channelingid ~= eventArgs.spellID or cast.channeltime < 2.7 then return false end\nlocal bombRev = false\nfor id in pairs(bombs) do\n  if TensorCore.hasBuff(id, 2447) then bombRev = true end\n  for _, t in pairs(Argus.getTethersOnEnt(id) or {}) do\n    if t.type == 16 then bombRev = true end\n  end\nend\nlocal meRev = TensorCore.hasBuff(Player.id, 2447) == true\nreturn bombRev == meRev",
 						name = "Bombs: go big",
 						uuid = "e34a2a7e-94a7-57be-b972-79bbe7fb0fe5",
 						version = 3,

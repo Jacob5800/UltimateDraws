@@ -22,6 +22,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### DSR
 
+- LPDU draws: the draws and guidance for the "Three tank cleaves and rear positioning" mechanic work again after the TensorReactions update. (29-12-2026)
 - AA AutoSim: the plan for P2 onwards works again after the TensorCore update. Some phase transitions were longer than TensorCore now allows, which stopped the whole plan from loading. (15-12-2026)
 - LPDU draws now show the P3 Gnash and Lash / Lash and Gnash in/out about 5 seconds before the first hit instead of at cast start. (14-12-2026)
 - LPDU draws now track Thunderstruck and Doom after a debuff read error, guide number 3 to the remaining P3 tower when both other lanes are clear, and keep P5 gaze lock active when the boss and eye are opposite each other. (14-12-2026)
@@ -91,12 +92,15 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Delubrum Reginae
 
+- Normal mode: the callouts for going to the small or big bombs work again after the TensorReactions update. (29-12-2026)
+
 - Added an Aetherial Ward DoT blacklist for Bard, Black Mage, Samurai and Reaper. (29-11-2026)
 
 - Published the Delubrum Reginae general profile under Field duties, for Delubrum Reginae normal mode only (not Savage): boss draws including subtractive safe areas for Seeker's Mercy Fourfold, Dahu's shockwaves, the Phantom's miasma and Pawn Off; Trinity Avowed weapon draws, in/out callouts and an arrow safe square; the Queen's guard crosses, movement squares, Judgment Blade and a knockback callout that names the bomb to aim for; plus AutoSim setup and Lost action helpers. It also hides the game and Moogle telegraphs that these draws replace. (29-11-2026)
 
 ### Eureka
 
+- Askalaphos and Dux (Pyros): the automatic knockback protection works again after the TensorReactions update. (29-12-2026)
 - Ovni (Hydatos): added draws for Rock Hard, Torrential Torment, Megastorm, Concussive Oscillation and Ion Shower (the circle stays on the marked player until the last Ion Storm), and Dispel L is now cast automatically on Ovni whenever it has Damage Up. (13-12-2026)
 - NM AutoSim (Pyros, Hydatos): with an AutoSim ACR, the NM's kill time is now estimated live from how fast its HP drops, so cooldowns are planned for the actual fight length. (08-12-2026)
 - Frostmane and King Goldemar (Hydatos): added draws for the claw and tail cones, Heavy Tail Swing, Brutal Beast Charge, Dunur Strike and Hellclap, and hid Moogle's telegraphs for them. (06-12-2026)
@@ -145,6 +149,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TEA
 
+- LPDU Draws: the third Water stack in P2 and the "Group at True Heart" callout work again after the TensorReactions update. (29-12-2026)
 - AutoSim: works again after the TensorCore update. Two phase transitions were longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 - LPDU Draws: the P2 "Stack on" callout for passing Nisi to your partner during Enumeration now plays once instead of repeating every frame and filling the screen. (14-12-2026)
 - AutoSim: Bard and Black Mage now keep their DoTs on Brute Justice through all of P2, including at P2 start, instead of waiting until the bosses come back together. (13-12-2026)
@@ -200,6 +205,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Sil'dihn
 
+- Automatic Feint near the end of a boss's cast works again after the TensorReactions update. (29-12-2026)
 - Updated for the new TensorReactions buff event. Silkie Forked Lightning spread circles and safe spreads, the Zeless Gah flame numbers and the Brand 5 bait tracking now react only when the debuff is gained, not again when it falls off, and use the real debuff length. (08-12-2026)
 - Sil'dihn reactions that do not apply no longer wait in the queue, the final-trash cooldown reserve runs only when needed, and Prepull Helper is disabled only inside the criterion dungeon. (27-11-2026)
 
@@ -207,6 +213,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Dungeons
 
+- highleveldungeons: The Grand Cosmos' automatic Arm's Length for Ireful Wind works again after the TensorReactions update. (29-12-2026)
 - levelling dungeons: Haukke Manor's Lady Amandine now turns you away from the Sentry for the end of its Petrifying Eye gaze, then releases your facing. (13-12-2026)
 - levelling dungeons, highleveldungeons, dungeon lol: Brayflox's Longstop no longer holds offensive cooldowns (added to the "Dungeons without cooldown holds" list, ticked by default). (13-12-2026)
 - levelling dungeons: Haukke Manor's Manor Claviger now shows its Sweet Steel frontal cleave (90° cone) while you are in combat with it. (13-12-2026)
@@ -243,6 +250,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TOP
 
+- AutoSim: targeting Omega during the countdown works again after the TensorReactions update. (29-12-2026)
 - AutoSim: works again after the TensorCore update. A phase transition was longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 - LPDU draws: updated for the new TensorReactions buff event. Program Loop and Pantokrator numbers, Hello World roles and tether breaks, P2 glitch and P5 Delta/Sigma assignments now react only when a status is gained, not when it is refreshed or falls off. (08-12-2026)
 - AutoSim: phase lengths (Omega push, Omega-M and Omega-F deaths, P3 push, Alpha Omega kill) can now be changed in Ultimate Settings > TOP > AutoSim. Off by default, so the current timings stay unless you turn it on. (03-12-2026)
@@ -307,6 +315,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Mount Rokkon
 
+- The stack and spread debuff circles and countdowns work again after the TensorReactions update when a debuff first appears without a duration. (29-12-2026)
 - Updated for the new TensorReactions buff event. Shishio Wail and the stack/spread debuff circles, plus Gorai's personal tower order, now react only when the debuff is gained, not again when it falls off, and the circles use the real debuff length. (08-12-2026)
 - Gorai uses both Malformed Prayer debuff numbers to call the correct tower color or tether for each wave. An active assigned tower takes priority. (30-11-2026)
 
@@ -330,6 +339,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Alliance raids
 
+- Automatic knockback protection (Surecast or Arm's Length) works again after the TensorReactions update, and so does the AutoSim timing for Ultima's Tractor Field in San d'Oria. (29-12-2026)
 - Jeuno, San d'Oria and Windurst trash: AutoSim no longer stops with an error when you reach a trash pack more than a minute into combat. (15-12-2026)
 - AutoSim: fixed after today's TensorCore update. A late movement window was longer than TensorCore now allows, which made AutoSim stop with an error at that point in the fight; it now fits the limit. (14-12-2026)
 - Windurst: The Third Walk: AutoSim now loads each boss's kill time and movement windows as soon as the boss appears, before the pull, like Jeuno and San d'Oria. (09-12-2026)
@@ -386,6 +396,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Added Hells' Kier: Suzaku attack draws, spread circles and tower markers, knockback, tankbuster and tether callouts, automatic Arm's Length or Surecast for Ruthless Refrain, boss targeting, an AutoSim forecast and a Scarlet Lady DoT blacklist for Bard, Black Mage and Samurai. (27-11-2026)
 
 ### Normal raids
+- Asphodelos: The Second Circle (P2N): the automatic Arm's Length for Shockwave works again after the TensorReactions update. (29-12-2026)
 - Added Eden's Verse: Iconoclasm (E7N), by Masado: safe-area draw with portal tracking, Silver Sledge / Silver Shot tankbuster circles, a line to the tethered tank for Stygian Stake, and the drawn lanes hidden in Moogle Telegraphs while you are in the fight. (13-12-2026)
 - Added Alphascape V2.0 (O10N, Midgardsormr): early previews of the Out, In and Cross spin results, Earth Shaker cones, Akh Morn stack, Thunderstorm, Horrid Roar, Dry Ice puddles with their growth, Exaflare lines and Akh Rhai circles, Cauterize and Scarlet Thread lanes, callouts for Earth Shaker, Dry Ice and Thin Ice, boss targeting before the pull and after the dragon phase, AutoSim timing with that downtime, and Moogle telegraphs hidden for the drawn attacks and raidwides. (09-12-2026)
 - Added Asphodelos: The Second Circle (P2N, Hippokampos): Cataract, Dissociation, Eruption and Flood draws, a stack circle for Doubled Impact, callouts, Arm's Length for Shockwave, boss targeting, AutoSim timing, and Moogle telegraphs hidden for the arena-wide circles. (08-12-2026)

@@ -2093,7 +2093,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.dsrLPDU;if not s or(s.revision or 0)<13 then self.used=true;return end\nif not self.mightStarted then if not s.startMight(303.2)then return end;self.mightStarted=true end\nself.used=s.runScope('might')",
+							actionLua = "local s=data.dsrLPDU;if not s or(s.revision or 0)<13 then self.used=true;return end\nif s.mightStarted~=303.2 then if not s.startMight(303.2)then return end;s.mightStarted=303.2 end\nself.used=s.runScope('might')",
 							conditions = 
 							{
 								
@@ -2843,7 +2843,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local s=data.dsrLPDU;if not s or(s.revision or 0)<13 then self.used=true;return end\nif not self.mightStarted then if not s.startMight(371.3)then return end;self.mightStarted=true end\nself.used=s.runScope('might')",
+							actionLua = "local s=data.dsrLPDU;if not s or(s.revision or 0)<13 then self.used=true;return end\nif s.mightStarted~=371.3 then if not s.startMight(371.3)then return end;s.mightStarted=371.3 end\nself.used=s.runScope('might')",
 							conditions = 
 							{
 								

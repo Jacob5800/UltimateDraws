@@ -2074,7 +2074,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Re-anchor the Citadel Siege transition to the real Ultima Tractor Field cast.\n-- Local pull: start 95.157; both bosses unavailable 101.266; first available 127.828.\n-- BossMod: 5s cast, then 24.4s + 3.3s until Ultima returns. Native channel max excludes ~0.3s.\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2068]\nif state.omegaReanchored then self.used=true;return end\nif not self.anchorSetup then\n local t=A.getAutoSimTime()\n local startTime=t+eventArgs.channelTimeMax+1.4\n local endTime=t+eventArgs.channelTimeMax+28\n local delta=startTime-119.16\n self.newKill=239.23+delta\n self.newPhases={}\n for _,p in ipairs(state.phases) do\n  if p[1]~=\"FullDowntime\" then\n   local a,b=p[2],p[3]\n   if a>=146.62 then\n    self.newPhases[#self.newPhases+1]={p[1],a+delta,b+delta,p[4]}\n   elseif b<=t then\n    self.newPhases[#self.newPhases+1]={p[1],a,b,p[4]}\n   elseif a<t and t-a>=0.25 then\n    self.newPhases[#self.newPhases+1]={p[1],a,t,p[4]}\n   end\n  end\n end\n self.newPhases[#self.newPhases+1]={\"FullDowntime\",startTime,endTime,1}\n A.setAutoSimKillTime(self.newKill)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(self.newKill-30,18.66)\n self.nextPhase=1\n self.anchorSetup=true\nend\nwhile self.nextPhase<=#self.newPhases do\n local p=self.newPhases[self.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n self.nextPhase=self.nextPhase+1\nend\nstate.phases=self.newPhases\nstate.omegaReanchored=true\nself.used=true\n",
+						actionLua = "if not pcall(TensorCore.API.TensorACR.getAutoSimTime) then self.used=true return end\n-- Re-anchor the Citadel Siege transition to the real Ultima Tractor Field cast.\n-- Local pull: start 95.157; both bosses unavailable 101.266; first available 127.828.\n-- BossMod: 5s cast, then 24.4s + 3.3s until Ultima returns. Native channel max excludes ~0.3s.\nlocal A=TensorCore.API.TensorACR\nlocal state=data.allianceAutoSimSchedules[2068]\nif state.omegaReanchored then self.used=true;return end\nlocal anchor=state.anchor\nif not anchor then\n anchor={newPhases={}}\n local t=A.getAutoSimTime()\n local startTime=t+eventArgs.channelTimeMax+1.4\n local endTime=t+eventArgs.channelTimeMax+28\n local delta=startTime-119.16\n anchor.newKill=239.23+delta\n for _,p in ipairs(state.phases) do\n  if p[1]~=\"FullDowntime\" then\n   local a,b=p[2],p[3]\n   if a>=146.62 then\n    anchor.newPhases[#anchor.newPhases+1]={p[1],a+delta,b+delta,p[4]}\n   elseif b<=t then\n    anchor.newPhases[#anchor.newPhases+1]={p[1],a,b,p[4]}\n   elseif a<t and t-a>=0.25 then\n    anchor.newPhases[#anchor.newPhases+1]={p[1],a,t,p[4]}\n   end\n  end\n end\n anchor.newPhases[#anchor.newPhases+1]={\"FullDowntime\",startTime,endTime,1}\n A.setAutoSimKillTime(anchor.newKill)\n A.clearAutoSimPhases(\"FullDowntime\")\n A.clearAutoSimPhases(\"Stun\")\n A.clearAutoSimPhases(\"CasterDowntime\")\n A.clearAutoSimPhases(\"GroundFieldMovement\")\n A.clearAutoSimUncertainty()\n A.addAutoSimUncertainty(0,3)\n A.addAutoSimUncertainty(anchor.newKill-30,18.66)\n anchor.nextPhase=1\n state.anchor=anchor\nend\nwhile anchor.nextPhase<=#anchor.newPhases do\n local p=anchor.newPhases[anchor.nextPhase]\n p[5]=A.addAutoSimPhase(p[1],p[2],p[3],p[4])\n anchor.nextPhase=anchor.nextPhase+1\nend\nstate.phases=anchor.newPhases\nstate.omegaReanchored=true\nself.used=true\n",
 						conditions = 
 						{
 							
@@ -5129,7 +5129,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nreturn remaining<=3000 and remaining>=1000",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Spiral Finish: 3 to 1 seconds remaining",
 						uuid = "0d6dbb1b-a663-68ad-ac98-5999b59799aa",
 						version = 3,
@@ -9643,7 +9643,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "f3ca42fc-f823-1710-a0e0-b9ba97bcde7c",
 						version = 3,
@@ -9839,7 +9839,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "7399263a-6534-167e-87b0-75b977234cb1",
 						version = 3,
@@ -10035,7 +10035,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "1f354d5b-2f6f-2f15-ae97-72fb894bf747",
 						version = 3,
@@ -10184,7 +10184,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "282af01f-52c1-ad98-80d5-1a26cbc97374",
 						version = 3,
@@ -10328,7 +10328,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline = Now() + eventArgs.channelTimeMax * 1000 end\nlocal remaining = self.deadline - Now()\nif remaining > 3000 or remaining < 1000 then return false end\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster ~= nil and caster.castinginfo.channelingid == eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Three to one seconds before resolution",
 						uuid = "6fcba471-9200-3e48-a608-54a590628f0a",
 						version = 3,
@@ -10428,7 +10428,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline = Now() + eventArgs.channelTimeMax * 1000 end\nlocal remaining = self.deadline - Now()\nif remaining > 3000 or remaining < 1000 then return false end\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster ~= nil and caster.castinginfo.channelingid == eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Three to one seconds before resolution",
 						uuid = "e9251bdd-2a90-98b3-971c-b1ede65d765d",
 						version = 3,
@@ -10528,7 +10528,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline = Now() + eventArgs.channelTimeMax * 1000 end\nlocal remaining = self.deadline - Now()\nif remaining > 3000 or remaining < 1000 then return false end\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster ~= nil and caster.castinginfo.channelingid == eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Three to one seconds before resolution",
 						uuid = "be6432a2-3aa9-a197-882c-610a01297409",
 						version = 3,
@@ -10628,7 +10628,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline = Now() + eventArgs.channelTimeMax * 1000 end\nlocal remaining = self.deadline - Now()\nif remaining > 3000 or remaining < 1000 then return false end\nlocal caster = TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster ~= nil and caster.castinginfo.channelingid == eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Three to one seconds before resolution",
 						uuid = "313193bc-bb0c-66da-b2a9-b5e1897415ff",
 						version = 3,
@@ -18108,7 +18108,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nlocal e=eventArgs\nif not p.incombat or not p.alive or e.entityContentID~=9644 or e.spellID~=20891 then return false end\nif not self.deadline then self.deadline=Now()+e.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>2300 or remaining<500 then return false end\nlocal b=TensorCore.mGetEntity(e.entityID)\nreturn b~=nil and b.castinginfo~=nil and b.castinginfo.channelingid==e.spellID",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nlocal e=eventArgs\nif not p.incombat or not p.alive or e.entityContentID~=9644 or e.spellID~=20891 then return false end\n-- Time left comes from the caster's own cast bar.\nlocal b=TensorCore.mGetEntity(e.entityID)\nlocal cast=b and b.castinginfo\nif not cast or cast.channelingid~=e.spellID then return false end\nlocal remaining=(e.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=2300 and remaining>=500\n",
 						name = "Three Parts Disdain shortly before first hit",
 						uuid = "eabbee07-c5d6-679c-85bf-4817ff45d219",
 						version = 3,
@@ -18196,7 +18196,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nlocal e=eventArgs\nif not p.incombat or not p.alive or e.entityContentID~=9644 or e.spellID~=20891 then return false end\nif not self.deadline then self.deadline=Now()+e.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>2300 or remaining<500 then return false end\nlocal b=TensorCore.mGetEntity(e.entityID)\nreturn b~=nil and b.castinginfo~=nil and b.castinginfo.channelingid==e.spellID",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or math.abs(p.pos.x-200)>31 or math.abs(p.pos.z+700)>31 then return false end\nlocal e=eventArgs\nif not p.incombat or not p.alive or e.entityContentID~=9644 or e.spellID~=20891 then return false end\n-- Time left comes from the caster's own cast bar.\nlocal b=TensorCore.mGetEntity(e.entityID)\nlocal cast=b and b.castinginfo\nif not cast or cast.channelingid~=e.spellID then return false end\nlocal remaining=(e.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=2300 and remaining>=500\n",
 						name = "Three Parts Disdain shortly before first hit",
 						uuid = "a0d4eaf3-a40a-5665-abad-7068f3e2a786",
 						version = 3,
@@ -19505,7 +19505,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "0613156c-a216-bf0f-9ef5-b09aca15aeb3",
 						version = 3,
@@ -23577,7 +23577,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "52f5f9cb-4148-411b-9122-ca3336947d1e",
 						version = 3,
@@ -29381,7 +29381,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "if not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal remaining=self.deadline-Now()\nif remaining>3000 or remaining<1000 then return false end\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nreturn (caster~=nil and caster.castinginfo.channelingid==eventArgs.spellID) and true or false\n",
+						conditionLua = "-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal remaining=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn remaining<=3000 and remaining>=1000\n",
 						name = "Request with 3 to 1 seconds remaining",
 						uuid = "b765be72-6f39-5271-b5d7-eb697b059dcb",
 						version = 3,

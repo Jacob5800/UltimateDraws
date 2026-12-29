@@ -8209,7 +8209,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 or not p.alive or eventArgs.spellID~=18209 then return false end\nif not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal left=self.deadline-Now()\nreturn left<=3500 and left>=500",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=884 or not p.alive or eventArgs.spellID~=18209 then return false end\n-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal left=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn left<=3500 and left>=500\n",
 						name = "Ireful Wind about to hit",
 						uuid = "7ef69197-dc8d-ea7c-b6a0-1a4b7f9793b8",
 						version = 3,

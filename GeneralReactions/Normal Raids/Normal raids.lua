@@ -11513,7 +11513,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then return false end\nif not self.deadline then self.deadline=Now()+eventArgs.channelTimeMax*1000 end\nlocal left=self.deadline-Now()\nreturn left<=3500 and left>=500",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then return false end\n-- Time left comes from the caster's own cast bar.\nlocal caster=TensorCore.mGetEntity(eventArgs.entityID)\nlocal cast=caster and caster.castinginfo\nif not cast or cast.channelingid~=eventArgs.spellID then return false end\nlocal left=(eventArgs.channelTimeMax-cast.channeltime)*1000\nreturn left<=3500 and left>=500\n",
 						name = "About to hit",
 						uuid = "659865c0-18d5-383b-9b49-da8e4995895b",
 						version = 3,
