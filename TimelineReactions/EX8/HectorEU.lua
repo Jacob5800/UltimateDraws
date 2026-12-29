@@ -609,7 +609,7 @@ local tbl =
 				{
 				},
 				displayPath = "Jacob Draws",
-				execute = "local p=TensorCore.mGetPlayer()\nif not p then return end\nlocal now=Now()\nlocal s=self.pyreticWarning\nif not s or now-s.lastPoll>1500 then s={active=false,lastPoll=now} self.pyreticWarning=s end\ns.lastPoll=now\nlocal buff=TensorCore.getBuff(p,4562)\nlocal active=buff and buff.duration>0\nif active then\n if not s.active then TensorCore.sendTTS(\"Stop moving\") end\n s.active=true\n AnyoneCore.addTimedWorldTextOnEnt(150,string.format(\"STOP MOVING %.1fs\",buff.duration),p.id,0xFFFFFFFF,0xCC0000BB,1.2,-0.5)\nelseif s.active then\n s.active=false\n TensorCore.addAlertText(1500,\"Move\",1.4,1,true)\nend\nself.used=true",
+				execute = "local p=TensorCore.mGetPlayer()\nif not p then return end\nlocal now=Now()\nlocal s=data.enuoExPyreticWarning1\nif not s or now-s.lastPoll>1500 then s={active=false,lastPoll=now} data.enuoExPyreticWarning1=s end\ns.lastPoll=now\nlocal buff=TensorCore.getBuff(p,4562)\nlocal active=buff and buff.duration>0\nif active then\n if not s.active then TensorCore.sendTTS(\"Stop moving\") end\n s.active=true\n AnyoneCore.addTimedWorldTextOnEnt(150,string.format(\"STOP MOVING %.1fs\",buff.duration),p.id,0xFFFFFFFF,0xCC0000BB,1.2,-0.5)\nelseif s.active then\n s.active=false\n TensorCore.addAlertText(1500,\"Move\",1.4,1,true)\nend\nself.used=true",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 43.8,
@@ -4140,7 +4140,7 @@ local tbl =
 				{
 				},
 				displayPath = "Jacob Draws",
-				execute = "local p=TensorCore.mGetPlayer()\nif not p then return end\nlocal now=Now()\nlocal s=self.pyreticWarning\nif not s or now-s.lastPoll>1500 then s={active=false,lastPoll=now} self.pyreticWarning=s end\ns.lastPoll=now\nlocal buff=TensorCore.getBuff(p,4562)\nlocal active=buff and buff.duration>0\nif active then\n if not s.active then TensorCore.sendTTS(\"Stop moving\") end\n s.active=true\n AnyoneCore.addTimedWorldTextOnEnt(150,string.format(\"STOP MOVING %.1fs\",buff.duration),p.id,0xFFFFFFFF,0xCC0000BB,1.2,-0.5)\nelseif s.active then\n s.active=false\n TensorCore.addAlertText(1500,\"Move\",1.4,1,true)\nend\nself.used=true",
+				execute = "local p=TensorCore.mGetPlayer()\nif not p then return end\nlocal now=Now()\nlocal s=data.enuoExPyreticWarning2\nif not s or now-s.lastPoll>1500 then s={active=false,lastPoll=now} data.enuoExPyreticWarning2=s end\ns.lastPoll=now\nlocal buff=TensorCore.getBuff(p,4562)\nlocal active=buff and buff.duration>0\nif active then\n if not s.active then TensorCore.sendTTS(\"Stop moving\") end\n s.active=true\n AnyoneCore.addTimedWorldTextOnEnt(150,string.format(\"STOP MOVING %.1fs\",buff.duration),p.id,0xFFFFFFFF,0xCC0000BB,1.2,-0.5)\nelseif s.active then\n s.active=false\n TensorCore.addAlertText(1500,\"Move\",1.4,1,true)\nend\nself.used=true",
 				executeType = 2,
 				loop = true,
 				mechanicTime = 612.1,

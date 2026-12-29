@@ -391,6 +391,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### EX8 Enuo
 
+- Fixed both HectorEU Pyretic stop countdowns and the cue to move again after the TensorReactions update. (29-12-2026)
 - Fixed the HectorEU party roster warning after the TensorReactions update. (29-12-2026)
 
 - HectorEU: Samurai and Viper dash in at the start, Viper mitigation for Meteorain, Deep Freeze, Lightless World and Almagest, cooldowns held at 230 and released at 490, and drift holds through both Vacuums. Each Empty Shadow tower shows a countdown until it resolves. ACR3 profiles that use DoTs (BRD, WHM, BLM, SCH, AST, SAM, RPR, SGE) no longer DoT the Shadow adds or the Beacon in the Dark. (08-12-2026)
