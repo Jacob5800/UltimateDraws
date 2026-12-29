@@ -114,6 +114,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- [AA] Autosim: the fight plan could go missing for a whole pull after a cancelled countdown. This is fixed, setup now retries during the pull if it did not load, and you get a warning when it is still missing. (29-12-2026)
+
 - [AA] Autosim: caster DPS should no longer get stuck starting and cancelling the same cast when Garuda, Ifrit or Titan is about to die. When it happens below 5% HP, casts are paused for 3 seconds. (29-12-2026)
 
 - LPDU draws and Ultimate Settings: the Annihilation orb assignment dropdowns saved the wrong choice (picking M1 saved M2, picking MT saved OT). This is fixed; please check that yours are set correctly. They now also show on every job, so a caster in a melee slot can set them. (29-12-2026)
