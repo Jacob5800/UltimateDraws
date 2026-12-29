@@ -110,6 +110,10 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### UWU
 
+- LPDU draws and Ultimate Settings: the Annihilation orb assignment dropdowns saved the wrong choice (picking M1 saved M2, picking MT saved OT). This is fixed; please check that yours are set correctly. They now also show on every job, so a caster in a melee slot can set them. (29-12-2026)
+
+- LPDU draws: at the first Annihilation orb, the melee who is not selected to soak now also gets the "Dodge left, away from orb" callout, like R1 and R2. That melee and R2 also get a green arrow to a safe spot on the left. (29-12-2026)
+
 - LPDU draws now show Ifrit's Crimson Cyclone dashes about 2 seconds earlier, before the cast starts. (29-12-2026)
 
 - LPDU draws now say "Left" or "Right" when Titan's five bombs land before Upheaval: the side with two bombs, as you face Titan. After the knockback they call "Bait to the sides". If you also use cactbot, turn off its "UWU Titan Bury Direction" trigger to avoid hearing the side twice. (29-12-2026)
