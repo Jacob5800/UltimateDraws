@@ -1112,7 +1112,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44171 then\n    return false\nend\n\nif TensorReactions_Q40MitigationRole ~= \"Tank\" then\n    return false\nend\n\nlocal mapID = tonumber(player.localmapid)\nif mapID ~= 1311 and mapID ~= 1333 and mapID ~= 1290 then\n    return false\nend\n\ndata.quantum40_tank_lb_warning = data.quantum40_tank_lb_warning or {}\nlocal state = data.quantum40_tank_lb_warning\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.selfDestructCount = 0\nend\n\nstate.lastTimer = timer\nstate.selfDestructCount = (state.selfDestructCount or 0) + 1\nreturn state.selfDestructCount == 3",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44171 then\n    return false\nend\n\nif Q40RoleConfig == nil or Q40RoleConfig.mitSlot == nil or Q40RoleConfig.mitSlot() ~= \"tank\" then\n    return false\nend\n\nlocal mapID = tonumber(player.localmapid)\nif mapID ~= 1311 and mapID ~= 1333 and mapID ~= 1290 then\n    return false\nend\n\ndata.quantum40_tank_lb_warning = data.quantum40_tank_lb_warning or {}\nlocal state = data.quantum40_tank_lb_warning\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.selfDestructCount = 0\nend\n\nstate.lastTimer = timer\nstate.selfDestructCount = (state.selfDestructCount or 0) + 1\nreturn state.selfDestructCount == 3",
 						dequeueIfLuaFalse = true,
 						displayPath = "Quantum40/Mitigations",
 						name = "Third Self-destruct (Tank role)",
@@ -1134,176 +1134,60 @@ local tbl =
 	{
 		data = 
 		{
-			displayPath = "Quantum40/Mitigations",
-			name = "Melee",
-			uuid = "4a75a493-f1a8-6bf8-9972-f9f17dcb3568",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
 			actions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "bb6441d4-0025-eba1-806b-5c7b2f1bf64b",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "0135ae17-69c0-79d8-aa82-b758ce8cd4fd",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "2779ac7b-4a79-34b5-b123-08f31ee9f4a7",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						actionID = 7549,
+						name = "Feint",
+						targetContentID = 14037,
+						targetSubType = "Nearest",
+						targetType = "ContentID",
 						conditions = 
 						{
-							
 							{
-								"c5a06620-9486-9d28-9078-8b40868ed592",
+								"dfb99de0-6415-53fa-88e6-050c3ed5072c",
 								true,
 							},
-							
 							{
-								"d657332f-d817-0c0b-a8c2-c2f44c55baeb",
+								"89ed587f-bc89-5b3a-80da-cd01967d5125",
 								true,
 							},
-							
 							{
-								"01b3f279-4e6b-d2d7-afb0-5ab913a91709",
+								"f24e6621-e445-5ad4-bacb-b38abbe7b3d4",
 								true,
 							},
-							
 							{
-								"d0842d09-5bf7-1f54-b2fe-5e2828a8b023",
-								true,
-							},
-							
-							{
-								"46f2a6f2-694b-5290-a60a-86f247bb1782",
+								"e9e88b78-c079-5332-bf32-3d2dcc3f4428",
 								true,
 							},
 						},
-						displayPath = "Quantum40/Mitigations/Melee",
-						name = "Feint",
-						targetType = "Event Entity",
-						uuid = "942fd2bb-cc46-e8a9-942a-7d9d62cf1d90",
+						uuid = "b0605bd9-4e1d-56a2-90c1-0e5cbd897a90",
 						version = 2.2,
 					},
 				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "56485a53-a73e-f5ad-ac04-634fad67a903",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "302a8c89-4840-fad4-b60d-ddcc6d4ff291",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "bb56781b-0638-b3e8-8d64-00e792e324cb",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
-						conditionType = 12,
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "c5a06620-9486-9d28-9078-8b40868ed592",
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "dfb99de0-6415-53fa-88e6-050c3ed5072c",
 						version = 5,
 					},
 				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief caster",
-						uuid = "d657332f-d817-0c0b-a8c2-c2f44c55baeb",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgType = 2,
-						eventSpellID = 45119,
-						name = "Eminent Grief cast",
-						uuid = "01b3f279-4e6b-d2d7-afb0-5ab913a91709",
-						version = 5,
-					},
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
 						conditionType = 14,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
 						jobIDList = 
 						{
 							20,
@@ -1313,31 +1197,42 @@ local tbl =
 							39,
 							41,
 						},
-						name = "Melee jobs",
-						uuid = "d0842d09-5bf7-1f54-b2fe-5e2828a8b023",
+						name = "Job",
+						uuid = "89ed587f-bc89-5b3a-80da-cd01967d5125",
 						version = 5,
 					},
 				},
-				
 				{
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 45119 then\n    return false\nend\n\nlocal roster = AnyoneCore and AnyoneCore.Roster\nif roster == nil or roster.current() == nil then\n    return false\nend\nlocal slot = roster.mySlot()\nif slot ~= \"M1\" and slot ~= \"M2\" then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_melee_spinelash = data.quantum40_melee_spinelash or {}\nlocal state = data.quantum40_melee_spinelash\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count >= 2",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\", 14037)",
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						name = "Planned occurrence and Melee role",
-						uuid = "46f2a6f2-694b-5290-a60a-86f247bb1782",
+						name = "Planned time and role",
+						uuid = "f24e6621-e445-5ad4-bacb-b38abbe7b3d4",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 7549,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "e9e88b78-c079-5332-bf32-3d2dcc3f4428",
 						version = 5,
 					},
 				},
 			},
-			displayPath = "Quantum40/Mitigations/Melee",
-			eventType = 3,
-			name = "[Quantum40] Spinelash - Melee Feint (Eminent Grief)",
-			throttleTime = 5000,
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Feint (Eminent Grief)",
+			throttleTime = 200,
 			timeout = 3,
-			uuid = "24ea074f-7bdb-b5eb-9379-3d30b4b2deec",
+			uuid = "fe2509cb-a4cb-5dec-806a-cbccb8c0f4e7",
 			version = 2.1,
 		},
 	},
@@ -1347,368 +1242,58 @@ local tbl =
 		{
 			actions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "c84da98c-004f-d848-a57a-2f6683d53020",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "4ebb50d9-402f-7f1d-a004-33486a578919",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "33895b56-02e2-e413-904d-8838d4cb152b",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						actionID = 7549,
-						conditions = 
-						{
-							
-							{
-								"64b29811-b28b-796b-a9db-1f94733d9fef",
-								true,
-							},
-							
-							{
-								"de157243-b889-3e66-ab1c-441d595203ff",
-								true,
-							},
-							
-							{
-								"bd799627-5f93-b0c7-80ea-59507696ae2a",
-								true,
-							},
-							
-							{
-								"7ed81f8d-1e67-7cc0-974c-e191fd3a3d58",
-								true,
-							},
-							
-							{
-								"fa80284e-358d-ec36-b258-ad2877263a99",
-								true,
-							},
-						},
-						displayPath = "Quantum40/Mitigations/Melee",
 						name = "Feint",
-						targetType = "Event Entity",
-						uuid = "6ad08119-28bb-1187-b602-8626e20759eb",
-						version = 2.2,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "50e9890f-3536-7f86-8313-0a38907b1535",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "dfc7c8ff-f11e-031c-ac75-be73fed75efd",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "ecb4641c-33eb-e9a0-9276-6f264fcd42a7",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 12,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "64b29811-b28b-796b-a9db-1f94733d9fef",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14038,
-						name = "Devoured Eater caster",
-						uuid = "de157243-b889-3e66-ab1c-441d595203ff",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgType = 2,
-						eventSpellID = 44164,
-						name = "Devoured Eater cast",
-						uuid = "bd799627-5f93-b0c7-80ea-59507696ae2a",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 14,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						jobIDList = 
-						{
-							20,
-							22,
-							30,
-							34,
-							39,
-							41,
-						},
-						name = "Melee jobs",
-						uuid = "7ed81f8d-1e67-7cc0-974c-e191fd3a3d58",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44164 then\n    return false\nend\n\nlocal roster = AnyoneCore and AnyoneCore.Roster\nif roster == nil or roster.current() == nil then\n    return false\nend\nlocal slot = roster.mySlot()\nif slot ~= \"M1\" and slot ~= \"M2\" then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_melee_unholy_darkness = data.quantum40_melee_unholy_darkness or {}\nlocal state = data.quantum40_melee_unholy_darkness\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count == 3",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						name = "Planned occurrence and Melee role",
-						uuid = "fa80284e-358d-ec36-b258-ad2877263a99",
-						version = 5,
-					},
-				},
-			},
-			displayPath = "Quantum40/Mitigations/Melee",
-			eventType = 3,
-			name = "[Quantum40] Unholy Darkness 3 - Melee Feint (Devoured Eater)",
-			throttleTime = 5000,
-			timeout = 3,
-			uuid = "062823e2-8b10-2d19-8eb0-08b90b434423",
-			version = 2.1,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "34c6d4d5-e58e-ae1d-aea5-4c23f5acb642",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "e5c4e4ed-4e73-a617-b3e8-3f2039fdf6c4",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "e149d4b8-cef6-50f3-83bc-5eb56d720f00",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						aType = "Alert",
-						alertPriority = 3,
-						alertScale = 0.9,
-						alertTTS = true,
-						alertText = "USE PILGRIM'S POTION",
+						targetContentID = 14038,
+						targetSubType = "Nearest",
+						targetType = "ContentID",
 						conditions = 
 						{
-							
 							{
-								"10a79961-5136-ba4d-a26a-dcbe47bb7a17",
+								"7277020b-df1d-582d-8955-b91ccfead98b",
 								true,
 							},
-							
 							{
-								"cd15c52f-e6ef-ae1a-8d02-febfa3acf6b8",
+								"59405338-921d-54fc-95be-8709b8995471",
 								true,
 							},
-							
 							{
-								"5f7418f1-1e02-916f-aa06-b744f73f441d",
+								"93cf2141-566f-58cb-8434-828e429e8b22",
 								true,
 							},
-							
 							{
-								"a64a04e1-ab41-1d40-baab-78a516992752",
-								true,
-							},
-							
-							{
-								"fdf9052d-12a6-5028-ac9b-8004a31f6beb",
+								"25aa1dae-f455-5138-9386-0f0d2f4e42a8",
 								true,
 							},
 						},
-						displayPath = "Quantum40/Mitigations/Melee",
-						name = "Use Pilgrim's Potion",
-						uuid = "a36ada05-c759-713d-b708-b52d0c3a85b7",
+						uuid = "ac6981be-d942-5ca7-975b-2b819cc296a5",
 						version = 2.2,
 					},
 				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "a83c16b7-8816-46a3-9e6d-087d8f534bfe",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "2511e2fb-5c6c-16e9-a4a1-9eecc24a7e07",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Melee",
-						uuid = "964ca745-cfad-aa91-9659-09a86acc24d5",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
-						conditionType = 12,
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "10a79961-5136-ba4d-a26a-dcbe47bb7a17",
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "7277020b-df1d-582d-8955-b91ccfead98b",
 						version = 5,
 					},
 				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief caster",
-						uuid = "cd15c52f-e6ef-ae1a-8d02-febfa3acf6b8",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						eventArgType = 2,
-						eventSpellID = 44144,
-						name = "Searing Chains cast",
-						uuid = "5f7418f1-1e02-916f-aa06-b744f73f441d",
-						version = 5,
-					},
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
 						conditionType = 14,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
 						jobIDList = 
 						{
 							20,
@@ -1718,239 +1303,42 @@ local tbl =
 							39,
 							41,
 						},
-						name = "Melee jobs",
-						uuid = "a64a04e1-ab41-1d40-baab-78a516992752",
+						name = "Job",
+						uuid = "59405338-921d-54fc-95be-8709b8995471",
 						version = 5,
 					},
 				},
-				
 				{
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44144 then\n    return false\nend\n\nlocal roster = AnyoneCore and AnyoneCore.Roster\nif roster == nil or roster.current() == nil then\n    return false\nend\nlocal slot = roster.mySlot()\nif slot ~= \"M1\" and slot ~= \"M2\" then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_melee_searing_chains = data.quantum40_melee_searing_chains or {}\nlocal state = data.quantum40_melee_searing_chains\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count == 3",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\", 14038)",
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Melee",
-						name = "Third cast and Melee role",
-						uuid = "fdf9052d-12a6-5028-ac9b-8004a31f6beb",
+						name = "Planned time and role",
+						uuid = "93cf2141-566f-58cb-8434-828e429e8b22",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 7549,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "25aa1dae-f455-5138-9386-0f0d2f4e42a8",
 						version = 5,
 					},
 				},
 			},
-			displayPath = "Quantum40/Mitigations/Melee",
-			eventType = 2,
-			name = "[Quantum40] Searing Chains 3 - Pilgrim's Potion Alert",
-			throttleTime = 5000,
-			timeout = 3,
-			uuid = "02b66514-7517-a98f-9d66-e1592e2faa1a",
-			version = 2.1,
-		},
-	},
-	
-	{
-		data = 
-		{
 			displayPath = "Quantum40/Mitigations",
-			name = "Extra",
-			uuid = "616e3225-f1ca-12a3-8f86-27581a34b2bb",
-		},
-		objectType = "folder",
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "85f93cf4-490e-97af-a242-1c6930872d16",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "9c4b81a3-0e35-f9ee-a5ba-c1a4e97d98ce",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "b2eb71a4-5eb4-ac75-9499-328ea9e76fc0",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						actionID = 2887,
-						conditions = 
-						{
-							
-							{
-								"e119fac1-dbb0-eec6-9abe-8ac5f53780cb",
-								true,
-							},
-							
-							{
-								"565da555-ae75-7489-a340-e0d901af1a75",
-								true,
-							},
-							
-							{
-								"5c3cf96b-e990-32a1-8cb7-d7d658d25dfa",
-								true,
-							},
-							
-							{
-								"bbed7e57-6b74-4662-8af2-11fb47f5d5b3",
-								true,
-							},
-							
-							{
-								"8c68de46-94d3-0d1b-bf78-9031fedcc94d",
-								true,
-							},
-						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Dismantle",
-						targetType = "Event Entity",
-						uuid = "1aea5580-0a69-9850-98d9-32d870625447",
-						version = 2.2,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "d9a3e8f1-2e9b-3773-96a2-1762413b9a51",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "90bb22e7-f4fb-139d-b973-aacfaa2198cf",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "73c3135b-1e36-7214-8c69-27b609569bbd",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 12,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "e119fac1-dbb0-eec6-9abe-8ac5f53780cb",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief",
-						uuid = "565da555-ae75-7489-a340-e0d901af1a75",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 45119,
-						name = "Spinelash",
-						uuid = "5c3cf96b-e990-32a1-8cb7-d7d658d25dfa",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 14,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						jobIDList = 
-						{
-							31,
-						},
-						name = "Machinist",
-						uuid = "bbed7e57-6b74-4662-8af2-11fb47f5d5b3",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						actionCDValue = 1,
-						actionID = 2887,
-						category = "Self",
-						comparator = 2,
-						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Dismantle ready",
-						uuid = "8c68de46-94d3-0d1b-bf78-9031fedcc94d",
-						version = 5,
-					},
-				},
-			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 3,
-			name = "[Quantum40] Spinelash - Extra Dismantle (Eminent Grief)",
-			throttleTime = 5000,
+			name = "[Quantum40] Mitigation - Feint (Devoured Eater)",
+			throttleTime = 200,
 			timeout = 3,
-			uuid = "327c6a4e-4931-0d33-a402-bdde33106935",
+			uuid = "8c7a2b81-8999-5547-be3c-7ee773e80161",
 			version = 2.1,
 		},
 	},
@@ -1960,581 +1348,58 @@ local tbl =
 		{
 			actions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "c87fc9be-c551-d1ee-8662-bcc274c3c478",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "638ea6d3-ce91-da5b-a233-94f2a9184b35",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "f24af9d7-29f7-5413-9930-dc0155440337",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						actionID = 34685,
-						conditions = 
-						{
-							
-							{
-								"052aa91a-9d0b-a81d-ad07-5bc4e3e81eb6",
-								true,
-							},
-							
-							{
-								"1f6dc91b-7884-b5d8-b726-aed68568c0fa",
-								true,
-							},
-							
-							{
-								"29190464-45b2-d947-8c7b-bbc365c107be",
-								true,
-							},
-							
-							{
-								"25ec32c5-f0b5-e259-a8d1-127cc9397ba6",
-								true,
-							},
-							
-							{
-								"02052fa3-bc1a-7bc4-b975-deac35c55664",
-								true,
-							},
-						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Tempera Coat",
-						uuid = "c8757075-3dff-843b-ae8e-5268f0bfe8b7",
-						version = 2.2,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "7c7b143d-f934-b7bf-bf48-73f95e642a8b",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "b24c3f48-dd0f-1aad-b9b1-8f553d1eeae6",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "a4afbd19-7b57-7248-91d2-100266916db5",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 12,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "052aa91a-9d0b-a81d-ad07-5bc4e3e81eb6",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief",
-						uuid = "1f6dc91b-7884-b5d8-b726-aed68568c0fa",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 45119,
-						name = "Spinelash",
-						uuid = "29190464-45b2-d947-8c7b-bbc365c107be",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 14,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						jobIDList = 
-						{
-							42,
-						},
-						name = "Pictomancer",
-						uuid = "25ec32c5-f0b5-e259-a8d1-127cc9397ba6",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						actionCDValue = 1,
-						actionID = 34685,
-						category = "Self",
-						comparator = 2,
-						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Tempera Coat ready",
-						uuid = "02052fa3-bc1a-7bc4-b975-deac35c55664",
-						version = 5,
-					},
-				},
-			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 3,
-			name = "[Quantum40] Spinelash - Extra Tempera Coat",
-			throttleTime = 5000,
-			timeout = 3,
-			uuid = "fe0d6a0c-bae7-ce70-934c-9b15289dd20a",
-			version = 2.1,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "a7f60700-eee4-dd0d-b68d-55f7b4729287",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "6684a2c8-957e-23b7-bb49-88a1717a0830",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "1ee4e774-b406-d09e-bcc5-ed8ac77d8127",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						actionID = 34685,
-						conditions = 
-						{
-							
-							{
-								"efb1d458-27f1-9288-a451-ed3087ca47a0",
-								true,
-							},
-							
-							{
-								"e8f49a1e-659e-725e-827d-719649b9deef",
-								true,
-							},
-							
-							{
-								"db0cd96f-c4ff-85f7-9fe9-2bc3cb4c2598",
-								true,
-							},
-							
-							{
-								"38d34e6c-5df8-d3fa-bbc6-ed6801f0ae53",
-								true,
-							},
-							
-							{
-								"6d601cdf-ccb4-721b-9b62-03af75b3e5df",
-								true,
-							},
-							
-							{
-								"5716d74e-ce47-69e4-82e1-55876954914c",
-								true,
-							},
-						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Tempera Coat",
-						uuid = "ad1e0af3-6497-ca90-bb20-23db082f826f",
-						version = 2.2,
-					},
-				},
-			},
-			conditions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "105a70d9-da41-750f-a53e-6a3bdb67fb70",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "6b1df093-afab-b531-8f90-2431e6009688",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "dce2defd-128b-c5dd-9346-69072722b278",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 12,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "efb1d458-27f1-9288-a451-ed3087ca47a0",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14041,
-						name = "Flameborn",
-						uuid = "e8f49a1e-659e-725e-827d-719649b9deef",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 44171,
-						name = "Self-destruct",
-						uuid = "db0cd96f-c4ff-85f7-9fe9-2bc3cb4c2598",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Self",
-						conditionType = 14,
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						jobIDList = 
-						{
-							42,
-						},
-						name = "Pictomancer",
-						uuid = "38d34e6c-5df8-d3fa-bbc6-ed6801f0ae53",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						actionCDValue = 1,
-						actionID = 34685,
-						category = "Self",
-						comparator = 2,
-						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Tempera Coat ready",
-						uuid = "6d601cdf-ccb4-721b-9b62-03af75b3e5df",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44171 then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_extra_tempera_selfdestruct = data.quantum40_extra_tempera_selfdestruct or {}\nlocal state = data.quantum40_extra_tempera_selfdestruct\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count == 1",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "First Self-destruct",
-						uuid = "5716d74e-ce47-69e4-82e1-55876954914c",
-						version = 5,
-					},
-				},
-			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 3,
-			name = "[Quantum40] Self-destruct 1 - Extra Tempera Coat",
-			throttleTime = 5000,
-			timeout = 3,
-			uuid = "327d2ceb-7668-a6df-aa35-f89d91dba0dc",
-			version = 2.1,
-		},
-	},
-	
-	{
-		data = 
-		{
-			actions = 
-			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "aacf490b-6aee-129c-8d22-20fde5762747",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "6f519946-fb8d-44c0-a2a3-13905b9ad37e",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "6b40374c-666d-e4bd-b527-86d6bb6d94d2",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						actionID = 7560,
+						name = "Addle",
+						targetContentID = 14037,
+						targetSubType = "Nearest",
+						targetType = "ContentID",
 						conditions = 
 						{
-							
 							{
-								"7334a929-f60e-e0d1-835a-7f472473fa52",
+								"0de570e6-f1d0-5c65-a013-c635a7462b02",
 								true,
 							},
-							
 							{
-								"30eafe88-b789-76f8-be2f-4bed952fb853",
+								"d32bba01-73ac-58b1-9349-32cce08bc684",
 								true,
 							},
-							
 							{
-								"0b1ac748-dc71-35c2-afbf-13683d0772e5",
+								"928ea0c8-3081-559f-a266-0464621935b6",
 								true,
 							},
-							
 							{
-								"b4ba838a-c69b-4aad-86e1-834132030cc8",
-								true,
-							},
-							
-							{
-								"33d5f5b9-adb5-f6e6-9e55-4f9ba1e4e690",
-								true,
-							},
-							
-							{
-								"db7d2a3c-e951-4121-9347-3c1238a31794",
+								"b9325cf4-3542-5649-a827-c1df3911d762",
 								true,
 							},
 						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Addle",
-						targetType = "Event Entity",
-						uuid = "c89d6444-452f-8ce1-a5b0-871543f350b2",
+						uuid = "0ef0fbc4-b668-5b6f-aa20-1a0b9dc6458f",
 						version = 2.2,
 					},
 				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "a61ddda3-4ed5-aeb3-b24b-4e8dad94fb85",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "f7e78f64-2402-0f1f-a343-0855541d5972",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "c7420861-30f3-a83a-bf2c-12f3f32e51a4",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
-						conditionType = 12,
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "7334a929-f60e-e0d1-835a-7f472473fa52",
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "0de570e6-f1d0-5c65-a013-c635a7462b02",
 						version = 5,
 					},
 				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14038,
-						name = "Devoured Eater",
-						uuid = "30eafe88-b789-76f8-be2f-4bed952fb853",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 44164,
-						name = "Unholy Darkness",
-						uuid = "0b1ac748-dc71-35c2-afbf-13683d0772e5",
-						version = 5,
-					},
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
 						conditionType = 14,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
 						jobIDList = 
 						{
 							25,
@@ -2542,12 +1407,22 @@ local tbl =
 							35,
 							42,
 						},
-						name = "Caster jobs",
-						uuid = "b4ba838a-c69b-4aad-86e1-834132030cc8",
+						name = "Job",
+						uuid = "d32bba01-73ac-58b1-9349-32cce08bc684",
 						version = 5,
 					},
 				},
-				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\", 14037)",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "928ea0c8-3081-559f-a266-0464621935b6",
+						version = 5,
+					},
+				},
 				{
 					data = 
 					{
@@ -2556,32 +1431,18 @@ local tbl =
 						category = "Self",
 						comparator = 2,
 						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Addle ready",
-						uuid = "33d5f5b9-adb5-f6e6-9e55-4f9ba1e4e690",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44164 then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_extra_addle_unholy = data.quantum40_extra_addle_unholy or {}\nlocal state = data.quantum40_extra_addle_unholy\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count == 1 or state.count == 3",
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "First or third Unholy Darkness",
-						uuid = "db7d2a3c-e951-4121-9347-3c1238a31794",
+						name = "Ready",
+						uuid = "b9325cf4-3542-5649-a827-c1df3911d762",
 						version = 5,
 					},
 				},
 			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 3,
-			name = "[Quantum40] Unholy Darkness - Extra Addle (Devoured Eater)",
-			throttleTime = 5000,
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Addle (Eminent Grief)",
+			throttleTime = 200,
 			timeout = 3,
-			uuid = "35869ae4-4443-2727-a3b5-be72f53487fc",
+			uuid = "c21131bc-67b4-5bd6-a868-fb7ae2c127cf",
 			version = 2.1,
 		},
 	},
@@ -2591,194 +1452,101 @@ local tbl =
 		{
 			actions = 
 			{
-				
 				{
 					data = 
 					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "b198f3a7-30ce-bf18-945c-3a36ba132745",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "75b2ec6c-e4bc-88bf-8ad9-a2b458600ab0",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "8a4c7b0c-c995-3fb7-b591-adfe80f446d6",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						actionID = 25857,
+						actionID = 7560,
+						name = "Addle",
+						targetContentID = 14038,
+						targetSubType = "Nearest",
+						targetType = "ContentID",
 						conditions = 
 						{
-							
 							{
-								"119cd133-7ef3-9e91-9811-938c95ef6b98",
+								"3be1225b-3ba8-5f38-8e6f-84680273dfe6",
 								true,
 							},
-							
 							{
-								"2da494a9-0e57-84e9-a237-87e56385a0a4",
+								"72f875f7-4d18-5d26-b6ec-7358b6dd1104",
 								true,
 							},
-							
 							{
-								"86afa486-7148-9553-b9a7-08e9be242dc5",
+								"d5c68ef2-f60f-550f-a53c-06dca50963e7",
 								true,
 							},
-							
 							{
-								"486b02dc-fb84-a16a-9000-ce132ed6c08b",
-								true,
-							},
-							
-							{
-								"4824f96e-d4bf-9f6f-848d-4e8950e377e3",
+								"9fb18721-ee95-5de2-b3b4-a4261a3db6fe",
 								true,
 							},
 						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Magick Barrier",
-						uuid = "b5ca2bda-e355-be3a-96a9-7010d527dffa",
+						uuid = "f154a953-e2b2-552f-8038-c7a0330494cd",
 						version = 2.2,
 					},
 				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "9d978823-cd70-c057-b69c-d907f33e6e5e",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "39ed1fa3-145a-2315-b34f-5f14b28f895a",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "0791f68d-b84f-2ff7-832f-8f039704dd09",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
-						conditionType = 12,
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "119cd133-7ef3-9e91-9811-938c95ef6b98",
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "3be1225b-3ba8-5f38-8e6f-84680273dfe6",
 						version = 5,
 					},
 				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief",
-						uuid = "2da494a9-0e57-84e9-a237-87e56385a0a4",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 44139,
-						name = "Abyssal Sun",
-						uuid = "86afa486-7148-9553-b9a7-08e9be242dc5",
-						version = 5,
-					},
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
 						conditionType = 14,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
 						jobIDList = 
 						{
+							25,
+							27,
 							35,
+							42,
 						},
-						name = "Red Mage",
-						uuid = "486b02dc-fb84-a16a-9000-ce132ed6c08b",
+						name = "Job",
+						uuid = "72f875f7-4d18-5d26-b6ec-7358b6dd1104",
 						version = 5,
 					},
 				},
-				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\", 14038)",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "d5c68ef2-f60f-550f-a53c-06dca50963e7",
+						version = 5,
+					},
+				},
 				{
 					data = 
 					{
 						actionCDValue = 1,
-						actionID = 25857,
+						actionID = 7560,
 						category = "Self",
 						comparator = 2,
 						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Magick Barrier ready",
-						uuid = "4824f96e-d4bf-9f6f-848d-4e8950e377e3",
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "9fb18721-ee95-5de2-b3b4-a4261a3db6fe",
 						version = 5,
 					},
 				},
 			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 2,
-			name = "[Quantum40] Abyssal Sun - Extra Magick Barrier",
-			throttleTime = 5000,
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Addle (Devoured Eater)",
+			throttleTime = 200,
 			timeout = 3,
-			uuid = "bfe1c37e-6c69-b003-8f67-1f26c31d9a05",
+			uuid = "a4a8a44e-2994-5773-abf1-4cb890fc8736",
 			version = 2.1,
 		},
 	},
@@ -2788,178 +1556,578 @@ local tbl =
 		{
 			actions = 
 			{
-				
 				{
 					data = 
 					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "d137ce87-71b1-26ff-b9b3-87b4638aade8",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "b8c684ed-f7e5-53cd-8cec-c67a61484f42",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "eff08fb9-b925-ff19-88ec-964e8ccaeedb",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						actionID = 25857,
+						actionID = 2887,
+						name = "Dismantle",
+						targetContentID = 14037,
+						targetSubType = "Nearest",
+						targetType = "ContentID",
 						conditions = 
 						{
-							
 							{
-								"7d1afcda-1d13-e320-b4ec-577f6cfbd60b",
+								"5e1f7bbb-e0a5-5ede-a550-a6aaa0fdbc84",
 								true,
 							},
-							
 							{
-								"993f3060-237d-8114-8fff-2ac1d5b60550",
+								"ad6ea5a3-1052-525f-b392-4a9db5bd3363",
 								true,
 							},
-							
 							{
-								"1be02f14-25a7-39d4-bb78-630b1b5ebae0",
+								"44a1f365-09cf-5150-a6be-cec8f4ba723e",
 								true,
 							},
-							
 							{
-								"fea8da52-75b9-81a4-9a30-d93d297ee964",
-								true,
-							},
-							
-							{
-								"913a2a0c-7188-ac4f-bbcd-3fc5701bf205",
-								true,
-							},
-							
-							{
-								"b988ca7f-df68-631c-9266-b895e8029f5a",
+								"51e0c74f-eed6-5b2f-a7cb-e56e6cdfb64d",
 								true,
 							},
 						},
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Magick Barrier",
-						uuid = "cbc12a70-aa13-4c0c-ad18-140ecc49b8be",
+						uuid = "a7152d9a-d470-5c34-a8ad-9896a178fc64",
 						version = 2.2,
 					},
 				},
 			},
 			conditions = 
 			{
-				
-				{
-					data = 
-					{
-						displayPath = "",
-						name = "Quantum40",
-						uuid = "12b62c55-8be8-ed3f-980d-84372fa3927e",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40",
-						name = "Mitigations",
-						uuid = "653982e4-66b0-8da9-9e15-0e2ae2934ba7",
-					},
-					objectType = "folder",
-				},
-				
-				{
-					data = 
-					{
-						displayPath = "Quantum40/Mitigations",
-						name = "Extra",
-						uuid = "7d43850f-581c-4a02-be11-bc694386381d",
-					},
-					objectType = "folder",
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
-						conditionType = 12,
+						conditionType = 8,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						localMapIDList = 
-						{
-							1311,
-							1333,
-							1290,
-						},
-						name = "Q40 map",
-						uuid = "7d1afcda-1d13-e320-b4ec-577f6cfbd60b",
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "5e1f7bbb-e0a5-5ede-a550-a6aaa0fdbc84",
 						version = 5,
 					},
 				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgOptionType = 2,
-						eventEntityContentID = 14037,
-						name = "Eminent Grief",
-						uuid = "993f3060-237d-8114-8fff-2ac1d5b60550",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Event",
-						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						eventArgType = 2,
-						eventSpellID = 44144,
-						name = "Searing Chains",
-						uuid = "1be02f14-25a7-39d4-bb78-630b1b5ebae0",
-						version = 5,
-					},
-				},
-				
 				{
 					data = 
 					{
 						category = "Self",
 						conditionType = 14,
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
+						jobIDList = 
+						{
+							31,
+						},
+						name = "Job",
+						uuid = "ad6ea5a3-1052-525f-b392-4a9db5bd3363",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"dismantle\", 14037)",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "44a1f365-09cf-5150-a6be-cec8f4ba723e",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 2887,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "51e0c74f-eed6-5b2f-a7cb-e56e6cdfb64d",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Dismantle (Eminent Grief)",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "160d1364-dc87-5adc-8fb7-d970d7bfd95c",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_TensorRequiem4_Hotbar_Troubadour",
+						name = "Troubadour",
+						variableTogglesType = 2,
+						conditions = 
+						{
+							{
+								"f032d03a-da61-57a8-8ca3-fba68effec43",
+								true,
+							},
+							{
+								"f6828694-66a3-5be4-9c9e-2ccc77c2daa3",
+								true,
+							},
+							{
+								"e0dba4d9-0e3b-5ecf-9f01-49ceb4f62ce1",
+								true,
+							},
+							{
+								"7c31559d-0cc0-5367-9222-24ce24ea68a4",
+								true,
+							},
+						},
+						uuid = "7d666d23-ebc0-5b11-bfce-3bd66ba43e6d",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "f032d03a-da61-57a8-8ca3-fba68effec43",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							23,
+						},
+						name = "Job",
+						uuid = "f6828694-66a3-5be4-9c9e-2ccc77c2daa3",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "e0dba4d9-0e3b-5ecf-9f01-49ceb4f62ce1",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 7405,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "7c31559d-0cc0-5367-9222-24ce24ea68a4",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Troubadour",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "d83ec9c2-9c1f-5d08-9e80-a65910a188b6",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_TensorMagnum3_Hotbar_Tactician",
+						name = "Tactician",
+						variableTogglesType = 2,
+						conditions = 
+						{
+							{
+								"14fbe212-42b8-5a03-832b-ad36139f98b0",
+								true,
+							},
+							{
+								"13478eca-62a6-5e96-9b2d-e26c2fcce936",
+								true,
+							},
+							{
+								"963b296e-1d3e-5008-af3f-8dab88d6e812",
+								true,
+							},
+							{
+								"695533d7-5b20-530d-880e-3098faaa8741",
+								true,
+							},
+						},
+						uuid = "e65bd0d7-ae84-5c64-985d-d23288b79c71",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "14fbe212-42b8-5a03-832b-ad36139f98b0",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							31,
+						},
+						name = "Job",
+						uuid = "13478eca-62a6-5e96-9b2d-e26c2fcce936",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "963b296e-1d3e-5008-af3f-8dab88d6e812",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 16889,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "695533d7-5b20-530d-880e-3098faaa8741",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Tactician",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "27e5055f-0793-58f6-9d22-6f86c6cba48e",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuDNC3_Hotbar_ShieldSamba",
+						name = "Shield Samba",
+						variableTogglesType = 2,
+						conditions = 
+						{
+							{
+								"018dcf10-97d2-5f26-b0a2-08a69348c9b9",
+								true,
+							},
+							{
+								"0f912d6f-ac57-5cae-a283-73dafad74a96",
+								true,
+							},
+							{
+								"4da3f2c6-f6cf-5364-add2-77a4649ce1ea",
+								true,
+							},
+							{
+								"1215caf9-8e43-5861-84fc-85903fa872e3",
+								true,
+							},
+						},
+						uuid = "cb8b5bce-49c4-5345-a46c-8f3ed966ebc3",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "018dcf10-97d2-5f26-b0a2-08a69348c9b9",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							38,
+						},
+						name = "Job",
+						uuid = "0f912d6f-ac57-5cae-a283-73dafad74a96",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"main\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "4da3f2c6-f6cf-5364-add2-77a4649ce1ea",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 16012,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "1215caf9-8e43-5861-84fc-85903fa872e3",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Shield Samba",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "fd227ca1-341a-5bec-a052-9da62af0ae41",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuPCT3_Hotbar_TemperaCoat",
+						name = "Tempera Coat",
+						variableTogglesType = 2,
+						conditions = 
+						{
+							{
+								"8daabbb0-461b-5300-850f-5a233fd897f2",
+								true,
+							},
+							{
+								"c0138db1-11a9-5115-ae13-7c34bb1e9ad7",
+								true,
+							},
+							{
+								"f1a14f38-452b-580b-b2e0-0a4f2fa8812e",
+								true,
+							},
+							{
+								"b48e597d-9f61-5c03-b2ec-aa54fd8b36fd",
+								true,
+							},
+						},
+						uuid = "cd86450f-4223-5eb6-8017-a5d13f42e9a2",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "8daabbb0-461b-5300-850f-5a233fd897f2",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							42,
+						},
+						name = "Job",
+						uuid = "c0138db1-11a9-5115-ae13-7c34bb1e9ad7",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"tempera\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "f1a14f38-452b-580b-b2e0-0a4f2fa8812e",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 34685,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "b48e597d-9f61-5c03-b2ec-aa54fd8b36fd",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Tempera Coat",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "c6a66ab3-d466-5a38-a02f-f41af01733ce",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuRDM3_Hotbar_MagickBarrier",
+						name = "Magick Barrier",
+						variableTogglesType = 2,
+						conditions = 
+						{
+							{
+								"36ad98dd-64f0-57f7-8b3d-f377493203d2",
+								true,
+							},
+							{
+								"9558ec03-afc8-55e9-8658-07ef9ae2c79b",
+								true,
+							},
+							{
+								"3b123cb9-f525-5fdb-8cdd-a0a2bdc4944a",
+								true,
+							},
+							{
+								"c866ae95-5018-5330-9b93-b1ea1ec45aef",
+								true,
+							},
+						},
+						uuid = "d24fa3c6-0f52-52e7-9301-4aabbdaf07b2",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "36ad98dd-64f0-57f7-8b3d-f377493203d2",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
 						jobIDList = 
 						{
 							35,
 						},
-						name = "Red Mage",
-						uuid = "fea8da52-75b9-81a4-9a30-d93d297ee964",
+						name = "Job",
+						uuid = "9558ec03-afc8-55e9-8658-07ef9ae2c79b",
 						version = 5,
 					},
 				},
-				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"barrier\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "3b123cb9-f525-5fdb-8cdd-a0a2bdc4944a",
+						version = 5,
+					},
+				},
 				{
 					data = 
 					{
@@ -2968,32 +2136,583 @@ local tbl =
 						category = "Self",
 						comparator = 2,
 						conditionType = 4,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Magick Barrier ready",
-						uuid = "913a2a0c-7188-ac4f-bbcd-3fc5701bf205",
-						version = 5,
-					},
-				},
-				
-				{
-					data = 
-					{
-						category = "Lua",
-						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player or not eventArgs or eventArgs.spellID ~= 44144 then\n    return false\nend\n\nlocal timer = tonumber(TensorReactions_CurrentCombatTimer) or 0\ndata.quantum40_extra_magick_searing = data.quantum40_extra_magick_searing or {}\nlocal state = data.quantum40_extra_magick_searing\n\nif state.lastTimer ~= nil and timer < state.lastTimer then\n    state.count = 0\n    state.lastTimer = nil\nend\n\nif state.lastTimer ~= nil and math.abs(timer - state.lastTimer) < 1.0 then\n    return false\nend\n\nstate.lastTimer = timer\nstate.count = (state.count or 0) + 1\nreturn state.count == 2",
 						dequeueIfLuaFalse = true,
-						displayPath = "Quantum40/Mitigations/Extra",
-						name = "Second Searing Chains",
-						uuid = "b988ca7f-df68-631c-9266-b895e8029f5a",
+						name = "Ready",
+						uuid = "c866ae95-5018-5330-9b93-b1ea1ec45aef",
 						version = 5,
 					},
 				},
 			},
-			displayPath = "Quantum40/Mitigations/Extra",
-			eventType = 2,
-			name = "[Quantum40] Searing Chains 2 - Extra Magick Barrier",
-			throttleTime = 5000,
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Magick Barrier",
+			throttleTime = 200,
 			timeout = 3,
-			uuid = "4e40bac9-1b1e-cd74-abcb-76cfc4bb3894",
+			uuid = "74652a7c-b3d7-5076-a89f-d3f40af0ce1d",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuPLD3_Tankbar_Reprisal",
+						name = "Reprisal",
+						variableTogglesType = 3,
+						conditions = 
+						{
+							{
+								"bff30b2f-a835-548f-bb66-7249aa8540be",
+								true,
+							},
+							{
+								"e3cb8906-673e-5657-8294-b21e7c5f34ec",
+								true,
+							},
+							{
+								"2c9da130-75da-50a9-a5d1-b81b5408b462",
+								true,
+							},
+							{
+								"0009e9ac-c428-5c56-a13e-425ba52f36a6",
+								true,
+							},
+						},
+						uuid = "726fcdc5-324e-5907-afff-76defe5447a7",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "bff30b2f-a835-548f-bb66-7249aa8540be",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							19,
+							21,
+							32,
+							37,
+						},
+						name = "Job",
+						uuid = "e3cb8906-673e-5657-8294-b21e7c5f34ec",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"reprisal\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "2c9da130-75da-50a9-a5d1-b81b5408b462",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 7535,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "0009e9ac-c428-5c56-a13e-425ba52f36a6",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Reprisal",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "11317ee7-d4d9-515f-9173-9ec29b361178",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuGNB3_Tankbar_HeartOfLight",
+						name = "Heart of Light",
+						variableTogglesType = 3,
+						conditions = 
+						{
+							{
+								"1b2dac92-d7bc-5310-aa13-b2b0c38292d6",
+								true,
+							},
+							{
+								"e61862cd-5cab-5f92-9a4c-dbf11dae3c22",
+								true,
+							},
+							{
+								"92343628-7e57-5c6a-be7f-4b29c9f8d2d1",
+								true,
+							},
+							{
+								"a341b947-9523-597b-90f9-24dc25b4e4b9",
+								true,
+							},
+						},
+						uuid = "2f57f15f-0486-542f-899c-dc6062966ae5",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "1b2dac92-d7bc-5310-aa13-b2b0c38292d6",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							37,
+						},
+						name = "Job",
+						uuid = "e61862cd-5cab-5f92-9a4c-dbf11dae3c22",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"tankParty\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "92343628-7e57-5c6a-be7f-4b29c9f8d2d1",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 16160,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "a341b947-9523-597b-90f9-24dc25b4e4b9",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Heart of Light",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "4f13f09b-81f0-57ff-899c-65bb34ed8091",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuDRK3_Tankbar_DarkMissionary",
+						name = "Dark Missionary",
+						variableTogglesType = 3,
+						conditions = 
+						{
+							{
+								"89b837ed-7106-5f19-836a-d5d346e27787",
+								true,
+							},
+							{
+								"10fb602f-aaca-5534-abd6-e1cbaf4f2881",
+								true,
+							},
+							{
+								"6f5ff6d9-249c-58a7-9e78-6a13141c58eb",
+								true,
+							},
+							{
+								"6132667c-e633-542b-bb9f-bf45b1669984",
+								true,
+							},
+						},
+						uuid = "d823cdad-b025-59ea-8936-f5b644c64fb0",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "89b837ed-7106-5f19-836a-d5d346e27787",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							32,
+						},
+						name = "Job",
+						uuid = "10fb602f-aaca-5534-abd6-e1cbaf4f2881",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"tankParty\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "6f5ff6d9-249c-58a7-9e78-6a13141c58eb",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 16471,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "6132667c-e633-542b-bb9f-bf45b1669984",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Dark Missionary",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "59e40fec-3548-5ac6-bcf7-1af4ad83d878",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuWAR3_Tankbar_ShakeItOff",
+						name = "Shake It Off",
+						variableTogglesType = 3,
+						conditions = 
+						{
+							{
+								"f3734b53-1234-5f65-8b40-c2a15c918d8b",
+								true,
+							},
+							{
+								"8743e196-e85e-5b90-83d3-9e3cbe95aa03",
+								true,
+							},
+							{
+								"dd88820d-6088-55bb-8ba4-b45e544b6897",
+								true,
+							},
+							{
+								"7f79de64-3002-565b-98b6-1cc3cd378411",
+								true,
+							},
+						},
+						uuid = "b4752710-11a2-5673-a3aa-46ff5e1c2749",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "f3734b53-1234-5f65-8b40-c2a15c918d8b",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							21,
+						},
+						name = "Job",
+						uuid = "8743e196-e85e-5b90-83d3-9e3cbe95aa03",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"tankShield\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "dd88820d-6088-55bb-8ba4-b45e544b6897",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 7388,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "7f79de64-3002-565b-98b6-1cc3cd378411",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Shake It Off",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "31519371-c107-50cf-a1b8-b2b3fdd67d7b",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "ACR",
+						gVar = "ACR_RikuPLD3_Tankbar_DivineVeil",
+						name = "Divine Veil",
+						variableTogglesType = 3,
+						conditions = 
+						{
+							{
+								"0ba346de-196e-5022-8055-f86b32fbe1ea",
+								true,
+							},
+							{
+								"fa1d657a-d4b8-5469-bdf0-714f2948c43b",
+								true,
+							},
+							{
+								"3f81c425-c416-55bd-b52d-83012427b3d4",
+								true,
+							},
+							{
+								"ac5c6488-7693-5c54-a8f8-42ee13c70366",
+								true,
+							},
+						},
+						uuid = "64aa4119-77b3-5cb9-ba3c-851592131847",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "0ba346de-196e-5022-8055-f86b32fbe1ea",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						dequeueIfLuaFalse = true,
+						jobIDList = 
+						{
+							19,
+						},
+						name = "Job",
+						uuid = "fa1d657a-d4b8-5469-bdf0-714f2948c43b",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and Q40RoleConfig.mitDue(\"tankShield\")",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "3f81c425-c416-55bd-b52d-83012427b3d4",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						actionCDValue = 1,
+						actionID = 3540,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						name = "Ready",
+						uuid = "ac5c6488-7693-5c54-a8f8-42ee13c70366",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Mitigation - Divine Veil",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "d4f42425-d63c-5059-b9a0-c66a0d4663be",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.q40potionCalled = true\nTensorCore.addAlertText(5000, \"USE PILGRIM'S POTION\", 1, 2, true, 75)\nself.used = true",
+						name = "Potion callout",
+						conditions = 
+						{
+							{
+								"0b1c0cf0-e6c9-547c-bd14-8bfa90d43af0",
+								true,
+							},
+							{
+								"f10909dc-a32f-55f2-86ff-f3d01c81b61f",
+								true,
+							},
+						},
+						uuid = "d1bd720b-86c7-56a2-b144-0947cacedcfc",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "0b1c0cf0-e6c9-547c-bd14-8bfa90d43af0",
+						version = 5,
+					},
+				},
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local t = tonumber(TensorReactions_CurrentCombatTimer) or 0\nif t < 449.5 or t > 455 or data.q40potionCalled then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.alive == true and Q40RoleConfig ~= nil and Q40RoleConfig.mitSlot ~= nil and Q40RoleConfig.mitSlot() ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Planned time and role",
+						uuid = "f10909dc-a32f-55f2-86ff-f3d01c81b61f",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Mitigations",
+			name = "[Quantum40] Searing Chains 3 - Pilgrim's Potion callout",
+			throttleTime = 200,
+			timeout = 3,
+			uuid = "3d28420e-21be-57d6-b968-cd21c385f71e",
 			version = 2.1,
 		},
 	},
@@ -6082,7 +5801,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- dps: 1 = spot by job, 2 = melee spot, 3 = ranged spot (only used on DPS jobs)\n-- flame: 1 = off, 2 = 1 merge, 3 = 2 merge, 4 = 3 merge with the healer east, 5 = 3 merge with the ranged east\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal C = {dps = 1, flame = 5, path = folder .. [[Q40.Roles.lua]]}\nif FileExists(C.path) then\n    local saved = FileLoad(C.path)\n    if type(saved) == \"table\" then\n        if saved.dps == 1 or saved.dps == 2 or saved.dps == 3 then C.dps = saved.dps end\n        for i = 1, 5 do if saved.flame == i then C.flame = i end end\n    end\nend\nfunction C.save()\n    if not FolderExists(folder) then FolderCreate(folder) end\n    FileSave(C.path, {dps = C.dps, flame = C.flame})\nend\nfunction C.jobKind(j)\n    if j == 19 or j == 21 or j == 32 or j == 37 then return \"tank\" end\n    if j == 24 or j == 28 or j == 33 or j == 40 then return \"healer\" end\n    if j == 20 or j == 22 or j == 30 or j == 34 or j == 39 or j == 41 then return \"melee\" end\n    return \"ranged\"\nend\nfunction C.kind(j)\n    local k = C.jobKind(j)\n    if k == \"melee\" or k == \"ranged\" then\n        if C.dps == 2 then return \"melee\" end\n        if C.dps == 3 then return \"ranged\" end\n    end\n    return k\nend\n-- The party is read from nearby players: this duty only holds the party, and the party list can miss members.\nfunction C.players()\n    local out, seen = {}, {}\n    local function add(e) if e and e.id and not seen[e.id] then seen[e.id] = true; out[#out + 1] = e end end\n    add(TensorCore.mGetPlayer())\n    for _, e in pairs(TensorCore.entityList(\"chartype=4\") or {}) do add(e) end\n    return out\nend\nfunction C.isMember(id)\n    for _, e in ipairs(C.players()) do if e.id == id then return true end end\n    return false\nend\n-- Role per player ID. Tank and healer follow from the job. On DPS your own spot decides and the other DPS gets the other spot.\n-- On tank or healer the two DPS follow from their job; two of the same kind need the \"Melee spot\" choice (C.meleeID).\n-- Second result: the two DPS when that choice is needed.\nfunction C.roles()\n    local p = TensorCore.mGetPlayer()\n    local out, dps = {}, {}\n    for _, e in ipairs(C.players()) do\n        if e.job and e.job > 0 then\n            local k = C.jobKind(e.job)\n            if k == \"tank\" or k == \"healer\" then out[e.id] = k else dps[#dps + 1] = {id = e.id, name = e.name, kind = k} end\n        end\n    end\n    if #dps ~= 2 then\n        for _, d in ipairs(dps) do out[d.id] = p and d.id == p.id and C.kind(p.job) or d.kind end\n        return out\n    end\n    local a, b = dps[1], dps[2]\n    if p and (a.id == p.id or b.id == p.id) then\n        local mine = C.kind(p.job)\n        out[p.id] = mine\n        out[a.id == p.id and b.id or a.id] = mine == \"melee\" and \"ranged\" or \"melee\"\n    elseif a.kind ~= b.kind then\n        out[a.id], out[b.id] = a.kind, b.kind\n    else\n        if C.meleeID == a.id or C.meleeID == b.id then\n            out[a.id] = C.meleeID == a.id and \"melee\" or \"ranged\"\n            out[b.id] = C.meleeID == b.id and \"melee\" or \"ranged\"\n        end\n        return out, dps\n    end\n    return out\nend\n-- Fevered Flame: which adds a role tags (in order) and the callout for it.\nlocal tags = {\n    [2] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG NE ADD\", \"NE\"}, healer = {\"WAIT 1 GCD - TAG SW ADD\", \"SW\"}, ranged = {\"TAG SE, THEN MIDDLE ADD\", \"SE\", \"MID\"}},\n    [3] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG SW ADD\", \"SW\"}, healer = {\"TAG MIDDLE ADD\", \"MID\"}, ranged = {\"TAG NE - SE AFTER 3 GCDS\", \"NE\", \"SE\"}},\n    [4] = {tank = {\"TAG MIDDLE ADD\", \"MID\"}, melee = {\"TAG SW ADD\", \"SW\"}, ranged = {\"TAG NW ADD\", \"NW\"}, healer = {\"TAG SE AND NE ADDS\", \"SE\", \"NE\"}},\n}\ntags[5] = {tank = tags[4].tank, melee = tags[4].melee, healer = tags[4].ranged, ranged = tags[4].healer}\nfunction C.flameTags(kind) return tags[C.flame] and tags[C.flame][kind] end\n-- Where to stand, relative to the middle; nil when this role is done.\n-- a: popped(corner), merged(corner, ...), mine(corner), x(corner), z(corner)\nfunction C.flameSpot(kind, a)\n    if C.flame == 2 then\n        if kind == \"tank\" or kind == \"melee\" then\n            if a.popped(\"NW\") and a.popped(\"NE\") then return nil end\n            if not a.merged(\"NW\", \"NE\") then if kind == \"tank\" then return 10.1, -7.2 end return -2.9, -12.9 end\n            -- The merged add keeps either tether: tank pops it in the puddle north of the middle, melee in the west one.\n            if kind == \"melee\" then return -14.2, -2 end\n            if a.mine(\"NW\") then return 5.4, 0 end\n            return 10.1, -7.2\n        elseif kind == \"healer\" then\n            if a.popped(\"SW\") then return nil end\n            return -.9, 12.5\n        end\n        if a.popped(\"MID\") then return nil end\n        if a.popped(\"SE\") and a.z(\"MID\") > 5 then return -9, 13.2 end\n        if a.popped(\"SE\") and a.x(\"MID\") > 10 then return 15.5, 8.5 end\n        return 18.5, 0\n    elseif C.flame == 3 then\n        if kind == \"healer\" then\n            if a.popped(\"MID\") then return nil end\n            return 6.7, -6.6\n        elseif kind == \"ranged\" then\n            if a.popped(\"NE\") and a.popped(\"SE\") then return nil end\n            if a.merged(\"NE\", \"SE\") then return -11.5, 5.2 end\n            return -1.1, 8.8\n        end\n        if a.popped(\"NW\") and a.popped(\"SW\") then return nil end\n        if a.merged(\"NW\", \"SW\") then return -5.7, -6.9 end\n        if kind == \"tank\" then return -12.5, 6.5 end\n        return -10.3, -13.6\n    end\n    local east = C.flame == 4 and \"healer\" or \"ranged\"\n    if kind == east then\n        if a.popped(\"SE\") and a.popped(\"NE\") then\n            if a.popped(\"MID\") then return nil end\n            return 6.1, 3.9\n        end\n        if a.popped(\"SE\") then return 18.5, 13.8 end\n        return 18.5, .5\n    end\n    if a.popped(\"MID\") and a.popped(\"SW\") and a.popped(\"NW\") then return nil end\n    if a.merged(\"MID\", \"SW\", \"NW\") then\n        -- Final spot once the big add is far enough east, or when you already ran there.\n        local p = TensorCore.mGetPlayer()\n        if a.x(\"MID\") > 2 or (p and p.pos.x > -587 and p.pos.z < -309) then return 16.5, -12.9 end\n        return 10.2, -5.4\n    end\n    if kind == \"tank\" then return -18.5, -.4 end\n    if kind == \"melee\" then return -6.9, -13.8 end\n    return -6.8, 13.8\nend\nQ40RoleConfig = C\nself.used = true",
+						actionLua = "-- dps: 1 = spot by job, 2 = melee spot, 3 = ranged spot (only used on DPS jobs)\n-- flame: 1 = off, 2 = 1 merge, 3 = 2 merge, 4 = 3 merge with the healer east, 5 = 3 merge with the ranged east\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\n-- mit (DPS mitigation): 1 = off, 2 = by job, 3 = melee, 4 = caster / physical ranged, 5 = extra only. mitTank: tank mitigation on/off\nlocal C = {dps = 1, flame = 5, mit = 2, mitTank = true, path = folder .. [[Q40.Roles.lua]]}\nif FileExists(C.path) then\n    local saved = FileLoad(C.path)\n    if type(saved) == \"table\" then\n        if saved.dps == 1 or saved.dps == 2 or saved.dps == 3 then C.dps = saved.dps end\n        for i = 1, 5 do\n            if saved.flame == i then C.flame = i end\n            if saved.mit == i then C.mit = i end\n        end\n        if type(saved.mitTank) == \"boolean\" then C.mitTank = saved.mitTank end\n    end\nend\nfunction C.save()\n    if not FolderExists(folder) then FolderCreate(folder) end\n    FileSave(C.path, {dps = C.dps, flame = C.flame, mit = C.mit, mitTank = C.mitTank})\nend\nfunction C.jobKind(j)\n    if j == 19 or j == 21 or j == 32 or j == 37 then return \"tank\" end\n    if j == 24 or j == 28 or j == 33 or j == 40 then return \"healer\" end\n    if j == 20 or j == 22 or j == 30 or j == 34 or j == 39 or j == 41 then return \"melee\" end\n    return \"ranged\"\nend\nfunction C.kind(j)\n    local k = C.jobKind(j)\n    if k == \"melee\" or k == \"ranged\" then\n        if C.dps == 2 then return \"melee\" end\n        if C.dps == 3 then return \"ranged\" end\n    end\n    return k\nend\n-- The party is read from nearby players: this duty only holds the party, and the party list can miss members.\nfunction C.players()\n    local out, seen = {}, {}\n    local function add(e) if e and e.id and not seen[e.id] then seen[e.id] = true; out[#out + 1] = e end end\n    add(TensorCore.mGetPlayer())\n    for _, e in pairs(TensorCore.entityList(\"chartype=4\") or {}) do add(e) end\n    return out\nend\nfunction C.isMember(id)\n    for _, e in ipairs(C.players()) do if e.id == id then return true end end\n    return false\nend\n-- Role per player ID. Tank and healer follow from the job. On DPS your own spot decides and the other DPS gets the other spot.\n-- On tank or healer the two DPS follow from their job; two of the same kind need the \"Melee spot\" choice (C.meleeID).\n-- Second result: the two DPS when that choice is needed.\nfunction C.roles()\n    local p = TensorCore.mGetPlayer()\n    local out, dps = {}, {}\n    for _, e in ipairs(C.players()) do\n        if e.job and e.job > 0 then\n            local k = C.jobKind(e.job)\n            if k == \"tank\" or k == \"healer\" then out[e.id] = k else dps[#dps + 1] = {id = e.id, name = e.name, kind = k} end\n        end\n    end\n    if #dps ~= 2 then\n        for _, d in ipairs(dps) do out[d.id] = p and d.id == p.id and C.kind(p.job) or d.kind end\n        return out\n    end\n    local a, b = dps[1], dps[2]\n    if p and (a.id == p.id or b.id == p.id) then\n        local mine = C.kind(p.job)\n        out[p.id] = mine\n        out[a.id == p.id and b.id or a.id] = mine == \"melee\" and \"ranged\" or \"melee\"\n    elseif a.kind ~= b.kind then\n        out[a.id], out[b.id] = a.kind, b.kind\n    else\n        if C.meleeID == a.id or C.meleeID == b.id then\n            out[a.id] = C.meleeID == a.id and \"melee\" or \"ranged\"\n            out[b.id] = C.meleeID == b.id and \"melee\" or \"ranged\"\n        end\n        return out, dps\n    end\n    return out\nend\n-- Fevered Flame: which adds a role tags (in order) and the callout for it.\nlocal tags = {\n    [2] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG NE ADD\", \"NE\"}, healer = {\"WAIT 1 GCD - TAG SW ADD\", \"SW\"}, ranged = {\"TAG SE, THEN MIDDLE ADD\", \"SE\", \"MID\"}},\n    [3] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG SW ADD\", \"SW\"}, healer = {\"TAG MIDDLE ADD\", \"MID\"}, ranged = {\"TAG NE - SE AFTER 3 GCDS\", \"NE\", \"SE\"}},\n    [4] = {tank = {\"TAG MIDDLE ADD\", \"MID\"}, melee = {\"TAG SW ADD\", \"SW\"}, ranged = {\"TAG NW ADD\", \"NW\"}, healer = {\"TAG SE AND NE ADDS\", \"SE\", \"NE\"}},\n}\ntags[5] = {tank = tags[4].tank, melee = tags[4].melee, healer = tags[4].ranged, ranged = tags[4].healer}\nfunction C.flameTags(kind) return tags[C.flame] and tags[C.flame][kind] end\n-- Where to stand, relative to the middle; nil when this role is done.\n-- a: popped(corner), merged(corner, ...), mine(corner), x(corner), z(corner)\nfunction C.flameSpot(kind, a)\n    if C.flame == 2 then\n        if kind == \"tank\" or kind == \"melee\" then\n            if a.popped(\"NW\") and a.popped(\"NE\") then return nil end\n            if not a.merged(\"NW\", \"NE\") then if kind == \"tank\" then return 10.1, -7.2 end return -2.9, -12.9 end\n            -- The merged add keeps either tether: tank pops it in the puddle north of the middle, melee in the west one.\n            if kind == \"melee\" then return -14.2, -2 end\n            if a.mine(\"NW\") then return 5.4, 0 end\n            return 10.1, -7.2\n        elseif kind == \"healer\" then\n            if a.popped(\"SW\") then return nil end\n            return -.9, 12.5\n        end\n        if a.popped(\"MID\") then return nil end\n        if a.popped(\"SE\") and a.z(\"MID\") > 5 then return -9, 13.2 end\n        if a.popped(\"SE\") and a.x(\"MID\") > 10 then return 15.5, 8.5 end\n        return 18.5, 0\n    elseif C.flame == 3 then\n        if kind == \"healer\" then\n            if a.popped(\"MID\") then return nil end\n            return 6.7, -6.6\n        elseif kind == \"ranged\" then\n            if a.popped(\"NE\") and a.popped(\"SE\") then return nil end\n            if a.merged(\"NE\", \"SE\") then return -11.5, 5.2 end\n            return -1.1, 8.8\n        end\n        if a.popped(\"NW\") and a.popped(\"SW\") then return nil end\n        if a.merged(\"NW\", \"SW\") then return -5.7, -6.9 end\n        if kind == \"tank\" then return -12.5, 6.5 end\n        return -10.3, -13.6\n    end\n    local east = C.flame == 4 and \"healer\" or \"ranged\"\n    if kind == east then\n        if a.popped(\"SE\") and a.popped(\"NE\") then\n            if a.popped(\"MID\") then return nil end\n            return 6.1, 3.9\n        end\n        if a.popped(\"SE\") then return 18.5, 13.8 end\n        return 18.5, .5\n    end\n    if a.popped(\"MID\") and a.popped(\"SW\") and a.popped(\"NW\") then return nil end\n    if a.merged(\"MID\", \"SW\", \"NW\") then\n        -- Final spot once the big add is far enough east, or when you already ran there.\n        local p = TensorCore.mGetPlayer()\n        if a.x(\"MID\") > 2 or (p and p.pos.x > -587 and p.pos.z < -309) then return 16.5, -12.9 end\n        return 10.2, -5.4\n    end\n    if kind == \"tank\" then return -18.5, -.4 end\n    if kind == \"melee\" then return -6.9, -13.8 end\n    return -6.8, 13.8\nend\n-- Mitigation plan (Quantum Mitigations sheet 1.2). Times are combat seconds {from, to, boss}, set from logged pulls so the\n-- effect covers the hit. 14037 = Eminent Grief, 14038 = Devoured Eater.\nlocal GRIEF, EATER = 14037, 14038\nlocal plan = {\n    melee = {{84, 91.8, GRIEF}, {260, 268.3, GRIEF}, {423, 430.8, GRIEF}, {534, 541.5, EATER}},\n    caster = {{38, 44.5, GRIEF}, {139, 144.6, EATER}, {286, 293.6, GRIEF}, {403, 410.5, GRIEF}, {534, 541.5, EATER}},\n    dismantle = {{84, 91.8, GRIEF}, {260, 268.3, GRIEF}, {423, 430.8, GRIEF}},\n    tempera = {{84, 91.8}, {260, 268.3}, {366, 372}, {448, 455}},\n    barrier = {{38, 44.5}, {286.5, 293.6}, {403, 410.5}},\n    reprisal = {{78, 91}, {139, 144.6}, {260, 268.3}, {334, 340}, {423, 430.8}, {534, 541.5}},\n    tankParty = {{38, 44.5}, {139, 144.6}, {260, 268.3}, {366, 372}, {534, 541.5}},\n    tankShield = {{38, 44.5}, {139, 144.6}, {260, 268.3}, {373.5, 380}, {534, 541.5}},\n}\nlocal mainNames = {[23] = \"Troubadour\", [31] = \"Tactician\", [38] = \"Shield Samba\"}\nlocal extraNames = {[31] = \"Dismantle\", [35] = \"Magick Barrier\", [42] = \"Tempera Coat\"}\nfunction C.isPhysRanged(j) return mainNames[j] ~= nil end\nfunction C.mainMit(j)\n    return mainNames[j] or (C.jobKind(j) == \"melee\" and \"Feint\" or \"Addle\")\nend\nfunction C.extraMit(j) return extraNames[j] end\n-- Which column you play: \"tank\", \"melee\", \"caster\", \"extra\" or nil (off, and healers).\n-- By job, a physical ranged takes the column the other DPS does not fill.\nfunction C.mitSlot()\n    local p = TensorCore.mGetPlayer()\n    if not p then return nil end\n    local k = C.jobKind(p.job)\n    if k == \"healer\" then return nil end\n    if k == \"tank\" then return C.mitTank and \"tank\" or nil end\n    if C.mit == 1 then return nil end\n    if C.mit == 3 then return \"melee\" end\n    if C.mit == 4 then return \"caster\" end\n    if C.mit == 5 then return \"extra\" end\n    if k == \"melee\" then return \"melee\" end\n    if not C.isPhysRanged(p.job) then return \"caster\" end\n    for _, e in ipairs(C.players()) do\n        if e.id ~= p.id and e.job and e.job > 0 then\n            if C.jobKind(e.job) == \"melee\" then return \"caster\" end\n            if C.isPhysRanged(e.job) and e.id < p.id then return \"caster\" end\n        end\n    end\n    return \"melee\"\nend\n-- kind: \"main\" (Feint, Addle or the physical ranged party mitigation) or a plan name above. boss: only when aimed at that boss.\nfunction C.mitDue(kind, boss)\n    local now = tonumber(TensorReactions_CurrentCombatTimer) or 0\n    local function due(list)\n        for _, w in ipairs(list or {}) do\n            if now >= w[1] and now <= w[2] and (boss == nil or w[3] == boss) then return true end\n        end\n        return false\n    end\n    if kind == \"main\" then\n        if not (due(plan.melee) or due(plan.caster)) then return false end\n    elseif not due(plan[kind]) then\n        return false\n    end\n    local p = TensorCore.mGetPlayer()\n    if not p or not p.alive then return false end\n    local slot = C.mitSlot()\n    if slot == nil then return false end\n    if kind == \"main\" then return (slot == \"melee\" or slot == \"caster\") and due(plan[slot]) end\n    if kind == \"reprisal\" or kind == \"tankParty\" or kind == \"tankShield\" then return slot == \"tank\" end\n    return slot ~= \"tank\"\nend\nQ40RoleConfig = C\nself.used = true",
 						conditions = 
 						{
 							
@@ -6122,7 +5841,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return Q40RoleConfig == nil or Q40RoleConfig.roles == nil",
+						conditionLua = "return Q40RoleConfig == nil or Q40RoleConfig.mitDue == nil",
 						dequeueIfLuaFalse = true,
 						name = "Roles not loaded",
 						uuid = "dcdde4fe-189b-1a62-b14d-12aa3f07ced2",
@@ -6149,7 +5868,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local C = Q40RoleConfig\nlocal p = TensorCore.mGetPlayer()\nlocal job = C.jobKind(p.job)\nif GUI:Begin(\"Q40 - Spots and strategy\", true, GUI.WindowFlags_AlwaysAutoResize) then\n    GUI:PushItemWidth(240)\n    if job == \"melee\" or job == \"ranged\" then\n        GUI:Text(\"DPS spot\")\n        local v = GUI:Combo(\"##Q40_dps_spot\", C.dps, {\"By job\", \"Melee spot\", \"Ranged spot\"}, 3)\n        if v ~= C.dps and (v == 1 or v == 2 or v == 3) then C.dps = v; C.save() end\n        if C.kind(p.job) == \"melee\" then GUI:Text(\"Bounds: north / east, tower NE\") else GUI:Text(\"Bounds: south / west, tower SW\") end\n        local same = 0\n        for _, e in ipairs(C.players()) do\n            if e.id ~= p.id and C.jobKind(e.job) == job then same = same + 1 end\n        end\n        if same > 0 then GUI:Text(\"Two \" .. job .. \" DPS: agree who takes which spot.\") end\n        GUI:Separator()\n    else\n        local _, pair = C.roles()\n        if pair then\n            table.sort(pair, function(l, r) return l.id < r.id end)\n            GUI:Text(\"Melee spot\")\n            local at = 1\n            for i = 1, 2 do if pair[i].id == C.meleeID then at = i + 1 end end\n            local v = GUI:Combo(\"##Q40_melee_spot\", at, {\"Not set\", tostring(pair[1].name), tostring(pair[2].name)}, 3)\n            if v ~= at and (v == 1 or v == 2 or v == 3) then C.meleeID = v > 1 and pair[v - 1].id or nil end\n            GUI:Separator()\n        end\n    end\n    GUI:Text(\"Fevered Flame\")\n    local f = GUI:Combo(\"##Q40_flame\", C.flame, {\"Off\", \"1 merge\", \"2 merge\", \"3 merge (healer east)\", \"3 merge (ranged east)\"}, 5)\n    if f ~= C.flame and (f == 1 or f == 2 or f == 3 or f == 4 or f == 5) then C.flame = f; C.save() end\n    local t = C.flameTags(C.kind(p.job))\n    if t then GUI:Text(\"You: \" .. t[1]) end\n    GUI:PopItemWidth()\nend\nGUI:End()\nself.used = true",
+						actionLua = "local C = Q40RoleConfig\nlocal p = TensorCore.mGetPlayer()\nlocal job = C.jobKind(p.job)\nif GUI:Begin(\"Q40 - Spots and strategy\", true, GUI.WindowFlags_AlwaysAutoResize) then\n    GUI:PushItemWidth(240)\n    if job == \"melee\" or job == \"ranged\" then\n        GUI:Text(\"DPS spot\")\n        local v = GUI:Combo(\"##Q40_dps_spot\", C.dps, {\"By job\", \"Melee spot\", \"Ranged spot\"}, 3)\n        if v ~= C.dps and (v == 1 or v == 2 or v == 3) then C.dps = v; C.save() end\n        if C.kind(p.job) == \"melee\" then GUI:Text(\"Bounds: north / east, tower NE\") else GUI:Text(\"Bounds: south / west, tower SW\") end\n        local same = 0\n        for _, e in ipairs(C.players()) do\n            if e.id ~= p.id and C.jobKind(e.job) == job then same = same + 1 end\n        end\n        if same > 0 then GUI:Text(\"Two \" .. job .. \" DPS: agree who takes which spot.\") end\n        GUI:Separator()\n    else\n        local _, pair = C.roles()\n        if pair then\n            table.sort(pair, function(l, r) return l.id < r.id end)\n            GUI:Text(\"Melee spot\")\n            local at = 1\n            for i = 1, 2 do if pair[i].id == C.meleeID then at = i + 1 end end\n            local v = GUI:Combo(\"##Q40_melee_spot\", at, {\"Not set\", tostring(pair[1].name), tostring(pair[2].name)}, 3)\n            if v ~= at and (v == 1 or v == 2 or v == 3) then C.meleeID = v > 1 and pair[v - 1].id or nil end\n            GUI:Separator()\n        end\n    end\n    GUI:Text(\"Fevered Flame\")\n    local f = GUI:Combo(\"##Q40_flame\", C.flame, {\"Off\", \"1 merge\", \"2 merge\", \"3 merge (healer east)\", \"3 merge (ranged east)\"}, 5)\n    if f ~= C.flame and (f == 1 or f == 2 or f == 3 or f == 4 or f == 5) then C.flame = f; C.save() end\n    local t = C.flameTags(C.kind(p.job))\n    if t then GUI:Text(\"You: \" .. t[1]) end\n    if job == \"tank\" then\n        GUI:Separator()\n        GUI:Text(\"Mitigation\")\n        local at = C.mitTank and 2 or 1\n        local v = GUI:Combo(\"##Q40_mit_tank\", at, {\"Off\", \"Tank\"}, 2)\n        if v ~= at and (v == 1 or v == 2) then C.mitTank = v == 2; C.save() end\n        if C.mitTank then GUI:Text(\"You: Reprisal and party mitigation\") end\n    elseif job ~= \"healer\" then\n        GUI:Separator()\n        GUI:Text(\"Mitigation\")\n        local v = GUI:Combo(\"##Q40_mit\", C.mit, {\"Off\", \"By job\", \"Melee\", \"Caster / phys ranged\", \"Extra only\"}, 5)\n        if v ~= C.mit and (v == 1 or v == 2 or v == 3 or v == 4 or v == 5) then C.mit = v; C.save() end\n        local slot, extra = C.mitSlot(), C.extraMit(p.job)\n        if slot == \"melee\" then GUI:Text(\"You: \" .. C.mainMit(p.job) .. \" on Spinelash 1-3, Unholy Darkness 3\")\n        elseif slot == \"caster\" then GUI:Text(\"You: \" .. C.mainMit(p.job) .. \" on Abyssal Sun 1-2, Unholy Darkness 1 and 3, Searing Chains 2\") end\n        if slot and extra then GUI:Text(\"Extra: \" .. extra)\n        elseif slot == \"extra\" then GUI:Text(\"Your job has no extra mitigation.\") end\n    end\n    GUI:PopItemWidth()\nend\nGUI:End()\nself.used = true",
 						conditions = 
 						{
 							
@@ -6207,7 +5926,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.roles ~= nil and TensorCore.mGetPlayer() ~= nil",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.mitDue ~= nil and TensorCore.mGetPlayer() ~= nil",
 						dequeueIfLuaFalse = true,
 						name = "Roles loaded",
 						uuid = "63d48880-000a-d46c-82d1-a52071fdf582",

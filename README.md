@@ -308,6 +308,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Q40
 
+- Mitigations are now used automatically by role, following the Quantum Mitigations sheet: Feint, Addle, physical ranged party mitigation, Dismantle, Tempera Coat, Magick Barrier, and the tank's Reprisal and party mitigation. Pick your role or Off in the "Q40 - Spots and strategy" window; a caster playing as a fake melee can pick Melee. It is on by default, including for tanks. Healers are not included. (29-12-2026)
+- Feint, Addle and Dismantle now go on the correct boss (Eminent Grief or Devoured Eater), whichever one you have targeted, and the Pilgrim's Potion callout and Magick Barrier now come before the hit. (29-12-2026)
 - The Sin Bearer pass order now follows the DPS spots chosen in the "Q40 - Spots and strategy" window, so it also works with two melee or two ranged DPS. In that case, tanks and healers can pick who takes the melee spot in the same window. (29-12-2026)
 - The Sin Bearer count, Doom Esuna alert, "STACK WITH PARTNER" call and Shackled Abilities and Shackled Healing circles now also show when the party list is incomplete. (29-12-2026)
 - New "Q40 - Spots and strategy" window, shown in the duty while out of combat. DPS pick their spot, and everyone can pick the Fevered Flame strategy: Off, 1 merge, 2 merge, or 3 merge with the healer or the ranged going east (default: ranged east). (29-12-2026)
@@ -316,10 +318,6 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - Spinelash: the stack behind the tank is now left after the first Bounds, right after the second, and middle after that. (29-12-2026)
 - The Exacrystal waymark callout now also says the direction, for example "2 (SE)". Tower, Blade and chain guidance follow your chosen spot. (29-12-2026)
 - The partner stack circle and countdown now also show when the party list is incomplete. The "NO DEBUFF" alert repeats at most once every 5 seconds. (29-12-2026)
-- Updated for the new TensorReactions buff event. The healer Doom Esuna alert, Shackled Abilities capture and Stillness tracking now react only when the status is gained, so cleansing Doom no longer repeats the Esuna alert. (08-12-2026)
-- Q40 reactions for other duties no longer wait in the queue. (27-11-2026)
-
-- Cleaned up leftover settings-path code in the Q40 settings and setup reactions and made the Assist Enabled check return a strict true/false. (22-11-2026)
 
 ### Mount Rokkon
 
