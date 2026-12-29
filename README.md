@@ -385,7 +385,13 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 - AA AutoSim: burst now leans toward the final wings so they die before their casts finish. Adjust it with the new "Final wing priority (%)" slider (default 15, 0 turns it off). It also no longer saves anything for after Tidal Wave. (15-12-2026)
 - AA AutoSim: it now plans for a kill around 655s and corrects that at every phase change, instead of assuming about 8:30. It no longer treats the final wings as the end of the fight, so it should stop spending everything too early there. It also plans for hitting several enemies during the adds and when the Heart is up, and party buffs now count for +10% by default, in windows that follow Shinryu's return after the adds. Settings you changed yourself are kept. (15-12-2026)
 
+### R9S
+
+- Fixed BLM AutoSim schedule setup at countdown and its First Killer Voice fallback after the TensorReactions update. (29-12-2026)
+
 ### EX8 Enuo
+
+- Fixed the HectorEU party roster warning after the TensorReactions update. (29-12-2026)
 
 - HectorEU: Samurai and Viper dash in at the start, Viper mitigation for Meteorain, Deep Freeze, Lightless World and Almagest, cooldowns held at 230 and released at 490, and drift holds through both Vacuums. Each Empty Shadow tower shows a countdown until it resolves. ACR3 profiles that use DoTs (BRD, WHM, BLM, SCH, AST, SAM, RPR, SGE) no longer DoT the Shadow adds or the Beacon in the Dark. (08-12-2026)
 
