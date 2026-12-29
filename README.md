@@ -308,6 +308,8 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Q40
 
+- The Sin Bearer pass order now follows the DPS spots chosen in the "Q40 - Spots and strategy" window, so it also works with two melee or two ranged DPS. In that case, tanks and healers can pick who takes the melee spot in the same window. (29-12-2026)
+- The Sin Bearer count, Doom Esuna alert, "STACK WITH PARTNER" call and Shackled Abilities and Shackled Healing circles now also show when the party list is incomplete. (29-12-2026)
 - New "Q40 - Spots and strategy" window, shown in the duty while out of combat. DPS pick their spot, and everyone can pick the Fevered Flame strategy: Off, 1 merge, 2 merge, or 3 merge with the healer or the ranged going east (default: ranged east). (29-12-2026)
 - Fevered Flame: the callout names the add you tag, your untagged adds get a yellow circle, and a green spot with an arrow shows where to stand as the adds merge. (29-12-2026)
 - Bounds of Sin: an arrow and circle now show your role's side. On the second and fourth Bounds, OUT names the side everyone goes to (for example "OUT - EAST"). (29-12-2026)
