@@ -50,12 +50,12 @@ local tbl =
 						{
 							
 							{
-								"5b6e3f7e-72c5-5382-bdd8-d605a492b860",
+								"22e37a6e-3216-796e-9b04-67b9ef438e3d",
 								true,
 							},
 							
 							{
-								"22e37a6e-3216-796e-9b04-67b9ef438e3d",
+								"5b6e3f7e-72c5-5382-bdd8-d605a492b860",
 								true,
 							},
 							
@@ -63,11 +63,51 @@ local tbl =
 								"ab86153d-46f9-5d16-9902-342adb140bba",
 								true,
 							},
+							
+							{
+								"e78a174c-7cbb-85e0-91f3-57e66ad39205",
+								true,
+							},
 						},
 						displayPath = "Quantum40",
 						name = "NO DEBUFF",
 						uuid = "fb6639f3-4878-24f3-be47-10a019724da4",
-						version = 2.1,
+						version = 2.2,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.q40_no_debuff_next = Now() + 5000\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"22e37a6e-3216-796e-9b04-67b9ef438e3d",
+								true,
+							},
+							
+							{
+								"5b6e3f7e-72c5-5382-bdd8-d605a492b860",
+								true,
+							},
+							
+							{
+								"ab86153d-46f9-5d16-9902-342adb140bba",
+								true,
+							},
+							
+							{
+								"e78a174c-7cbb-85e0-91f3-57e66ad39205",
+								true,
+							},
+						},
+						displayPath = "Quantum40",
+						name = "Start 5s gap",
+						uuid = "ba30110d-e50e-d554-a1c5-f4ba156cbbfc",
+						version = 2.2,
 					},
 				},
 			},
@@ -94,7 +134,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum40 Map",
 						uuid = "22e37a6e-3216-796e-9b04-67b9ef438e3d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -111,7 +151,20 @@ local tbl =
 						displayPath = "Quantum40",
 						name = "Missing Dark + Light Vengeance",
 						uuid = "ab86153d-46f9-5d16-9902-342adb140bba",
-						version = 3,
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local nextAt = data.q40_no_debuff_next\nreturn nextAt == nil or Now() >= nextAt",
+						dequeueIfLuaFalse = true,
+						displayPath = "Quantum40",
+						name = "5s since last alert",
+						uuid = "e78a174c-7cbb-85e0-91f3-57e66ad39205",
+						version = 5,
 					},
 				},
 				
@@ -124,7 +177,7 @@ local tbl =
 						hpValue = 1,
 						name = "Alive",
 						uuid = "5b6e3f7e-72c5-5382-bdd8-d605a492b860",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -133,7 +186,7 @@ local tbl =
 			throttleTime = 1000,
 			timeout = 2,
 			uuid = "03378a63-bf84-fb01-89af-12b8a47fd06a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -194,7 +247,7 @@ local tbl =
 						displayPath = "Quantum40/Bounds of Sin",
 						name = "Draw partner split and marker",
 						uuid = "88d16770-1de3-6ad0-bd23-78dddac39706",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -232,7 +285,7 @@ local tbl =
 						eventSpellID = 44121,
 						name = "Bounds cast spell (Argus)",
 						uuid = "0a7dc35e-6b42-8c22-a225-ae1cd971443a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -246,7 +299,7 @@ local tbl =
 						eventEntityContentID = 14038,
 						name = "Devoured Eater entity (Moogle)",
 						uuid = "827cb6c8-2801-74a2-80c7-aa643e6e571e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -257,7 +310,7 @@ local tbl =
 			throttleTime = 1000,
 			timeout = 2,
 			uuid = "00b07f2e-ef42-3014-a5a6-7c2bf4b6c08e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -308,7 +361,7 @@ local tbl =
 						displayPath = "Quantum40/Bounds of Sin",
 						name = "Draw role tower and debuff warning",
 						uuid = "ad91edcc-ad37-f360-8d16-abc6acd12c38",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -352,7 +405,7 @@ local tbl =
 							44124,
 						},
 						uuid = "03b8aa15-d3b9-56ad-8ff7-a1d02fbc6d21",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -366,7 +419,7 @@ local tbl =
 						eventEntityContentID = 14038,
 						name = "Devoured Eater entity (Moogle)",
 						uuid = "4b51d832-e238-456f-bbed-bcb05bf07b35",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -376,7 +429,7 @@ local tbl =
 			throttleTime = 1000,
 			timeout = 2,
 			uuid = "877df1ab-538b-be75-b662-3ac0a25a9f72",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -437,7 +490,7 @@ local tbl =
 						displayPath = "Quantum40/Scourging Blaze",
 						name = "Store NS or EW opening",
 						uuid = "de15a572-5cda-fb2d-8c85-acdc5fbf35b7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -482,7 +535,7 @@ local tbl =
 							44800,
 						},
 						uuid = "07690648-780c-8f50-b16f-2255bb3c2f79",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -496,7 +549,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief entity (Moogle)",
 						uuid = "37f7f123-0880-72a2-9260-812178764381",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -505,7 +558,7 @@ local tbl =
 			name = "[Quantum40] Scourging Blaze - Read Opening",
 			timeout = 2,
 			uuid = "97094a77-1f6e-6b9d-88b2-94b7e0c1f078",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -556,7 +609,7 @@ local tbl =
 						displayPath = "Quantum40/Scourging Blaze",
 						name = "Draw numbered safe marker",
 						uuid = "9d9ea67d-e1db-05da-8c40-0cc2c888e7c3",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -592,7 +645,7 @@ local tbl =
 						displayPath = "Quantum40/Scourging Blaze",
 						name = "Active crystal creation",
 						uuid = "f4c260ce-5982-faf7-8cbe-21ea12a692d4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -605,7 +658,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Map 1311",
 						uuid = "f2d82571-843f-477f-a934-0df8e9a14794",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -614,7 +667,7 @@ local tbl =
 			name = "[Quantum40] Scourging Blaze - Safe Marker",
 			timeout = 2,
 			uuid = "f789b6b5-15c7-013f-a3f8-e68632daf80e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -660,7 +713,7 @@ local tbl =
 						name = "Stop Moving",
 						stopMoving = true,
 						uuid = "9fa3b01d-c6c8-282c-b6a7-67b2e5f4ba12",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -707,7 +760,7 @@ local tbl =
 						targetContentID = 14038,
 						targetType = "ContentID",
 						uuid = "18de7548-aa73-37c7-a1f6-1e91f567b1ea",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -754,7 +807,7 @@ local tbl =
 						targetContentID = 14037,
 						targetType = "ContentID",
 						uuid = "93d84d1d-cf4c-a327-b95b-bcdf0f43adca",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 				
@@ -785,7 +838,7 @@ local tbl =
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "814a0c68-c483-3342-b4f4-b91d2b3dd7a2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -805,7 +858,7 @@ local tbl =
 							1290,
 						},
 						uuid = "5485188d-ecba-2fc5-aafe-665761770072",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -816,7 +869,7 @@ local tbl =
 						conditionLua = "return FFXIV_Common_BotRunning == true",
 						name = "Assist Enabled",
 						uuid = "a8f5541e-5c47-c2f8-8448-c8bf00409550",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -827,7 +880,7 @@ local tbl =
 						category = "Self",
 						name = "Chains of Condemnation",
 						uuid = "db7d4579-907f-39b7-b172-6b66edd143a5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -838,7 +891,7 @@ local tbl =
 						category = "Self",
 						name = "Dark Vengeance",
 						uuid = "e58acd91-04e3-d91f-9f80-ec5d646975b7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -849,7 +902,7 @@ local tbl =
 						category = "Self",
 						name = "Light Vengeance",
 						uuid = "ede039a8-7958-e8a8-882c-5946fd4798fa",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -860,7 +913,7 @@ local tbl =
 						contentid = 14038,
 						name = "Dark Boss Target",
 						uuid = "2955e76e-d6c1-84e3-94d9-7565b11b7c2c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -871,7 +924,7 @@ local tbl =
 						contentid = 14037,
 						name = "Light Boss Target",
 						uuid = "6047a452-1222-a016-a6ef-bb33ed71a0b4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -882,7 +935,7 @@ local tbl =
 						contentid = 14041,
 						name = "Flameborn Target",
 						uuid = "693fe82e-8708-e70c-873a-bf286231a30b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -894,7 +947,7 @@ local tbl =
 						name = "F - Nails",
 						partyTargetContentID = 14042,
 						uuid = "5c27b545-a9fe-7903-9b71-62fc4205f3a1",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -907,7 +960,7 @@ local tbl =
 						name = "F - Adds",
 						partyTargetContentID = 14039,
 						uuid = "b2fe0626-0c36-1950-b025-8e9c6171c5bd",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -919,14 +972,14 @@ local tbl =
 						name = "F - Adds OR Nails Exist",
 						partyTargetNumber = 0,
 						uuid = "f051a4f7-b8c4-c279-a6c2-262d1a147434",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			displayPath = "Quantum40/LJ Quantum",
 			name = "Lj: Quantum | Target Selector",
 			uuid = "3aa04d0d-336d-24b8-a464-9eec88d3c0a6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -974,7 +1027,6 @@ local tbl =
 						alertScale = 0.9,
 						alertTTS = true,
 						alertText = "TANK LIMIT BREAK NOW",
-						alertVolume = 90,
 						conditions = 
 						{
 							
@@ -996,7 +1048,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations",
 						name = "TTS - Tank LB",
 						uuid = "900e73b2-ee19-78c1-82a0-0e186708a6c0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1038,7 +1090,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "4c23ee99-4416-4473-8536-1c688c147d3f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1052,7 +1104,7 @@ local tbl =
 						eventSpellID = 44171,
 						name = "Self-destruct action",
 						uuid = "a9064e4c-00c2-d9cd-b3f2-5c3f3b0a0836",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1065,7 +1117,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations",
 						name = "Third Self-destruct (Tank role)",
 						uuid = "a19b5e12-a8fc-10a7-acb5-3bffee198b2b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1075,7 +1127,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "a495dce8-8572-8705-ae18-f6e0714bca22",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1161,7 +1213,7 @@ local tbl =
 						name = "Feint",
 						targetType = "Event Entity",
 						uuid = "942fd2bb-cc46-e8a9-942a-7d9d62cf1d90",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1213,7 +1265,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "c5a06620-9486-9d28-9078-8b40868ed592",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1227,7 +1279,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief caster",
 						uuid = "d657332f-d817-0c0b-a8c2-c2f44c55baeb",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1241,7 +1293,7 @@ local tbl =
 						eventSpellID = 45119,
 						name = "Eminent Grief cast",
 						uuid = "01b3f279-4e6b-d2d7-afb0-5ab913a91709",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1263,7 +1315,7 @@ local tbl =
 						},
 						name = "Melee jobs",
 						uuid = "d0842d09-5bf7-1f54-b2fe-5e2828a8b023",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1276,7 +1328,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Melee",
 						name = "Planned occurrence and Melee role",
 						uuid = "46f2a6f2-694b-5290-a60a-86f247bb1782",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1286,7 +1338,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "24ea074f-7bdb-b5eb-9379-3d30b4b2deec",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1362,7 +1414,7 @@ local tbl =
 						name = "Feint",
 						targetType = "Event Entity",
 						uuid = "6ad08119-28bb-1187-b602-8626e20759eb",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1414,7 +1466,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "64b29811-b28b-796b-a9db-1f94733d9fef",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1428,7 +1480,7 @@ local tbl =
 						eventEntityContentID = 14038,
 						name = "Devoured Eater caster",
 						uuid = "de157243-b889-3e66-ab1c-441d595203ff",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1442,7 +1494,7 @@ local tbl =
 						eventSpellID = 44164,
 						name = "Devoured Eater cast",
 						uuid = "bd799627-5f93-b0c7-80ea-59507696ae2a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1464,7 +1516,7 @@ local tbl =
 						},
 						name = "Melee jobs",
 						uuid = "7ed81f8d-1e67-7cc0-974c-e191fd3a3d58",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1477,7 +1529,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Melee",
 						name = "Planned occurrence and Melee role",
 						uuid = "fa80284e-358d-ec36-b258-ad2877263a99",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1487,7 +1539,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "062823e2-8b10-2d19-8eb0-08b90b434423",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1535,7 +1587,6 @@ local tbl =
 						alertScale = 0.9,
 						alertTTS = true,
 						alertText = "USE PILGRIM'S POTION",
-						alertVolume = 90,
 						conditions = 
 						{
 							
@@ -1567,7 +1618,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Melee",
 						name = "Use Pilgrim's Potion",
 						uuid = "a36ada05-c759-713d-b708-b52d0c3a85b7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1619,7 +1670,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "10a79961-5136-ba4d-a26a-dcbe47bb7a17",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1633,7 +1684,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief caster",
 						uuid = "cd15c52f-e6ef-ae1a-8d02-febfa3acf6b8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1647,7 +1698,7 @@ local tbl =
 						eventSpellID = 44144,
 						name = "Searing Chains cast",
 						uuid = "5f7418f1-1e02-916f-aa06-b744f73f441d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1669,7 +1720,7 @@ local tbl =
 						},
 						name = "Melee jobs",
 						uuid = "a64a04e1-ab41-1d40-baab-78a516992752",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1682,7 +1733,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Melee",
 						name = "Third cast and Melee role",
 						uuid = "fdf9052d-12a6-5028-ac9b-8004a31f6beb",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1692,7 +1743,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "02b66514-7517-a98f-9d66-e1592e2faa1a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1778,7 +1829,7 @@ local tbl =
 						name = "Dismantle",
 						targetType = "Event Entity",
 						uuid = "1aea5580-0a69-9850-98d9-32d870625447",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1830,7 +1881,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "e119fac1-dbb0-eec6-9abe-8ac5f53780cb",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1844,7 +1895,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief",
 						uuid = "565da555-ae75-7489-a340-e0d901af1a75",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1858,7 +1909,7 @@ local tbl =
 						eventSpellID = 45119,
 						name = "Spinelash",
 						uuid = "5c3cf96b-e990-32a1-8cb7-d7d658d25dfa",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1875,7 +1926,7 @@ local tbl =
 						},
 						name = "Machinist",
 						uuid = "bbed7e57-6b74-4662-8af2-11fb47f5d5b3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1890,7 +1941,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Dismantle ready",
 						uuid = "8c68de46-94d3-0d1b-bf78-9031fedcc94d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -1900,7 +1951,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "327c6a4e-4931-0d33-a402-bdde33106935",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1975,7 +2026,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Tempera Coat",
 						uuid = "c8757075-3dff-843b-ae8e-5268f0bfe8b7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2027,7 +2078,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "052aa91a-9d0b-a81d-ad07-5bc4e3e81eb6",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2041,7 +2092,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief",
 						uuid = "1f6dc91b-7884-b5d8-b726-aed68568c0fa",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2055,7 +2106,7 @@ local tbl =
 						eventSpellID = 45119,
 						name = "Spinelash",
 						uuid = "29190464-45b2-d947-8c7b-bbc365c107be",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2072,7 +2123,7 @@ local tbl =
 						},
 						name = "Pictomancer",
 						uuid = "25ec32c5-f0b5-e259-a8d1-127cc9397ba6",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2087,7 +2138,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Tempera Coat ready",
 						uuid = "02052fa3-bc1a-7bc4-b975-deac35c55664",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2097,7 +2148,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "fe0d6a0c-bae7-ce70-934c-9b15289dd20a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2177,7 +2228,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Tempera Coat",
 						uuid = "ad1e0af3-6497-ca90-bb20-23db082f826f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2229,7 +2280,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "efb1d458-27f1-9288-a451-ed3087ca47a0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2243,7 +2294,7 @@ local tbl =
 						eventEntityContentID = 14041,
 						name = "Flameborn",
 						uuid = "e8f49a1e-659e-725e-827d-719649b9deef",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2257,7 +2308,7 @@ local tbl =
 						eventSpellID = 44171,
 						name = "Self-destruct",
 						uuid = "db0cd96f-c4ff-85f7-9fe9-2bc3cb4c2598",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2274,7 +2325,7 @@ local tbl =
 						},
 						name = "Pictomancer",
 						uuid = "38d34e6c-5df8-d3fa-bbc6-ed6801f0ae53",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2289,7 +2340,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Tempera Coat ready",
 						uuid = "6d601cdf-ccb4-721b-9b62-03af75b3e5df",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2302,7 +2353,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "First Self-destruct",
 						uuid = "5716d74e-ce47-69e4-82e1-55876954914c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2312,7 +2363,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "327d2ceb-7668-a6df-aa35-f89d91dba0dc",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2393,7 +2444,7 @@ local tbl =
 						name = "Addle",
 						targetType = "Event Entity",
 						uuid = "c89d6444-452f-8ce1-a5b0-871543f350b2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2445,7 +2496,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "7334a929-f60e-e0d1-835a-7f472473fa52",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2459,7 +2510,7 @@ local tbl =
 						eventEntityContentID = 14038,
 						name = "Devoured Eater",
 						uuid = "30eafe88-b789-76f8-be2f-4bed952fb853",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2473,7 +2524,7 @@ local tbl =
 						eventSpellID = 44164,
 						name = "Unholy Darkness",
 						uuid = "0b1ac748-dc71-35c2-afbf-13683d0772e5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2493,7 +2544,7 @@ local tbl =
 						},
 						name = "Caster jobs",
 						uuid = "b4ba838a-c69b-4aad-86e1-834132030cc8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2508,7 +2559,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Addle ready",
 						uuid = "33d5f5b9-adb5-f6e6-9e55-4f9ba1e4e690",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2521,7 +2572,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "First or third Unholy Darkness",
 						uuid = "db7d2a3c-e951-4121-9347-3c1238a31794",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2531,7 +2582,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "35869ae4-4443-2727-a3b5-be72f53487fc",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2606,7 +2657,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Magick Barrier",
 						uuid = "b5ca2bda-e355-be3a-96a9-7010d527dffa",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2658,7 +2709,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "119cd133-7ef3-9e91-9811-938c95ef6b98",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2672,7 +2723,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief",
 						uuid = "2da494a9-0e57-84e9-a237-87e56385a0a4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2686,7 +2737,7 @@ local tbl =
 						eventSpellID = 44139,
 						name = "Abyssal Sun",
 						uuid = "86afa486-7148-9553-b9a7-08e9be242dc5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2703,7 +2754,7 @@ local tbl =
 						},
 						name = "Red Mage",
 						uuid = "486b02dc-fb84-a16a-9000-ce132ed6c08b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2718,7 +2769,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Magick Barrier ready",
 						uuid = "4824f96e-d4bf-9f6f-848d-4e8950e377e3",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2728,7 +2779,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "bfe1c37e-6c69-b003-8f67-1f26c31d9a05",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2808,7 +2859,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Magick Barrier",
 						uuid = "cbc12a70-aa13-4c0c-ad18-140ecc49b8be",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2860,7 +2911,7 @@ local tbl =
 						},
 						name = "Q40 map",
 						uuid = "7d1afcda-1d13-e320-b4ec-577f6cfbd60b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2874,7 +2925,7 @@ local tbl =
 						eventEntityContentID = 14037,
 						name = "Eminent Grief",
 						uuid = "993f3060-237d-8114-8fff-2ac1d5b60550",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2888,7 +2939,7 @@ local tbl =
 						eventSpellID = 44144,
 						name = "Searing Chains",
 						uuid = "1be02f14-25a7-39d4-bb78-630b1b5ebae0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2905,7 +2956,7 @@ local tbl =
 						},
 						name = "Red Mage",
 						uuid = "fea8da52-75b9-81a4-9a30-d93d297ee964",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2920,7 +2971,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Magick Barrier ready",
 						uuid = "913a2a0c-7188-ac4f-bbcd-3fc5701bf205",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2933,7 +2984,7 @@ local tbl =
 						displayPath = "Quantum40/Mitigations/Extra",
 						name = "Second Searing Chains",
 						uuid = "b988ca7f-df68-631c-9266-b895e8029f5a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -2943,7 +2994,7 @@ local tbl =
 			throttleTime = 5000,
 			timeout = 3,
 			uuid = "4e40bac9-1b1e-cd74-abcb-76cfc4bb3894",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2967,7 +3018,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local b=data.q40bounds\nif b then if b.towerArrow then Argus.deleteTimedShape(b.towerArrow) end;if b.towerCircle then Argus.deleteTimedShape(b.towerCircle) end end\ndata.q40bounds={at=Now(),samples={}}\nself.used=true",
+						actionLua = "local b=data.q40bounds\nif b then if b.towerArrow then Argus.deleteTimedShape(b.towerArrow) end;if b.towerCircle then Argus.deleteTimedShape(b.towerCircle) end end\n-- n = which Bounds of this pull (cleared with q40bounds on a wipe).\ndata.q40bounds={at=Now(),samples={},n=(b and b.n or 0)+1}\nself.used=true",
 						conditions = 
 						{
 							
@@ -2983,7 +3034,7 @@ local tbl =
 						},
 						name = "[Quantum40] Bounds - reset pattern",
 						uuid = "e2f59350-fc7b-e8b5-b815-033ffa60c330",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2999,7 +3050,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "4851bfcb-82d7-6602-b3d5-0f56a3f9651f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3016,7 +3067,7 @@ local tbl =
 							44121,
 						},
 						uuid = "2dac5cab-6da5-3ff2-969e-dd769831aec1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3025,7 +3076,7 @@ local tbl =
 			name = "[Quantum40] Bounds - reset pattern",
 			timeout = 1,
 			uuid = "96ff3d09-60f1-b459-a51d-a8007a96e73a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3039,7 +3090,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s=data.q40bounds\nif not s or Now()-s.at>12000 then self.used=true return end\nlocal dx,dz=eventArgs.x+600,eventArgs.z+300\nlocal radial=dx*math.sin(eventArgs.heading)+dz*math.cos(eventArgs.heading)\nif not s.mode then\n s.mode=radial>0 and 'IN' or 'OUT'\n if s.mode=='IN' then TensorCore.addAlertText(4000,'IN - stay middle',1,2,true) end\nend\n-- The first cardinal pair is already firing; exit through the perpendicular pair.\nif s.mode=='OUT' and not s.axis and (math.abs(dx)<.6 or math.abs(dz)<.6) then\n s.axis=math.abs(dx)<.6 and 'EW' or 'NS'\n TensorCore.addAlertText(4000,'OUT - '..(s.axis=='NS' and 'NORTH / SOUTH' or 'WEST / EAST'),1,2,true)\nend\nself.used=true",
+						actionLua = "local s=data.q40bounds\nif not s or Now()-s.at>12000 then self.used=true return end\nlocal dx,dz=eventArgs.x+600,eventArgs.z+300\nlocal radial=dx*math.sin(eventArgs.heading)+dz*math.cos(eventArgs.heading)\nif not s.mode then\n s.mode=radial>0 and 'IN' or 'OUT'\n if s.mode=='IN' then TensorCore.addAlertText(4000,'IN - stay middle',1,2,true) end\nend\n-- Single ring (Bounds 2 and 4): crystals fill one by one, 30 degrees apart, and the party leaves where the last one lands.\n-- Clock position 0 = north, 3 = east, 6 = south, 9 = west. Bounds 1 and 3 fill two arcs at once and get no side.\nlocal clock=math.floor(math.deg(math.atan2(dx,-dz))/30+.5)%12\nif not s.firstClock then s.firstClock=clock\nelseif not s.side and not s.twoArcs and clock~=s.firstClock then\n local step=(clock-s.firstClock+6)%12-6\n local last=(s.firstClock-step)%12\n if (step==1 or step==-1) and last%3==0 then s.side=({[0]='NORTH',[3]='EAST',[6]='SOUTH',[9]='WEST'})[last] else s.twoArcs=true end\nend\n-- The first cardinal pair is already firing; split through the perpendicular pair.\nif not s.axis and (math.abs(dx)<.6 or math.abs(dz)<.6) then\n s.axis=math.abs(dx)<.6 and 'EW' or 'NS'\n if s.mode=='OUT' then TensorCore.addAlertText(4000,'OUT - '..(s.side or (s.axis=='NS' and 'NORTH / SOUTH' or 'WEST / EAST')),1,2,true) end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3055,7 +3106,7 @@ local tbl =
 						},
 						name = "[Quantum40] Bounds - actual In Out axis",
 						uuid = "0ff91797-97e8-e9df-8d35-98a53c9b09e6",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3071,7 +3122,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "9c76365d-ec5d-8106-9631-7cca78d4aa00",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3083,7 +3134,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bounds icicle AOE",
 						uuid = "58941949-e209-be48-98f1-c058e107eac9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3092,7 +3143,7 @@ local tbl =
 			name = "[Quantum40] Bounds - actual In Out axis",
 			timeout = 1,
 			uuid = "980e7b07-269c-e92d-b95b-f7985d2d9904",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3106,7 +3157,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local s=data.q40bounds\nlocal p=TensorCore.mGetPlayer()\nif not s then self.used=true return end\nlocal j=p and p.job;local x,z,name,index\nif j==19 or j==21 or j==32 or j==37 then x=-607.78;z=-307.78;name='TANK NW TOWER';index=27\nelseif j==24 or j==28 or j==33 or j==40 then x=-592.22;z=-292.22;name='HEALER SE TOWER';index=30\nelseif j==20 or j==22 or j==30 or j==34 or j==39 or j==41 then x=-592.22;z=-307.78;name='MELEE NE TOWER';index=28\nelse x=-607.78;z=-292.22;name='RANGED SW TOWER';index=29 end\nlocal active=data.q40towers and data.q40towers[index]\nif not active or not s.towerUntil or Now()>=s.towerUntil or not p or not p.alive or Now()<s.towerAt or Now()<(data.q40towerBlockUntil or 0) then\n if s.towerArrow then Argus.deleteTimedShape(s.towerArrow);s.towerArrow=nil end\n if s.towerCircle then Argus.deleteTimedShape(s.towerCircle);s.towerCircle=nil end\n if not active or not s.towerUntil or Now()>=s.towerUntil then s.towerUntil=nil end\n self.used=true return\nend\nlocal ms=s.towerUntil-Now()\nlocal drawer=TensorCore.getCachedFlatDrawer(0x4433FF33,0x6633FF33,0x8833FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\nlocal pos={x=x,y=p.pos.y,z=z};local d=TensorCore.getDistance2d(p.pos,pos);local h=TensorCore.getHeadingToTarget(p.pos,pos)\nif not s.towerCircle then s.towerCircle=drawer:addTimedCircle(ms,x,p.pos.y,z,1,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\nif d>.7 or (s.towerArrow and Now()<(s.towerArrowAt or 0)+4000) then\n if s.towerArrow then drawer:updateTimedArrow(s.towerArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n else s.towerArrowAt=Now();s.towerArrow=drawer:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\nelseif s.towerArrow then Argus.deleteTimedShape(s.towerArrow);s.towerArrow=nil end\nif not s.towerSaid then TensorCore.addAlertText(2500,name,.9,2,false);s.towerSaid=true end\nself.used=true",
+						actionLua = "local s=data.q40bounds\nlocal p=TensorCore.mGetPlayer()\nif not s then self.used=true return end\nif not p or not Q40RoleConfig then return end\nlocal k=Q40RoleConfig.kind(p.job);local x,z,name,index\nif k=='tank' then x=-607.78;z=-307.78;name='TANK NW TOWER';index=27\nelseif k=='healer' then x=-592.22;z=-292.22;name='HEALER SE TOWER';index=30\nelseif k=='melee' then x=-592.22;z=-307.78;name='MELEE NE TOWER';index=28\nelse x=-607.78;z=-292.22;name='RANGED SW TOWER';index=29 end\nlocal active=data.q40towers and data.q40towers[index]\nif not active or not s.towerUntil or Now()>=s.towerUntil or not p.alive or Now()<s.towerAt or Now()<(data.q40towerBlockUntil or 0) then\n if s.towerArrow then Argus.deleteTimedShape(s.towerArrow);s.towerArrow=nil end\n if s.towerCircle then Argus.deleteTimedShape(s.towerCircle);s.towerCircle=nil end\n if not active or not s.towerUntil or Now()>=s.towerUntil then s.towerUntil=nil end\n self.used=true return\nend\nlocal ms=s.towerUntil-Now()\nlocal drawer=TensorCore.getCachedFlatDrawer(0x4433FF33,0x6633FF33,0x8833FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\nlocal pos={x=x,y=p.pos.y,z=z};local d=TensorCore.getDistance2d(p.pos,pos);local h=TensorCore.getHeadingToTarget(p.pos,pos)\nif not s.towerCircle then s.towerCircle=drawer:addTimedCircle(ms,x,p.pos.y,z,1,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\nif d>.7 or (s.towerArrow and Now()<(s.towerArrowAt or 0)+4000) then\n if s.towerArrow then drawer:updateTimedArrow(s.towerArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n else s.towerArrowAt=Now();s.towerArrow=drawer:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\nelseif s.towerArrow then Argus.deleteTimedShape(s.towerArrow);s.towerArrow=nil end\nif not s.towerSaid then TensorCore.addAlertText(2500,name,.9,2,false);s.towerSaid=true end\nself.used=true",
 						conditions = 
 						{
 							
@@ -3122,7 +3173,7 @@ local tbl =
 						},
 						name = "[Quantum40] Bounds - job tower arrow",
 						uuid = "ee5bbd1c-6782-9f7b-9815-2ac65917c484",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3138,7 +3189,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "5ab47c03-b84b-5742-9b38-fa7653d6d2d2",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3150,7 +3201,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tower window",
 						uuid = "dadc4dbe-6332-0821-8223-56b19c13a134",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3159,7 +3210,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "74a126c5-745f-ae9c-aa14-bb32d34f2e60",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3189,7 +3240,7 @@ local tbl =
 						},
 						name = "[Quantum40] Tower spawn and resolution",
 						uuid = "444346e1-362f-02e7-83d8-32a6404a1514",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3205,7 +3256,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "8c9a3364-8f79-135d-8265-75cd0f80c59a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3217,7 +3268,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Tower map effect",
 						uuid = "3b90e968-d687-9271-b836-bfb0a4d63ee6",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3226,7 +3277,7 @@ local tbl =
 			name = "[Quantum40] Tower spawn and resolution",
 			timeout = 1,
 			uuid = "fa5412ca-2d58-15c4-b709-f359f183d1db",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3256,7 +3307,7 @@ local tbl =
 						},
 						name = "[Quantum40] Exacrystals - three per lane",
 						uuid = "f1349b74-a4a6-e177-811f-4195d4cc5809",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3272,7 +3323,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "5bda82f6-cbed-ff00-8cc8-10700d074a0f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3289,7 +3340,7 @@ local tbl =
 							44118,
 						},
 						uuid = "4d552d3d-03ce-4ea8-a5d5-d3d66b0d3d6c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3298,7 +3349,7 @@ local tbl =
 			name = "[Quantum40] Exacrystals - three per lane",
 			timeout = 1,
 			uuid = "42da2503-6288-4674-b472-a752573330a3",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3328,7 +3379,7 @@ local tbl =
 						},
 						name = "[Quantum40] Exacrystals - advance previews",
 						uuid = "b86a8bb9-7866-17a5-b4f3-856e79d42c85",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3344,7 +3395,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "f4a534e9-9d62-5a73-bea7-6875adad1fa9",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3362,7 +3413,7 @@ local tbl =
 							44119,
 						},
 						uuid = "977e945e-280f-20cd-9152-0b4cf7b87b70",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3371,7 +3422,7 @@ local tbl =
 			name = "[Quantum40] Exacrystals - advance previews",
 			timeout = 1,
 			uuid = "9a9f0866-a975-c553-bd10-ad1570960d98",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3401,7 +3452,7 @@ local tbl =
 						},
 						name = "[Quantum40] Sin Bearer - holder and count",
 						uuid = "7c3bacec-b1c7-d35a-9839-21b34ba2a656",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3417,7 +3468,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "9074db67-b4ee-82ff-8832-5246ddb22949",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3429,7 +3480,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Sin holder or cleanup",
 						uuid = "105ea3f0-f175-e493-9c0e-323eae84b413",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3438,7 +3489,7 @@ local tbl =
 			throttleTime = 250,
 			timeout = 1,
 			uuid = "1a5563cd-dd4b-a77b-b880-7419199279da",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3468,7 +3519,7 @@ local tbl =
 						},
 						name = "[Quantum40] Doom - healer Esuna alert",
 						uuid = "6f955748-7268-4355-95d7-1e3be8b173ac",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3484,7 +3535,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "40242444-380a-7237-9d99-faf80ea77071",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3496,7 +3547,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Doom on healer client",
 						uuid = "53de3376-f762-51a5-9513-6496784ef5a5",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3505,7 +3556,7 @@ local tbl =
 			name = "[Quantum40] Doom - healer Esuna alert",
 			timeout = 1,
 			uuid = "a3ed38eb-5f0a-2cd9-8694-a0d5621e57ca",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3519,7 +3570,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local e=TensorCore.mGetEntity(eventArgs.entityID);local p=TensorCore.mGetPlayer()\nif not e or not p or not p.alive then self.used=true return end\nlocal party=TensorCore.getEntityGroupList('Party') or {};local found=e.id==p.id\nfor _,v in pairs(party) do if v.id==e.id then found=true break end end\nif not found then self.used=true return end\nif data.q40stack and data.q40stack.circle then Argus.deleteTimedShape(data.q40stack.circle) end\ndata.q40spinelashCount=(data.q40spinelashCount or 0)+1\ndata.q40stack={target=e.id,at=Now(),expires=Now()+10500,first=data.q40spinelashCount==1,fixed=data.q40spinelashCount<=2}\nself.used=true",
+						actionLua = "-- Which Spinelash this is follows from the Bounds before it: after Bounds 1 left, after Bounds 2 right, later ones middle.\n-- Do not count the markers: one missed marker (dead, target not loaded) would send the middle stack to a side.\nlocal e=TensorCore.mGetEntity(eventArgs.entityID);local p=TensorCore.mGetPlayer()\nif not e or not p or not p.alive then self.used=true return end\nlocal old=data.q40stack\nif old then for _,key in ipairs({'circle','guideCircle','guideArrow'}) do if old[key] then Argus.deleteTimedShape(old[key]) end end end\nlocal n=data.q40bounds and data.q40bounds.n or 1\ndata.q40stack={target=e.id,at=Now(),expires=Now()+10500,first=n==1,fixed=n<=2}\nself.used=true",
 						conditions = 
 						{
 							
@@ -3535,7 +3586,7 @@ local tbl =
 						},
 						name = "[Quantum40] Spinelash - stack target and timer",
 						uuid = "5bb318ab-0f44-fe73-971b-a3ed8c327eaa",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3551,7 +3602,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "3f349861-7889-016f-9431-7a91d8627df8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3563,7 +3614,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Spinelash target marker",
 						uuid = "f885aed0-7713-06d6-ae36-c05104db6282",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3573,7 +3624,7 @@ local tbl =
 			throttleTime = 500,
 			timeout = 1,
 			uuid = "2f2157e9-dea5-a1fb-b66c-adf09085b1e3",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3598,7 +3649,7 @@ local tbl =
 						},
 						name = "[Quantum40] Owned guidance cleanup",
 						uuid = "86b9a905-c747-5b04-a50c-6f93f2294c7c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3614,7 +3665,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "540b8edf-331c-85cb-afca-531f98ed6a8d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3623,7 +3674,7 @@ local tbl =
 			name = "[Quantum40] Owned guidance cleanup",
 			timeout = 1,
 			uuid = "c9df6624-b604-76b8-8291-ceeb048d26f7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3637,7 +3688,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "data.q40renderDirty=nil\nlocal now=Now();local b=data.q40bounds;local s=data.quantum40_scourging\nlocal pending=b~=nil and b.resolvedAt==nil\nlocal drawer=TensorCore.getCachedFlatDrawer(0x223333FF,0x443333FF,0x663333FF,0xCC3333FF,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\nif s then\n local allowed=not pending\n if pending and s.safe and not s.safeShown then\n  if s.preview and (math.abs(s.previewX-s.safe.x)>.1 or math.abs(s.previewZ-s.safe.z)>.1) then Argus.deleteTimedShape(s.preview);s.preview=nil end\n  if not s.preview then\n   local y=TensorCore.getCachedFlatDrawer(0x2233FFFF,0x4433FFFF,0x6633FFFF,0xFF33FFFF,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.preview=y:addTimedCircle(25000,s.safe.x,.15,s.safe.z,1.2,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.previewX=s.safe.x;s.previewZ=s.safe.z;s.handles[#s.handles+1]=s.preview\n  end\n elseif s.preview then Argus.deleteTimedShape(s.preview);s.preview=nil end\n for _,l in pairs(s.lines or {}) do\n  local wanted={}\n  if allowed and now<l.expires then\n   for _,dir in ipairs({-1,1}) do\n    local first=0;while l.hit[first] do first=first+dir end\n    for n=0,3 do local k=first+n*dir;local x,z=l.x+k*4*l.dx,l.z+k*4*l.dz\n     if math.abs(x+600)<=19.5 and math.abs(z+300)<=14.5 then wanted[k]={x=x,z=z} end\n    end\n   end\n  end\n  for k,h in pairs(l.handles) do if not wanted[k] then Argus.deleteTimedShape(h);l.handles[k]=nil end end\n  for k,p in pairs(wanted) do\n   local ms=math.max(1,l.expires-now)\n   if not l.handles[k] then l.handles[k]=drawer:addTimedCircle(ms,p.x,l.y+.08,p.z,5,0,false,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  end\n end\n if allowed and next(s.lines) and s.safe and not s.safeShown then\n  local p=TensorCore.mGetPlayer()\n  if p and p.alive then\n   local v={x=s.safe.x,y=p.pos.y,z=s.safe.z};local d=TensorCore.getDistance2d(p.pos,v)\n   local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.handles[#s.handles+1]=g:addTimedCircle(12000,v.x,v.y+.15,v.z,1.2,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   if d>.8 then s.handles[#s.handles+1]=g:addTimedArrow(6500,p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,v),math.max(.1,d-1),.7,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local label;local best=math.huge\n   local labels={'A','B','C','D','1','2','3','4'}\n   for i=1,8 do local wx,wy,wz,active=Argus.getWaymarkInfo(i);if active then local d2=(wx-v.x)^2+(wz-v.z)^2;if d2<best then best=d2;label=labels[i] end end end\n   TensorCore.addAlertText(3500,label and ('EXACRYSTALS - WAYMARK '..label) or 'EXACRYSTAL SAFE SPOT',.95,2,true);s.safeShown=true\n  end\n end\nend\nlocal stack=data.q40stack\nif stack then\n local e=TensorCore.mGetEntity(stack.target);local p=TensorCore.mGetPlayer()\n if now>=stack.expires or not e or not e.alive or not p or not p.alive then\n  if stack.circle then Argus.deleteTimedShape(stack.circle) end\n  if stack.guideCircle then Argus.deleteTimedShape(stack.guideCircle) end\n  if stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow) end\n  data.q40stack=nil\n elseif not pending then\n  local ms=stack.expires-now\n  local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n  local tank=p.job==19 or p.job==21 or p.job==32 or p.job==37\n  local fixed={x=stack.first and -613.5 or -586.5,y=p.pos.y+.15,z=-299.5}\n  if not stack.circle then\n   if stack.fixed then\n    stack.circle=g:addTimedCircle(ms,fixed.x,fixed.y,fixed.z,1.4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   else stack.circle=g:addTimedCircleOnEnt(ms,e.id,1.4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local pos=stack.fixed and {x=fixed.x,y=fixed.y+1,z=fixed.z} or {x=e.pos.x,y=e.pos.y+1,z=e.pos.z}\n   AnyoneCore.addWorldTextCountdown(ms,pos,0xFFFFFFFF,true,2.34)\n   TensorCore.addAlertText(4500,tank and 'TANK IN FRONT OF LINE STACK' or 'STACK BEHIND TANK',1,2,true)\n  end\n  if not stack.fixed then\n   local dest={x=-600,y=p.pos.y,z=tank and -303 or -300}\n   local dist=TensorCore.getDistance2d(p.pos,dest)\n   if not stack.guideCircle then stack.guideCircle=g:addTimedCircle(ms,dest.x,dest.y,dest.z,.8,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)end\n   if dist>.7 then\n    local h=TensorCore.getHeadingToTarget(p.pos,dest)\n    if stack.guideArrow then g:updateTimedArrow(stack.guideArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,dist-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n    else stack.guideArrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,dist-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)end\n   elseif stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow);stack.guideArrow=nil end\n  end\n  if stack.fixed then\n   local dest={x=fixed.x,y=fixed.y,z=tank and -302.5 or fixed.z}\n   if tank and not stack.guideCircle then stack.guideCircle=g:addTimedCircle(ms,dest.x,dest.y,dest.z,.8,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local d=TensorCore.getDistance2d(p.pos,dest)\n   if d>.7 or (stack.guideArrow and Now()<(stack.guideArrowAt or 0)+3000) then\n    local h=TensorCore.getHeadingToTarget(p.pos,dest)\n    if stack.guideArrow then g:updateTimedArrow(stack.guideArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n    else stack.guideArrowAt=Now();stack.guideArrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   elseif stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow);stack.guideArrow=nil end\n   stack.px=p.pos.x;stack.pz=p.pos.z\n  end\n end\nend\nlocal t=data.q40tankTower\nif t then\n local p=TensorCore.mGetPlayer()\n local blocked=pending or now<(data.q40towerBlockUntil or 0)\n if now>=t.expires or not p or not p.alive or blocked then\n  if t.arrow then Argus.deleteTimedShape(t.arrow);t.arrow=nil end\n  if t.circle then Argus.deleteTimedShape(t.circle);t.circle=nil end\n  if now>=t.expires or not p or not p.alive then data.q40tankTower=nil end\n else\n  local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n  local ms=t.expires-now;local dest={x=t.x,y=t.y,z=t.z};local d=TensorCore.getDistance2d(p.pos,dest);local h=TensorCore.getHeadingToTarget(p.pos,dest)\n  if not t.circle then t.circle=g:addTimedCircle(ms,t.x,t.y,t.z,1.5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  if d>.7 or (t.arrow and Now()<(t.arrowAt or 0)+3000) then\n   if t.arrow then g:updateTimedArrow(t.arrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n   else t.arrowAt=Now();t.arrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  elseif t.arrow then Argus.deleteTimedShape(t.arrow);t.arrow=nil end\n  t.px=p.pos.x;t.pz=p.pos.z\n  if not t.said then TensorCore.addAlertText(2500,'TANK SOAK TOWER',1,2,true);t.said=true end\n end\nend\nself.used=true",
+						actionLua = "data.q40renderDirty=nil\nlocal now=Now();local b=data.q40bounds;local s=data.quantum40_scourging\nlocal pending=b~=nil and b.resolvedAt==nil\nlocal drawer=TensorCore.getCachedFlatDrawer(0x223333FF,0x443333FF,0x663333FF,0xCC3333FF,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\nif s then\n local allowed=not pending\n if pending and s.safe and not s.safeShown then\n  if s.preview and (math.abs(s.previewX-s.safe.x)>.1 or math.abs(s.previewZ-s.safe.z)>.1) then Argus.deleteTimedShape(s.preview);s.preview=nil end\n  if not s.preview then\n   local y=TensorCore.getCachedFlatDrawer(0x2233FFFF,0x4433FFFF,0x6633FFFF,0xFF33FFFF,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.preview=y:addTimedCircle(25000,s.safe.x,.15,s.safe.z,1.2,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.previewX=s.safe.x;s.previewZ=s.safe.z;s.handles[#s.handles+1]=s.preview\n  end\n elseif s.preview then Argus.deleteTimedShape(s.preview);s.preview=nil end\n for _,l in pairs(s.lines or {}) do\n  local wanted={}\n  if allowed and now<l.expires then\n   for _,dir in ipairs({-1,1}) do\n    local first=0;while l.hit[first] do first=first+dir end\n    for n=0,3 do local k=first+n*dir;local x,z=l.x+k*4*l.dx,l.z+k*4*l.dz\n     if math.abs(x+600)<=19.5 and math.abs(z+300)<=14.5 then wanted[k]={x=x,z=z} end\n    end\n   end\n  end\n  for k,h in pairs(l.handles) do if not wanted[k] then Argus.deleteTimedShape(h);l.handles[k]=nil end end\n  for k,p in pairs(wanted) do\n   local ms=math.max(1,l.expires-now)\n   if not l.handles[k] then l.handles[k]=drawer:addTimedCircle(ms,p.x,l.y+.08,p.z,5,0,false,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  end\n end\n if allowed and next(s.lines) and s.safe and not s.safeShown then\n  local p=TensorCore.mGetPlayer()\n  if p and p.alive then\n   local v={x=s.safe.x,y=p.pos.y,z=s.safe.z};local d=TensorCore.getDistance2d(p.pos,v)\n   local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n   s.handles[#s.handles+1]=g:addTimedCircle(12000,v.x,v.y+.15,v.z,1.2,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   if d>.8 then s.handles[#s.handles+1]=g:addTimedArrow(6500,p.pos.x,p.pos.y,p.pos.z,TensorCore.getHeadingToTarget(p.pos,v),math.max(.1,d-1),.7,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local label;local best=math.huge\n   local labels={'A','B','C','D','1','2','3','4'}\n   for i=1,8 do local wx,wy,wz,active=Argus.getWaymarkInfo(i);if active then local d2=(wx-v.x)^2+(wz-v.z)^2;if d2<best then best=d2;label=labels[i] end end end\n   local corner=' ('..(v.z<-300 and 'N' or 'S')..(v.x<-600 and 'W' or 'E')..')'\n   TensorCore.addAlertText(3500,(label and ('EXACRYSTALS - WAYMARK '..label) or 'EXACRYSTAL SAFE SPOT')..corner,.95,2,true);s.safeShown=true\n  end\n end\nend\nlocal stack=data.q40stack\nif stack then\n local e=TensorCore.mGetEntity(stack.target);local p=TensorCore.mGetPlayer()\n if now>=stack.expires or not e or not e.alive or not p or not p.alive then\n  if stack.circle then Argus.deleteTimedShape(stack.circle) end\n  if stack.guideCircle then Argus.deleteTimedShape(stack.guideCircle) end\n  if stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow) end\n  data.q40stack=nil\n elseif not pending then\n  local ms=stack.expires-now\n  local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n  local tank=p.job==19 or p.job==21 or p.job==32 or p.job==37\n  local kind=tank and 'tank' or (Q40RoleConfig and Q40RoleConfig.kind(p.job))\n  local fixed={x=stack.first and -613.5 or -586.5,y=p.pos.y+.15,z=-299.5}\n  if not stack.circle then\n   if stack.fixed then\n    stack.circle=g:addTimedCircle(ms,fixed.x,fixed.y,fixed.z,1.4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)\n   else stack.circle=g:addTimedCircleOnEnt(ms,e.id,1.4,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local pos=stack.fixed and {x=fixed.x,y=fixed.y+1,z=fixed.z} or {x=e.pos.x,y=e.pos.y+1,z=e.pos.z}\n   AnyoneCore.addWorldTextCountdown(ms,pos,0xFFFFFFFF,true,2.34)\n   local text=tank and 'TANK IN FRONT OF LINE STACK' or 'STACK BEHIND TANK'\n   if not stack.fixed and kind=='melee' then text='MIDDLE - RIGHT BEHIND TANK' elseif not stack.fixed and not tank then text='MIDDLE - BACK STACK' end\n   TensorCore.addAlertText(4500,text,1,2,true)\n  end\n  if not stack.fixed then\n   -- Line stack plus light/dark stacks: tank at the very front, melee right behind, healer and ranged at the back.\n   local dest={x=-600,y=p.pos.y,z=kind=='tank' and -303.8 or kind=='melee' and -302.3 or -297}\n   local dist=TensorCore.getDistance2d(p.pos,dest)\n   if not stack.guideCircle then stack.guideCircle=g:addTimedCircle(ms,dest.x,dest.y,dest.z,.8,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)end\n   if dist>.7 then\n    local h=TensorCore.getHeadingToTarget(p.pos,dest)\n    if stack.guideArrow then g:updateTimedArrow(stack.guideArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,dist-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n    else stack.guideArrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,dist-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)end\n   elseif stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow);stack.guideArrow=nil end\n  end\n  if stack.fixed then\n   local dest={x=fixed.x,y=fixed.y,z=tank and -302.5 or fixed.z}\n   if tank and not stack.guideCircle then stack.guideCircle=g:addTimedCircle(ms,dest.x,dest.y,dest.z,.8,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   local d=TensorCore.getDistance2d(p.pos,dest)\n   if d>.7 or (stack.guideArrow and Now()<(stack.guideArrowAt or 0)+3000) then\n    local h=TensorCore.getHeadingToTarget(p.pos,dest)\n    if stack.guideArrow then g:updateTimedArrow(stack.guideArrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n    else stack.guideArrowAt=Now();stack.guideArrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n   elseif stack.guideArrow then Argus.deleteTimedShape(stack.guideArrow);stack.guideArrow=nil end\n  end\n  stack.px=p.pos.x;stack.pz=p.pos.z\n end\nend\nlocal t=data.q40tankTower\nif t then\n local p=TensorCore.mGetPlayer()\n local blocked=pending or now<(data.q40towerBlockUntil or 0)\n if now>=t.expires or not p or not p.alive or blocked then\n  if t.arrow then Argus.deleteTimedShape(t.arrow);t.arrow=nil end\n  if t.circle then Argus.deleteTimedShape(t.circle);t.circle=nil end\n  if now>=t.expires or not p or not p.alive then data.q40tankTower=nil end\n else\n  local g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\n  local ms=t.expires-now;local dest={x=t.x,y=t.y,z=t.z};local d=TensorCore.getDistance2d(p.pos,dest);local h=TensorCore.getHeadingToTarget(p.pos,dest)\n  if not t.circle then t.circle=g:addTimedCircle(ms,t.x,t.y,t.z,1.5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  if d>.7 or (t.arrow and Now()<(t.arrowAt or 0)+3000) then\n   if t.arrow then g:updateTimedArrow(t.arrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n   else t.arrowAt=Now();t.arrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\n  elseif t.arrow then Argus.deleteTimedShape(t.arrow);t.arrow=nil end\n  t.px=p.pos.x;t.pz=p.pos.z\n  if not t.said then TensorCore.addAlertText(2500,'TANK SOAK TOWER',1,2,true);t.said=true end\n end\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3653,7 +3704,7 @@ local tbl =
 						},
 						name = "Render after In Out",
 						uuid = "6e83c1f8-2da6-94fa-950c-835263bcbf40",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3668,7 +3719,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "47c8a838-688c-ac92-9a57-05f25b41d8ee",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3676,11 +3727,11 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local now=Now();local b=data.q40bounds;local pending=b~=nil and b.resolvedAt==nil\nlocal s=data.quantum40_scourging\nif s then\n for _,l in pairs(s.lines or {}) do\n  if next(l.handles or {}) and (pending or now>=l.expires) then return true end\n  if not pending and now<l.expires and data.q40renderDirty then return true end\n end\nend\nlocal t=data.q40stack\nif t then\n local p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(t.target)\n if now>=t.expires or not p or not p.alive or not e or not e.alive then return true end\n if not pending and (not t.circle or (t.fixed and (t.px==nil or (p.pos.x-t.px)^2+(p.pos.z-t.pz)^2>.0225))) then return true end\nend\nlocal t=data.q40tankTower\nif t then\n local p=TensorCore.mGetPlayer()\n if not p or not p.alive or now>=t.expires then return true end\n local blocked=pending or now<(data.q40towerBlockUntil or 0)\n if blocked then return t.arrow~=nil or t.circle~=nil end\n return t.px==nil or (p.pos.x-t.px)^2+(p.pos.z-t.pz)^2>.0225\nend\nreturn false",
+						conditionLua = "local now=Now();local b=data.q40bounds;local pending=b~=nil and b.resolvedAt==nil\nlocal s=data.quantum40_scourging\nif s then\n for _,l in pairs(s.lines or {}) do\n  if next(l.handles or {}) and (pending or now>=l.expires) then return true end\n  if not pending and now<l.expires and data.q40renderDirty then return true end\n end\nend\nlocal t=data.q40stack\nif t then\n local p=TensorCore.mGetPlayer();local e=TensorCore.mGetEntity(t.target)\n if now>=t.expires or not p or not p.alive or not e or not e.alive then return true end\n if not pending and (not t.circle or t.px==nil or (p.pos.x-t.px)^2+(p.pos.z-t.pz)^2>.0225) then return true end\nend\nlocal t=data.q40tankTower\nif t then\n local p=TensorCore.mGetPlayer()\n if not p or not p.alive or now>=t.expires then return true end\n local blocked=pending or now<(data.q40towerBlockUntil or 0)\n if blocked then return t.arrow~=nil or t.circle~=nil end\n return t.px==nil or (p.pos.x-t.px)^2+(p.pos.z-t.pz)^2>.0225\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Active owned guidance",
 						uuid = "96f28686-b8b7-8ffc-a758-610fdbb28003",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3689,7 +3740,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "9cbfb4eb-232a-c708-98d9-660817fa6a33",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3719,7 +3770,7 @@ local tbl =
 						},
 						name = "Partner stack once per set",
 						uuid = "cc3044b4-2e52-9ea3-bb3c-af7b41562d5b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3734,7 +3785,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "ab3bd025-7daa-4a33-8446-b0e1d9dcc554",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3746,7 +3797,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Light dark pair marker",
 						uuid = "1d63e986-0ec3-c485-9893-65427328a4b4",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3756,7 +3807,7 @@ local tbl =
 			throttleTime = 1000,
 			timeout = 1,
 			uuid = "838ad22f-4685-335f-b35c-e6b1eb058a4f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3770,7 +3821,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif p and p.alive and (not data.q40flameCall or Now()-data.q40flameCall>2000) then data.q40flameCall=Now();TensorCore.addAlertText(4000,'TAG FLAMEBORN',1,2,true) end\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif p and p.alive and (not data.q40flameCall or Now()-data.q40flameCall>2000) then\n data.q40flameCall=Now()\n local C=Q40RoleConfig\n local t=C and C.flameTags and C.flameTags(C.kind(p.job))\n TensorCore.addAlertText(4000,t and t[1] or 'TAG FLAMEBORN',1,2,true,75)\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -3786,7 +3837,7 @@ local tbl =
 						},
 						name = "[Quantum40] Flameborn targetable - tag call",
 						uuid = "20a4d30c-fd38-d4f7-bdb0-af6f4dfb476a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3801,7 +3852,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "6b722a5a-c304-d36c-8381-ca1b42aed5b7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3813,7 +3864,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Matching mechanic",
 						uuid = "f792e322-7157-4e69-b567-2bbcc2245d4a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3822,7 +3873,7 @@ local tbl =
 			name = "[Quantum40] Flameborn targetable - tag call",
 			timeout = 1,
 			uuid = "0d6d1791-214a-d113-bbf3-a5239640838f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3852,7 +3903,7 @@ local tbl =
 						},
 						name = "[Quantum40] Manifold - assigned tank tower",
 						uuid = "f2acdc15-fb69-3c91-a89a-e539066da140",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3867,7 +3918,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "3f7f2b70-93ae-741d-990f-480351a39d74",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3879,7 +3930,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Matching mechanic",
 						uuid = "5ce0260d-d8e7-5582-9b6e-a04d75740b2c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3888,7 +3939,7 @@ local tbl =
 			name = "[Quantum40] Manifold - assigned tank tower",
 			timeout = 1,
 			uuid = "65733dfd-7975-cd28-af62-82919e1fc74f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3918,7 +3969,7 @@ local tbl =
 						},
 						name = "[Quantum40] Towers - wait for preceding mechanic",
 						uuid = "dce7d590-8721-26ab-a829-9a7b68bee8d4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3933,7 +3984,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "a26f6105-62f5-9e86-9d90-dacd4eb3738f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3945,7 +3996,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Matching mechanic",
 						uuid = "5a443865-455e-7bfe-9acd-d285d380c775",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -3954,7 +4005,7 @@ local tbl =
 			name = "[Quantum40] Towers - wait for preceding mechanic",
 			timeout = 1,
 			uuid = "8e436993-15b2-7108-b36e-ba333fefb3d9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3984,7 +4035,7 @@ local tbl =
 						},
 						name = "[Quantum40] Vengeance - below 10s once",
 						uuid = "066db0c1-bf0d-e10d-95f1-c591e74a2be4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3999,7 +4050,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "567b4501-405b-76cb-938a-5bd9ab1b25d2",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4011,7 +4062,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Eligible warning",
 						uuid = "936ca4e1-5edf-ce41-afdd-e0e20c0fb845",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4020,7 +4071,7 @@ local tbl =
 			throttleTime = 250,
 			timeout = 1,
 			uuid = "c5ea786f-5c0c-8fc1-ae9f-1ce178ba3be7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4055,7 +4106,7 @@ local tbl =
 						},
 						name = "[Quantum40] Vodoriga - switch to add",
 						uuid = "0ccdec1f-36ff-ffcf-affe-20a8f6e16dd4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4070,7 +4121,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "499d47a9-5b08-849c-8bde-9d1b5d59c814",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4083,7 +4134,7 @@ local tbl =
 						eventEntityContentID = 14039,
 						name = "Vodoriga spawn",
 						uuid = "65ed409b-6942-0ecb-87b4-5c9a84baf780",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4095,7 +4146,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Add became targetable",
 						uuid = "87a42da9-89a7-1605-80a1-0afbd6c0a11f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4104,7 +4155,7 @@ local tbl =
 			name = "[Quantum40] Vodoriga - switch to add",
 			timeout = 1,
 			uuid = "8e181cb4-3702-90c0-89dd-149d03188183",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4129,7 +4180,7 @@ local tbl =
 						},
 						name = "Pass owned labels until actual holder changes",
 						uuid = "49655db3-1c92-9fb6-921c-db51f58e3d9d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4144,7 +4195,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "2d6373ff-6612-81f9-8d66-fe8390586bb3",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4152,7 +4203,7 @@ local tbl =
 			name = "[Quantum40] Sin - persistent next role labels",
 			throttleTime = 100,
 			uuid = "2c9d4e7f-1481-6040-b026-50adca44e630",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4182,7 +4233,7 @@ local tbl =
 						},
 						name = "Opening light reminder clock",
 						uuid = "06781e74-9303-3926-b6f3-365813890f3e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4198,7 +4249,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "b5e56a03-aac3-6307-af5c-a1162f5a9eb4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4215,7 +4266,7 @@ local tbl =
 							44798,
 						},
 						uuid = "133803fb-4dd6-12fb-b465-f95904755639",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4224,7 +4275,7 @@ local tbl =
 			name = "[Quantum40] Opening light reminder clock",
 			timeout = 1,
 			uuid = "aa732f41-943c-36b9-988f-a8d948d944e8",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4249,7 +4300,7 @@ local tbl =
 						},
 						name = "Grab light before opening towers",
 						uuid = "fcb6f9e2-eacd-a9c8-86c5-6753a79f21dd",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4265,7 +4316,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "5e3ecc17-7c47-5f38-ac2e-391ed0c5ddfd",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4273,7 +4324,7 @@ local tbl =
 			name = "[Quantum40] Grab light before opening towers",
 			timeout = 1,
 			uuid = "b3be5ac4-261b-8a22-be9d-bcb89027caf9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4287,7 +4338,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then self.used=true return end\nlocal function group(job)\n if job==19 or job==21 or job==32 or job==37 then return 'tank' end\n if job==24 or job==28 or job==33 or job==40 then return 'healer' end\n if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return 'melee' end\n return 'ranged'\nend\nlocal role=group(p.job)\nlocal anchorRole=(role=='tank' or role=='melee')and 'tank' or 'healer'\nlocal anchor=group(p.job)==anchorRole and p or nil\nlocal relevant=eventArgs.entityID==p.id\nfor _,e in pairs(TensorCore.getEntityGroupList('Party')or {})do\n if e.id==eventArgs.entityID then relevant=true end\n if e.alive and group(e.job)==anchorRole then anchor=e end\nend\nif not relevant or not anchor then self.used=true return end\nlocal now=Now();local s=data.q40pairCircle\nif s and now<s.expires then self.used=true return end\nlocal g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\ndata.q40pairCircle={expires=now+5100,anchor=anchor.id,handle=g:addTimedCircleOnEnt(5100,anchor.id,1.5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)}\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive then self.used=true return end\nlocal function group(job)\n if job==19 or job==21 or job==32 or job==37 then return 'tank' end\n if job==24 or job==28 or job==33 or job==40 then return 'healer' end\n if job==20 or job==22 or job==30 or job==34 or job==39 or job==41 then return 'melee' end\n return 'ranged'\nend\nlocal role=Q40RoleConfig and Q40RoleConfig.kind(p.job) or group(p.job)\n-- Partners are tank+melee and healer+ranged, except the first Bounds West/East: tank+ranged and healer+melee.\nlocal b=data.q40bounds\nlocal swapped=b and b.n==1 and b.resolvedAt==nil and b.axis=='EW'\nlocal tankSide=role=='tank' or role==(swapped and 'ranged' or 'melee')\nlocal anchorRole=tankSide and 'tank' or 'healer'\nlocal anchor=group(p.job)==anchorRole and p or nil\nlocal relevant=eventArgs.entityID==p.id\n-- Nearby players instead of the party list: the duty only holds the party, and the party list can miss members (seen in replays).\nfor _,e in pairs(TensorCore.entityList('chartype=4')or {})do\n if e.id==eventArgs.entityID then relevant=true end\n if e.alive and group(e.job)==anchorRole then anchor=e end\nend\nif not relevant or not anchor then self.used=true return end\nlocal now=Now();local s=data.q40pairCircle\nif s and now<s.expires then self.used=true return end\nlocal g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\ndata.q40pairCircle={expires=now+5100,anchor=anchor.id,handle=g:addTimedCircleOnEnt(5100,anchor.id,1.5,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI)}\nself.used=true",
 						conditions = 
 						{
 							
@@ -4303,7 +4354,7 @@ local tbl =
 						},
 						name = "One tank melee or healer ranged circle",
 						uuid = "548c529e-1e18-4386-ac5c-ab6104af173f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4319,7 +4370,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "9c8b0df5-815c-7913-964c-32683551ac44",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4331,7 +4382,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Partner ring marker",
 						uuid = "b82b4279-c9d3-d508-b069-19331815521e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4340,7 +4391,7 @@ local tbl =
 			name = "[Quantum40] Own role set partner circle",
 			timeout = 1,
 			uuid = "212f2d7b-bb09-9f73-a262-c9b12564a9a2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4354,7 +4405,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then self.used=true return end\nlocal now=Now();local id=eventArgs.spellID\nlocal middle=id==44103 or id==44109\nlocal ms=eventArgs.channelTimeMax*1000+800\nlocal j=p.job;local left=j==19 or j==21 or j==32 or j==37 or j==23 or j==31 or j==38 or j==25 or j==27 or j==35 or j==42\nlocal towerStage=data.q40flamebornAt and now-data.q40flamebornAt>20000 and now-data.q40flamebornAt<80000\nlocal x=middle and -600 or (towerStage and left and -610 or -590)\nlocal z=math.max(-312,math.min(-288,p.pos.z))\nlocal q=data.q40urgent or {};data.q40urgent=q;q['blade']={text=middle and 'MIDDLE SAFE' or (towerStage and left and 'SIDES - LEFT TOWARD YOUR TOWER' or (towerStage and 'SIDES - RIGHT TOWARD YOUR TOWER' or 'SIDES - GO RIGHT')),deadline=now+ms-800,expires=now+ms-800,priority=2}\n-- queued Blade\n-- middle and 'MIDDLE SAFE' or (towerStage and left and 'SIDES - LEFT TOWARD YOUR TOWER' or (towerStage and 'SIDES - RIGHT TOWARD YOUR TOWER' or 'SIDES - GO RIGHT')),1.8,2,true)\ndata.q40blade={x=x,y=p.pos.y,z=z,expires=now+ms}\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then self.used=true return end\nif not Q40RoleConfig then return end\nlocal now=Now();local id=eventArgs.spellID\nlocal middle=id==44103 or id==44109\nlocal ms=eventArgs.channelTimeMax*1000+800\n-- Same roles as the towers: tank NW and ranged SW go left, melee NE and healer SE go right.\nlocal k=Q40RoleConfig.kind(p.job);local left=k=='tank' or k=='ranged'\nlocal towerStage=data.q40flamebornAt and now-data.q40flamebornAt>20000 and now-data.q40flamebornAt<80000\nlocal x=middle and -600 or (towerStage and left and -610 or -590)\nlocal z=math.max(-312,math.min(-288,p.pos.z))\nlocal q=data.q40urgent or {};data.q40urgent=q;q['blade']={text=middle and 'MIDDLE SAFE' or (towerStage and left and 'SIDES - LEFT TOWARD YOUR TOWER' or (towerStage and 'SIDES - RIGHT TOWARD YOUR TOWER' or 'SIDES - GO RIGHT')),deadline=now+ms-800,expires=now+ms-800,priority=2}\ndata.q40blade={x=x,y=p.pos.y,z=z,expires=now+ms}\nself.used=true",
 						conditions = 
 						{
 							
@@ -4370,7 +4421,7 @@ local tbl =
 						},
 						name = "Blade middle or right guidance",
 						uuid = "52dcaa98-eb26-03da-91d4-f98b07613968",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4386,7 +4437,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "677025ed-66d5-f691-98fb-8c8e4d6abbd5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4405,7 +4456,7 @@ local tbl =
 							44109,
 						},
 						uuid = "1818c31f-3bd4-9af9-80df-e8bf6caf2134",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4414,7 +4465,7 @@ local tbl =
 			name = "[Quantum40] Blade middle or right guidance",
 			timeout = 1,
 			uuid = "4bbbbd29-01de-1550-b83b-85de9d5340d4",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4439,7 +4490,7 @@ local tbl =
 						},
 						name = "Blade destination arrow",
 						uuid = "ecf9a882-584e-9aa9-8708-d51434e959e4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4455,7 +4506,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "5017db47-e1b1-23be-9bea-4b1698712fb1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4464,7 +4515,7 @@ local tbl =
 			name = "[Quantum40] Blade destination arrow",
 			timeout = 1,
 			uuid = "71ab04a6-2312-70b9-a591-6fef83cc7961",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4494,7 +4545,7 @@ local tbl =
 						},
 						name = "Preposition for Flameborn",
 						uuid = "652627e5-6f72-ded1-912b-bcc3088a5453",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4510,7 +4561,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "9122b320-68e8-7be0-bc77-84ac3624e551",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4526,7 +4577,7 @@ local tbl =
 							44170,
 						},
 						uuid = "e1f8e181-ac0a-68c7-a898-c9e95a10cf2e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4535,7 +4586,7 @@ local tbl =
 			name = "[Quantum40] Preposition for Flameborn",
 			timeout = 1,
 			uuid = "f505582e-b8cb-6945-9b16-f08b8664caaf",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4565,7 +4616,7 @@ local tbl =
 						},
 						name = "Flameborn tether ownership",
 						uuid = "d868dc0f-88de-eb2d-bc73-3b353014f0f4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4581,7 +4632,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "779da6b7-54ad-b8eb-96ab-d4373d8d19b9",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4593,7 +4644,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flameborn source",
 						uuid = "9e2455da-20d5-a6f8-b1bc-d1f40c092b4d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4602,7 +4653,7 @@ local tbl =
 			name = "[Quantum40] Flameborn tether ownership",
 			timeout = 1,
 			uuid = "f41f2def-5d70-6652-8c71-30e54119522f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4627,7 +4678,7 @@ local tbl =
 						},
 						name = "Single Flameborn tether player circle",
 						uuid = "b1b90043-cda7-e6f0-becf-e0c9da9b83ff",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4643,7 +4694,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "2834a914-4ac9-b2aa-a90d-34ad1888a686",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4652,7 +4703,7 @@ local tbl =
 			name = "[Quantum40] Single Flameborn tether player circle",
 			timeout = 1,
 			uuid = "fafb4fe3-93b4-9b1f-9f4f-dabd42b4941a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4682,7 +4733,7 @@ local tbl =
 						},
 						name = "Other healer and DPS shackle spreads",
 						uuid = "aa529b6a-3053-a97d-859e-f66265e8f7cb",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4698,7 +4749,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "d2908e20-2e72-e4ad-8dc7-c20f480b6838",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4714,7 +4765,7 @@ local tbl =
 							44801,
 						},
 						uuid = "d7a52d34-8608-9cc1-8727-b65f1ff76619",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4723,7 +4774,7 @@ local tbl =
 			name = "[Quantum40] Other healer and DPS shackle spreads",
 			timeout = 1,
 			uuid = "d2edd254-50be-564e-a524-25a321c05e39",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4753,7 +4804,7 @@ local tbl =
 						},
 						name = "Locked fireball and eruption puddles",
 						uuid = "0a9035c5-f4c2-16c4-8f51-386b223def8c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4769,7 +4820,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "812d4abb-695f-ac29-b1a0-de5d56deab57",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4781,7 +4832,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Fireball or eruption AoE",
 						uuid = "9e595571-6c60-b696-b3dd-ef2534a1c494",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4790,7 +4841,7 @@ local tbl =
 			name = "[Quantum40] Locked fireball and eruption puddles",
 			timeout = 1,
 			uuid = "35165570-41b4-525c-bece-518a23b87670",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4820,7 +4871,7 @@ local tbl =
 						},
 						name = "Four fireballs bait preview",
 						uuid = "beccf336-47f4-4f40-a6af-e5f3ff6a55ad",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4836,7 +4887,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "7581a2fa-6f56-9a83-8d3a-686449e9906f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4853,7 +4904,7 @@ local tbl =
 							44105,
 						},
 						uuid = "62f6f10c-1277-de15-8d01-00ef87fa4393",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4862,7 +4913,7 @@ local tbl =
 			name = "[Quantum40] Four fireballs bait preview",
 			timeout = 1,
 			uuid = "6d1355e3-d158-b89c-96f9-499e020a54a7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4887,7 +4938,7 @@ local tbl =
 						},
 						name = "Personal fireball bait circle",
 						uuid = "9e742a31-386c-59af-9d95-1be9e9086a89",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4903,7 +4954,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "49694f6a-1622-b3dc-9057-14fa6d7a37d8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4912,7 +4963,7 @@ local tbl =
 			name = "[Quantum40] Personal fireball bait circle",
 			timeout = 1,
 			uuid = "00b6a80c-387f-765b-916f-65dea0a2bb63",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4942,7 +4993,7 @@ local tbl =
 						},
 						name = "Two chained fireballs stillness",
 						uuid = "45e903fb-4b52-a9d8-bc19-1c91ce83eea0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4958,7 +5009,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "839ba370-5e91-19a4-b9ff-17b40a376e27",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4975,7 +5026,7 @@ local tbl =
 							44107,
 						},
 						uuid = "ba427a9f-405c-c7a6-91cc-e6ead4e837fa",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -4984,7 +5035,7 @@ local tbl =
 			name = "[Quantum40] Two chained fireballs stillness",
 			timeout = 1,
 			uuid = "98902997-35e2-beb8-b481-acb537f5212e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5009,7 +5060,7 @@ local tbl =
 						},
 						name = "Stillness final warning",
 						uuid = "93cbd314-382d-bf19-b46e-9438ea2a8db1",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5025,7 +5076,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "83aaf3c5-9093-0185-9969-7e46acff2366",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5033,7 +5084,7 @@ local tbl =
 			name = "[Quantum40] Stillness final warning",
 			timeout = 1,
 			uuid = "9a3727ae-7e6a-9a9d-97fd-ae815fa1b2a5",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5063,7 +5114,7 @@ local tbl =
 						},
 						name = "Eruption set anticipation",
 						uuid = "04e80c9a-fc08-617f-8509-82aa624df7d1",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5079,7 +5130,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "7823e03d-69e9-a446-907e-2753ee8c2646",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5097,7 +5148,7 @@ local tbl =
 							44158,
 						},
 						uuid = "8dea4f70-d4eb-2e34-b3a3-357d2a6aada1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5106,7 +5157,7 @@ local tbl =
 			name = "[Quantum40] Eruption set anticipation",
 			timeout = 1,
 			uuid = "846be0d1-0755-8963-a8f0-107bd866dc9e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5131,7 +5182,7 @@ local tbl =
 						},
 						name = "Eruptions soon warning",
 						uuid = "052c5d03-88ef-4c61-8cc9-74383fd0e21f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5147,7 +5198,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum map",
 						uuid = "bd6d2d50-3a15-2ee5-be94-a00c949854b9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5155,7 +5206,7 @@ local tbl =
 			name = "[Quantum40] Eruptions soon warning",
 			timeout = 1,
 			uuid = "53577473-2618-6172-b1d7-e05a30d11fa9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5180,7 +5231,7 @@ local tbl =
 						},
 						name = "Early own dark reminder before tower Blade",
 						uuid = "3ac6b586-6d9e-8be2-9af1-25df340071e8",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5195,7 +5246,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "fcac7089-f04f-de2a-836f-3fe3b9df1ca2",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5203,7 +5254,7 @@ local tbl =
 			name = "[Quantum40] Post Flameborn prepare light towers",
 			throttleTime = 100,
 			uuid = "01d54df1-3de6-1e60-9b2f-ba98a7299cbc",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5233,7 +5284,7 @@ local tbl =
 						},
 						name = "Other marked DPS only",
 						uuid = "68248ebe-47b0-1dd0-bfa0-87af5c35b085",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5248,7 +5299,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "c34eec60-6bc8-9e88-8ea6-3aba3f9df13b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5260,7 +5311,7 @@ local tbl =
 						eventArgType = 2,
 						eventBuffID = 4565,
 						uuid = "17ca6b9c-e85e-4515-8249-fa0b8407e7d7",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5269,7 +5320,7 @@ local tbl =
 			name = "[Quantum40] Other DPS Shackled Abilities capture",
 			timeout = 1,
 			uuid = "cac487b6-3b00-4fd8-ada8-0cda9d026743",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5294,7 +5345,7 @@ local tbl =
 						},
 						name = "Eight yard other DPS danger circles",
 						uuid = "690576f6-f9c4-afe1-8cb8-0d301e511a62",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5309,7 +5360,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "7e79d5be-0367-d3d8-b38e-d9922ae47862",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5318,7 +5369,7 @@ local tbl =
 			throttleTime = 150,
 			timeout = 1,
 			uuid = "f3ac9fcc-1857-d2f0-959d-dadf680ae101",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5343,7 +5394,7 @@ local tbl =
 						},
 						name = "Following personal bait and stillness countdown",
 						uuid = "354381a3-1ebb-3962-a98a-f7dbdfcdd715",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5358,7 +5409,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "10d33699-d61e-c13c-be85-d4a4e7118888",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5367,7 +5418,7 @@ local tbl =
 			name = "[Quantum40] Following personal bait and stillness countdown",
 			timeout = 1,
 			uuid = "abeab70b-6ae4-023b-b849-b5e3c3a5c0b8",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5397,7 +5448,7 @@ local tbl =
 						},
 						name = "Late eruption set anticipation",
 						uuid = "723d12ec-84fc-bdae-99f0-737159755aac",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5412,7 +5463,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "d3865ea0-256a-3a30-a36b-5ef523cf8187",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5431,7 +5482,7 @@ local tbl =
 							44130,
 						},
 						uuid = "a3dc4a10-d197-73b0-8c0c-3f0ddaf05744",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5440,7 +5491,7 @@ local tbl =
 			name = "[Quantum40] Late eruption set anticipation",
 			timeout = 1,
 			uuid = "39cb6cb6-5325-cf28-ba97-d298c6a79d78",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5465,7 +5516,7 @@ local tbl =
 						},
 						name = "Earlier once per pull preposition",
 						uuid = "3a39314b-c256-2cc4-9982-f1622c1b6341",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5480,7 +5531,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "bb21ae7b-f3e9-7235-9160-90b867106fc4",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5489,7 +5540,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "ec211c5f-6ea6-dab8-8e56-d2f42678eb72",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5514,7 +5565,7 @@ local tbl =
 						},
 						name = "Partner set continuous countdown",
 						uuid = "2a018016-f351-fbad-84f3-28f99be9e392",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5529,7 +5580,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "2c914cb5-00de-3c9e-81ce-803988608325",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5538,7 +5589,7 @@ local tbl =
 			name = "[Quantum40] Partner set continuous countdown",
 			timeout = 1,
 			uuid = "ad10cf94-3369-d263-861a-15815ac94a6d",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5568,7 +5619,7 @@ local tbl =
 						},
 						name = "Own Stillness active",
 						uuid = "accd845c-356e-a462-8c33-58c925cfeb9f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5583,7 +5634,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "39bcec9d-1639-7d69-acae-676f2702b74d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5595,7 +5646,7 @@ local tbl =
 						eventArgType = 2,
 						eventBuffID = 4562,
 						uuid = "9073c074-585e-1080-aab9-a127d0edfaae",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5604,7 +5655,7 @@ local tbl =
 			name = "[Quantum40] Own Stillness active",
 			timeout = 1,
 			uuid = "ede42b5b-f503-db6a-aa19-e8a462a6a44a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5629,7 +5680,7 @@ local tbl =
 						},
 						name = "Stillness cleared move call",
 						uuid = "c7c7726f-e614-88d5-898c-b8a9e873a50a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5644,7 +5695,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "849378bd-b690-0d91-b2d2-33186324c1e0",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5653,7 +5704,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "5ad9aaa2-3952-91e6-8fcc-2e3349a9a945",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5683,7 +5734,7 @@ local tbl =
 						},
 						name = "Drain Aether ordered colour capture",
 						uuid = "9fa33205-a76a-8624-9b72-63cbe6f7259c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5698,7 +5749,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "52628729-bee8-f6bd-8499-4c9317c03158",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5717,7 +5768,7 @@ local tbl =
 							44134,
 						},
 						uuid = "2ef7951d-75ae-9ce8-8470-631229c5fc8f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5726,7 +5777,7 @@ local tbl =
 			name = "[Quantum40] Drain Aether ordered colour capture",
 			timeout = 1,
 			uuid = "caf8502c-b416-b4ee-9fe8-885cc1f86fb7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5751,7 +5802,7 @@ local tbl =
 						},
 						name = "Drain Aether personal colour instruction",
 						uuid = "673283ff-6126-1f39-97f4-0a2bf4ee3e07",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5766,7 +5817,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "690ef377-b10b-47b0-ad7c-9508cb6389f4",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5775,7 +5826,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "5a9a55c5-121d-a3e1-8f8a-cd10e5dc3428",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5805,7 +5856,7 @@ local tbl =
 						},
 						name = "Drain Aether advance on actual hit",
 						uuid = "ee3cb669-4c13-851d-94e2-b5b53006f15e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5820,7 +5871,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "2714e276-a962-2dbe-9386-e40cc1ba691c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5839,7 +5890,7 @@ local tbl =
 							44134,
 						},
 						uuid = "2f919b3c-ee50-04a2-b393-726084382dfb",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5848,7 +5899,7 @@ local tbl =
 			name = "[Quantum40] Drain Aether advance on actual hit",
 			timeout = 1,
 			uuid = "7aac35f3-d6e4-2db5-ab1a-6cfaa58bde68",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5873,7 +5924,7 @@ local tbl =
 						},
 						name = "Immediate sequence instruction queue",
 						uuid = "5ef22799-f142-3efa-83dc-6e02b8cff3fd",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5888,7 +5939,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "dbd5db61-8009-7160-a5b5-20f2c641d286",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5897,7 +5948,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "4def8007-9979-c3c9-bf57-28b424fe7182",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5927,7 +5978,7 @@ local tbl =
 						},
 						name = "Late exaflare chain gather arm",
 						uuid = "dac6eefd-5b53-872b-9004-6fd3aaa5f346",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5942,7 +5993,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "2942b168-6fd6-e305-8d3e-ef3f1b20d0c0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5959,7 +6010,7 @@ local tbl =
 							44119,
 						},
 						uuid = "440c2e3c-6365-8ce9-873a-45bc3466cb2e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -5968,7 +6019,7 @@ local tbl =
 			name = "[Quantum40] Late exaflare chain gather arm",
 			timeout = 1,
 			uuid = "2c47af3c-62fe-0c8d-90d6-083e39671025",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5993,7 +6044,7 @@ local tbl =
 						},
 						name = "Middle for chains after centre clears",
 						uuid = "81872669-3617-acce-a848-e58dd84f28ec",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6008,7 +6059,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "8f01e4b7-d0f1-d917-ac27-5676c5533cf8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6017,7 +6068,426 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "02c68bc9-2902-247b-9ef2-a88bc9bef235",
-			version = 2,
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- dps: 1 = spot by job, 2 = melee spot, 3 = ranged spot (only used on DPS jobs)\n-- flame: 1 = off, 2 = 1 merge, 3 = 2 merge, 4 = 3 merge with the healer east, 5 = 3 merge with the ranged east\nlocal folder = GetLuaModsPath() .. [[TensorReactions\\Settings\\]]\nlocal C = {dps = 1, flame = 5, path = folder .. [[Q40.Roles.lua]]}\nif FileExists(C.path) then\n    local saved = FileLoad(C.path)\n    if type(saved) == \"table\" then\n        if saved.dps == 1 or saved.dps == 2 or saved.dps == 3 then C.dps = saved.dps end\n        for i = 1, 5 do if saved.flame == i then C.flame = i end end\n    end\nend\nfunction C.save()\n    if not FolderExists(folder) then FolderCreate(folder) end\n    FileSave(C.path, {dps = C.dps, flame = C.flame})\nend\nfunction C.jobKind(j)\n    if j == 19 or j == 21 or j == 32 or j == 37 then return \"tank\" end\n    if j == 24 or j == 28 or j == 33 or j == 40 then return \"healer\" end\n    if j == 20 or j == 22 or j == 30 or j == 34 or j == 39 or j == 41 then return \"melee\" end\n    return \"ranged\"\nend\nfunction C.kind(j)\n    local k = C.jobKind(j)\n    if k == \"melee\" or k == \"ranged\" then\n        if C.dps == 2 then return \"melee\" end\n        if C.dps == 3 then return \"ranged\" end\n    end\n    return k\nend\n-- Fevered Flame: which adds a role tags (in order) and the callout for it.\nlocal tags = {\n    [2] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG NE ADD\", \"NE\"}, healer = {\"WAIT 1 GCD - TAG SW ADD\", \"SW\"}, ranged = {\"TAG SE, THEN MIDDLE ADD\", \"SE\", \"MID\"}},\n    [3] = {tank = {\"TAG NW ADD\", \"NW\"}, melee = {\"TAG SW ADD\", \"SW\"}, healer = {\"TAG MIDDLE ADD\", \"MID\"}, ranged = {\"TAG NE - SE AFTER 3 GCDS\", \"NE\", \"SE\"}},\n    [4] = {tank = {\"TAG MIDDLE ADD\", \"MID\"}, melee = {\"TAG SW ADD\", \"SW\"}, ranged = {\"TAG NW ADD\", \"NW\"}, healer = {\"TAG SE AND NE ADDS\", \"SE\", \"NE\"}},\n}\ntags[5] = {tank = tags[4].tank, melee = tags[4].melee, healer = tags[4].ranged, ranged = tags[4].healer}\nfunction C.flameTags(kind) return tags[C.flame] and tags[C.flame][kind] end\n-- Where to stand, relative to the middle; nil when this role is done.\n-- a: popped(corner), merged(corner, ...), mine(corner), x(corner), z(corner)\nfunction C.flameSpot(kind, a)\n    if C.flame == 2 then\n        if kind == \"tank\" or kind == \"melee\" then\n            if a.popped(\"NW\") and a.popped(\"NE\") then return nil end\n            if not a.merged(\"NW\", \"NE\") then if kind == \"tank\" then return 10.1, -7.2 end return -2.9, -12.9 end\n            -- The merged add keeps either tether: tank pops it in the puddle north of the middle, melee in the west one.\n            if kind == \"melee\" then return -14.2, -2 end\n            if a.mine(\"NW\") then return 5.4, 0 end\n            return 10.1, -7.2\n        elseif kind == \"healer\" then\n            if a.popped(\"SW\") then return nil end\n            return -.9, 12.5\n        end\n        if a.popped(\"MID\") then return nil end\n        if a.popped(\"SE\") and a.z(\"MID\") > 5 then return -9, 13.2 end\n        if a.popped(\"SE\") and a.x(\"MID\") > 10 then return 15.5, 8.5 end\n        return 18.5, 0\n    elseif C.flame == 3 then\n        if kind == \"healer\" then\n            if a.popped(\"MID\") then return nil end\n            return 6.7, -6.6\n        elseif kind == \"ranged\" then\n            if a.popped(\"NE\") and a.popped(\"SE\") then return nil end\n            if a.merged(\"NE\", \"SE\") then return -11.5, 5.2 end\n            return -1.1, 8.8\n        end\n        if a.popped(\"NW\") and a.popped(\"SW\") then return nil end\n        if a.merged(\"NW\", \"SW\") then return -5.7, -6.9 end\n        if kind == \"tank\" then return -12.5, 6.5 end\n        return -10.3, -13.6\n    end\n    local east = C.flame == 4 and \"healer\" or \"ranged\"\n    if kind == east then\n        if a.popped(\"SE\") and a.popped(\"NE\") then\n            if a.popped(\"MID\") then return nil end\n            return 6.1, 3.9\n        end\n        if a.popped(\"SE\") then return 18.5, 13.8 end\n        return 18.5, .5\n    end\n    if a.popped(\"MID\") and a.popped(\"SW\") and a.popped(\"NW\") then return nil end\n    if a.merged(\"MID\", \"SW\", \"NW\") then\n        -- Final spot once the big add is far enough east, or when you already ran there.\n        local p = TensorCore.mGetPlayer()\n        if a.x(\"MID\") > 2 or (p and p.pos.x > -587 and p.pos.z < -309) then return 16.5, -12.9 end\n        return 10.2, -5.4\n    end\n    if kind == \"tank\" then return -18.5, -.4 end\n    if kind == \"melee\" then return -6.9, -13.8 end\n    return -6.8, 13.8\nend\nQ40RoleConfig = C\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"36b18daf-abd7-bcd3-b4d9-3f7572a31bae",
+								true,
+							},
+							
+							{
+								"dcdde4fe-189b-1a62-b14d-12aa3f07ced2",
+								true,
+							},
+						},
+						name = "Load role setting",
+						uuid = "51b72f59-6d5b-13f2-8292-7deda587d2b2",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "36b18daf-abd7-bcd3-b4d9-3f7572a31bae",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig == nil or Q40RoleConfig.flameSpot == nil",
+						dequeueIfLuaFalse = true,
+						name = "Roles not loaded",
+						uuid = "dcdde4fe-189b-1a62-b14d-12aa3f07ced2",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Bounds - role setup",
+			throttleTime = 1000,
+			timeout = 1,
+			uuid = "a10d3140-b4e5-677c-b31e-d8186e836595",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local C = Q40RoleConfig\nlocal p = TensorCore.mGetPlayer()\nlocal job = C.jobKind(p.job)\nif GUI:Begin(\"Q40 - Spots and strategy\", true, GUI.WindowFlags_AlwaysAutoResize) then\n    GUI:PushItemWidth(240)\n    if job == \"melee\" or job == \"ranged\" then\n        GUI:Text(\"DPS spot\")\n        local v = GUI:Combo(\"##Q40_dps_spot\", C.dps, {\"By job\", \"Melee spot\", \"Ranged spot\"}, 3)\n        if v ~= C.dps and (v == 1 or v == 2 or v == 3) then C.dps = v; C.save() end\n        if C.kind(p.job) == \"melee\" then GUI:Text(\"Bounds: north / east, tower NE\") else GUI:Text(\"Bounds: south / west, tower SW\") end\n        local same = 0\n        for _, e in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n            if e.id ~= p.id and C.jobKind(e.job) == job then same = same + 1 end\n        end\n        if same > 0 then GUI:Text(\"Two \" .. job .. \" DPS: agree who takes which spot.\") end\n        GUI:Separator()\n    end\n    GUI:Text(\"Fevered Flame\")\n    local f = GUI:Combo(\"##Q40_flame\", C.flame, {\"Off\", \"1 merge\", \"2 merge\", \"3 merge (healer east)\", \"3 merge (ranged east)\"}, 5)\n    if f ~= C.flame and (f == 1 or f == 2 or f == 3 or f == 4 or f == 5) then C.flame = f; C.save() end\n    local t = C.flameTags(C.kind(p.job))\n    if t then GUI:Text(\"You: \" .. t[1]) end\n    GUI:PopItemWidth()\nend\nGUI:End()\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2bba7528-428f-3433-91a1-67b81977eb24",
+								true,
+							},
+							
+							{
+								"a1e5ce62-ab44-bb7a-8f20-59bf35e654c6",
+								true,
+							},
+							
+							{
+								"63d48880-000a-d46c-82d1-a52071fdf582",
+								true,
+							},
+						},
+						name = "Draw spot picker",
+						uuid = "37d37a4a-7275-2a13-8972-2ef36200365b",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "2bba7528-428f-3433-91a1-67b81977eb24",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						dequeueIfLuaFalse = true,
+						inCombatType = 2,
+						name = "Out of combat",
+						uuid = "a1e5ce62-ab44-bb7a-8f20-59bf35e654c6",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return Q40RoleConfig ~= nil and Q40RoleConfig.flameSpot ~= nil and TensorCore.mGetPlayer() ~= nil",
+						dequeueIfLuaFalse = true,
+						name = "Roles loaded",
+						uuid = "63d48880-000a-d46c-82d1-a52071fdf582",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			eventType = 13,
+			name = "[Quantum40] Spots and strategy window",
+			uuid = "a02927f4-1c87-5eea-870c-34e58c120e05",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Bounds 1: West/East = tank+ranged W, healer+melee E. North/South = tank+melee N, healer+ranged S.\n-- Bounds 3: West/East = tank+healer W, melee+ranged E. North/South as Bounds 1.\n-- Bounds 2 and 4 (single ring): everyone goes out on the side where the last crystal lands (s.side).\n-- OUT goes outside the ring (11y), IN splits a little around the middle (3y).\nlocal s = data.q40bounds\nlocal g = data.q40boundsSplit\nlocal p = TensorCore.mGetPlayer()\nlocal active = s and s.resolvedAt == nil and s.axis ~= nil and Now() - s.at < 13000 and p and p.alive\nif active then\n    if s.side then active = s.mode == \"OUT\" else active = s.n == 1 or s.n == 3 end\nend\nif not active then\n    if g then\n        if g.arrow then Argus.deleteTimedShape(g.arrow) end\n        if g.circle then Argus.deleteTimedShape(g.circle) end\n        data.q40boundsSplit = nil\n    end\n    self.used = true\n    return\nend\nif not g then g = {}; data.q40boundsSplit = g end\nlocal kind = Q40RoleConfig.kind(p.job)\nlocal out = s.mode == \"IN\" and 3 or 11\nlocal x, z = -600, -300\nif s.side == \"NORTH\" then z = z - out\nelseif s.side == \"SOUTH\" then z = z + out\nelseif s.side == \"WEST\" then x = x - out\nelseif s.side == \"EAST\" then x = x + out\nelseif s.axis == \"NS\" then\n    z = z + ((kind == \"tank\" or kind == \"melee\") and -out or out)\nelse\n    local westPartner = s.n == 3 and \"healer\" or \"ranged\"\n    x = x + ((kind == \"tank\" or kind == westPartner) and -out or out)\nend\nlocal ms = math.max(100, 13000 - (Now() - s.at))\nlocal f = Argus2.RenderFlags.FLAG_RENDER_UI\nlocal drawer = TensorCore.getCachedFlatDrawer(0x4433FF33, 0x6633FF33, 0x8833FF33, 0xFF33FF33, 2, 1, f)\nlocal pos = {x = x, y = p.pos.y, z = z}\nif not g.circle then g.circle = drawer:addTimedCircle(ms, x, p.pos.y, z, 1, 0, false, true, f) end\nlocal d = TensorCore.getDistance2d(p.pos, pos)\nif d > 1 then\n    local h, len = TensorCore.getHeadingToTarget(p.pos, pos), math.max(.1, d - 1)\n    if g.arrow then drawer:updateTimedArrow(g.arrow, ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f)\n    else g.arrow = drawer:addTimedArrow(ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f) end\nelseif g.arrow then\n    Argus.deleteTimedShape(g.arrow)\n    g.arrow = nil\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"e3cdb19b-d044-afe0-b714-80ccedb10e48",
+								true,
+							},
+							
+							{
+								"17569fe5-0a24-0b45-9409-d7fe730c69a5",
+								true,
+							},
+						},
+						name = "Draw role split arrow",
+						uuid = "a2bc03e6-aea2-7d77-8ae2-e8d879371b85",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "e3cdb19b-d044-afe0-b714-80ccedb10e48",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if Q40RoleConfig == nil then return false end\nif data.q40boundsSplit ~= nil then return true end\nlocal s = data.q40bounds\nif s == nil or s.resolvedAt ~= nil or s.axis == nil or Now() - s.at >= 13000 then return false end\nif s.side ~= nil then return s.mode == \"OUT\" end\nreturn s.n == 1 or s.n == 3",
+						dequeueIfLuaFalse = true,
+						name = "Split window",
+						uuid = "17569fe5-0a24-0b45-9409-d7fe730c69a5",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Bounds - role split arrow",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "7ae2e5ea-d21f-8269-8c0d-d8434ae694b3",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Light/dark stacks in the crystal safe spot: tank+melee in front (nearer the boss), healer+ranged behind.\nlocal b, s, g = data.q40bounds, data.quantum40_scourging, data.q40pairSpot\nlocal p = TensorCore.mGetPlayer()\nlocal pair = data.q40pairCircle\nlocal hit = b and pair and pair.expires > b.at + 20000 and Now() >= pair.expires\nlocal active = b and b.n == 2 and b.resolvedAt and not hit and Now() - b.at < 26000 and s and s.safe and p and p.alive\nif not active then\n    if g then\n        if g.arrow then Argus.deleteTimedShape(g.arrow) end\n        if g.circle then Argus.deleteTimedShape(g.circle) end\n        data.q40pairSpot = nil\n    end\n    if b and (hit or Now() - b.at >= 26000) then b.pairDone = true end\n    self.used = true\n    return\nend\nif not g then\n    g = {}\n    data.q40pairSpot = g\n    -- This spot replaces the shared safe spot circle and arrow.\n    for _, h in ipairs(s.handles or {}) do Argus.deleteTimedShape(h) end\n    s.handles = {}\nend\nlocal kind = Q40RoleConfig.kind(p.job)\nlocal front = kind == \"tank\" or kind == \"melee\"\nlocal x, z = s.safe.x, nil\nif s.safe.z < -300 then z = front and -313.8 or -310.2 else z = front and -289.7 or -286.2 end\nlocal ms = math.max(100, 26000 - (Now() - b.at))\nlocal f = Argus2.RenderFlags.FLAG_RENDER_UI\nlocal drawer = TensorCore.getCachedFlatDrawer(0x4433FF33, 0x6633FF33, 0x8833FF33, 0xFF33FF33, 2, 1, f)\nlocal pos = {x = x, y = p.pos.y, z = z}\nif not g.circle then\n    g.circle = drawer:addTimedCircle(ms, x, p.pos.y, z, 1, 0, false, true, f)\n    TensorCore.addAlertText(3500, front and \"SAFE SPOT - FRONT\" or \"SAFE SPOT - BACK\", 1, 2, true, 75)\nend\nlocal d = TensorCore.getDistance2d(p.pos, pos)\nif d > .8 then\n    local h, len = TensorCore.getHeadingToTarget(p.pos, pos), math.max(.1, d - 1)\n    if g.arrow then drawer:updateTimedArrow(g.arrow, ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f)\n    else g.arrow = drawer:addTimedArrow(ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f) end\nelseif g.arrow then\n    Argus.deleteTimedShape(g.arrow)\n    g.arrow = nil\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6c3e18d5-6034-2dfc-9072-eed053692e0f",
+								true,
+							},
+							
+							{
+								"fbfd4247-8295-f50e-a696-639c45fc3e77",
+								true,
+							},
+						},
+						name = "Draw front or back spot",
+						uuid = "c6f17acb-ed91-24e1-81d1-a7e807f82ce5",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "6c3e18d5-6034-2dfc-9072-eed053692e0f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "if Q40RoleConfig == nil then return false end\nif data.q40pairSpot ~= nil then return true end\nlocal b, s = data.q40bounds, data.quantum40_scourging\nreturn b ~= nil and b.n == 2 and b.resolvedAt ~= nil and not b.pairDone and Now() - b.at < 26000\n    and s ~= nil and s.mode == \"NS\" and s.safe ~= nil and s.safeShown == true",
+						dequeueIfLuaFalse = true,
+						name = "Second Bounds safe spot",
+						uuid = "fbfd4247-8295-f50e-a696-639c45fc3e77",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Bounds 2 - front or back stack spot",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "7e92a4eb-2288-1b83-bb46-6d56204b9c41",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local into = eventArgs.targetID\nif (not into or into == 0) and eventArgs.hitTargets then into = eventArgs.hitTargets[1] end\nif into and into ~= eventArgs.entityID then\n    local m = data.q40flameFused or {}\n    data.q40flameFused = m\n    m[eventArgs.entityID] = into\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"380c680d-f015-25be-90c7-f33af88f44af",
+								true,
+							},
+							
+							{
+								"9885dc6f-8efd-726f-afb6-b11d70388e89",
+								true,
+							},
+						},
+						name = "Record which add absorbed this one",
+						uuid = "72256d42-243d-c797-bcee-32bb48760956",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "380c680d-f015-25be-90c7-f33af88f44af",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.spellID == 44172",
+						dequeueIfLuaFalse = true,
+						name = "Fuse",
+						uuid = "9885dc6f-8efd-726f-afb6-b11d70388e89",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			eventType = 2,
+			name = "[Quantum40] Fevered Flame - merged adds",
+			timeout = 1,
+			uuid = "4f77ee6b-c82e-7032-a1bc-587ea4d1419e",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Chosen merge strategy (Q40RoleConfig.flame): yellow circles on your adds until tagged, green spot and arrow for where to stand.\nlocal C, now, at = Q40RoleConfig, Now(), data.q40flamebornAt\nlocal s = data.q40flame\nlocal p = TensorCore.mGetPlayer()\nlocal function drop(key)\n    if s and s[key] then Argus.deleteTimedShape(s[key]); s[key] = nil end\nend\nlocal function finish()\n    if s then\n        drop(\"circle\"); drop(\"arrow\")\n        for k, h in pairs(s.marks) do Argus.deleteTimedShape(h); s.marks[k] = nil end\n        s.done = true\n    end\n    if at == nil then data.q40flame = nil end\n    self.used = true\nend\nif not at or not C or not C.flameSpot or C.flame == 1 or now - at >= 45000 or not p or not p.alive or (s and s.at ~= at) then\n    finish()\n    if s and at and s.at ~= at then data.q40flame = nil end\n    return\nend\nif not s then\n    local ids, n = {}, 0\n    for id, e in pairs(TensorCore.entityList(\"contentid=14041\") or {}) do\n        local x, z = e.pos.x + 600, e.pos.z + 300\n        local corner = \"MID\"\n        if math.abs(x) > 5 then corner = (z < 0 and \"N\" or \"S\") .. (x < 0 and \"W\" or \"E\") end\n        if not ids[corner] then ids[corner] = e.id; n = n + 1 end\n    end\n    if n < 5 then self.used = true; return end\n    s = {at = at, ids = ids, marks = {}, popped = {}}\n    data.q40flame = s\n    data.q40flameFused = nil\n    data.q40flameTethers = nil\nend\nlocal fused, tethers = data.q40flameFused or {}, data.q40flameTethers or {}\nlocal function root(corner)\n    local id = s.ids[corner]\n    for _ = 1, 5 do if not fused[id] then break end; id = fused[id] end\n    return id\nend\nlocal seen = {}\nlocal function add(corner)\n    local id = root(corner)\n    if seen[id] == nil then seen[id] = TensorCore.mGetEntity(id) or false end\n    return seen[id] or nil, id\nend\nlocal a = {}\nfunction a.popped(corner)\n    local e, id = add(corner)\n    if s.popped[id] then return true end\n    local cast = e and e.castinginfo\n    if not e or not e.alive or (cast and cast.channelingid == 44171) then s.popped[id] = true; return true end\n    return false\nend\nfunction a.merged(first, ...)\n    local id = root(first)\n    for _, corner in ipairs({...}) do if root(corner) ~= id then return false end end\n    return true\nend\nfunction a.mine(corner) return tethers[root(corner)] == p.id end\nfunction a.x(corner) local e = add(corner); return e and e.pos.x + 600 or 0 end\nfunction a.z(corner) local e = add(corner); return e and e.pos.z + 300 or 0 end\nlocal kind = C.kind(p.job)\nlocal x, z = C.flameSpot(kind, a)\nif not x then finish(); return end\nlocal ms = math.max(100, 45000 - (now - at))\nlocal f = Argus2.RenderFlags.FLAG_RENDER_UI\nlocal yellow = TensorCore.getCachedFlatDrawer(0x2233FFFF, 0x4433FFFF, 0x6633FFFF, 0xFF33FFFF, 2, 1, f)\nlocal tags = C.flameTags(kind)\nfor i = 2, #tags do\n    local corner = tags[i]\n    local id = s.ids[corner]\n    local open = tethers[id] == nil and fused[id] == nil and not a.popped(corner)\n    if open and not s.marks[id] then s.marks[id] = yellow:addTimedCircleOnEnt(ms, id, 2, 0, false, true, f)\n    elseif not open and s.marks[id] then Argus.deleteTimedShape(s.marks[id]); s.marks[id] = nil end\nend\nlocal green = TensorCore.getCachedFlatDrawer(0x4433FF33, 0x6633FF33, 0x8833FF33, 0xFF33FF33, 2, 1, f)\nlocal pos = {x = x - 600, y = p.pos.y, z = z - 300}\nif s.x ~= x or s.z ~= z then drop(\"circle\"); s.x = x; s.z = z end\nif not s.circle then s.circle = green:addTimedCircle(ms, pos.x, pos.y, pos.z, 1, 0, false, true, f) end\nlocal d = TensorCore.getDistance2d(p.pos, pos)\nif d > 1 then\n    local h, len = TensorCore.getHeadingToTarget(p.pos, pos), math.max(.1, d - 1)\n    if s.arrow then green:updateTimedArrow(s.arrow, ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f)\n    else s.arrow = green:addTimedArrow(ms, p.pos.x, p.pos.y, p.pos.z, h, len, .65, 1, 1.3, 0, false, f) end\nelse drop(\"arrow\") end\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"05069633-9d9b-7544-bdd6-e40d4f438ce6",
+								true,
+							},
+							
+							{
+								"42d5520a-1a28-6851-a00d-bf1e34248cac",
+								true,
+							},
+						},
+						name = "Add circles and kite spot",
+						uuid = "3bc63d09-7a59-f200-b2f7-b455d3cea402",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "05069633-9d9b-7544-bdd6-e40d4f438ce6",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s = data.q40flame\nif s ~= nil and not s.done then return true end\nlocal C, at = Q40RoleConfig, data.q40flamebornAt\nif at == nil or C == nil or C.flameSpot == nil or C.flame == 1 or Now() - at >= 45000 then return false end\nreturn s == nil or s.at ~= at",
+						dequeueIfLuaFalse = true,
+						name = "Fevered Flame window",
+						uuid = "42d5520a-1a28-6851-a00d-bf1e34248cac",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Fevered Flame - merge guidance",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "9010ea55-01a9-0d10-a433-c8ee54b42cb0",
+			version = 2.1,
 		},
 	},
 	
@@ -6057,7 +6527,7 @@ local tbl =
 						},
 						name = "[Quantum40] Chains - gather middle",
 						uuid = "cd19fa79-c9f7-a57a-bac3-5a3de973c35d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6072,7 +6542,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "613d56d5-6b87-8b4b-922b-0580f48a9cf4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6084,7 +6554,7 @@ local tbl =
 						eventArgType = 2,
 						eventMarkerID = 97,
 						uuid = "b30a4df3-01e8-8280-81ef-adc7c5a125c1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6093,7 +6563,7 @@ local tbl =
 			name = "[Quantum40] Chains - gather middle",
 			timeout = 1,
 			uuid = "07c10674-ecbb-f005-8c22-fab72485130b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6107,7 +6577,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or (eventArgs.sourceEntityID~=p.id and eventArgs.newTargetID~=p.id and eventArgs.oldTargetID~=p.id) then self.used=true return end\nlocal old=data.q40chain;if old then if old.arrow then Argus.deleteTimedShape(old.arrow) end;if old.circle then Argus.deleteTimedShape(old.circle) end end\ndata.q40chain=nil\nif eventArgs.newTetherID==9 and p.alive then\n local j=p.job;local marker,label\n if j==19 or j==21 or j==32 or j==37 then marker=4;label='D'\n elseif j==24 or j==28 or j==33 or j==40 then marker=3;label='C'\n elseif j==20 or j==22 or j==30 or j==34 or j==39 or j==41 then marker=1;label='A'\n else marker=2;label='B' end\n local x,y,z,active=Argus.getWaymarkInfo(marker)\n if active then data.q40chain={x=x,z=z,y=y,expires=Now()+12000,stage='break'} end\n TensorCore.addAlertText(4500,'BREAK CHAIN - WAYMARK '..label,1,2,true)\nend\nself.used=true",
+						actionLua = "local p=TensorCore.mGetPlayer()\nif not p or (eventArgs.sourceEntityID~=p.id and eventArgs.newTargetID~=p.id and eventArgs.oldTargetID~=p.id) then self.used=true return end\nif not Q40RoleConfig then return end\nlocal old=data.q40chain;if old then if old.arrow then Argus.deleteTimedShape(old.arrow) end;if old.circle then Argus.deleteTimedShape(old.circle) end end\ndata.q40chain=nil\nif eventArgs.newTetherID==9 and p.alive then\n local k=Q40RoleConfig.kind(p.job);local marker,label\n if k=='tank' then marker=4;label='D'\n elseif k=='healer' then marker=3;label='C'\n elseif k=='melee' then marker=1;label='A'\n else marker=2;label='B' end\n local x,y,z,active=Argus.getWaymarkInfo(marker)\n if active then data.q40chain={x=x,z=z,y=y,expires=Now()+12000,stage='break'} end\n TensorCore.addAlertText(4500,'BREAK CHAIN - WAYMARK '..label,1,2,true)\nend\nself.used=true",
 						conditions = 
 						{
 							
@@ -6123,7 +6593,7 @@ local tbl =
 						},
 						name = "[Quantum40] Chains - assigned waymark",
 						uuid = "9d593be5-99f0-e45c-b9cb-d20cd6b18f9b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6138,7 +6608,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "cc05f4f3-26fa-0b22-8d81-247d0f37f06a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6150,7 +6620,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Searing chain change",
 						uuid = "56c28ade-a287-e017-8574-13dd78884e8f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6159,7 +6629,7 @@ local tbl =
 			name = "[Quantum40] Chains - assigned waymark",
 			timeout = 1,
 			uuid = "548bd0b9-5e96-f109-9059-dab6cfca1a9b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6189,7 +6659,7 @@ local tbl =
 						},
 						name = "[Quantum40] Chains - movement arrow",
 						uuid = "93e03566-fc32-6fbe-af07-b179445a818e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6204,7 +6674,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "baa33146-5d14-2fc0-9d08-4b935130d39e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6216,7 +6686,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Chain movement changed",
 						uuid = "c0920576-26b5-4e19-b8fa-05d76e62bb4d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6225,7 +6695,7 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "9066e9be-e9b2-221c-a326-ad6ae2a35789",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6265,7 +6735,7 @@ local tbl =
 						},
 						name = "[Quantum40] Shackled Healing - healer danger circle",
 						uuid = "65ec74d8-0a3c-2325-a84a-ae1a6476b4aa",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6280,7 +6750,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "6bb7852e-1123-9bfb-b3a5-af77fb2c2b61",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6297,7 +6767,7 @@ local tbl =
 							44147,
 						},
 						uuid = "bcf74953-b965-daf3-ba41-b1ec1f59ddb2",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6306,7 +6776,7 @@ local tbl =
 			name = "[Quantum40] Shackled Healing - healer danger circle",
 			timeout = 1,
 			uuid = "4723ed5c-4759-13b4-9dd9-c1ea0b296a0f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6336,7 +6806,7 @@ local tbl =
 						},
 						name = "[Quantum40] Shackled Healing - clear expired circle",
 						uuid = "8ed2acad-d542-e3c2-8f4f-3e9b060d8026",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6351,7 +6821,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "36de2b9b-d8a7-e817-9eef-19ce5bd32327",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6363,7 +6833,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "75aad2cf-813b-25d0-84a6-3d0a4b060cab",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6372,7 +6842,7 @@ local tbl =
 			throttleTime = 250,
 			timeout = 1,
 			uuid = "e6338b88-d115-2864-84b8-f63acde1be8f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6402,7 +6872,7 @@ local tbl =
 						},
 						name = "[Quantum40] Hellish Earth - pull deadline",
 						uuid = "e63e18f5-b56e-146d-8fc3-7484d08c6b62",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6417,7 +6887,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "cf53f5cb-af8b-7e61-b54b-d4a4be2c4fd7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6434,7 +6904,7 @@ local tbl =
 							44153,
 						},
 						uuid = "42de311c-1964-0190-9094-43823b2ea34d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6443,7 +6913,7 @@ local tbl =
 			name = "[Quantum40] Hellish Earth - pull deadline",
 			timeout = 1,
 			uuid = "e67d990f-316f-fdf0-ac7b-e4b2abc0fc44",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6487,7 +6957,7 @@ local tbl =
 						},
 						ignoreWeaveRules = true,
 						uuid = "c0ea5f1a-8951-08f9-a659-a44e180559db",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6502,7 +6972,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "84385414-4bf6-9aae-99e8-2e077ec9a71c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6514,7 +6984,7 @@ local tbl =
 						hpType = 2,
 						hpValue = 1,
 						uuid = "ad1ff6f3-8bdd-7eb0-8fd8-20cd04cd1ae0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6537,7 +7007,7 @@ local tbl =
 							38,
 						},
 						uuid = "f070f8b0-b9d7-41bd-b3b8-c98bf1603d9b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6549,7 +7019,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "92bf3526-909b-1280-9378-88a954a55220",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6563,7 +7033,7 @@ local tbl =
 						conditionType = 4,
 						dequeueIfLuaFalse = true,
 						uuid = "4f6de439-2774-356b-8e31-1fa4f6306acf",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6572,7 +7042,7 @@ local tbl =
 			throttleTime = 6000,
 			timeout = 1,
 			uuid = "a43427c4-7974-1025-a4ac-c49bab65729b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6616,7 +7086,7 @@ local tbl =
 						},
 						ignoreWeaveRules = true,
 						uuid = "ec8a0230-a654-3754-9c75-c35d351c0dd2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6631,7 +7101,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "611e9d09-86b2-1563-9960-e8d917b9e8a8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6643,7 +7113,7 @@ local tbl =
 						hpType = 2,
 						hpValue = 1,
 						uuid = "16483d8a-3af5-1cc6-a9a2-642fd092a8c2",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6665,7 +7135,7 @@ local tbl =
 							42,
 						},
 						uuid = "932ae8d2-c16f-e3b6-b703-8106695f963f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6677,7 +7147,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "0a638149-586e-bc7b-b654-6de06fc361f9",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6691,7 +7161,7 @@ local tbl =
 						conditionType = 4,
 						dequeueIfLuaFalse = true,
 						uuid = "f3972e4d-35b4-5504-a044-507592f7e937",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6700,7 +7170,7 @@ local tbl =
 			throttleTime = 6000,
 			timeout = 1,
 			uuid = "1caa7f18-e358-9bc8-9a81-efecef8ad2fb",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6740,7 +7210,7 @@ local tbl =
 						},
 						name = "[Quantum40] Eruptions - bait once per set",
 						uuid = "39ded397-7522-a568-bda2-2d41d433c7de",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6755,7 +7225,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "d4df6abc-6222-e6b5-ba39-0f46530b40f5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6767,7 +7237,7 @@ local tbl =
 						hpType = 2,
 						hpValue = 1,
 						uuid = "6b807e3a-c786-8524-84a1-e8b2eed15a95",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6783,7 +7253,7 @@ local tbl =
 							44156,
 						},
 						uuid = "fa948c8d-1f12-74bb-8c63-fb97b429c419",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6814,7 +7284,7 @@ local tbl =
 							42,
 						},
 						uuid = "be2fe365-c8b3-0e95-a6f4-70ec9e93507f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6823,7 +7293,7 @@ local tbl =
 			name = "[Quantum40] Eruptions - bait once per set",
 			timeout = 1,
 			uuid = "ccf4120b-bb44-4580-ae82-55f6b72693a2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6853,7 +7323,7 @@ local tbl =
 						},
 						name = "[Quantum40] Manifold - advance tail beam",
 						uuid = "ba04fa86-8cab-faf1-bc44-1a325128a2de",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6868,7 +7338,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						localmapid = 1311,
 						uuid = "4458ad8e-b9f5-075b-a90e-c3ff1ef8d999",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6884,7 +7354,7 @@ local tbl =
 							44161,
 						},
 						uuid = "e366b25e-72b8-8e16-aaf2-0c39416e9c76",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6893,7 +7363,7 @@ local tbl =
 			name = "[Quantum40] Manifold - advance tail beam",
 			timeout = 1,
 			uuid = "6c62ba33-0283-a347-84cd-61df7a3c4236",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6933,7 +7403,7 @@ local tbl =
 						},
 						name = "Settings",
 						uuid = "1ee008b9-dcb9-ff34-a527-e9607c68f33d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6949,7 +7419,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "2d707af0-3c51-28af-8f9c-fe35f3fa38d1",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6960,7 +7430,7 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "67cb1b2b-c26f-4f60-87a6-66640109e078",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -6968,7 +7438,7 @@ local tbl =
 			eventType = 13,
 			name = "[Q40 AutoSim] Settings",
 			uuid = "afde0b3f-6655-6409-bda3-68e91e4c6bb8",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7003,7 +7473,7 @@ local tbl =
 						},
 						name = "Countdown setup",
 						uuid = "883f02e8-e443-5970-bad5-c8aa1a4bb279",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7019,7 +7489,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "2f72510d-6759-a04e-ae1e-f79fbb00b2f0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7030,7 +7500,7 @@ local tbl =
 						conditionLua = "return data.q40AutoSim == nil",
 						name = "Not initialized this pull",
 						uuid = "329fddff-d754-6632-812c-3c15182a1532",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7041,7 +7511,7 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "399237a4-c111-47ac-889d-364730b96905",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -7050,7 +7520,7 @@ local tbl =
 			name = "[Q40 AutoSim] Countdown setup",
 			timeout = 30,
 			uuid = "c83ebf12-186a-d88b-aa70-8d3572e14d9f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7090,7 +7560,7 @@ local tbl =
 						},
 						name = "Combat setup fallback",
 						uuid = "373e7584-fe79-9e48-90d6-48dce93d0a6c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7106,7 +7576,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "b2b4b210-b8c9-8e13-8175-c95a82eb0f4b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7117,7 +7587,7 @@ local tbl =
 						conditionType = 7,
 						name = "In combat",
 						uuid = "64f33af5-0b89-8e3b-9043-52607f1d2270",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7128,7 +7598,7 @@ local tbl =
 						conditionLua = "return data.q40AutoSim == nil",
 						name = "Not initialized this pull",
 						uuid = "ae259ab2-5ea0-3409-afbe-a769a60e27ce",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7139,7 +7609,7 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "0019183c-4ea8-4c83-a0a6-0348e95a33d7",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -7147,7 +7617,7 @@ local tbl =
 			name = "[Q40 AutoSim] Combat setup fallback",
 			timeout = 10,
 			uuid = "a0a37e49-6514-2f1b-9b3f-a81e2b0d8f95",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7182,7 +7652,7 @@ local tbl =
 						},
 						name = "Boss cast corrections",
 						uuid = "d5581434-703b-6171-8368-f2a9ed1bd4ac",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7198,7 +7668,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "adfd786f-8cda-d4c7-8499-568e34bed314",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7210,7 +7680,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Main boss cast identity",
 						uuid = "5545db0b-94c0-37fe-8fd6-4f8dcd4d93da",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7221,7 +7691,7 @@ local tbl =
 						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable()==true and A.isAutoSimReady()==true",
 						name = "AutoSim ACR ready",
 						uuid = "805d817d-430c-468d-a339-453f53b6811b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -7229,7 +7699,7 @@ local tbl =
 			eventType = 3,
 			name = "[Q40 AutoSim] Boss cast corrections",
 			uuid = "71b8b446-bf5f-c59a-aa69-f2eff45eb3fd",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7254,7 +7724,7 @@ local tbl =
 						},
 						name = "Reset",
 						uuid = "ad7131e9-757a-8e63-b53e-d2548a459a0d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7270,7 +7740,7 @@ local tbl =
 						localmapid = 1311,
 						name = "Quantum only",
 						uuid = "5c74634a-3e86-0ecd-8d95-7f0f178d6e04",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -7278,7 +7748,7 @@ local tbl =
 			eventType = 9,
 			name = "[Q40 AutoSim] Reset",
 			uuid = "73928407-08d4-87c8-974c-98d1db39f623",
-			version = 2,
+			version = 2.1,
 		},
 	}, 
 	inheritedProfiles = 

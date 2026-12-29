@@ -308,6 +308,12 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### Q40
 
+- New "Q40 - Spots and strategy" window, shown in the duty while out of combat. DPS pick their spot, and everyone can pick the Fevered Flame strategy: Off, 1 merge, 2 merge, or 3 merge with the healer or the ranged going east (default: ranged east). (29-12-2026)
+- Fevered Flame: the callout names the add you tag, your untagged adds get a yellow circle, and a green spot with an arrow shows where to stand as the adds merge. (29-12-2026)
+- Bounds of Sin: an arrow and circle now show your role's side. On the second and fourth Bounds, OUT names the side everyone goes to (for example "OUT - EAST"). (29-12-2026)
+- Spinelash: the stack behind the tank is now left after the first Bounds, right after the second, and middle after that. (29-12-2026)
+- The Exacrystal waymark callout now also says the direction, for example "2 (SE)". Tower, Blade and chain guidance follow your chosen spot. (29-12-2026)
+- The partner stack circle and countdown now also show when the party list is incomplete. The "NO DEBUFF" alert repeats at most once every 5 seconds. (29-12-2026)
 - Updated for the new TensorReactions buff event. The healer Doom Esuna alert, Shackled Abilities capture and Stillness tracking now react only when the status is gained, so cleansing Doom no longer repeats the Esuna alert. (08-12-2026)
 - Q40 reactions for other duties no longer wait in the queue. (27-11-2026)
 
