@@ -892,7 +892,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- Leave the target alone while a Vodoriga (14039) is up or you are on a living font (14042).\nlocal t = TensorCore.mGetTarget()\nif t and t.contentid == 14042 and t.alive and t.targetable then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable then return false end\nend\nreturn true",
+						conditionLua = "-- Leave the target alone while a Vodoriga (14039) is up or you are on a living font (14042) or Flameborn (14041).\nlocal t = TensorCore.mGetTarget()\nif t and (t.contentid == 14042 or t.contentid == 14041) and t.alive and t.targetable then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable then return false end\nend\nreturn true",
 						name = "No add up, not on a font",
 						uuid = "a93278d6-7d7b-4e52-a012-91bd6ed42667",
 						version = 5,
@@ -903,7 +903,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- Pick only when you are not already on a living font (14042) or Vodoriga (14039).\nlocal t = TensorCore.mGetTarget()\nreturn not (t and (t.contentid == 14042 or t.contentid == 14039) and t.alive and t.targetable)",
+						conditionLua = "-- Pick only when you are not already on a living font (14042), Vodoriga (14039) or Flameborn (14041).\nlocal t = TensorCore.mGetTarget()\nreturn not (t and (t.contentid == 14042 or t.contentid == 14039 or t.contentid == 14041) and t.alive and t.targetable)",
 						name = "Not on a font or add",
 						uuid = "a378b4de-6466-4ab9-8cbe-26365d68f9e4",
 						version = 5,
@@ -3978,6 +3978,55 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "43bee0e2-7cfe-4677-9395-e25092a234d8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local player = TensorCore.mGetPlayer()\nif not player then self.used = true; return end\n\nlocal adds = {\n    [14039] = \"[Quantum40] Vodoriga Minion\",\n    [14041] = \"[Quantum40] Flameborn\",\n}\nlocal api = TensorCore.API.TensorACR\nlocal j = player.job\nlocal eligible = player.localmapid == 1311 and (j == 23 or j == 25 or j == 34 or j == 39)\nlocal state = Quantum40DoT\n\n-- Restore the previous entries on leaving the duty or changing jobs.\nif state and (not eligible or state.job ~= j) then\n    for contentID, saved in pairs(state.entries) do\n        local entry = saved.entry\n        if entry.enabled and entry.allowIfTarget == false and entry.allowSmartDoT == false then\n            if saved.created then\n                entry.enabled = false\n                if j == state.job and api.getBlacklistEntry(contentID) then\n                    local current = api.addBlacklistEntry(contentID)\n                    if current == entry and current.name == adds[contentID] then\n                        api.deleteBlacklistEntry(contentID)\n                    end\n                end\n            else\n                entry.enabled = saved.enabled\n                entry.allowIfTarget = saved.allowIfTarget\n                entry.allowSmartDoT = saved.allowSmartDoT\n            end\n        end\n    end\n    Quantum40DoT = nil\n    state = nil\nend\n\nif eligible and not state then\n    -- record the visit first, so an unsupported ACR is not retried every update\n    state = { job = j, entries = {} }\n    Quantum40DoT = state\n    for contentID, label in pairs(adds) do\n        local supported, exists = pcall(api.getBlacklistEntry, contentID)\n        if supported then\n            local ok, entry = pcall(api.addBlacklistEntry, contentID, label)\n            if ok and entry then\n                state.entries[contentID] = {\n                    entry = entry, created = not exists,\n                    enabled = entry.enabled, allowIfTarget = entry.allowIfTarget,\n                    allowSmartDoT = entry.allowSmartDoT,\n                }\n                entry.enabled = true\n                entry.allowIfTarget = false\n                entry.allowSmartDoT = false\n            end\n        end\n    end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"265a2620-9be2-4ba2-a345-0d576321e107",
+								true,
+							},
+						},
+						name = "Manage add blacklists",
+						uuid = "eb18d526-13a2-4d6c-b913-b54deff62435",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local player = TensorCore.mGetPlayer()\nif not player then return false end\nlocal state = Quantum40DoT\nlocal j = player.job\nlocal eligible = player.localmapid == 1311 and (j == 23 or j == 25 or j == 34 or j == 39)\nif state then\n    return not eligible or j ~= state.job\nend\nreturn not not eligible",
+						dequeueIfLuaFalse = true,
+						name = "Quantum job or owned cleanup",
+						uuid = "265a2620-9be2-4ba2-a345-0d576321e107",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Vodoriga and Flameborn DoT blacklist (BRD/BLM/SAM/RPR)",
+			throttleTime = 500,
+			timeout = 0.5,
+			uuid = "a6bc022b-45b8-4e6e-b149-37536dd5da81",
 			version = 2.1,
 		},
 	},
