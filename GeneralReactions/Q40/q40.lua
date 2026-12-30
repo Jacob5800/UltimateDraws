@@ -3888,6 +3888,73 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "-- Targets each Vodoriga once, then the boss your debuff hits when the add is gone and you have no other target.\nlocal s = data.q40addTarget\nif not s then self.used = true return end\nlocal cur = TensorCore.mGetTarget()\nlocal curID = cur and cur.id or 0\nif s.gone then\n    if curID ~= 0 and curID ~= s.id then\n        s.back = true\n        TensorCore.timelineLogToFile(string.format(\"[Q40 add target] add gone, target now %s (%s)\\n\", tostring(cur.name), curID == s.bossID and \"confirmed\" or \"your own choice\"))\n    elseif s.backTries >= 10 then\n        s.back = true\n        TensorCore.timelineLogToFile(\"[Q40 add target] gave up returning to a boss\\n\")\n    else\n        s.backTries = s.backTries + 1\n        s.backAt = Now()\n        local p = TensorCore.mGetPlayer()\n        local want = p and (TensorCore.getBuff(p, 4560) and 14037 or TensorCore.getBuff(p, 4559) and 14038) or nil\n        local ok = false\n        for _, e in pairs(want and TensorCore.getEntityGroupList(\"ContentID\", {contentid = want}) or {}) do\n            if e.alive and e.targetable and e.attackable then\n                s.bossID = e.id\n                ok = Player:SetTarget(e.id)\n                break\n            end\n        end\n        TensorCore.timelineLogToFile(string.format(\"[Q40 add target] return to boss=%s try=%d request=%s\\n\", tostring(want or \"no debuff\"), s.backTries, tostring(ok)))\n    end\nelseif s.done then\n    self.used = true\n    return\nelseif curID == s.id then\n    s.done = true\n    TensorCore.timelineLogToFile(string.format(\"[Q40 add target] confirmed add=%s after %d requests\\n\", tostring(s.id), s.tries))\nelseif s.tries >= 10 then\n    s.done = true\n    TensorCore.timelineLogToFile(string.format(\"[Q40 add target] gave up add=%s current=%s\\n\", tostring(s.id), tostring(curID)))\nelse\n    s.tries = s.tries + 1\n    s.at = Now()\n    local ok = Player:SetTarget(s.id)\n    TensorCore.timelineLogToFile(string.format(\"[Q40 add target] intended=%s current=%s try=%d request=%s\\n\", tostring(s.id), tostring(curID), s.tries, tostring(ok)))\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"10c84c5c-238f-4a64-a198-d72f2dcc48a3",
+								true,
+							},
+							
+							{
+								"bfe3b015-dd5a-40bd-b97c-b0bbf3c9ee57",
+								true,
+							},
+						},
+						name = "Vodoriga - target the add",
+						uuid = "82539035-c9f5-4ff5-ba9b-43f78571ee9b",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "10c84c5c-238f-4a64-a198-d72f2dcc48a3",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Vodoriga Minion (14039) comes up at about 98, 275 and 437 seconds.\nlocal t = tonumber(TensorReactions_CurrentCombatTimer) or 0\nif not ((t > 90 and t < 130) or (t > 265 and t < 305) or (t > 430 and t < 470)) then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable and e.attackable then\n        local s = data.q40addTarget\n        if not s or s.id ~= e.id then\n            data.q40addTarget = {id = e.id, tries = 0, at = 0, backTries = 0, backAt = 0}\n            return true\n        end\n        s.gone = false\n        return not s.done and Now() - s.at >= 300\n    end\nend\nlocal s = data.q40addTarget\nif not s or s.back then return false end\ns.gone = true\nreturn Now() - s.backAt >= 300",
+						dequeueIfLuaFalse = true,
+						name = "Add up and not targeted yet",
+						uuid = "bfe3b015-dd5a-40bd-b97c-b0bbf3c9ee57",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Vodoriga - target the add, then the boss",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "43bee0e2-7cfe-4677-9395-e25092a234d8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "local s=data.q40sin\nif not s or not s.nextLabelID or s.nextLabelOwner~=s.owner then self.used=true return end\nlocal e=TensorCore.mGetEntity(s.nextLabelID)\nlocal owner=TensorCore.mGetEntity(s.owner)\nlocal p=TensorCore.mGetPlayer()\nif not e or not e.alive or not owner or not owner.alive or not TensorCore.getBuff(owner,4567) or not p or not p.alive then self.used=true return end\nlocal now=Now()\nif s.nativeLabelAt and now-s.nativeLabelAt<250 then self.used=true return end\ns.nativeLabelAt=now\nAnyoneCore.addTimedWorldTextOnEnt(300,'Next '..(s.nextLabelRole or ''),e.id,0xFFFFFFFF,true,1.5,3.5)\nif p.id==e.id then AnyoneCore.addTimedWorldTextOnEnt(300,'Go near Sinbearer',e.id,0xFFFFFFFF,true,1.5,2.8)end\nself.used=true",
 						conditions = 
 						{
