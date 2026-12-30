@@ -3738,7 +3738,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then self.used=true return end\nfor _,id in ipairs({4559,4560}) do\n local b=TensorCore.getBuff(p,id)\n if b and b.duration>0 and b.duration<10 then\n  data.q40vengeanceWarn={id=id,deadline=Now()+b.duration*1000}\n  TensorCore.addAlertText(2500,(id==4559 and 'DARK' or 'LIGHT')..' VENGEANCE BELOW 10s',.8,2,false)\n  break\n end\nend\nself.used=true",
+						actionLua = "-- Repeats about once per second in combat; only the first message per debuff is spoken.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true return end\nfor _, id in ipairs({4559, 4560}) do\n    local b = TensorCore.getBuff(p, id)\n    if b and b.duration > 0 and b.duration < 10 then\n        local now = Now()\n        local deadline = now + b.duration * 1000\n        local w = data.q40vengeanceWarn\n        local first = not w or w.id ~= id or math.abs(w.deadline - deadline) > 2000\n        data.q40vengeanceWarn = {id = id, deadline = deadline, at = now}\n        TensorCore.addAlertText(1000, string.format(\"%s DEBUFF %ds LEFT\", id == 4559 and \"DARK\" or \"LIGHT\", math.ceil(b.duration)), 1, 2, first, 75)\n        break\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -3752,7 +3752,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "[Quantum40] Vengeance - below 10s once",
+						name = "[Quantum40] Vengeance - below 10s every second",
 						uuid = "066db0c1-bf0d-e10d-95f1-c591e74a2be4",
 						version = 2.2,
 					},
@@ -3777,7 +3777,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer();if not p or not p.alive then return false end\nfor _,id in ipairs({4559,4560}) do\n local b=TensorCore.getBuff(p,id)\n if b and b.duration>0 and b.duration<10 then\n  local w=data.q40vengeanceWarn\n  if not w or w.id~=id or math.abs(w.deadline-(Now()+b.duration*1000))>2000 then return true end\n end\nend\nreturn false",
+						conditionLua = "local p = TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat then return false end\nlocal w = data.q40vengeanceWarn\nif w and w.at and Now() - w.at < 1000 then return false end\nfor _, id in ipairs({4559, 4560}) do\n    local b = TensorCore.getBuff(p, id)\n    if b and b.duration > 0 and b.duration < 10 then return true end\nend\nreturn false",
 						dequeueIfLuaFalse = true,
 						name = "Eligible warning",
 						uuid = "936ca4e1-5edf-ce41-afdd-e0e20c0fb845",
@@ -3786,7 +3786,7 @@ local tbl =
 				},
 			},
 			displayPath = "Quantum40/Guidance",
-			name = "[Quantum40] Vengeance - below 10s once",
+			name = "[Quantum40] Vengeance - below 10s every second",
 			throttleTime = 250,
 			timeout = 1,
 			uuid = "c5ea786f-5c0c-8fc1-ae9f-1ce178ba3be7",
@@ -6128,6 +6128,73 @@ local tbl =
 			throttleTime = 200,
 			timeout = 1,
 			uuid = "d4e32313-4faa-5d5e-bdcd-4886a9ca24c8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Set by the condition: gap in percent and the boss with more HP.\nlocal g = data.q40hpGap\nif not g then self.used = true return end\ndata.q40hpGapAt = Now()\nTensorCore.addAlertText(4000, string.format(\"HP GAP %.0f%% - HIT %s\", g.pct, g.boss), 1, 2, true, 75)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"587c9643-ce60-4a4a-87ca-a1de9b98a128",
+								true,
+							},
+							
+							{
+								"847df7be-97eb-4495-851e-a4354007b646",
+								true,
+							},
+						},
+						name = "Boss HP gap over 5%",
+						uuid = "abcc31b2-c925-4d69-a462-a1e5f97ddabc",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "587c9643-ce60-4a4a-87ca-a1de9b98a128",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- True while the two bosses are more than 5% HP apart, at most once per 8 seconds.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.incombat then return false end\nif data.q40hpGapAt and Now() - data.q40hpGapAt < 8000 then return false end\nlocal function pct(id)\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = id}) or {}) do\n        if e.alive and e.hp and e.hp.max > 0 then return e.hp.current / e.hp.max * 100 end\n    end\nend\nlocal grief, eater = pct(14037), pct(14038)\nif not grief or not eater then return false end\nlocal gap = math.abs(grief - eater)\nif gap <= 5 then return false end\ndata.q40hpGap = {pct = gap, boss = grief > eater and \"EMINENT GRIEF\" or \"DEVOURED EATER\"}\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Bosses more than 5% apart",
+						uuid = "847df7be-97eb-4495-851e-a4354007b646",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Boss HP gap over 5%",
+			throttleTime = 500,
+			timeout = 1,
+			uuid = "a3a2d642-02fa-41e9-a7f7-b357901b6bd4",
 			version = 2.1,
 		},
 	},
