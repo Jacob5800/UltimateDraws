@@ -892,7 +892,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- Leave the target alone while a Vodoriga (14039) is up or you are on a living font (14042) or Flameborn (14041).\nlocal t = TensorCore.mGetTarget()\nif t and (t.contentid == 14042 or t.contentid == 14041) and t.alive and t.targetable then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable then return false end\nend\nreturn true",
+						conditionLua = "-- Leave the target alone while a Vodoriga (14039) is up or you are on a living font (14042) or Flameborn (14041).\n-- Hands off while any font is up in Quantum: the closest-font reaction picks once.\nlocal me = TensorCore.mGetPlayer()\nif me and me.localmapid == 1311 then\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14042}) or {}) do\n        if e.alive and e.targetable then return false end\n    end\nend\nlocal t = TensorCore.mGetTarget()\nif t and (t.contentid == 14042 or t.contentid == 14041) and t.alive and t.targetable then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable then return false end\nend\nreturn true",
 						name = "No add up, not on a font",
 						uuid = "a93278d6-7d7b-4e52-a012-91bd6ed42667",
 						version = 5,
@@ -903,7 +903,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- Pick only when you are not already on a living font (14042), Vodoriga (14039) or Flameborn (14041).\nlocal t = TensorCore.mGetTarget()\nreturn not (t and (t.contentid == 14042 or t.contentid == 14039 or t.contentid == 14041) and t.alive and t.targetable)",
+						conditionLua = "-- Pick only when you are not already on a living font (14042), Vodoriga (14039) or Flameborn (14041).\n-- Hands off while any font is up in Quantum: the closest-font reaction picks once.\nlocal me = TensorCore.mGetPlayer()\nif me and me.localmapid == 1311 then\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14042}) or {}) do\n        if e.alive and e.targetable then return false end\n    end\nend\nlocal t = TensorCore.mGetTarget()\nreturn not (t and (t.contentid == 14042 or t.contentid == 14039 or t.contentid == 14041) and t.alive and t.targetable)",
 						name = "Not on a font or add",
 						uuid = "a378b4de-6466-4ab9-8cbe-26365d68f9e4",
 						version = 5,
@@ -3775,7 +3775,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Repeats about once per second in combat; only the first message per debuff is spoken.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true return end\nfor _, id in ipairs({4559, 4560}) do\n    local b = TensorCore.getBuff(p, id)\n    if b and b.duration > 0 and b.duration < 10 then\n        local now = Now()\n        local deadline = now + b.duration * 1000\n        local w = data.q40vengeanceWarn\n        local first = not w or w.id ~= id or math.abs(w.deadline - deadline) > 2000\n        data.q40vengeanceWarn = {id = id, deadline = deadline, at = now}\n        TensorCore.addAlertText(1000, string.format(\"%s DEBUFF %ds LEFT\", id == 4559 and \"DARK\" or \"LIGHT\", math.ceil(b.duration)), 1, 2, first, 75)\n        break\n    end\nend\nself.used = true",
+						actionLua = "-- Repeats about once per second in combat; the voice speaks at 10 and at 5 seconds left, once each per debuff.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive then self.used = true return end\nfor _, id in ipairs({4559, 4560}) do\n    local b = TensorCore.getBuff(p, id)\n    if b and b.duration > 0 and b.duration < 10 then\n        local now = Now()\n        local deadline = now + b.duration * 1000\n        local w = data.q40vengeanceWarn\n        local first = not w or w.id ~= id or math.abs(w.deadline - deadline) > 2000\n        local left = math.ceil(b.duration)\n        local saidFive = not first and w.saidFive or false\n        local speak = first or (left <= 5 and not saidFive)\n        data.q40vengeanceWarn = {id = id, deadline = deadline, at = now, saidFive = saidFive or left <= 5}\n        TensorCore.addAlertText(1000, string.format(\"%s DEBUFF %ds LEFT\", id == 4559 and \"DARK\" or \"LIGHT\", left), 1, 2, false, 75)\n        if speak then TensorCore.sendTTS(string.format(\"%s debuff, %d %s left\", id == 4559 and \"Dark\" or \"Light\", left, left == 1 and \"second\" or \"seconds\")) end\n        break\n    end\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -3978,6 +3978,73 @@ local tbl =
 			throttleTime = 100,
 			timeout = 1,
 			uuid = "43bee0e2-7cfe-4677-9395-e25092a234d8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Set by the condition: the closest living font. Your own target choice is left alone after this.\nlocal s = data.q40font\nif s and s.id then\n    s.tries = s.tries + 1\n    s.at = Now()\n    local ok = Player:SetTarget(s.id)\n    TensorCore.timelineLogToFile(string.format('[Q40 font] closest=%s distance=%.1f try=%d request=%s\\n', tostring(s.id), s.dist or 0, s.tries, tostring(ok)))\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"7ab59e5e-305a-4e3c-ae7a-97409239bce3",
+								true,
+							},
+							
+							{
+								"715bf5ca-9b5c-480e-96ec-d5a64e2612b0",
+								true,
+							},
+						},
+						name = "Arcane Font - target the closest",
+						uuid = "43f73236-d2ff-43f9-a869-ded3e14f2062",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "7ab59e5e-305a-4e3c-ae7a-97409239bce3",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Five Arcane Fonts (14042) come up at about 121 seconds. Pick the closest once, and again whenever you have no target.\nlocal t = tonumber(TensorReactions_CurrentCombatTimer) or 0\nif t < 118 or t > 175 then return false end\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat then return false end\nlocal s = data.q40font\nlocal best, bestDist\nfor _, e in pairs(TensorCore.getEntityGroupList('ContentID', {contentid = 14042}) or {}) do\n    if e.alive and e.targetable and e.attackable then\n        local d = TensorCore.getDistance2d(p.pos, e.pos)\n        if not best or d < bestDist then best, bestDist = e, d end\n    end\nend\nif not best then return false end\nif not s then s = {pick = true, tries = 0, at = 0}; data.q40font = s end\nlocal cur = TensorCore.mGetTarget()\nlocal curUp = cur and cur.alive and cur.targetable\nif curUp and cur.contentid == 14042 then\n    s.pick, s.tries = false, 0\n    return false\nend\nif curUp and cur.contentid == 14039 then return false end\nif not s.pick then\n    if curUp then return false end\n    s.pick, s.tries = true, 0\nend\nif s.tries >= 5 then s.pick, s.at = false, Now() + 2000 return false end\nif Now() - s.at < 300 then return false end\ns.id, s.dist = best.id, bestDist\nreturn true",
+						dequeueIfLuaFalse = true,
+						name = "Font up and a pick is due",
+						uuid = "715bf5ca-9b5c-480e-96ec-d5a64e2612b0",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Arcane Font - target the closest once",
+			throttleTime = 100,
+			timeout = 1,
+			uuid = "6d6a4b5e-179b-4508-9716-e0bdcf691e54",
 			version = 2.1,
 		},
 	},
@@ -6295,6 +6362,73 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "-- 648 is Rehabilitation, the 30 second status the potion gives.\ndata.q40bleedPotionAt = Now()\nTensorCore.addAlertText(2500, \"USE PILGRIM'S POTION\", 1, 2, true, 75)\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"2cc8720c-9e78-4c46-a93e-aad7b6d880b5",
+								true,
+							},
+							
+							{
+								"6fb4180c-542a-4926-9a99-f6271de878e6",
+								true,
+							},
+						},
+						name = "Unholy Darkness - Pilgrim's Potion reminder",
+						uuid = "6926670e-6c46-4c3a-b4c3-3df2dcdbc316",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						name = "Quantum map",
+						uuid = "2cc8720c-9e78-4c46-a93e-aad7b6d880b5",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Unholy Darkness hits at about 145 seconds, during the Arcane Fonts, and leaves Bleeding (2088) for 15 seconds.\nlocal t = tonumber(TensorReactions_CurrentCombatTimer) or 0\nif t < 142 or t > 166 then return false end\nif data.q40bleedPotionAt and Now() - data.q40bleedPotionAt < 5000 then return false end\nlocal p = TensorCore.mGetPlayer()\nreturn p ~= nil and p.alive == true and TensorCore.getBuff(p, 2088) ~= nil and TensorCore.getBuff(p, 648) == nil",
+						dequeueIfLuaFalse = true,
+						name = "Unholy Darkness bleed without potion",
+						uuid = "6fb4180c-542a-4926-9a99-f6271de878e6",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Guidance",
+			name = "[Quantum40] Unholy Darkness - Pilgrim's Potion reminder",
+			throttleTime = 200,
+			timeout = 1,
+			uuid = "af7714da-70ce-47bf-85af-70b9da67a778",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "-- Set by the condition: gap in percent and the debuff that hits the boss with more HP (Light = Eminent Grief, Dark = Devoured Eater).\nlocal g = data.q40hpGap\nif not g then self.used = true return end\ndata.q40hpGapAt = Now()\nlocal p = TensorCore.mGetPlayer()\nlocal has = p and TensorCore.getBuff(p, g.color == \"LIGHT\" and 4560 or 4559) ~= nil\nTensorCore.addAlertText(4000, string.format(\"HP GAP %.0f%% - %s %s\", g.pct, has and \"STAY\" or \"SWITCH TO\", g.color), 1, 2, true, 75)\nself.used = true",
 						conditions = 
 						{
@@ -6832,7 +6966,73 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "local p = TensorCore.mGetPlayer()\nif p and (eventArgs.sourceEntityID == p.id or eventArgs.newTargetID == p.id or eventArgs.oldTargetID == p.id) then\n    if eventArgs.newTetherID == 9 and p.alive then data.q40chainSprint = Now() + 4000 else data.q40chainSprint = nil end\nend\nself.used = true",
+						actionLua = "-- The chains attach about 4 seconds after this marker; Sprint goes off about 1 second before that.\nlocal p = TensorCore.mGetPlayer()\nif p and p.alive and eventArgs.entityID == p.id then\n    data.q40chainSprintFrom = Now() + 2800\n    data.q40chainSprint = Now() + 8000\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ef7c6c5f-269d-4fe0-873e-75b2d2ff6347",
+								true,
+							},
+							
+							{
+								"3a2e7e8e-e4b9-477a-89c6-aa2741b36063",
+								true,
+							},
+						},
+						name = "[Quantum40] Chains - Sprint timer",
+						uuid = "f9d01aa2-c039-42c2-86e3-76c725e34f63",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						uuid = "ef7c6c5f-269d-4fe0-873e-75b2d2ff6347",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventMarkerID = 97,
+						uuid = "3a2e7e8e-e4b9-477a-89c6-aa2741b36063",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Chains",
+			eventType = 4,
+			name = "[Quantum40] Chains - Sprint timer",
+			timeout = 1,
+			uuid = "512af89d-39fe-4de7-9a76-510203be1652",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif p and (eventArgs.sourceEntityID == p.id or eventArgs.newTargetID == p.id or eventArgs.oldTargetID == p.id) then\n    if eventArgs.newTetherID == 9 and p.alive then data.q40chainSprint = Now() + 4000 else data.q40chainSprint = nil end\n    data.q40chainSprintFrom = nil\nend\nself.used = true",
 						conditions = 
 						{
 							
@@ -6958,7 +7158,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "return data.q40chainSprint ~= nil and Now() < data.q40chainSprint",
+						conditionLua = "return data.q40chainSprint ~= nil and Now() < data.q40chainSprint and Now() >= (data.q40chainSprintFrom or 0)",
 						dequeueIfLuaFalse = true,
 						name = "Relevant mechanic",
 						uuid = "8b46013b-1f90-402b-b335-ecad61be8d1b",
