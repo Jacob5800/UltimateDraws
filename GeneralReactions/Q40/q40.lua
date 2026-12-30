@@ -735,6 +735,11 @@ local tbl =
 							},
 							
 							{
+								"a93278d6-7d7b-4e52-a012-91bd6ed42667",
+								true,
+							},
+							
+							{
 								"e58acd91-04e3-d91f-9f80-ec5d646975b7",
 								true,
 							},
@@ -778,6 +783,11 @@ local tbl =
 							
 							{
 								"a8f5541e-5c47-c2f8-8448-c8bf00409550",
+								true,
+							},
+							
+							{
+								"a93278d6-7d7b-4e52-a012-91bd6ed42667",
 								true,
 							},
 							
@@ -829,6 +839,11 @@ local tbl =
 							},
 							
 							{
+								"a378b4de-6466-4ab9-8cbe-26365d68f9e4",
+								true,
+							},
+							
+							{
 								"f051a4f7-b8c4-c279-a6c2-262d1a147434",
 								true,
 							},
@@ -869,6 +884,28 @@ local tbl =
 						conditionLua = "return FFXIV_Common_BotRunning == true",
 						name = "Assist Enabled",
 						uuid = "a8f5541e-5c47-c2f8-8448-c8bf00409550",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Leave the target alone while a Vodoriga (14039) is up or you are on a living font (14042).\nlocal t = TensorCore.mGetTarget()\nif t and t.contentid == 14042 and t.alive and t.targetable then return false end\nfor _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = 14039}) or {}) do\n    if e.alive and e.targetable then return false end\nend\nreturn true",
+						name = "No add up, not on a font",
+						uuid = "a93278d6-7d7b-4e52-a012-91bd6ed42667",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "-- Pick only when you are not already on a living font (14042) or Vodoriga (14039).\nlocal t = TensorCore.mGetTarget()\nreturn not (t and (t.contentid == 14042 or t.contentid == 14039) and t.alive and t.targetable)",
+						name = "Not on a font or add",
+						uuid = "a378b4de-6466-4ab9-8cbe-26365d68f9e4",
 						version = 5,
 					},
 				},
