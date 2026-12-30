@@ -6142,7 +6142,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "-- Set by the condition: gap in percent and the boss with more HP.\nlocal g = data.q40hpGap\nif not g then self.used = true return end\ndata.q40hpGapAt = Now()\nTensorCore.addAlertText(4000, string.format(\"HP GAP %.0f%% - HIT %s\", g.pct, g.boss), 1, 2, true, 75)\nself.used = true",
+						actionLua = "-- Set by the condition: gap in percent and the debuff that hits the boss with more HP (Light = Eminent Grief, Dark = Devoured Eater).\nlocal g = data.q40hpGap\nif not g then self.used = true return end\ndata.q40hpGapAt = Now()\nlocal p = TensorCore.mGetPlayer()\nlocal has = p and TensorCore.getBuff(p, g.color == \"LIGHT\" and 4560 or 4559) ~= nil\nTensorCore.addAlertText(4000, string.format(\"HP GAP %.0f%% - %s %s\", g.pct, has and \"STAY\" or \"SWITCH TO\", g.color), 1, 2, true, 75)\nself.used = true",
 						conditions = 
 						{
 							
@@ -6182,7 +6182,7 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "-- True while the two bosses are more than 5% HP apart, at most once per 8 seconds.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.incombat then return false end\nif data.q40hpGapAt and Now() - data.q40hpGapAt < 8000 then return false end\nlocal function pct(id)\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = id}) or {}) do\n        if e.alive and e.hp and e.hp.max > 0 then return e.hp.current / e.hp.max * 100 end\n    end\nend\nlocal grief, eater = pct(14037), pct(14038)\nif not grief or not eater then return false end\nlocal gap = math.abs(grief - eater)\nif gap <= 5 then return false end\ndata.q40hpGap = {pct = gap, boss = grief > eater and \"EMINENT GRIEF\" or \"DEVOURED EATER\"}\nreturn true",
+						conditionLua = "-- True while the two bosses are more than 5% HP apart, at most once per 8 seconds.\nlocal p = TensorCore.mGetPlayer()\nif not p or not p.incombat then return false end\nif data.q40hpGapAt and Now() - data.q40hpGapAt < 8000 then return false end\nlocal function pct(id)\n    for _, e in pairs(TensorCore.getEntityGroupList(\"ContentID\", {contentid = id}) or {}) do\n        if e.alive and e.hp and e.hp.max > 0 then return e.hp.current / e.hp.max * 100 end\n    end\nend\nlocal grief, eater = pct(14037), pct(14038)\nif not grief or not eater then return false end\nlocal gap = math.abs(grief - eater)\nif gap <= 5 then return false end\ndata.q40hpGap = {pct = gap, color = grief > eater and \"LIGHT\" or \"DARK\"}\nreturn true",
 						dequeueIfLuaFalse = true,
 						name = "Bosses more than 5% apart",
 						uuid = "847df7be-97eb-4495-851e-a4354007b646",
