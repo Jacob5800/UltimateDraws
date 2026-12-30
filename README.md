@@ -153,6 +153,7 @@ P8S: [AA AutoSim](TimelineReactions/P8S/%5BAA%5D%20Autosim%20-%20P8S.lua)
 
 ### TEA
 
+- LPDU Draws: with auto Stillness on, Perfect Alexander's second Final Word check no longer gives your actions back just before the hit when it is Stillness; actions and movement now stay stopped until it lands. In Fate Calibration Alpha, the third Motion/Stillness countdown no longer ends about a second early, and your role callout, countdown and position spot now also work when someone is dead. (30-12-2026)
 - LPDU Draws: the third Water stack in P2 and the "Group at True Heart" callout work again after the TensorReactions update. (29-12-2026)
 - AutoSim: works again after the TensorCore update. Two phase transitions were longer than TensorCore now allows, which stopped the whole plan from loading at the pull. (15-12-2026)
 - LPDU Draws: the P2 "Stack on" callout for passing Nisi to your partner during Enumeration now plays once instead of repeating every frame and filling the screen. (14-12-2026)

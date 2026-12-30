@@ -9036,7 +9036,7 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local g=data.tea_lpdu_p4\nreturn (g~=nil and g.resolved~=nil and g.resolved.word2==true) or TensorReactions_CurrentTimer >= 926.9",
+							conditionLua = "local g=data.tea_lpdu_p4\nreturn (g~=nil and g.resolved~=nil and g.resolved.word2==true) or TensorReactions_CurrentTimer >= 928",
 							name = "Check resolved or safe resume time",
 							uuid = "9544dd60-e524-3085-9e45-cbefe444dff0",
 							version = 3,
@@ -9048,7 +9048,7 @@ local tbl =
 				name = "Ordained 926 - Stop and Resume if 916 Motion",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 2,
+				timerEndOffset = 3,
 				timerStartOffset = -2,
 				uuid = "27cb4c37-8db6-93d7-8fbf-da9d915a4730",
 				version = 2,
@@ -9092,7 +9092,7 @@ local tbl =
 				name = "[LPDU] Ordained - Auto Motion word2",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 0.7,
+				timerEndOffset = 1.7,
 				timerStartOffset = -2,
 				uuid = "3d7489ab-a8eb-8083-9c93-5017738fda66",
 				version = 2,
@@ -9145,7 +9145,7 @@ local tbl =
 				name = "[LPDU] Ordained - Stop movement word2",
 				timeRange = true,
 				timelineIndex = 157,
-				timerEndOffset = 0.8,
+				timerEndOffset = 1.7,
 				timerStartOffset = -1,
 				uuid = "0bcd2e1e-3044-223e-be04-1fe5e328631d",
 				version = 2,
@@ -10178,7 +10178,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "data.fateAlpha = data.fateAlpha or {}\nlocal state = data.fateAlpha\nlocal spellID = eventArgs.spellID\n\nif spellID == 18555 then\n    data.fateAlpha = {\n        tetherCount = 0,\n        sacramentCount = 0,\n        sacramentCasters = {}\n    }\n    self.used = true\n    return\nend\n\nif (spellID == 18596 or spellID == 18597 or spellID == 18598)\n    and state.myProjection\n    and eventArgs.targetID == state.myProjection then\n    state.myClone = eventArgs.entityID\nend\n\nif spellID == 18591 then\n    state.sacramentCasters = state.sacramentCasters or {}\n\n    if not state.sacramentCasters[eventArgs.entityID] then\n        state.sacramentCasters[eventArgs.entityID] = true\n        state.sacramentCount = (state.sacramentCount or 0) + 1\n    end\n\n    if state.sacramentCount >= 3 and state.safeDX == nil then\n        if state.findSafeClone == nil then\n            function state.findSafeClone(entityID, mechanicState)\n                if mechanicState.sacramentCasters[entityID] then\n                    return true\n                end\n\n                local entity = TensorCore.mGetEntity(entityID)\n                local pos = entity and entity.pos\n\n                if pos then\n                    local dx = pos.x - 100\n                    local dz = pos.z - 100\n                    local radiusSquared = dx * dx + dz * dz\n\n                    if radiusSquared > 500 and radiusSquared < 625 then\n                        local radius = math.sqrt(radiusSquared)\n                        mechanicState.safeDX = dx / radius\n                        mechanicState.safeDZ = dz / radius\n                        return false\n                    end\n                end\n\n                return true\n            end\n        end\n\n        TensorCore.forEachEntity(\"contentid=9042\", state.findSafeClone, state)\n\n        if state.safeDX and state.assignment then\n            local dx = state.safeDX\n            local dz = state.safeDZ\n            local target = state.targetPos or {}\n            state.targetPos = target\n            target.y = 0\n\n            if state.assignment == \"Defamation\" then\n                target.x = 100 + 18 * dx\n                target.z = 100 + 18 * dz\n            elseif state.assignment == \"Aggravated Assault\" then\n                target.x = 100 - 18 * dx - 3 * dz\n                target.z = 100 - 18 * dz + 3 * dx\n            else\n                target.x = 100 - 18 * dx + 3 * dz\n                target.z = 100 - 18 * dz - 3 * dx\n            end\n        end\n    end\nend\n\nself.used = true",
+							actionLua = "data.fateAlpha = data.fateAlpha or {}\nlocal state = data.fateAlpha\nlocal spellID = eventArgs.spellID\n\nif spellID == 18555 then\n    data.fateAlpha = {\n        tetherCount = 0,\n        sacramentCount = 0,\n        sacramentCasters = {}\n    }\n    self.used = true\n    return\nend\n\n-- Fewer than 8 tethers (someone is dead): count back from the last projection instead.\nif state.assignment == nil and state.myProjection and state.tethered\n    and (spellID == 19213 or spellID == 19214 or spellID == 18596) then\n    local after = 0\n    for id in pairs(state.tethered) do\n        if id > state.myProjection then after = after + 1 end\n    end\n    if after == 0 then\n        state.assignment = \"Shared Sentence\"\n    elseif after == 1 then\n        state.assignment = \"Defamation\"\n    elseif after <= 4 then\n        state.assignment = \"Aggravated Assault\"\n    else\n        state.assignment = \"Nothing\"\n    end\nend\n\nif (spellID == 18596 or spellID == 18597 or spellID == 18598)\n    and state.myProjection\n    and eventArgs.targetID == state.myProjection then\n    state.myClone = eventArgs.entityID\nend\n\nif spellID == 18591 then\n    state.sacramentCasters = state.sacramentCasters or {}\n\n    if not state.sacramentCasters[eventArgs.entityID] then\n        state.sacramentCasters[eventArgs.entityID] = true\n        state.sacramentCount = (state.sacramentCount or 0) + 1\n    end\n\n    if state.sacramentCount >= 3 and state.safeDX == nil then\n        if state.findSafeClone == nil then\n            function state.findSafeClone(entityID, mechanicState)\n                if mechanicState.sacramentCasters[entityID] then\n                    return true\n                end\n\n                local entity = TensorCore.mGetEntity(entityID)\n                local pos = entity and entity.pos\n\n                if pos then\n                    local dx = pos.x - 100\n                    local dz = pos.z - 100\n                    local radiusSquared = dx * dx + dz * dz\n\n                    if radiusSquared > 500 and radiusSquared < 625 then\n                        local radius = math.sqrt(radiusSquared)\n                        mechanicState.safeDX = dx / radius\n                        mechanicState.safeDZ = dz / radius\n                        return false\n                    end\n                end\n\n                return true\n            end\n        end\n\n        TensorCore.forEachEntity(\"contentid=9042\", state.findSafeClone, state)\n\n        if state.safeDX and state.assignment then\n            local dx = state.safeDX\n            local dz = state.safeDZ\n            local target = state.targetPos or {}\n            state.targetPos = target\n            target.y = 0\n\n            if state.assignment == \"Defamation\" then\n                target.x = 100 + 18 * dx\n                target.z = 100 + 18 * dz\n            elseif state.assignment == \"Aggravated Assault\" then\n                target.x = 100 - 18 * dx - 3 * dz\n                target.z = 100 - 18 * dz + 3 * dx\n            else\n                target.x = 100 - 18 * dx + 3 * dz\n                target.z = 100 - 18 * dz - 3 * dx\n            end\n        end\n    end\nend\n\nself.used = true",
 							conditions = 
 							{
 								
@@ -10349,7 +10349,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "local player = TensorCore.mGetPlayer()\ndata.fateAlpha = data.fateAlpha or {}\nlocal state = data.fateAlpha\n\nstate.tetherCount = (state.tetherCount or 0) + 1\n\nif player and eventArgs.sourceEntityID == player.id then\n    state.myProjection = eventArgs.newTargetID\n    state.myTetherOrder = state.tetherCount\nend\n\nif state.tetherCount == 8 and state.myTetherOrder then\n    local order = state.myTetherOrder\n\n    if order <= 3 then\n        state.assignment = \"Nothing\"\n    elseif order <= 6 then\n        state.assignment = \"Aggravated Assault\"\n    elseif order == 7 then\n        state.assignment = \"Defamation\"\n    else\n        state.assignment = \"Shared Sentence\"\n    end\nend\n\nself.used = true",
+							actionLua = "local player = TensorCore.mGetPlayer()\ndata.fateAlpha = data.fateAlpha or {}\nlocal state = data.fateAlpha\n\nstate.tetherCount = (state.tetherCount or 0) + 1\nstate.tethered = state.tethered or {}\nstate.tethered[eventArgs.newTargetID] = true\n\nif player and eventArgs.sourceEntityID == player.id then\n    state.myProjection = eventArgs.newTargetID\n    state.myTetherOrder = state.tetherCount\nend\n\nif state.tetherCount == 8 and state.myTetherOrder then\n    local order = state.myTetherOrder\n\n    if order <= 3 then\n        state.assignment = \"Nothing\"\n    elseif order <= 6 then\n        state.assignment = \"Aggravated Assault\"\n    elseif order == 7 then\n        state.assignment = \"Defamation\"\n    else\n        state.assignment = \"Shared Sentence\"\n    end\nend\n\nself.used = true",
 							conditions = 
 							{
 								
@@ -10520,7 +10520,7 @@ local tbl =
 						data = 
 						{
 							aType = "Lua",
-							actionLua = "if not (TEA_LPDU_Config and TEA_LPDU_Config.values.alphaLabels) then\n    self.used = true\n    return\nend\n\nlocal g=data.tea_lpdu_p4\nif not g then\n g={texts={},shapes={}};data.tea_lpdu_p4=g\n function g.timer(ms,id,prefix,height)\n  if ms<=0 then return end\n  local uuid=AnyoneCore.addWorldTextCountdownOnEnt(math.floor(ms),id,0xFFFFFFFF,true,1.35,height or 2.5,0,prefix)\n  if uuid then g.texts[#g.texts+1]=uuid end\n  return uuid\n end\nend\nlocal s=g.alphaLabels\nif not s then s={};g.alphaLabels=s end\nlocal p=TensorCore.mGetPlayer();local assignment=data.fateAlpha\nif not p or not assignment then return end\nlocal now=TensorReactions_CurrentTimer\nif not s.first and not s.firstDone and data.teaOrdained989Type and now<989.8 then\n s.first=g.timer((989.8-now)*1000,p.id,\"1. \"..(data.teaOrdained989Type==\"motion\" and \"Motion: \" or \"Stillness: \"),3.4)\nend\nif not s.second and assignment.assignment and now<992.8 then\n s.second=g.timer((992.8-now)*1000,p.id,\"2. \"..assignment.assignment..\": \",2.8)\nend\nif not s.third and not s.thirdDone and data.teaOrdained993Type and now<992.9 then\n s.third=g.timer((992.9-now)*1000,p.id,\"3. \"..(data.teaOrdained993Type==\"motion\" and \"Motion: \" or \"Stillness: \"),2.2)\nend\nif g.resolved and g.resolved.alpha1 and s.first then AnyoneCore.removeTimedWorldText(s.first);s.first=nil;s.firstDone=true end\nif g.resolved and g.resolved.alpha2 and s.third then AnyoneCore.removeTimedWorldText(s.third);s.third=nil;s.thirdDone=true end\nself.used=true",
+							actionLua = "if not (TEA_LPDU_Config and TEA_LPDU_Config.values.alphaLabels) then\n    self.used = true\n    return\nend\n\nlocal g=data.tea_lpdu_p4\nif not g then\n g={texts={},shapes={}};data.tea_lpdu_p4=g\n function g.timer(ms,id,prefix,height)\n  if ms<=0 then return end\n  local uuid=AnyoneCore.addWorldTextCountdownOnEnt(math.floor(ms),id,0xFFFFFFFF,true,1.35,height or 2.5,0,prefix)\n  if uuid then g.texts[#g.texts+1]=uuid end\n  return uuid\n end\nend\nlocal s=g.alphaLabels\nif not s then s={};g.alphaLabels=s end\nlocal p=TensorCore.mGetPlayer();local assignment=data.fateAlpha\nif not p or not assignment then return end\nlocal now=TensorReactions_CurrentTimer\nif not s.first and not s.firstDone and data.teaOrdained989Type and now<989.8 then\n s.first=g.timer((989.8-now)*1000,p.id,\"1. \"..(data.teaOrdained989Type==\"motion\" and \"Motion: \" or \"Stillness: \"),3.4)\nend\nif not s.second and assignment.assignment and now<992.8 then\n s.second=g.timer((992.8-now)*1000,p.id,\"2. \"..assignment.assignment..\": \",2.8)\nend\nif not s.third and not s.thirdDone and data.teaOrdained993Type and now<994.1 then\n s.third=g.timer((994.1-now)*1000,p.id,\"3. \"..(data.teaOrdained993Type==\"motion\" and \"Motion: \" or \"Stillness: \"),2.2)\nend\nif g.resolved and g.resolved.alpha1 and s.first then AnyoneCore.removeTimedWorldText(s.first);s.first=nil;s.firstDone=true end\nif g.resolved and g.resolved.alpha2 and s.third then AnyoneCore.removeTimedWorldText(s.third);s.third=nil;s.thirdDone=true end\nself.used=true",
 							name = "[LPDU] Fate Alpha - Three live countdown labels",
 							uuid = "31e4e277-8417-71e2-8d9b-5845a105f071",
 							version = 2.1,
