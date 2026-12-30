@@ -6832,6 +6832,173 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
+						actionLua = "local p = TensorCore.mGetPlayer()\nif p and (eventArgs.sourceEntityID == p.id or eventArgs.newTargetID == p.id or eventArgs.oldTargetID == p.id) then\n    if eventArgs.newTetherID == 9 and p.alive then data.q40chainSprint = Now() + 4000 else data.q40chainSprint = nil end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"9277de57-c258-400f-a405-7b31a3acf451",
+								true,
+							},
+							
+							{
+								"31941ac2-8d12-48e3-810c-c9e4fd0d0b5a",
+								true,
+							},
+						},
+						name = "[Quantum40] Chains - Sprint arm",
+						uuid = "5acff92b-eedd-4187-87d2-8d84edb2a098",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						uuid = "9277de57-c258-400f-a405-7b31a3acf451",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.newTetherID==9 or eventArgs.oldTetherID==9",
+						dequeueIfLuaFalse = true,
+						name = "Searing chain change",
+						uuid = "31941ac2-8d12-48e3-810c-c9e4fd0d0b5a",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Chains",
+			eventType = 15,
+			name = "[Quantum40] Chains - Sprint arm",
+			timeout = 1,
+			uuid = "c1c32999-adfa-4cf2-83af-143696e0d51d",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						actionID = 3,
+						conditions = 
+						{
+							
+							{
+								"e29fe8d2-e79d-4177-8c8b-b1f261a08255",
+								true,
+							},
+							
+							{
+								"09e6af4a-d2c2-43b5-8355-a40360ec15ec",
+								true,
+							},
+							
+							{
+								"8b46013b-1f90-402b-b335-ecad61be8d1b",
+								true,
+							},
+							
+							{
+								"064b9366-03cf-4d34-9899-d7abe62d7b34",
+								true,
+							},
+						},
+						ignoreWeaveRules = true,
+						uuid = "57e17e00-cff7-4d9c-8fee-3868fccbdc89",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 8,
+						dequeueIfLuaFalse = true,
+						localmapid = 1311,
+						uuid = "e29fe8d2-e79d-4177-8c8b-b1f261a08255",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 2,
+						hpType = 2,
+						hpValue = 1,
+						uuid = "09e6af4a-d2c2-43b5-8355-a40360ec15ec",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.q40chainSprint ~= nil and Now() < data.q40chainSprint",
+						dequeueIfLuaFalse = true,
+						name = "Relevant mechanic",
+						uuid = "8b46013b-1f90-402b-b335-ecad61be8d1b",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						actionCDValue = 0.3,
+						actionID = 3,
+						category = "Self",
+						comparator = 2,
+						conditionType = 4,
+						dequeueIfLuaFalse = true,
+						uuid = "064b9366-03cf-4d34-9899-d7abe62d7b34",
+						version = 5,
+					},
+				},
+			},
+			displayPath = "Quantum40/Chains",
+			name = "[Quantum40] Chains - Sprint to waymark",
+			throttleTime = 6000,
+			timeout = 1,
+			uuid = "8b16c444-ebf3-42ba-b829-9e36f2b4f296",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
 						actionLua = "local s=data.q40chain;local p=TensorCore.mGetPlayer()\nif not s then self.used=true return end\nif not p or not p.alive or Now()>=s.expires then\n if s.arrow then Argus.deleteTimedShape(s.arrow) end;if s.circle then Argus.deleteTimedShape(s.circle) end;data.q40chain=nil;self.used=true return\nend\nlocal g=TensorCore.getCachedFlatDrawer(0x2233FF33,0x4433FF33,0x6633FF33,0xFF33FF33,2,1,Argus2.RenderFlags.FLAG_RENDER_UI)\nlocal dest={x=s.x,y=s.y or p.pos.y,z=s.z};local ms=s.expires-Now();local d=TensorCore.getDistance2d(p.pos,dest)\nif not s.circle then s.circle=g:addTimedCircle(ms,dest.x,dest.y+.05,dest.z,.8,0,false,true,Argus2.RenderFlags.FLAG_RENDER_UI) end\nif s.stage=='break' or d>.8 or (s.arrow and Now()<(s.arrowAt or 0)+3000) then\n local h=TensorCore.getHeadingToTarget(p.pos,dest)\n if s.arrow then g:updateTimedArrow(s.arrow,ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI)\n else s.arrowAt=Now();s.arrow=g:addTimedArrow(ms,p.pos.x,p.pos.y,p.pos.z,h,math.max(.1,d-1),.65,1,1.3,0,false,Argus2.RenderFlags.FLAG_RENDER_UI) end\nelseif s.arrow then Argus.deleteTimedShape(s.arrow);s.arrow=nil end\ns.px=p.pos.x;s.pz=p.pos.z;self.used=true",
 						conditions = 
 						{
